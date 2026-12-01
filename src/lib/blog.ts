@@ -51,6 +51,7 @@ export function getAllPosts(): BlogPostMeta[] {
 			const { data } = matter(fileContent);
 
 			const slug = file.replace(/\.mdx$/, "");
+			const cover = data.feature?.image ?? data.cover;
 
 			return {
 				slug,
@@ -59,7 +60,7 @@ export function getAllPosts(): BlogPostMeta[] {
 				date: data.date || new Date().toISOString().split("T")[0],
 				tags: data.tags || [],
 				readTime: data.readTime || "5 min",
-				cover: typeof data.cover === "string" ? data.cover : undefined,
+				cover: typeof cover === "string" ? cover : undefined,
 				featured: data.featured || false
 			};
 		})
