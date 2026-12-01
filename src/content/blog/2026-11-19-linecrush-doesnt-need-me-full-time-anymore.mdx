@@ -1,151 +1,95 @@
 ---
 title: "LineCrush Doesn't Need Me Full Time Anymore"
-description: "After two and a half years as co-founder and CTO, the products are live, the company has revenue, and the agent fleet I built keeps itself running. So I'm stepping back from the day-to-day and looking for my next engineering job."
+description: "Jay and I built a sports research company together. Here's how I went from writing the first player cards to building a fleet that can fix its own workers, and the tracker we trusted to take over from Linear."
 date: "2026-11-19"
 tags: ["Career", "AI", "Agents", "Startups", "Engineering"]
-readTime: "13 min"
+readTime: "11 min"
 featured: true
 ---
 
-I'm stepping back from my day-to-day duties at LineCrush and I'm looking for my next engineering job.
+Jay can ask for a change to LineCrush, go back to working on the product, and later see which version of the iPhone app has it. There used to be a person he had to ask about every step in between. That was me.
 
-<Figure src="/images/blog/stepping-back/hero.webp" alt="A machine of dark metal and gold running by itself in a workshop, with an empty stool beside it and a sunrise coming through the open door" caption="The machine runs. The door is open." priority />
+I built the fleet that does that work and C2, the tracker Jay and I use to run it. I built both from a terminal with Claude Code and Codex. I planned how the pieces would fit, wrote the skills and custom commands the agents use, reviewed the code, and steered them when they went the wrong way. Some days that meant reading a diff. Other days it meant figuring out how a perfectly good test had managed to prove the wrong thing.
 
-I want to say that plainly at the top because this is a good news post. Nothing broke. Jay and I didn't fall out. The company is stable, the products are live, it has paying customers and revenue, and the system I built to do the engineering work now does most of it without me. That was the goal the whole time. I just didn't think about what it would mean for me when we actually got there.
+I'm still a co-founder and CTO. We have paying customers, the apps are live, and the company no longer needs me there full time. I'm looking for my next hands-on engineering job. I'm proud that Jay and I got here together, especially considering what the first version looked like.
 
-So this is the story of how that happened, what I built, and what I want to do next.
+I met Jay Raynor through a full-stack job I took at Gelateria Del Centro after teaching web development at Bitwise. In May 2024 I started the codebase that became LineCrush. I wrote most of that first version by hand in Next.js and Python. Some of my early work was getting a player's name out of a transcript with the accents intact, and making it possible to actually find that player in search. We got our first paying customer in November. Jay and I kept building it together.
 
-## How I got here
+<Figure src="/images/work/linecrush-web-live.webp" alt="LineCrush on the web, with a tutorial card between the matchup and player research cards" priority />
 
-<Figure src="/images/blog/stepping-back/first-version.webp" alt="A keyboard on a wooden workbench at sunrise with cyan threads rising into a half-built brass mechanism" caption="The first version was typed out by hand." />
+## The reviewer who had never used our app
 
-I went into this field because I love it. It's my favorite hobby and it's the one thing in the world I want to do for a living.
+Jay and I wanted native apps, so I started over in SwiftUI on iOS and Kotlin with Compose on Android. I wrote the first month of each. The fleet I built later wrote most of the subsequent feature code. Getting those builds through review was still my job.
 
-I got my A.S. in Information Systems: Web Design at Clovis Community College and worked in the college's IT and web departments while I was there. Then I taught web development at Bitwise Industries until the company collapsed in 2023 after its founders' fraud and we all got laid off. I was planning to go to Fresno State for my bachelor's after that. But I got offered a full-stack developer job at Gelateria Del Centro, and I took it, because building is what I really wanted to be doing.
+One of Apple's rejections said the Vibes page didn't load any content. The demo account had reports. Guest mode worked too. The useful detail was in the backend requests from the reviewer's iPad. They'd made a brand-new free account with Sign in with Apple. They opened the tab before they had a report.
 
-That job is how I met Jay Raynor. Through it I got introduced to an engineering project he was part of, and in April 2024 I joined as CTO. I coded most of the first version by hand in Next.js, TypeScript, Tailwind and Python, because that was my specialty. Our first paying customer came in late November 2024. The product went through a few names before it became LineCrush in October 2025.
+On the web that was a normal thing to do. On iOS my code turned an empty list into an error and offered a Retry button. You could tap Retry all day. What you actually needed was a way to make your first report. I reproduced it on an iPad simulator, had the tab show “No report yet,” and gave it a button that took you straight to the place you could generate one. I checked that tap on iPad and iPhone and resubmitted the same day. The app went public on September 19. [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
 
-## What it took
+That case is a good example of what I ask an agent for now. A screenshot from the paid account would have looked great. I wanted to see somebody with an empty account get to their first report.
 
-It started as 40 hours a week with weekends off. Eventually it turned into seven days a week, because that's what it took to make the company work and ship on time. In 2025 I committed code on 355 of 365 days.
+## How I built the fleet a few agents at a time
 
-I had to learn extremely fast. Like everything else, I just jumped in with both feet, read the documentation and tried over and over until it worked. That's how I learned to build and run pretty much everything we have: web apps, native mobile apps, backend servers, webhooks and the infrastructure under all of it. I didn't know how to do most of that in April 2024. It was something we needed done, so I put all my effort into it every day.
+Before there was a fleet, it was me with a few terminal sessions open. I could give Claude Code an issue to investigate, work through the plan, read what changed and send it back when the evidence didn't add up. I wrote custom commands like `/investigate`, `/prove-it` and `/ship-it`, and skills for Codex to do that work too.
 
-And honestly I'm thankful for it. I was given the chance to learn how to do just about everything in tech, and that's exactly what I wanted.
+One reason I got particular about `/prove-it` was a fix for linking a Discord account. The SQL worked when run by hand. In the app, the account-link handler tripped a uniqueness check *before it ever reached that SQL*. We had to change the order of the account merge inside the transaction, then actually link an account through the app. On the day I put the first Claude Code worker behind a Linear webhook, June 22, I also updated the skills and commands to ask for that kind of proof. I wanted the judgment I'd picked up reviewing these changes to carry over when I wasn't at the keyboard.
 
-## The platform under everything
+That first worker had a database table for jobs and took one issue at a time. I built it out with a few agents at a time until Jay and I could give work to Claude Code and Codex around the clock.
 
-<Figure src="/images/blog/stepping-back/platform.webp" alt="Five stacked glass platform layers full of small machinery, joined by a column of cyan light with a gold core at the base" caption="The product is a lot of layers, and they all have to keep working." />
+**How do you update the worker that's still doing the work?** Early on we waited for the queue to go quiet so we could load new worker code. On a busy day the queue never went quiet. On July 3 the logs showed three stretches of 29, 43 and 34 minutes when the fleet took no new jobs. Work was sitting right there.
 
-Before I get to the agents, I want to talk about the product itself, because that's where most of those two and a half years went.
+We changed the handoff. The old worker could keep its running jobs while a successor started on the new code and took new ones. Since the two could briefly be alive together, a job had to have one owner even during that overlap. The test I care about started with six jobs in flight, handed over to a second worker, then did it *again* before the first handoff had finished. In that isolated run nothing got killed or claimed twice. We also tried starting a broken successor. The old worker stayed in charge.
 
-I started the codebase by myself on May 2, 2024, and Jay and I built the product side by side from there. Today the LineCrush repository has 43,000+ commits, 725 API handlers and 450+ database tables behind four product clients covering 14+ sports. Those are platform numbers. They include Jay's work and the fleet's work, not just mine.
+**Then they all wanted to ship at once.** Each agent had its own Git clone, but I'd put a single lock around shipping. I checked the lock's own log. It was held for a little over four minutes on average. The average wait was nearly twenty. The log showed 430 timeout requeues. A worker could finish a fix and spend more time trying to get its turn than the next worker spent shipping.
 
-Here are a few of the things I'm proudest of from that side of it:
+Git already knows how to reject a push when someone else has moved the branch. I let the workers push from their own clones, rebase on a rejected push and retry a bounded number of times. That exposed a mistake in how we checked a deploy. Say my fix lands, then Jay's lands a second later. His commit is at the tip now. Comparing the tip to my SHA would report that mine was missing even though *both* fixes were there. This is the Git check that answered the question I actually had. With the two variables set to the commits in question, a zero exit status means the deployed history includes mine.
 
-- I moved every account from Auth0 to Clerk in June 2026 on a live paid product. No user ID changed, passwords kept working and subscriptions still resolved to their owners.
-- I built the real-time delivery that pushes research updates to the web app and our alert services, using the Postgres database we already had so we didn't have to run a separate message broker.
-- I built push-to-deploy for the backend in one day in October 2025. A push to main updates the code, the job schedule and only the services that change touched, so a worker in the middle of a job doesn't get killed by an unrelated deploy.
-- I added a fact-check step to our AI-written reports that checks the statistics against stored game data and corrects them before the report is saved.
-- In March 2026 I did a performance push on the web app, and on March 16 Vercel measured a Real Experience Score of 100 with every route at 93 or higher.
+```sh
+git merge-base --is-ancestor "$my_commit" "$deployed_commit"
+```
 
-## The fleet
+**One worker remembered a commit that no longer existed.** In September a Claude run hit a usage limit after committing a fix locally. The same worker picked the job up 22 seconds later. It resumed the conversation just fine. Meanwhile cleanup had deleted its clone, so it came back to a fresh copy of the remote branch. The transcript still described the fix. The unpushed commit and the log from testing it were gone.
 
-<Figure src="/images/blog/stepping-back/fleet.webp" alt="A long hall of identical compute modules at night, with cyan lines running along the floor to a gold gateway at the far end" caption="Agents on a server, running 24/7." />
+I'd already built recovery for Codex that kept the session and its checkout together. A change through the fleet extended that to Claude too. The regression test makes a real Git commit, leaves a file uncommitted, pauses the work and checks what the resumed worker can actually read. I put a small version on GitHub so you can try the fresh clone and the original checkout side by side. That's one of my favorite things the fleet has shipped. It fixed a bug in how it resumes its own work. [Run the Git example](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py)
 
-In 2026 I designed and built our agent fleet.
+## Moving off Linear while the fleet depended on it
 
-I already had a workflow that worked for my own engineering: investigate, plan, build, prove it, review it, ship it. And the models had gotten good enough that if they followed that workflow step by step, most issues got done properly. So instead of hiring more engineers, we put Claude Code and Codex agents on a server and let them run 24/7.
+By October I could direct agents from my desktop, laptop or phone. When I picked up my phone I usually had a few questions. Who's working on this? What did they actually try? Does Jay need to make a decision, or can the job carry on? Linear had our issues, but the worker, its checkout and the evidence of what shipped lived elsewhere. I built C2 to put those things together.
 
-I wrote about the early version of this in [No Humans in the Merge Loop](/blog/2026-08-08-no-humans-in-the-merge-loop) back in August. A lot has changed since then, so here's where it stood when I measured it on November 17:
+I started by writing down every place we depended on Linear. A change of status could start a job. A comment could resume one. Old issue numbers appeared in commits and linked to other issues. Moving the tickets and forgetting any one of those behaviors would have given us a nice-looking tracker and a broken fleet.
 
-- 14,111 completed jobs since June 23, 2026, and 10,745 of them have a commit link stored on the job.
-- 91% of everything the fleet admitted got completed, at about 124 admissions a day over the last 30 days.
-- 71% of closed issues finished on the first attempt.
-- About 0.24% of admitted issues ended in a terminal failure.
-- The median time from an issue being admitted to it being done was 71.5 minutes.
+On October 22 I wrote down what had to happen if two workers opened the same issue at the same time. Reading “unclaimed” and then writing your name is enough for both to think they won. In C2, claiming the issue is one conditional database update. The first run gets it. A second run gets a conflict and leaves the owner alone. I put decisions like that in a shared contract before there was a schema or a tool to call. I could then work with one session on the tracker client and another on storage, review what each produced, and catch disagreements at the interface.
 
-I built it to keep itself running and to keep getting better, and I think that's the part people miss when they hear "AI agents." If a worker gets interrupted in the middle of a job, the fleet picks that job back up where it left off, in the same session with the same working files. When one of its own scheduled checks goes red, it files the fix into its own queue. And when there's a problem in the fleet's own tooling, the fleet can take that issue, fix it, and put the fix through the same proof and review that product work goes through. One of those fleet-written fixes is the reason interrupted jobs resume cleanly for both Claude Code and Codex today.
+I put an interface in front of the existing tracker calls first. The workers could keep talking to Linear through it while I built the C2 side. Then I brought over the issues, comments, attachments and relationships. Edits had to keep making it back to Linear for as long as it was the live tracker.
 
-It doesn't decide everything. Anything that needs a founder, like spending money or a product direction call, stops and waits for one of us. 542 issues have stopped for a founder that way since July. That was on purpose.
+An earlier full comparison found zero mismatches across 18,931 issues. Jay and I chose to switch on November 3. We paused new claims, drained the outstanding work and cut over 12 days after that first contract. C2 adopted 14,025 existing job records. We'd originally planned to observe both systems for a week. We took the same-day option and recorded the shorter check we actually made. Those are two different levels of confidence, and I wanted the history to tell the next person which one we had.
 
-## C2
+## The job that would have waited forever
 
-<Figure src="/images/blog/stepping-back/c2.webp" alt="A round metal command table with cyan tokens moving along tracks toward a gold ring at the center, and a few waiting at a gate" caption="Every piece of work has an owner, and some of it waits for a founder." />
+One of the trickiest C2 bugs fit on two tickets. Job B depended on job A. C2 saw a request to start B, noticed A was still open and marked the request handled. Later A finished. That update belonged to A. Nobody ever asked about B again.
 
-By the fall the fleet was doing more work than our issue tracker was built for. We were on Linear, and Linear is a good product, but it was designed around people clicking through tickets. I needed a tracker that could keep up with agents. Something that knows who owns a piece of work right now, what was actually proved, and what's waiting on a decision from one of us.
+I changed C2 to keep B's request pending. But keeping every blocked request at the front of the line introduced another problem. Our test had 55 blocked issues, one newer issue ready to go, and a worker looking at 50 at a time. It could spend all day rediscovering the same 50 things it couldn't do. So runnable work gets considered first. On an isolated Postgres database we also delivered two requests for the same blocked issue, let two polls go by, then finished its dependency. On the next poll we got exactly one job, without sending another request for B.
 
-So I built one. It's called C2, and it replaced Linear in production on November 3, 2026. From the written contract to the cutover took 12 days, and we kept the whole history. C2 holds 20,504 issue records today, 18,932 of them carried over from Linear.
+There's a second failure hiding in that last step. If you mark a request handled and crash before you create the job, the work disappears. If you create the job and crash before acknowledging the request, the next worker sees it again. I made recording the job and consuming its requests part of one transaction.
 
-I'm not going to go deep on the internals of either system here. The pattern is easy to describe. The details that make it safe are LineCrush's, and they took a long time to earn.
+I put a smaller SQLite version on GitHub. Here are the two writes from the example, inside the same transaction. Several requests can point to the same issue. The job table has one row per issue.
 
-## The trading system
+```python
+db.execute("INSERT INTO job VALUES (?) ON CONFLICT(issue) DO NOTHING", (issue,))
+db.execute("DELETE FROM wake WHERE issue = ?", (issue,))
+```
 
-<Figure src="/images/blog/stepping-back/trading.webp" alt="Two gold gateways facing each other with orderly lanes of cyan light pulses between them and a balance mechanism in the middle" caption="Paper first, then live." />
+One of the tests forces the second write to fail. It checks that the first write rolled back, retries the request and gets the job. [Run the three C2 cases](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/test_dependencies.py)
 
-There's one more system at LineCrush that I haven't written about before, and it's a big part of why the company is stable.
+By November 17 the fleet had completed 14,111 jobs since June, including 10,745 with a recorded commit link. That includes investigations and maintenance. If you want to see what one of those changes meant to a customer, look at version 2.9.0 on iOS. It added first-quarter passing, rushing and receiving leaders to Signals. Jay and I can follow work like that from the issue, through the run and its evidence, to the version people actually got. That's what I wanted from C2. [Follow the iOS release](https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering/linecrush-agent-fleet)
 
-LineCrush runs an automated trading system. In August 2026 I built the first version of it, a paper-trading engine that ran on live prices, so we could see how it would do before any real money was involved. Six days later I extended it to live execution across more than one venue, running unattended. Then in October I built an order-entry flow for Jay and me where an AI finds the market and fills out the trade, and a person approves it before anything gets placed.
+## What I want to keep doing
 
-A lot of the real work in a system like that is the unglamorous part. It has to reconcile orders that only partly fill, and it has to make sure the same order can never go out twice.
+I still like sitting down with a problem myself. On SureWord, the Bible study app I built, I'd added a second model to check what the first one wrote. By November 6 a chat answer took a median of 63 seconds. In one day's logs a reviewer asked for more Scripture, the model rewrote its answer, and another review could send it around again. Meanwhile I already had the verse text. I changed the model's job to choosing the passage. When it streams a marker like `[[SCRIPTURE:John 3:16-18]]`, my server looks up that passage in the reader's selected translation and puts the actual words in the answer. That let me take the whole post-answer review out. [Try SureWord](https://sureword.app)
 
-Since then most of the work on it has gone through the fleet, and the trading side is Jay's expertise, not mine. It runs on its own now and it brings in revenue for the company. How it decides what to trade, and where, stays with LineCrush.
+And I finally made the game I'd wanted to make since I was a kid. I took Gunmetal Orbit from its first mining run in Godot to Steam in 67 days. After launch I sat down with my own Steam Deck and found I couldn't reach the third or fourth shop bay with the D-pad. Buying an upgrade rebuilt the shop and moved the cursor, too. I gave each bay its own column of controls and kept track of the bay across a purchase. The regression test sends controller input into the same Outfitter screen I play on. So yes, there's a test in my space game for going shopping. [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430)
 
-## Shipping everywhere
+<Figure src="/images/games/gunmetal-orbit/screenshot-v2-1.jpg" alt="A boss fight beside the mining station in Gunmetal Orbit" caption="A run back at the mining station in Gunmetal Orbit." />
 
-<Figure src="/images/blog/stepping-back/shipping.webp" alt="A phone, a tablet, a laptop, a monitor and a handheld game console in an arc, each joined by a cyan line to one gold core" caption="Web, phones, tablets, desktops and a handheld." />
+Jay and I built a company together that has paying customers and can keep shipping while I do something else. I'm grateful to him for the last two and a half years. I want to spend the next ones on a team where I can bring what I've learned and sit next to somebody who knows how to do things I haven't tried yet.
 
-2026 was also the year I finally got to ship on every platform I ever wanted to.
-
-LineCrush went native on Google Play in August and on the App Store in September. I started both of those apps from scratch and wrote their first month myself, and since then the fleet has written most of the feature code while I own the releases and store review. Android went from its first commit to production on Google Play in 65 days. The iOS app was approved 88 days after its first native commit, after several rejections that I worked through one at a time. Both apps now go out on a weekly release train, and the iOS app has had 32 versions in about 10 weeks. In October it came to iPad too.
-
-Then in November LineCrush was approved as an official ChatGPT plugin. I built that as five read-only research tools on a hosted MCP server, submitted it on October 19 and it was approved on November 2. I also built WebMCP tools for the browser and our Chrome extension, and with Jay and the fleet we shipped a real-time sports news API for a business customer. I really wanted to learn how ChatGPT plugins, MCP servers and WebMCP worked, so I built one of each.
-
-On my own I released [Gunmetal Orbit](https://store.steampowered.com/app/4975430) on Steam on September 10. It went from the first commit to a Steam release in 67 days, it runs on Windows, macOS and Linux, and it earns revenue. I've shipped over 100 versions to Steam since launch. In November I also entered two competitions. [Cut Loose](https://spragginsdesigns.itch.io/cut-loose) is an Unreal Engine 5.8 game I entered solo in the Epic AI MegaJam and built in four days by directing AI agents, and Seven Days is a mixed-reality prototype for Meta Quest that I submitted to Meta's developer competition.
-
-And I built [SureWord](https://sureword.app), an AI Bible study app, for the web, Android, iPhone, iPad and Mac, all on one backend. I wanted to see if I could make an AI-native Bible study tool that doesn't lead people astray. One example of what that took: the app doesn't trust the model to quote Scripture from memory. The server puts the verse text in word for word. I'm really proud of how it turned out.
-
-I always wanted to build natively and I always wanted to make video games, since I was a little kid. So I loved every minute of that.
-
-## The side work
-
-I kept building outside of LineCrush the whole time too.
-
-I did paid client work: the [Two Cities Off Road](https://twocitiesoffroad.com/) site with its catalog, build gallery and an editor the owner can use to update it, a rewrite of SaveALife CPR's course registration automation after the portal it depended on changed, and the Constrong contractor site, which Jay and I built together.
-
-I also got three pull requests merged into the open source [tty7](https://github.com/l0ng-ai/tty7/pull/1164) project, published [react-steam-deck](https://www.npmjs.com/package/react-steam-deck) on npm, and built MCP servers for Perplexity and PostgreSQL. And I have FileSteward AI in pre-release, a native Android file manager where an AI proposes the file changes and you approve them.
-
-## So why leave the day-to-day?
-
-Because the thing I built did what I built it to do.
-
-LineCrush is a stable company with live products and revenue. The platform, the apps, the trading system, the fleet and C2 all run without needing me there full time. Jay is the expert on the product side, and with the fleet and C2 he has what he needs to keep it moving. Jay and I worked really well together the entire time, and we built a company and products I'm really proud of. I'm still a co-founder. That part doesn't change.
-
-But I want to keep learning. I want to stay on the cutting edge of AI and become the best engineer I can possibly be, and I think the way to do that now is to go build hard things with other great engineers. I've spent two and a half years being the person who had to figure everything out. I'd love to be on a team where I can learn from people who are better than me at things, and bring what I know to them.
-
-## What I do all day
-
-This is what my daily life looks like, and it has for awhile now. I've built with AI every day since 2024. Since the fleet went live in June 2026 my day is controlling AI agents from my desktop, my laptop and my phone, jumping from task to task and checking what they ship. I keep them up to date with the latest capabilities, and when a tool I need doesn't exist yet I just build it myself.
-
-I'm an expert at directing AI agents. I know how to brief them properly, how to review their work, and when to stop one that's headed the wrong way. That last one matters more than people think. Anybody can prompt an agent. Knowing when it's wrong, and catching it before it ships, is the actual job.
-
-And I still love writing code by hand. The first version of LineCrush was typed out line by line and I'd do it again.
-
-## What I'm looking for
-
-<Figure src="/images/blog/stepping-back/next.webp" alt="An open road of dark stone running straight toward a gold sunrise between mountains, edged with cyan light" caption="What's next." />
-
-A full-time, hands-on engineering job. Remote, hybrid or in an office. I live in Fresno, California, and I'd move for the right job. I work Pacific Time.
-
-The work I'd be best at is applied AI product engineering, coding agents and developer tools, or senior full-stack product work in TypeScript and Python. I can also do native iOS and Android, backend and infrastructure, and I'd definitely be interested in games. I like small teams with a real product and real users, where owning the whole thing from the database to the app store is an asset.
-
-Everything I've mentioned here is live and you can check it yourself:
-
-- [LineCrush](https://www.linecrush.com) on the web, the [App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606) and [Google Play](https://play.google.com/store/apps/details?id=com.linecrush.android)
-- [SureWord](https://sureword.app) on the web, the [App Store](https://apps.apple.com/app/id6820260211) and [Google Play](https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword)
-- [Gunmetal Orbit](https://store.steampowered.com/app/4975430) on Steam
-- [My resume](/resume/Austin_Spraggins_Resume_2026.pdf) and [my GitHub](https://github.com/spragginsdesigns)
-
-If you're hiring, or you know somebody who is, email me at spragginsdesigns@gmail.com. I'd love to talk.
-
-Thank you for reading this, and thank you to Jay for the last two and a half years.
+I'm in Fresno, California, working Pacific hours. I'm open to remote work, a local team or relocating for the right job. If you're building developer tools, an AI product, or something else you think I'd enjoy getting my hands into, I'd love to hear what you're working on. You can reach me at [spragginsdesigns@gmail.com](mailto:spragginsdesigns@gmail.com). [GitHub](https://github.com/spragginsdesigns) · [Résumé](/resume)
