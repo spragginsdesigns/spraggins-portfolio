@@ -10,6 +10,7 @@ export interface BlogPost {
 	updated?: string;
 	tags: string[];
 	readTime: string;
+	cover?: string;
 	featured: boolean;
 	content: string;
 }
@@ -21,6 +22,7 @@ export interface BlogPostMeta {
 	date: string;
 	tags: string[];
 	readTime: string;
+	cover?: string;
 	featured: boolean;
 }
 
@@ -48,6 +50,7 @@ export function getAllPosts(): BlogPostMeta[] {
 				date: data.date || new Date().toISOString().split("T")[0],
 				tags: data.tags || [],
 				readTime: data.readTime || "5 min",
+				cover: typeof data.cover === "string" ? data.cover : undefined,
 				featured: data.featured || false
 			};
 		})
@@ -74,6 +77,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		...(data.updated && { updated: String(data.updated) }),
 		tags: data.tags || [],
 		readTime: data.readTime || "5 min",
+		cover: typeof data.cover === "string" ? data.cover : undefined,
 		featured: data.featured || false,
 		content
 	};

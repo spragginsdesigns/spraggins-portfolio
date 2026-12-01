@@ -78,7 +78,7 @@ const LocalWebsitesShowcase: React.FC = () => {
 						</Badge>
 						<h1 className="mx-auto mb-5 max-w-3xl font-heading text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
 							A real website for your{" "}
-							<span className="bg-gradient-to-r from-primary via-cyan-300 to-green-300 bg-clip-text text-transparent">
+							<span className=" text-primary">
 								{LOCAL_SITES.city} business
 							</span>
 							, live in a day
@@ -140,8 +140,8 @@ const LocalWebsitesShowcase: React.FC = () => {
 						viewport={{ once: true }}
 						className="relative"
 					>
-						<div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/15 via-cyan-500/10 to-green-500/15 blur-xl opacity-60" />
-						<Card className="relative overflow-hidden border-primary/25 bg-gradient-to-br from-card via-card to-cyan-950/20">
+						<div className="absolute -inset-1 rounded-2xl bg-primary/10 blur-xl opacity-60" />
+						<Card className="relative overflow-hidden border-primary/25 bg-gradient-to-br from-card via-card to-primary/20">
 							<div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-2">
 								<div className="flex flex-col justify-center">
 									<p className="mb-2 text-sm font-medium uppercase tracking-[0.14em] text-primary/80">
@@ -155,7 +155,7 @@ const LocalWebsitesShowcase: React.FC = () => {
 									</div>
 									<p className="mb-4 text-base text-muted-foreground md:text-lg">
 										Then{" "}
-										<span className="font-semibold text-green-400">
+										<span className="font-semibold text-primary">
 											{LOCAL_SITES.hostingPrice}
 										</span>{" "}
 										for hosting.
@@ -168,7 +168,7 @@ const LocalWebsitesShowcase: React.FC = () => {
 											"No contract, cancel any time"
 										].map((line) => (
 											<li key={line} className="flex items-start gap-2">
-												<FileCheck className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+												<FileCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
 												{line}
 											</li>
 										))}
@@ -287,7 +287,7 @@ const LocalWebsitesShowcase: React.FC = () => {
 						transition={{ duration: 0.5 }}
 						viewport={{ once: true }}
 					>
-						<Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-card via-card to-cyan-950/20">
+						<Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-card via-card to-primary/20">
 							<div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-2">
 								<div className="flex flex-col justify-center">
 									<h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl">

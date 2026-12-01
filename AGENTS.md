@@ -139,7 +139,7 @@ The homepage leads with the engineering introduction, selected work, and Austin'
 - Card, Badge, Button
 
 **From Aceternity UI (customized):**
-- BackgroundLines - Animated SVG paths with cyan color scheme
+- BackgroundLines - Animated SVG paths with the portfolio lime palette
 - TextGenerateEffect - Blur-in word-by-word text animation
 - Timeline - Scroll-progress animated timeline
 
@@ -165,7 +165,7 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 ### Styling
 
 - **Tailwind CSS** with CSS variables for theming
-- **Dark cyberpunk theme** - Primary cyan (#5ce1e6), dark background
+- **Lime and black theme** - Primary lime (#e4ee60), near-black background (#0a0a0a)
 - **Fonts:** Inter (body), Poppins (headings) via next/font/google
 - **Path alias:** `@/*` maps to `./src/*`
 

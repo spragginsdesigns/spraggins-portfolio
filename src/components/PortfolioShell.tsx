@@ -1532,30 +1532,30 @@ const PortfolioShell: React.FC = () => {
 	};
 
 	return (
-		<div className="overflow-hidden rounded-xl border border-white/10 bg-[#080e12]">
+		<div className="overflow-hidden rounded-xl border border-white/10 bg-background">
 			<div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-				<span className="font-mono text-xs text-[#72f3df]">
+				<span className="font-mono text-xs text-primary">
 					{vimMode ? "visitor@portfolio: vim" : "visitor@portfolio: bash"}
 				</span>
 				<span className="text-xs text-slate-400">Simulated shell. Real portfolio.</span>
 			</div>
-			<div ref={terminalRef} tabIndex={0} aria-label="Shell command output" className="h-[340px] overflow-auto p-4 font-mono text-xs leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df] sm:h-[420px] sm:text-sm">
+			<div ref={terminalRef} tabIndex={0} aria-label="Shell command output" className="h-[340px] overflow-auto p-4 font-mono text-xs leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:h-[420px] sm:text-sm">
 				{history.map((item, index) => (
 					<div key={index} className={`mb-1 whitespace-pre-wrap break-words ${
-						item.type === "input" ? "text-[#72f3df]" :
+						item.type === "input" ? "text-primary" :
 						item.type === "error" ? "text-rose-300" :
-						item.type === "ascii" ? "text-[#72f3df]" :
+						item.type === "ascii" ? "text-primary" :
 						item.type === "system" ? "text-amber-200" : "text-slate-300"
 					}`}>{item.content}</div>
 				))}
 			</div>
 			<form onSubmit={(event) => { event.preventDefault(); submitCommand(); }} className="flex items-center gap-2 border-t border-white/10 p-3">
-				<label htmlFor="portfolio-shell-command" className="font-mono text-sm text-[#72f3df]">$<span className="sr-only"> Shell command</span></label>
-				<input id="portfolio-shell-command" ref={inputRef} value={currentInput} onChange={(event) => setCurrentInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); handleKeyDown(event); }} className="min-h-11 min-w-0 flex-1 rounded-md bg-white/5 px-3 font-mono text-base text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-[#72f3df]" placeholder={vimMode ? ":q! to escape" : "help, agent run, ask..."} spellCheck={false} autoComplete="off" autoCapitalize="none" />
-				{isTyping ? <button type="button" onClick={interrupt} className="min-h-11 rounded-md border border-white/20 px-3 text-sm text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df]">Stop</button> : <button type="submit" disabled={!currentInput.trim()} className="min-h-11 rounded-md bg-[#72f3df] px-3 text-sm font-semibold text-[#0a1015] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#72f3df]">Run</button>}
+				<label htmlFor="portfolio-shell-command" className="font-mono text-sm text-primary">$<span className="sr-only"> Shell command</span></label>
+				<input id="portfolio-shell-command" ref={inputRef} value={currentInput} onChange={(event) => setCurrentInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); handleKeyDown(event); }} className="min-h-11 min-w-0 flex-1 rounded-md bg-white/5 px-3 font-mono text-base text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-primary" placeholder={vimMode ? ":q! to escape" : "help, agent run, ask..."} spellCheck={false} autoComplete="off" autoCapitalize="none" />
+				{isTyping ? <button type="button" onClick={interrupt} className="min-h-11 rounded-md border border-white/20 px-3 text-sm text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Stop</button> : <button type="submit" disabled={!currentInput.trim()} className="min-h-11 rounded-md bg-primary px-3 text-sm font-semibold text-background disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Run</button>}
 			</form>
 			<div className="flex flex-wrap gap-2 border-t border-white/10 p-3">
-				{["help", "agent run", "about", "skills", "projects", "games", "contact"].map((command) => <button key={command} type="button" disabled={isTyping} onClick={() => { void executeCommand(command); }} className="min-h-11 rounded-md border border-white/10 px-3 font-mono text-xs text-slate-300 transition-colors hover:border-[#72f3df]/50 hover:text-[#72f3df] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df]">{command}</button>)}
+				{["help", "agent run", "about", "skills", "projects", "games", "contact"].map((command) => <button key={command} type="button" disabled={isTyping} onClick={() => { void executeCommand(command); }} className="min-h-11 rounded-md border border-white/10 px-3 font-mono text-xs text-slate-300 transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{command}</button>)}
 			</div>
 			<p className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-slate-400">↑↓ history · Ctrl+Space autocomplete · Ctrl+C interrupt · Ctrl+L clear. The agent run is an illustrative delivery demo.</p>
 		</div>

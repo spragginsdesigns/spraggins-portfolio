@@ -13,8 +13,10 @@ import {
 import type { Metadata } from "next";
 import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { isValidElement } from "react";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
+import { DUSK_ARTICLE, DUSK_COVER, DuskFeature } from "@/components/blog/DuskFeature";
+import { WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
 import ReadingProgress from "@/components/ReadingProgress";
 import TableOfContents, { type TocHeading } from "@/components/TableOfContents";
 import CopyLinkButton from "@/components/CopyLinkButton";
@@ -89,7 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	};
 }
 
-const mdxOptions = {
+const mdxOptions: NonNullable<MDXRemoteProps["options"]>["mdxOptions"] = {
 	rehypePlugins: [
 		[
 			rehypePrettyCode,
@@ -205,6 +207,7 @@ export default async function BlogPostPage({ params }: Props) {
 	}
 
 	const url = `${SITE_URL}/blog/${slug}`;
+	const isDuskFeature = slug === DUSK_ARTICLE;
 	const headings = extractHeadings(post.content);
 	const wordCount = post.content.split(/\s+/).filter(Boolean).length;
 	const readMinutes = parseInt(post.readTime, 10);
@@ -232,7 +235,7 @@ export default async function BlogPostPage({ params }: Props) {
 		}),
 		inLanguage: "en-US",
 		url,
-		image: `${SITE_URL}/og-image.png`,
+		image: `${SITE_URL}${isDuskFeature ? DUSK_COVER : "/og-image.png"}`,
 		author: {
 			"@type": "Person",
 			name: "Austin Spraggins",
@@ -282,7 +285,7 @@ export default async function BlogPostPage({ params }: Props) {
 	};
 
 	return (
-		<main className="min-h-screen bg-background relative overflow-hidden">
+		<main className={`min-h-screen bg-background relative ${isDuskFeature ? "" : "overflow-hidden"}`}>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
@@ -295,10 +298,15 @@ export default async function BlogPostPage({ params }: Props) {
 			{/* Reading Progress Bar */}
 			<ReadingProgress />
 
+			{isDuskFeature ? (
+				<DuskFeature post={post} headings={headings.filter(({ level }) => level === 2)}>
+					<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay }} options={{ mdxOptions }} />
+				</DuskFeature>
+			) : <>
 			{/* Subtle background gradient orbs */}
 			<div className="absolute inset-0 overflow-hidden pointer-events-none">
 				<div className="absolute -top-1/2 -right-1/4 w-[800px] h-[800px] rounded-full bg-primary/5 blur-3xl" />
-				<div className="absolute top-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-cyan-500/5 blur-3xl" />
+				<div className="absolute top-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
 			</div>
 
 			{/* Header */}
@@ -412,7 +420,6 @@ export default async function BlogPostPage({ params }: Props) {
 
 				<article className="relative py-12 sm:py-16">
 					<div className="prose prose-base md:prose-lg prose-invert max-w-none prose-headings:font-bold prose-headings:text-foreground prose-headings:tracking-tight prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-5 prose-h3:text-xl md:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-strong:font-semibold prose-ul:text-muted-foreground prose-ol:text-muted-foreground prose-li:marker:text-primary prose-code:text-primary prose-code:bg-card prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[0.85em] prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-border/50 prose-pre:rounded-xl prose-pre:overflow-x-auto prose-pre:text-sm prose-img:rounded-xl prose-img:border prose-img:border-border/40 prose-hr:border-border/50 prose-blockquote:border-primary prose-blockquote:bg-card/30 prose-blockquote:py-1 prose-blockquote:text-muted-foreground prose-blockquote:italic prose-blockquote:rounded-r-lg [&_pre]:max-w-[calc(100vw-3rem)] sm:[&_pre]:max-w-full">
-						{/* @ts-expect-error - MDXRemote types are complex */}
 						<MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions }} />
 					</div>
 
@@ -430,6 +437,8 @@ export default async function BlogPostPage({ params }: Props) {
 					</div>
 				</article>
 			</div>
+
+			</>}
 
 			{/* Divider */}
 			<div className="max-w-3xl mx-auto px-6 sm:px-8">

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,7 +88,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 	};
 
 	return (
-		<div className={styles.page} style={{ "--study-accent": study.accent } as CSSProperties}>
+		<div className={styles.page}>
 			<a href="#case-study" className={styles.skipLink}>Skip to case study</a>
 			<Header />
 			<main id="case-study" className={styles.main}>

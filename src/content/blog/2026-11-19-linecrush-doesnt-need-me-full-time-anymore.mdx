@@ -1,6 +1,7 @@
 ---
 title: "LineCrush Doesn't Need Me Full Time Anymore"
 description: "Jay and I built a sports research company together. Here's how I went from writing the first player cards to building a fleet that can fix its own workers, and the tracker we trusted to take over from Linear."
+cover: "/images/blog/stepping-back/dusk-workstation.webp"
 date: "2026-11-19"
 tags: ["Career", "AI", "Agents", "Startups", "Engineering"]
 readTime: "11 min"
@@ -18,7 +19,7 @@ I'm still a co-founder and CTO. We have paying customers, the apps are live, and
 
 I met Jay Raynor through a full-stack job I took at Gelateria Del Centro after teaching web development at Bitwise. In May 2024 I started the codebase that became LineCrush. I wrote most of that first version by hand in Next.js and Python. Some of my early work was getting a player's name out of a transcript with the accents intact, and making it possible to actually find that player in search. We got our first paying customer in November. Jay and I kept building it together.
 
-<Figure src="/images/work/linecrush-web-live.webp" alt="LineCrush on the web, with a tutorial card between the matchup and player research cards" priority />
+<Figure src="/images/work/linecrush-web-live.webp" alt="LineCrush on the web, with a tutorial card between the matchup and player research cards" caption="The LineCrush web app, with matchup and player research cards." />
 
 ## The reviewer who had never used our app
 
@@ -38,23 +39,33 @@ One reason I got particular about `/prove-it` was a fix for linking a Discord ac
 
 That first worker had a database table for jobs and took one issue at a time. I built it out with a few agents at a time until Jay and I could give work to Claude Code and Codex around the clock.
 
-**How do you update the worker that's still doing the work?** Early on we waited for the queue to go quiet so we could load new worker code. On a busy day the queue never went quiet. On July 3 the logs showed three stretches of 29, 43 and 34 minutes when the fleet took no new jobs. Work was sitting right there.
+### How do you update the worker that's still doing the work?
+
+Early on we waited for the queue to go quiet so we could load new worker code. On a busy day the queue never went quiet. On July 3 the logs showed three stretches of 29, 43 and 34 minutes when the fleet took no new jobs. Work was sitting right there.
 
 We changed the handoff. The old worker could keep its running jobs while a successor started on the new code and took new ones. Since the two could briefly be alive together, a job had to have one owner even during that overlap. The test I care about started with six jobs in flight, handed over to a second worker, then did it *again* before the first handoff had finished. In that isolated run nothing got killed or claimed twice. We also tried starting a broken successor. The old worker stayed in charge. A deploy used to stop pickup for half an hour or more. After the change the gap was however long the new worker took to start, about eight seconds.
 
-**Then they all wanted to ship at once.** Each agent had its own Git clone, but I'd put a single lock around shipping. I checked the lock's own log. It was held for a little over four minutes on average. The average wait was nearly twenty. The log showed 430 timeout requeues. A worker could finish a fix and spend more time trying to get its turn than the next worker spent shipping.
+<WorkerHandoff />
+
+### Then they all wanted to ship at once
+
+Each agent had its own Git clone, but I'd put a single lock around shipping. I checked the lock's own log. It was held for a little over four minutes on average. The average wait was nearly twenty. The log showed 430 timeout requeues. A worker could finish a fix and spend more time trying to get its turn than the next worker spent shipping.
 
 Git already knows how to reject a push when someone else has moved the branch. I let the workers push from their own clones, rebase on a rejected push and retry a bounded number of times. That exposed a mistake in how we checked a deploy. Say my fix lands, then Jay's lands a second later. His commit is at the tip now. Comparing the tip to my SHA would report that mine was missing even though *both* fixes were there. This is the Git check that answered the question I actually had. With the two variables set to the commits in question, a zero exit status means the deployed history includes mine.
 
-```sh
+```sh title="Git · Check the deployed history"
 git merge-base --is-ancestor "$my_commit" "$deployed_commit"
 ```
 
 The next day we audited the first 21 hours without the lock. 121 jobs had finished with no shipping failures, and there had been 124 clean deploys.
 
-**One worker remembered a commit that no longer existed.** In September a Claude run hit a usage limit after committing a fix locally. The same worker picked the job up 22 seconds later. It resumed the conversation just fine. Meanwhile cleanup had deleted its clone, so it came back to a fresh copy of the remote branch. The transcript still described the fix. The unpushed commit and the log from testing it were gone.
+### One worker remembered a commit that no longer existed
+
+In September a Claude run hit a usage limit after committing a fix locally. The same worker picked the job up 22 seconds later. It resumed the conversation just fine. Meanwhile cleanup had deleted its clone, so it came back to a fresh copy of the remote branch. The transcript still described the fix. The unpushed commit and the log from testing it were gone.
 
 I'd already built recovery for Codex that kept the session and its checkout together. A change through the fleet extended that to Claude too. The regression test makes a real Git commit, leaves a file uncommitted, pauses the work and checks what the resumed worker can actually read. I put a small version on GitHub that runs the pause both ways, before the fix and after it. That's one of my favorite things the fleet has shipped. It fixed a bug in how it resumes its own work. [Run the Git example](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py)
+
+<ResumeReplay />
 
 ## Moving off Linear while the fleet depended on it
 
@@ -78,7 +89,7 @@ There's a second failure hiding in that last step. If you mark a request handled
 
 I put a smaller SQLite version on GitHub. It runs each failure the old way first, so you can watch the work go missing, then runs the fix. Here are the two writes from the example, inside the same transaction. Several requests can point to the same issue. The job table has one row per issue.
 
-```python
+```python title="SQLite replay · Two writes in one transaction"
 db.execute("INSERT INTO job VALUES (?) ON CONFLICT(issue) DO NOTHING", (issue,))
 db.execute("DELETE FROM wake WHERE issue = ?", (issue,))
 ```

@@ -23,7 +23,6 @@ interface ExpertiseCardProps {
 	title: string;
 	description: string;
 	skills: string[];
-	gradient: string;
 	index: number;
 	className?: string;
 }
@@ -33,7 +32,6 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 	title,
 	description,
 	skills,
-	gradient,
 	index,
 	className = ""
 }) => {
@@ -46,10 +44,10 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 			className={className}
 		>
 			<Card className="h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-300 group overflow-hidden">
-				<div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300 ${gradient}`} />
+				<div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
 				<div className="p-6 relative z-10">
 					<div className="flex items-center gap-3 mb-4">
-						<div className={`p-2.5 rounded-lg ${gradient} text-white`}>
+						<div className="p-2.5 rounded-lg bg-primary/10 text-primary">
 							{icon}
 						</div>
 						<h3 className="text-xl font-bold text-foreground">{title}</h3>
@@ -98,48 +96,42 @@ const Expertise: React.FC = () => {
 			title: "Agentic AI Engineering",
 			description:
 				"Built autonomous delivery agents and multi-model product systems with durable sessions, provider routing, custom MCP tooling, evidence gates, streaming, vision, and NLP pipelines.",
-			skills: ["Codex", "Claude", "OpenAI", "Gemini", "Perplexity", "MCP", "Agent Skills"],
-			gradient: "bg-gradient-to-br from-purple-500 to-pink-500"
+			skills: ["Codex", "Claude", "OpenAI", "Gemini", "Perplexity", "MCP", "Agent Skills"]
 		},
 		{
 			icon: <Layers className="w-5 h-5" />,
 			title: "Full-Stack Architecture",
 			description:
 				`Owns a production platform spanning ${FMT.tsxModules} TSX modules, ${FMT.apiHandlers} API handlers, Python data services, native iOS and Android clients, and browser extensions.`,
-			skills: ["Next.js 15", "React", "TypeScript", "Python", "SwiftUI", "Kotlin", "PostgreSQL"],
-			gradient: "bg-gradient-to-br from-cyan-500 to-blue-500"
+			skills: ["Next.js 15", "React", "TypeScript", "Python", "SwiftUI", "Kotlin", "PostgreSQL"]
 		},
 		{
 			icon: <Cpu className="w-5 h-5" />,
 			title: "System Design",
 			description:
 				`Architected real-time data pipelines, distributed cron jobs, multi-tier Redis caching, and ${FMT.postgresTables} PostgreSQL tables with complex relationships.`,
-			skills: ["Redis", "PostgreSQL", "Real-time Systems", "Caching", "Data Pipelines"],
-			gradient: "bg-gradient-to-br from-green-500 to-emerald-500"
+			skills: ["Redis", "PostgreSQL", "Real-time Systems", "Caching", "Data Pipelines"]
 		},
 		{
 			icon: <Cloud className="w-5 h-5" />,
 			title: "DevOps & Infrastructure",
 			description:
 				"Managing Ubuntu VPS with automated deployments, Vercel edge functions, AWS services, and production monitoring for 24/7 operations.",
-			skills: ["AWS S3/SES/CloudFront", "Ubuntu VPS", "Vercel", "Docker", "CI/CD"],
-			gradient: "bg-gradient-to-br from-orange-500 to-red-500"
+			skills: ["AWS S3/SES/CloudFront", "Ubuntu VPS", "Vercel", "Docker", "CI/CD"]
 		},
 		{
 			icon: <Users className="w-5 h-5" />,
 			title: "Technical Leadership",
 			description:
 				"As Co-Founder and CTO, I set technical direction, translate product bets into architecture, and created the agent workflows that let a small team ship with serious leverage.",
-			skills: ["CTO", "Architecture", "Product Strategy", "Agent Operations", "Code Review"],
-			gradient: "bg-gradient-to-br from-yellow-500 to-amber-500"
+			skills: ["CTO", "Architecture", "Product Strategy", "Agent Operations", "Code Review"]
 		},
 		{
 			icon: <Database className="w-5 h-5" />,
 			title: "Data Engineering",
 			description:
 				"Built web scrapers for YouTube, podcasts, news, and social media. Real-time NLP analysis and automated data processing pipelines.",
-			skills: ["Web Scraping", "ETL", "NLP", "Automation", "Cron Jobs"],
-			gradient: "bg-gradient-to-br from-indigo-500 to-violet-500"
+			skills: ["Web Scraping", "ETL", "NLP", "Automation", "Cron Jobs"]
 		}
 	];
 

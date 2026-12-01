@@ -1,9 +1,9 @@
 .faith {
-	--faith-background: #0b0b0a;
-	--faith-foreground: #f4eee3;
-	--faith-body: #d0cbc3;
-	--faith-gold: #ddb77b;
-	--faith-rule: #8b7045;
+	--faith-background: hsl(var(--background));
+	--faith-foreground: #f4f4eb;
+	--faith-body: #cecec5;
+	--faith-accent: hsl(var(--primary));
+	--faith-rule: #73764c;
 	position: relative;
 	isolation: isolate;
 	background: var(--faith-background);
@@ -13,7 +13,7 @@
 }
 
 .faith ::selection {
-	background: var(--faith-gold);
+	background: var(--faith-accent);
 	color: var(--faith-background);
 }
 
@@ -69,7 +69,7 @@
 }
 
 .headline em {
-	color: var(--faith-gold);
+	color: var(--faith-accent);
 }
 
 .declaration {
@@ -96,7 +96,7 @@
 	gap: 24px;
 	min-height: 48px;
 	margin-top: 30px;
-	color: var(--faith-gold);
+	color: var(--faith-accent);
 	font-size: 16px;
 	transition: color 180ms ease-out;
 }
@@ -125,7 +125,7 @@
 
 .readLink:focus-visible,
 .surewordLink:focus-visible {
-	outline: 2px solid var(--faith-gold);
+	outline: 2px solid var(--faith-accent);
 	outline-offset: 7px;
 }
 
@@ -171,7 +171,7 @@
 
 .quoteMark {
 	margin-bottom: 14px;
-	color: var(--faith-gold);
+	color: var(--faith-accent);
 }
 
 .scripture blockquote {
@@ -184,7 +184,7 @@
 .scripture figcaption {
 	margin-top: 26px;
 	padding-bottom: 22px;
-	color: var(--faith-gold);
+	color: var(--faith-accent);
 	font-size: clamp(14px, 1.8vw, 18px);
 	line-height: 1.6;
 }
@@ -218,7 +218,7 @@
 	gap: 30px;
 	border: 1px solid transparent;
 	border-radius: 3px;
-	background: var(--faith-gold);
+	background: var(--faith-accent);
 	padding: 20px 24px;
 	color: var(--faith-background);
 	font-size: 19px;
@@ -227,11 +227,11 @@
 }
 
 .surewordLink:hover {
-	background: #edcf9c;
+	background: #f1f5ab;
 }
 
 .surewordLink:active {
-	background: #cca46a;
+	background: #c7d151;
 }
 
 .domain {

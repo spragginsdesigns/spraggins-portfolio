@@ -123,8 +123,8 @@ function WorkingLine({ startedAt, label }: { startedAt: number; label: string })
 		return () => clearInterval(interval);
 	}, [startedAt]);
 	return (
-		<p className="flex items-center gap-2.5 pl-1 text-[13px] text-[#9deee0]">
-			<span aria-hidden="true" className="animate-pulse font-mono text-[#72f3df] motion-reduce:animate-none">✻</span>
+		<p className="flex items-center gap-2.5 pl-1 text-[13px] text-primary">
+			<span aria-hidden="true" className="animate-pulse font-mono text-primary motion-reduce:animate-none">✻</span>
 			{label}
 			<span className="font-mono text-[11px] tabular-nums text-slate-500">{seconds}s</span>
 		</p>
@@ -144,8 +144,8 @@ function ToolRow({ tool }: { tool: ToolCall }) {
 				{tool.detail ? <span className="min-w-0 max-w-full truncate rounded bg-white/[0.05] px-1.5 py-px font-mono text-[12px] text-slate-400">{tool.detail}</span> : null}
 			</span>
 			<span className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums text-slate-500">
-				{tool.status === "running" ? <><span className="sr-only">Running</span><Loader2 size={13} aria-hidden="true" className="animate-spin text-[#72f3df] motion-reduce:animate-none" /></> : null}
-				{tool.status === "done" ? <><span className="hidden text-slate-400 sm:inline">{tool.summary}</span>{typeof tool.ms === "number" ? <span>{formatDuration(tool.ms)}</span> : null}<span aria-hidden="true" className="text-[#72f3df]">✓</span></> : null}
+				{tool.status === "running" ? <><span className="sr-only">Running</span><Loader2 size={13} aria-hidden="true" className="animate-spin text-primary motion-reduce:animate-none" /></> : null}
+				{tool.status === "done" ? <><span className="hidden text-slate-400 sm:inline">{tool.summary}</span>{typeof tool.ms === "number" ? <span>{formatDuration(tool.ms)}</span> : null}<span aria-hidden="true" className="text-primary">✓</span></> : null}
 				{failed ? <span className="rounded-full bg-rose-400/10 px-1.5 py-0.5 font-sans font-medium text-rose-300">{tool.summary ?? "Failed"}</span> : null}
 			</span>
 		</li>
@@ -328,23 +328,23 @@ export default function InteractiveTerminal() {
 
 	const asked = new Set(answers.map((answer) => answer.question));
 	const followUps = SUGGESTED_QUESTIONS.filter((suggestion) => !asked.has(suggestion.question));
-	const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df]";
+	const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 	return (
 		<section id="terminal" aria-labelledby="terminal-heading" className="relative scroll-mt-24 px-4 py-14 md:py-20">
 			<div className="mx-auto max-w-5xl">
 				<div className="mb-8 max-w-2xl">
-					<p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#72f3df]"><Terminal size={15} aria-hidden="true" /> Portfolio agent</p>
+					<p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary"><Terminal size={15} aria-hidden="true" /> Portfolio agent</p>
 					<h2 id="terminal-heading" className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl md:text-5xl">Ask about my work</h2>
 					<p className="mt-4 text-base leading-7 text-slate-400 sm:text-lg">An agent that looks things up before it answers. It searches this portfolio, reads my live work ledger and public GitHub, and links every answer back to the source.</p>
 				</div>
 
-				<div className="overflow-clip rounded-2xl border border-[#72f3df]/20 bg-[#080d11] shadow-2xl shadow-black/30">
+				<div className="overflow-clip rounded-2xl border border-primary/20 bg-background shadow-2xl shadow-black/30">
 					<div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/[0.08] bg-white/[0.02] px-4 sm:px-5">
 						<div className="flex min-w-0 items-center gap-3">
-							<span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${isBusy ? "animate-pulse bg-amber-300 motion-reduce:animate-none" : "bg-[#72f3df]"}`} />
+							<span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${isBusy ? "animate-pulse bg-amber-300 motion-reduce:animate-none" : "bg-primary"}`} />
 							<span className="truncate font-mono text-xs text-slate-200">portfolio-agent</span>
-							<span className="hidden shrink-0 rounded-full bg-[#72f3df]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#72f3df] sm:inline">{isBusy ? "Working" : "Ready"}</span>
+							<span className="hidden shrink-0 rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-primary sm:inline">{isBusy ? "Working" : "Ready"}</span>
 						</div>
 						<div className="flex shrink-0 items-center gap-1 sm:gap-3">
 							<span className="font-mono text-[11px] text-slate-500"><span className="hidden sm:inline">{MODEL_LABEL} · </span>read-only tools</span>
@@ -364,21 +364,21 @@ export default function InteractiveTerminal() {
 								followOutputRef.current = nearEnd;
 								setHasMoreBelow(!nearEnd);
 							}}
-							className={`${answers.length ? "h-[480px] md:h-[560px]" : ""} overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-color:rgba(255,255,255,0.16)_transparent] [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#72f3df] sm:px-6 sm:py-6`}
+							className={`${answers.length ? "h-[480px] md:h-[560px]" : ""} overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-color:rgba(255,255,255,0.16)_transparent] [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:px-6 sm:py-6`}
 						>
 							{answers.length === 0 ? (
 								<div>
-									<p className="font-mono text-[13px] leading-6 text-slate-400"><span aria-hidden="true" className="mr-2 text-[#72f3df]">✻</span>Ready. Ask anything about Austin, or start with one of these.</p>
+									<p className="font-mono text-[13px] leading-6 text-slate-400"><span aria-hidden="true" className="mr-2 text-primary">✻</span>Ready. Ask anything about Austin, or start with one of these.</p>
 									<ul aria-label="What the agent can look up" className="mt-4 flex flex-wrap gap-2">
 										{CAPABILITIES.map(({ icon: Icon, label }) => (
-											<li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-1 pl-2 pr-2.5 text-[12px] text-slate-400"><Icon size={12} aria-hidden="true" className="text-[#72f3df]/80" />{label}</li>
+											<li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-1 pl-2 pr-2.5 text-[12px] text-slate-400"><Icon size={12} aria-hidden="true" className="text-primary/80" />{label}</li>
 										))}
 									</ul>
 									<div className="mt-6 grid gap-2 sm:grid-cols-2">
 										{SUGGESTED_QUESTIONS.map((suggestion) => (
-											<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`group flex min-h-11 items-start justify-between gap-3 rounded-lg border border-white/[0.08] bg-white/[0.015] p-3 text-left transition-colors hover:border-[#72f3df]/40 hover:bg-[#72f3df]/5 disabled:cursor-wait disabled:opacity-40 sm:[&:last-child:nth-child(odd)]:col-span-2 ${focusRing}`}>
+											<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`group flex min-h-11 items-start justify-between gap-3 rounded-lg border border-white/[0.08] bg-white/[0.015] p-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5 disabled:cursor-wait disabled:opacity-40 sm:[&:last-child:nth-child(odd)]:col-span-2 ${focusRing}`}>
 												<span><span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-slate-500">{suggestion.label}</span><span className="block text-sm leading-5 text-slate-300 group-hover:text-slate-100">{suggestion.question}</span></span>
-												<CornerDownLeft size={14} aria-hidden="true" className="mt-1 shrink-0 text-slate-600 transition-colors group-hover:text-[#72f3df]" />
+												<CornerDownLeft size={14} aria-hidden="true" className="mt-1 shrink-0 text-slate-600 transition-colors group-hover:text-primary" />
 											</button>
 										))}
 									</div>
@@ -391,7 +391,7 @@ export default function InteractiveTerminal() {
 										return (
 											<article key={answer.id} aria-label={answer.question} className="space-y-4">
 												<div className="flex gap-3 rounded-lg border border-white/[0.06] bg-white/[0.04] px-3 py-2.5">
-													<span aria-hidden="true" className="select-none font-mono text-[13px] leading-6 text-[#72f3df]">›</span>
+													<span aria-hidden="true" className="select-none font-mono text-[13px] leading-6 text-primary">›</span>
 													<h3 className="min-w-0 break-words text-[15px] font-medium leading-6 text-slate-100">{answer.question}</h3>
 												</div>
 
@@ -412,7 +412,7 @@ export default function InteractiveTerminal() {
 													<div className="flex flex-wrap items-center gap-2">
 														<span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Sources</span>
 														{answer.sources.map((source) => (
-															<a key={source.href} href={source.href} {...(source.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex min-h-8 items-center gap-1 rounded-md border border-[#72f3df]/20 bg-[#72f3df]/[0.035] px-2.5 text-xs text-[#9deee0] hover:border-[#72f3df]/60 hover:bg-[#72f3df]/10 ${focusRing}`}>
+															<a key={source.href} href={source.href} {...(source.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex min-h-8 items-center gap-1 rounded-md border border-primary/20 bg-primary/[0.035] px-2.5 text-xs text-primary hover:border-primary/60 hover:bg-primary/10 ${focusRing}`}>
 																<BrandIcon href={source.href} size={14} />{source.label}<ArrowUpRight size={12} aria-hidden="true" />{source.href.startsWith("https://") ? <span className="sr-only"> (opens in new tab)</span> : null}
 															</a>
 														))}
@@ -427,28 +427,28 @@ export default function InteractiveTerminal() {
 														<CopyButton text={answer.text} label="Copy answer" />
 													</div>
 												) : null}
-												{answer.status === "error" || answer.status === "stopped" ? <button type="button" disabled={isBusy} onClick={() => { void ask(answer.question, answer); }} className={`inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm text-[#72f3df] hover:bg-white/5 disabled:opacity-40 ${focusRing}`}><RotateCcw size={14} aria-hidden="true" /> Retry this question</button> : null}
+												{answer.status === "error" || answer.status === "stopped" ? <button type="button" disabled={isBusy} onClick={() => { void ask(answer.question, answer); }} className={`inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm text-primary hover:bg-white/5 disabled:opacity-40 ${focusRing}`}><RotateCcw size={14} aria-hidden="true" /> Retry this question</button> : null}
 											</article>
 										);
 									})}
 								</div>
 							)}
 						</div>
-						{hasMoreBelow ? <button type="button" onClick={() => { const output = outputRef.current; if (output) output.scrollTop = output.scrollHeight; followOutputRef.current = true; setHasMoreBelow(false); }} className={`absolute bottom-3 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#72f3df]/40 bg-[#101c22] px-4 text-xs text-[#72f3df] shadow-lg ${focusRing}`}>Latest <ArrowDown size={13} aria-hidden="true" /></button> : null}
+						{hasMoreBelow ? <button type="button" onClick={() => { const output = outputRef.current; if (output) output.scrollTop = output.scrollHeight; followOutputRef.current = true; setHasMoreBelow(false); }} className={`absolute bottom-3 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/40 bg-card px-4 text-xs text-primary shadow-lg ${focusRing}`}>Latest <ArrowDown size={13} aria-hidden="true" /></button> : null}
 					</div>
 
 					<div className="border-t border-white/[0.08] bg-white/[0.02] p-3 sm:p-4">
 						{answers.length && followUps.length ? (
 							<div aria-label="Suggested questions" className="mb-3 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 								{followUps.map((suggestion) => (
-									<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`min-h-9 shrink-0 rounded-full border border-white/10 px-3 text-xs text-slate-400 transition-colors hover:border-[#72f3df]/40 hover:text-slate-100 disabled:cursor-wait disabled:opacity-40 ${focusRing}`}>{suggestion.question}</button>
+									<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`min-h-9 shrink-0 rounded-full border border-white/10 px-3 text-xs text-slate-400 transition-colors hover:border-primary/40 hover:text-slate-100 disabled:cursor-wait disabled:opacity-40 ${focusRing}`}>{suggestion.question}</button>
 								))}
 							</div>
 						) : null}
 						<form onSubmit={submit}>
 							<label htmlFor="portfolio-question" className="sr-only">Ask a question about Austin</label>
-							<div className="flex items-end gap-2 rounded-xl border border-white/[0.14] bg-[#0c1319] p-2 transition-colors focus-within:border-[#72f3df]/70 focus-within:ring-1 focus-within:ring-[#72f3df]/40">
-								<span aria-hidden="true" className="select-none pb-2.5 pl-2 font-mono text-base leading-6 text-[#72f3df]">›</span>
+							<div className="flex items-end gap-2 rounded-xl border border-white/[0.14] bg-card p-2 transition-colors focus-within:border-primary/70 focus-within:ring-1 focus-within:ring-primary/40">
+								<span aria-hidden="true" className="select-none pb-2.5 pl-2 font-mono text-base leading-6 text-primary">›</span>
 								<textarea
 									id="portfolio-question"
 									ref={inputRef}
@@ -468,7 +468,7 @@ export default function InteractiveTerminal() {
 								/>
 								{isBusy
 									? <button type="button" onClick={() => controllerRef.current?.abort()} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-white/20 px-4 text-sm font-medium text-slate-100 hover:bg-white/5 ${focusRing}`}><Square size={13} aria-hidden="true" /> Stop</button>
-									: <button type="submit" disabled={!question.trim()} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-[#72f3df] px-4 text-sm font-semibold text-[#0a1015] transition-colors hover:bg-[#a4f9ec] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-offset-2 ${focusRing}`}>Ask <CornerDownLeft size={15} aria-hidden="true" /></button>}
+									: <button type="submit" disabled={!question.trim()} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-background transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-offset-2 ${focusRing}`}>Ask <CornerDownLeft size={15} aria-hidden="true" /></button>}
 							</div>
 							<p id="portfolio-question-hint" className="mt-2 px-1 text-[11px] leading-5 text-slate-500"><span className="hidden sm:inline">Enter to ask · Shift+Enter for a new line · </span>AI can make mistakes. Check the linked work.</p>
 						</form>
@@ -476,7 +476,7 @@ export default function InteractiveTerminal() {
 				</div>
 				<p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</p>
 
-				<details onToggle={(event) => setShellOpen(event.currentTarget.open)} className="group mt-5 rounded-xl border border-white/10 bg-[#0a1015]/70">
+				<details onToggle={(event) => setShellOpen(event.currentTarget.open)} className="group mt-5 rounded-xl border border-white/10 bg-background/70">
 					<summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 text-sm text-slate-400 transition-colors hover:text-slate-100 [&::-webkit-details-marker]:hidden ${focusRing}`}>
 						<span className="flex items-center gap-3"><Terminal size={17} aria-hidden="true" /><span>Prefer a command line?<span className="ml-2 hidden text-xs text-slate-500 sm:inline">help · agent run · ask</span></span></span>
 						<ChevronDown size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />

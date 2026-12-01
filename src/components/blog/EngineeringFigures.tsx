@@ -1,0 +1,36 @@
+import { ArrowRight, GitBranch, Terminal, Workflow } from "lucide-react";
+import styles from "./DuskFeature.module.css";
+
+export function WorkerHandoff() {
+	return (
+		<figure className={styles.evidence}>
+			<figcaption><Workflow size={17} aria-hidden="true" /> Deploying a new worker</figcaption>
+			<div className={styles.comparison}>
+				<div><span>Waiting for an empty queue</span><strong>29–43 <small>min</small></strong><p>Three pickup gaps recorded July 3.</p></div>
+				<ArrowRight size={22} aria-hidden="true" />
+				<div><span>Starting a successor</span><strong>~8 <small>sec</small></strong><p>Running jobs stay with their original worker.</p></div>
+			</div>
+		</figure>
+	);
+}
+
+export function ResumeReplay() {
+	return (
+		<figure className={styles.evidence}>
+			<figcaption><GitBranch size={17} aria-hidden="true" /> What the resumed worker found</figcaption>
+			<table className={styles.results}>
+				<thead><tr><th scope="col">Checkout</th><th scope="col">Local commit</th><th scope="col">Test log</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Fresh clone</th><td>Missing</td><td>Missing</td></tr>
+					<tr><th scope="row">Retained checkout</th><td>Recovered</td><td>Recovered</td></tr>
+				</tbody>
+			</table>
+			<details className={styles.transcript}>
+				<summary><Terminal size={15} aria-hidden="true" /> Show replay output</summary>
+				<pre tabIndex={0}><code>{`$ python3 replay_resume.py
+Before the fix: remembered commit = False, test log = False
+After the fix: remembered commit = True, test log = True`}</code></pre>
+			</details>
+		</figure>
+	);
+}

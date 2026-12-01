@@ -5,8 +5,7 @@ import type { HeatLevel } from "@/lib/work-ledger";
 // pairs in this order (worst adjacent CVD dE 13.2, normal-vision dE 19.3).
 // Five hues cannot clear every non-adjacent pair, which matters when a zero
 // bucket puts orange next to amber, so the 2px gaps, legend and tooltips
-// always carry identity alongside color. LineCrush takes the cyan family to
-// echo the site's primary.
+// always carry identity alongside color. Each bucket keeps its own hue.
 const BUCKET_COLORS: Record<string, string> = {
 	LineCrush: "#1aa7b3",
 	"LineCrush Games": "#d95926",
@@ -26,12 +25,11 @@ export function bucketColor(bucket: string): string {
 /** Near-black out-contrasts white on every bucket fill (4.99:1 or better). */
 export const IN_FILL_INK = "#0b0b0b";
 
-// Single-hue cyan ramp ending at the site's primary. Validated as an ordinal
-// ramp on the dark surface: monotone lightness, the dimmest step clears 2:1.
+// Ordinal lime ramp on the dark calendar surface.
 export const HEAT_RAMP: Record<HeatLevel, string> = {
 	0: "rgba(255, 255, 255, 0.06)",
-	1: "#11535a",
-	2: "#16838c",
-	3: "#25b3be",
-	4: "#5ce1e6"
+	1: "#50562e",
+	2: "#7d863c",
+	3: "#acb746",
+	4: "#e4ee60"
 };

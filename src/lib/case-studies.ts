@@ -28,7 +28,6 @@ type CaseStudy = {
 	result: string;
 	period: string;
 	published: string;
-	accent: string;
 	cover: string;
 	stack: string[];
 	links: StudyLink[];
@@ -59,7 +58,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Operating subscription business · Web, iOS and Android",
 		period: "April 2024 to present",
 		published: "2026-11-17",
-		accent: "#80e9dc",
 		cover: "/images/work/linecrush-sunburst-26.webp",
 		stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis", "SwiftUI", "Kotlin", "Claude Code", "Codex"],
 		links: [{ ...lineCrushWeb, label: "Web app" }, { ...lineCrushApple, badgeProduct: "LineCrush" }, { ...lineCrushPlay, badgeProduct: "LineCrush" }],
@@ -192,7 +190,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Web, Android, iPhone, iPad and Mac · Free plan and optional Pro",
 		period: "July 2024 to present",
 		published: "2026-11-17",
-		accent: "#f1cb92",
 		cover: "/images/work/sureword-sunburst-26.webp",
 		stack: ["Next.js", "AI SDK", "PostgreSQL", "pgvector", "Expo", "React Native", "SwiftUI"],
 		links: [{ ...sureWordWeb, label: "Web app" }, { ...sureWordApple, badgeProduct: "SureWord" }, { ...sureWordPlay, badgeProduct: "SureWord" }],
@@ -260,7 +257,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Steam release, Windows jam build and Quest competition build",
 		period: "July to November 2026",
 		published: "2026-11-18",
-		accent: "#f5c68c",
 		cover: "/images/work/games-sunburst-26.webp",
 		stack: ["Godot", "GDScript", "Steamworks", "Unreal Engine", "C++", "OpenXR"],
 		links: [{ ...steam, badgeProduct: "Gunmetal Orbit" }, { ...cutLoose, badgeProduct: "Cut Loose" }, { label: "LineCrush Games", href: "/games" }],
@@ -320,7 +316,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Live client work, published tooling and prototypes",
 		period: "Late 2023 to November 2026",
 		published: "2026-11-18",
-		accent: "#b8d5ff",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Next.js", "AWS Lambda", "Cloudflare", "React", "Kotlin", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "React Steam Deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],

@@ -37,9 +37,9 @@ export default async function Image({ params }: Props) {
 					flexDirection: "column",
 					justifyContent: "space-between",
 					padding: "64px 72px",
-					backgroundColor: "#060b11",
+					backgroundColor: "#0a0a0a",
 					backgroundImage:
-						"radial-gradient(circle at 85% 10%, rgba(92, 225, 230, 0.14), transparent 45%), radial-gradient(circle at 10% 95%, rgba(92, 225, 230, 0.08), transparent 40%)",
+						"radial-gradient(circle at 85% 10%, rgba(228, 238, 96, 0.14), transparent 45%), radial-gradient(circle at 10% 95%, rgba(228, 238, 96, 0.08), transparent 40%)",
 					color: "#f4f7f8",
 					fontFamily: "sans-serif"
 				}}
@@ -53,7 +53,7 @@ export default async function Image({ params }: Props) {
 						width: "100%",
 						height: "6px",
 						background:
-							"linear-gradient(90deg, transparent, #5ce1e6, transparent)"
+							"linear-gradient(90deg, transparent, #e4ee60, transparent)"
 					}}
 				/>
 
@@ -64,7 +64,7 @@ export default async function Image({ params }: Props) {
 						alignItems: "center",
 						gap: "14px",
 						fontSize: "26px",
-						color: "#5ce1e6",
+						color: "#e4ee60",
 						letterSpacing: "2px",
 						textTransform: "uppercase"
 					}}
@@ -74,7 +74,7 @@ export default async function Image({ params }: Props) {
 							width: "12px",
 							height: "12px",
 							borderRadius: "50%",
-							backgroundColor: "#5ce1e6"
+							backgroundColor: "#e4ee60"
 						}}
 					/>
 					spragginsdesigns.xyz · Dev Blog
@@ -139,11 +139,11 @@ export default async function Image({ params }: Props) {
 								key={tag}
 								style={{
 									fontSize: "20px",
-									color: "#5ce1e6",
-									border: "1px solid rgba(92, 225, 230, 0.35)",
+									color: "#e4ee60",
+									border: "1px solid rgba(228, 238, 96, 0.35)",
 									borderRadius: "999px",
 									padding: "8px 20px",
-									backgroundColor: "rgba(92, 225, 230, 0.08)"
+									backgroundColor: "rgba(228, 238, 96, 0.08)"
 								}}
 							>
 								{tag}

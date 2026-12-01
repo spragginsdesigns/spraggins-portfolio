@@ -6,7 +6,7 @@
 
 :root {
 	--foreground-rgb: 255, 255, 255;
-	--background-rgb: 18, 18, 18;
+	--background-rgb: 10, 10, 10;
 }
 
 html {
@@ -60,28 +60,28 @@ body {
 }
 
 @layer base {
-  /* Dark cyberpunk theme - default */
+  /* Lime on near-black */
   :root {
-		--background: 0 0% 7%;
+		--background: 0 0% 3.92%;
 		--foreground: 0 0% 100%;
-		--card: 0 0% 12%;
+		--card: 0 0% 10%;
 		--card-foreground: 0 0% 100%;
 		--popover: 0 0% 10%;
 		--popover-foreground: 0 0% 100%;
-		--primary: 187 100% 68%;
+		--primary: 64.23 80.68% 65.49%;
 		--primary-foreground: 0 0% 7%;
 		--secondary: 0 0% 14.9%;
 		--secondary-foreground: 0 0% 98%;
 		--muted: 0 0% 14.9%;
 		--muted-foreground: 0 0% 70%;
-		--accent: 142 76% 36%;
-		--accent-foreground: 0 0% 100%;
+		--accent: var(--primary);
+		--accent-foreground: var(--primary-foreground);
 		--destructive: 0 84% 60%;
 		--destructive-foreground: 0 0% 98%;
 		--border: 0 0% 20%;
 		--input: 0 0% 14.9%;
-		--ring: 187 100% 68%;
-		--chart-1: 187 100% 68%;
+		--ring: var(--primary);
+		--chart-1: var(--primary);
 		--chart-2: 142 76% 36%;
 		--chart-3: 0 84% 60%;
 		--chart-4: 280 65% 60%;
@@ -91,6 +91,8 @@ body {
 }
 
 @layer base {
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
   * {
     @apply border-border;
 	}
