@@ -2,6 +2,17 @@
 title: "When Your Engineering Team Never Clocks Out"
 description: "What I learned handing real engineering chores to scheduled AI agents - and why the boring parts of the setup matter more than the AI."
 cover: "/images/blog/stepping-back/fleet.webp"
+feature:
+  image: "/images/blog/features/morning-handoff.webp"
+  headline: ["When Your", "Engineering Team", "*Never Clocks Out*"]
+  lead: "For two years I’ve been the guy who does the 6 AM check."
+  quote: "It’s not that the work happens at 3 AM instead of 9 AM. It’s what the mornings become."
+  figures:
+    caption: "The morning check, before automation"
+    items:
+      - {"value": "6 AM", "label": "Start time"}
+      - {"value": "15 min", "label": "Daily check"}
+      - {"value": "2 years", "label": "Doing it by hand"}
 date: "2026-07-03"
 tags: ["AI", "Automation", "Engineering", "Workflow"]
 readTime: "6 min"
@@ -20,9 +31,14 @@ The pitch writes itself: an engineering team that never sleeps, never gets bored
 
 The reality is that an agent is only as good as the boundaries you draw around it. Here's what my first weeks actually looked like:
 
-- **Day one:** Agent runs perfectly, writes exactly what I asked for, then fails to push because the integration it runs under only has *read* access to the repo.
-- **Day three:** Agent completes the task but interprets "clean up" more ambitiously than I intended. Nothing was lost - because it couldn't push - but it was a wake-up call.
-- **Week two:** Agent catches a real problem I would have missed until Monday.
+<figure data-timeline="">
+<figcaption>The first two weeks</figcaption>
+
+1. **Day one:** Agent runs perfectly, writes exactly what I asked for, then fails to push because the integration it runs under only has *read* access to the repo.
+2. **Day three:** Agent completes the task but interprets "clean up" more ambitiously than I intended. Nothing was lost - because it couldn't push - but it was a wake-up call.
+3. **Week two:** Agent catches a real problem I would have missed until Monday.
+
+</figure>
 
 Notice the pattern? The failures were never intelligence failures. They were *permissions, scope, and specification* failures. The same failures a new junior engineer would hit - except a junior engineer would walk over and ask.
 

@@ -2,7 +2,16 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+interface ArticleDesign {
+	image?: string;
+	headline: string[];
+	lead: string;
+	quote: string;
+	figures?: { caption: string; items: { value: string; label: string }[] };
+}
+
 export interface BlogPost {
+	feature?: ArticleDesign;
 	slug: string;
 	title: string;
 	description: string;
@@ -79,6 +88,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		readTime: data.readTime || "5 min",
 		cover: typeof data.cover === "string" ? data.cover : undefined,
 		featured: data.featured || false,
+		feature: data.feature,
 		content
 	};
 }

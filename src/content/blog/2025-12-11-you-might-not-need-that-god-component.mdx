@@ -2,6 +2,17 @@
 title: "You Might Not Need That God Component"
 description: "What 4,000 lines of React taught me about file organization, AI readability, and why your future self will thank you."
 cover: "/images/blog/covers/component-study.webp"
+feature:
+  image: "/images/blog/features/component-assembly.webp"
+  headline: ["You Might Not", "Need That", "*God Component*"]
+  lead: "Last week I refactored a component that had grown to nearly 4,000 lines."
+  quote: "Can I explain what this file does in one sentence?"
+  figures:
+    caption: "Inside the Dashboard example"
+    items:
+      - {"value": "47", "label": "useState calls"}
+      - {"value": "12", "label": "useEffect hooks"}
+      - {"value": "8", "label": "Fetch calls"}
 date: "2025-12-11"
 tags: ["React", "Architecture", "Engineering", "Refactoring"]
 readTime: "7 min"
@@ -20,7 +31,7 @@ Here's what I learned breaking it apart - and why you might want to do the same.
 
 When you're building fast, the easiest path is the one you're already on:
 
-```tsx
+```tsx title="The original Dashboard"
 // 🔴 The "God Component" pattern
 function Dashboard() {
   // 47 useState calls
@@ -54,7 +65,7 @@ Until it doesn't.
 
 ## The Better Way: Single Responsibility
 
-```tsx
+```text title="Dashboard directory after the split"
 // ✅ Clear boundaries, clear purpose
 src/
 ├── components/
@@ -90,7 +101,7 @@ The React team wrote a [fantastic article](https://react.dev/learn/you-might-not
 
 ### Pattern 1: Derived State
 
-```tsx
+```tsx title="Derived state"
 // 🔴 Avoid: useEffect to sync state
 const [items, setItems] = useState([]);
 const [filteredItems, setFilteredItems] = useState([]);
@@ -108,7 +119,7 @@ const filteredItems = items.filter(item => item.active);
 
 ### Pattern 2: Responding to Events
 
-```tsx
+```tsx title="Responding to a submission"
 // 🔴 Avoid: Effect to respond to form submission
 const [submitted, setSubmitted] = useState(false);
 
@@ -137,7 +148,7 @@ const handleSubmit = () => {
 
 ### Pattern 3: Fetching on Mount (The Only Valid One)
 
-```tsx
+```tsx title="Fetching on mount"
 // ✅ Actually good: Data fetching on mount
 useEffect(() => {
   fetchDashboardData().then(setData);

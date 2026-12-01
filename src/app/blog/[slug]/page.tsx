@@ -1,13 +1,10 @@
-import { getPostBySlug, getAllPosts, formatDate } from "@/lib/blog";
+import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
 	ArrowLeft,
 	ArrowRight,
-	Calendar,
-	Clock,
-	Tag,
 	Briefcase
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -15,10 +12,10 @@ import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { isValidElement } from "react";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
-import { DUSK_ARTICLE, DUSK_COVER, DuskFeature } from "@/components/blog/DuskFeature";
+import { ArticleFeature } from "@/components/blog/ArticleFeature";
 import { WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
 import ReadingProgress from "@/components/ReadingProgress";
-import TableOfContents, { type TocHeading } from "@/components/TableOfContents";
+import type { TocHeading } from "@/components/TableOfContents";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -157,11 +154,14 @@ interface PostFigureProps {
 	src: string;
 	alt: string;
 	caption?: string;
+	width?: number;
+	height?: number;
 	priority?: boolean;
 }
 
 // h2/h3 get stable ids (matching the TOC) and scroll offset for the sticky bar
 const mdxComponents = {
+	pre: (props: ComponentPropsWithoutRef<"pre">) => <pre tabIndex={0} {...props} />,
 	h2: (props: ComponentPropsWithoutRef<"h2">) => (
 		<h2
 			id={slugifyHeading(nodeToText(props.children))}
@@ -178,13 +178,13 @@ const mdxComponents = {
 	),
 	// Block illustration for posts: <Figure src alt caption />. Written as JSX
 	// in the MDX because a Markdown image would nest the figure inside a <p>.
-	Figure: ({ src, alt, caption, priority = false }: PostFigureProps) => (
+	Figure: ({ src, alt, caption, width = 1536, height = 1024, priority = false }: PostFigureProps) => (
 		<figure className="not-prose my-10">
 			<Image
 				src={src}
 				alt={alt}
-				width={1536}
-				height={1024}
+				width={width}
+				height={height}
 				priority={priority}
 				sizes="(min-width: 768px) 720px, 100vw"
 				className="w-full h-auto rounded-xl border border-border/50"
@@ -207,7 +207,6 @@ export default async function BlogPostPage({ params }: Props) {
 	}
 
 	const url = `${SITE_URL}/blog/${slug}`;
-	const isDuskFeature = slug === DUSK_ARTICLE;
 	const headings = extractHeadings(post.content);
 	const wordCount = post.content.split(/\s+/).filter(Boolean).length;
 	const readMinutes = parseInt(post.readTime, 10);
@@ -235,7 +234,7 @@ export default async function BlogPostPage({ params }: Props) {
 		}),
 		inLanguage: "en-US",
 		url,
-		image: `${SITE_URL}${isDuskFeature ? DUSK_COVER : "/og-image.png"}`,
+		image: `${SITE_URL}${post.feature?.image ?? post.cover ?? "/og-image.png"}`,
 		author: {
 			"@type": "Person",
 			name: "Austin Spraggins",
@@ -285,7 +284,7 @@ export default async function BlogPostPage({ params }: Props) {
 	};
 
 	return (
-		<main className={`min-h-screen bg-background relative ${isDuskFeature ? "" : "overflow-hidden"}`}>
+		<main className="min-h-screen bg-background relative">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
@@ -298,147 +297,9 @@ export default async function BlogPostPage({ params }: Props) {
 			{/* Reading Progress Bar */}
 			<ReadingProgress />
 
-			{isDuskFeature ? (
-				<DuskFeature post={post} headings={headings.filter(({ level }) => level === 2)}>
-					<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay }} options={{ mdxOptions }} />
-				</DuskFeature>
-			) : <>
-			{/* Subtle background gradient orbs */}
-			<div className="absolute inset-0 overflow-hidden pointer-events-none">
-				<div className="absolute -top-1/2 -right-1/4 w-[800px] h-[800px] rounded-full bg-primary/5 blur-3xl" />
-				<div className="absolute top-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
-			</div>
-
-			{/* Header */}
-			<header className="border-b border-border/20 bg-background/80 backdrop-blur-md sticky top-0 z-10">
-				<div className="max-w-3xl mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
-					<Link
-						href="/blog"
-						className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
-					>
-						<ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-						Back to Blog
-					</Link>
-					<Link
-						href="/"
-						className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-					>
-						Austin Spraggins
-					</Link>
-				</div>
-			</header>
-
-			{/* Hero */}
-			<div className="relative">
-				<div className="max-w-3xl mx-auto px-6 sm:px-8 pt-12 sm:pt-20 pb-10 sm:pb-14">
-					{/* Breadcrumb + eyebrow */}
-					<nav
-						aria-label="Breadcrumb"
-						className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground/70 mb-6"
-					>
-						<Link href="/" className="hover:text-primary transition-colors">
-							Home
-						</Link>
-						<span aria-hidden="true">/</span>
-						<Link href="/blog" className="hover:text-primary transition-colors">
-							Blog
-						</Link>
-						{post.tags[0] && (
-							<>
-								<span aria-hidden="true">/</span>
-								<span className="text-primary">{post.tags[0]}</span>
-							</>
-						)}
-					</nav>
-
-					{/* Title */}
-					<h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-[1.12] tracking-tight mb-6">
-						{post.title}
-					</h1>
-
-					{/* Description */}
-					<p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8">
-						{post.description}
-					</p>
-
-					{/* Author & meta row */}
-					<div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-6 border-t border-border/30">
-						<Link href="/" className="flex items-center gap-3 group">
-							<div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-border/30 group-hover:ring-primary/50 transition-all">
-								<Image
-									src="/images/profile_pic_main2_lessthan1MB.png"
-									alt="Austin Spraggins"
-									fill
-									className="object-cover"
-								/>
-							</div>
-							<div>
-								<p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-									Austin Spraggins
-								</p>
-								<p className="text-xs text-muted-foreground">
-									Co-Founder &amp; CTO, LineCrush
-								</p>
-							</div>
-						</Link>
-						<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-							<span className="inline-flex items-center gap-2">
-								<Calendar className="w-4 h-4 text-primary/70" />
-								<time dateTime={post.date}>{formatDate(post.date)}</time>
-								{post.updated && (
-									<span>
-										· Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-									</span>
-								)}
-							</span>
-							<span className="inline-flex items-center gap-2">
-								<Clock className="w-4 h-4 text-primary/70" />
-								{post.readTime} read
-							</span>
-							{post.featured && (
-								<span className="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
-									Featured
-								</span>
-							)}
-						</div>
-					</div>
-				</div>
-			</div>
-
-			{/* Divider */}
-			<div className="max-w-3xl mx-auto px-6 sm:px-8">
-				<div className="h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
-			</div>
-
-			{/* Content + table of contents */}
-			<div className="relative max-w-3xl mx-auto px-6 sm:px-8">
-				<aside className="hidden xl:block absolute top-0 bottom-0 left-full ml-14 w-60">
-					<div className="sticky top-28 pt-12 max-h-[calc(100vh-8rem)] overflow-y-auto">
-						<TableOfContents headings={headings} />
-					</div>
-				</aside>
-
-				<article className="relative py-12 sm:py-16">
-					<div className="prose prose-base md:prose-lg prose-invert max-w-none prose-headings:font-bold prose-headings:text-foreground prose-headings:tracking-tight prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-5 prose-h3:text-xl md:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-strong:font-semibold prose-ul:text-muted-foreground prose-ol:text-muted-foreground prose-li:marker:text-primary prose-code:text-primary prose-code:bg-card prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[0.85em] prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-border/50 prose-pre:rounded-xl prose-pre:overflow-x-auto prose-pre:text-sm prose-img:rounded-xl prose-img:border prose-img:border-border/40 prose-hr:border-border/50 prose-blockquote:border-primary prose-blockquote:bg-card/30 prose-blockquote:py-1 prose-blockquote:text-muted-foreground prose-blockquote:italic prose-blockquote:rounded-r-lg [&_pre]:max-w-[calc(100vw-3rem)] sm:[&_pre]:max-w-full">
-						<MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions }} />
-					</div>
-
-					{/* Tags */}
-					<div className="flex flex-wrap gap-2 mt-12 pt-8 border-t border-border/30">
-						{post.tags.map((tag) => (
-							<span
-								key={tag}
-								className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-background/80 border border-border/40 text-muted-foreground"
-							>
-								<Tag className="w-3 h-3" />
-								{tag}
-							</span>
-						))}
-					</div>
-				</article>
-			</div>
-
-			</>}
+			<ArticleFeature post={post} headings={headings}>
+				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay }} options={{ mdxOptions }} />
+			</ArticleFeature>
 
 			{/* Divider */}
 			<div className="max-w-3xl mx-auto px-6 sm:px-8">

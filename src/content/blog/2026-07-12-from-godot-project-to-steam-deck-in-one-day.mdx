@@ -2,6 +2,17 @@
 title: "From Godot Project to Steam Deck in One Day"
 description: "The full story of taking my space mining game from a folder on my PC to running natively on a Steam Deck: export templates, Steampipe prep, a forgotten sudo password, and one very satisfying title screen."
 cover: "/images/blog/covers/steam-deck.webp"
+feature:
+  image: "/images/blog/features/first-native-build.webp"
+  headline: ["From Godot Project", "to *Steam Deck*", "in One Day"]
+  lead: "This morning, Space Miner was a Godot project in a git repo."
+  quote: "There is a specific feeling when a thing you made shows up somewhere real."
+  figures:
+    caption: "The first build on the Deck"
+    items:
+      - {"value": "1280 × 800", "label": "Target resolution"}
+      - {"value": "2.17 GB", "label": "Linux binary"}
+      - {"value": "1 line", "label": "Typed on the Deck"}
 date: "2026-07-12"
 tags: ["Godot", "Game Development", "Steam Deck", "Linux", "AI"]
 readTime: "9 min"
@@ -26,7 +37,7 @@ And here's the thing that makes the Steam Deck special: **the Deck is just an Ar
 
 The entire export, headless, from the command line:
 
-```
+```bash title="Export the Linux build"
 godot --headless --path spaceminer --export-release "Linux" "export/SpaceMiner.x86_64"
 ```
 
@@ -52,7 +63,7 @@ Here's where the day got educational.
 
 There was still the problem of typing on a Steam Deck. Konsole plus an on-screen keyboard makes a three-line setup script feel like writing a novel with oven mitts on. So the whole procedure got wrapped into a bootstrap script served from the same file server, and my entire contribution on the Deck was:
 
-```
+```bash title="The one-line install"
 curl -s 10.0.0.135:8321/go.sh | sh
 ```
 
@@ -78,6 +89,8 @@ The Space Miner title screen came up on the Deck: the exosuit model slowly rotat
 
 And then I just... played it. Launched off the dock, mined asteroids, got swarmed, upgraded, died, ran it back. On the couch. On hardware. The same loop I'd been testing with a keyboard at my desk for months suddenly had thumbsticks and haptics and that handheld intimacy that makes everything feel 20% more like a *game*.
 
+<Figure src="/images/games/gunmetal-orbit/screenshot-v2-1.jpg" width={1280} height={720} alt="An exosuit fighting the twin boss amid asteroids, with controller prompts below the action." caption="Gunmetal Orbit gameplay from the later Steam release. The July build was still called Space Miner." />
+
 It ran well, too: smooth almost everywhere, with some intermittent frame stalls that I could feel here and there. My money's on first-draw shader compilation (the classic Vulkan hitch: the first time each new effect appears, the driver compiles a pipeline and you eat a stutter). That's already filed, with suspects ranked, as the next issue. A stable 60 fps on Deck is the bar this game has to clear before it ships, and "mostly good with stalls" is not 60. But for a first hardware session, I'll take it.
 
 ## What the Day Actually Taught Me
@@ -90,7 +103,7 @@ It ran well, too: smooth almost everywhere, with some intermittent frame stalls 
 
 **Build the pipe, not the transfer.** The real prize of today isn't the installed build. It's that the *next* hundred builds are now one command:
 
-```
+```bash title="Copy the next build"
 scp export/SpaceMiner.x86_64 deck:Games/SpaceMiner/
 ```
 

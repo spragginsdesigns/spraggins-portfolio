@@ -1,5 +1,5 @@
 import { ArrowRight, GitBranch, Terminal, Workflow } from "lucide-react";
-import styles from "./DuskFeature.module.css";
+import styles from "./ArticleFeature.module.css";
 
 export function WorkerHandoff() {
 	return (
