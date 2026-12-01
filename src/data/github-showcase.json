@@ -1,0 +1,56 @@
+{
+	"updatedAt": "2026-12-01T19:55:00Z",
+	"user": {
+		"login": "spragginsdesigns",
+		"name": "Austin Spraggins",
+		"avatar_url": "https://avatars.githubusercontent.com/u/43624199?v=4",
+		"bio": "Senior Software Engineer | Full-Stack Product Engineering & Applied AI | Co-Founder at LineCrush\nI built our coding-agent fleet and C2 from the terminal.",
+		"followers": 40,
+		"following": 72,
+		"public_repos": 94
+	},
+	"repos": [
+		{
+			"name": "jury-swarm",
+			"description": "AI judges on their own NEAR accounts rank every hackathon entry, stake on their rankings in a market only they can trade, and are paid by accuracy by a contract nobody can change.",
+			"stargazers_count": 0,
+			"forks_count": 1,
+			"open_issues_count": 0
+		},
+		{
+			"name": "sideline",
+			"description": "Sideline: the AI treasurer for youth sports teams, built on PayPal",
+			"stargazers_count": 0,
+			"forks_count": 0,
+			"open_issues_count": 0
+		},
+		{
+			"name": "neon-pg-mcp-server",
+			"description": "MCP server that lets Claude, Codex and other AI assistants query and manage a Neon PostgreSQL database.",
+			"stargazers_count": 0,
+			"forks_count": 0,
+			"open_issues_count": 0
+		},
+		{
+			"name": "ghostcount",
+			"description": "Is every NEAR Intents balance backed, and can an outsider check it? A read-only backing check for intents.near, live and at any past block.",
+			"stargazers_count": 0,
+			"forks_count": 1,
+			"open_issues_count": 0
+		},
+		{
+			"name": "react-steam-deck",
+			"description": "Zero-dependency schematic Steam Deck mockup frame for React — put your game on the Deck's screen. Ships a plain SVG too.",
+			"stargazers_count": 1,
+			"forks_count": 0,
+			"open_issues_count": 0
+		},
+		{
+			"name": "spraggins-portfolio",
+			"description": "Austin Spraggins' engineering portfolio and current resume, built with Next.js and TypeScript. Shipped AI products, systems, games, and client work.",
+			"stargazers_count": 1,
+			"forks_count": 0,
+			"open_issues_count": 6
+		}
+	]
+}

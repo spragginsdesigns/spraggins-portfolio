@@ -10,6 +10,7 @@
 import recordJson from "@/data/engineering-record.json";
 import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
 import { FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
 import { portfolioEvidence, selectPortfolioEvidence, type PortfolioSource } from "@/lib/portfolio-answers";
@@ -28,7 +29,6 @@ import {
 	type WorkLedger
 } from "@/lib/work-ledger";
 
-const GITHUB_USER = "spragginsdesigns";
 const FETCH_TIMEOUT_MS = 6_000;
 
 export interface ToolOutcome {
@@ -487,21 +487,6 @@ async function workLog(args: Args, signal: AbortSignal): Promise<ToolOutcome> {
 // ---------------------------------------------------------------------------
 // GitHub (public repositories only)
 // ---------------------------------------------------------------------------
-
-// Set once GitHub rejects the configured token, so later calls skip it.
-let githubTokenRejected = false;
-
-/** GitHub GET that falls back to anonymous access when the token is expired. */
-async function githubFetch(url: string, signal: AbortSignal, accept = "application/vnd.github+json"): Promise<Response> {
-	const token = githubTokenRejected ? undefined : process.env.GITHUB_TOKEN;
-	const headers: Record<string, string> = { Accept: accept, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "portfolio-agent" };
-	const timed = () => AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]);
-	const response = await fetch(url, { headers: token ? { ...headers, Authorization: `Bearer ${token}` } : headers, signal: timed() });
-	if (response.status !== 401 || !token) return response;
-	await response.body?.cancel();
-	githubTokenRejected = true;
-	return fetch(url, { headers, signal: timed() });
-}
 
 async function githubJson(url: string, signal: AbortSignal): Promise<unknown> {
 	const response = await githubFetch(url, signal);
