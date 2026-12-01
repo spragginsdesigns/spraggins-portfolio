@@ -36,6 +36,7 @@ type CaseStudy = {
 	sections: CaseStudySection[];
 };
 
+const publicEngineering = "https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering";
 const lineCrushWeb = { label: "LineCrush web app", href: "https://www.linecrush.com" };
 const lineCrushApple = { label: "LineCrush on the App Store", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" };
 const lineCrushPlay = { label: "LineCrush on Google Play", href: "https://play.google.com/store/apps/details?id=com.linecrush.android" };
@@ -87,7 +88,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "Admitted jobs completed", value: FMT.fleetCompletion }
 				],
 				metricNote: "Fleet ledger snapshot, November 17, 2026. Jobs include implementation, investigation and documentation. The commit-URL count measures job records with a link.",
-				proof: [{ ...lineCrushApple, label: "iOS 2.9.0 release notes" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
+				proof: [{ label: "Trace an agent fix into a release", href: `${publicEngineering}/linecrush-agent-fleet` }, { ...lineCrushApple, label: "iOS 2.9.0 release notes" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
 			},
 			{
 				id: "trading-infrastructure", label: "Trading infrastructure", title: "From paper trading to live execution",
@@ -246,7 +247,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"On Android the same build can move through test tracks into production. On Apple I maintained separate build and signing paths for iPhone, iPad and Mac. I kept release notes with the code so we could check what changed against the actual build.",
 					"SureWord has a free plan and optional paid Pro. More new accounts started using SureWord in the first 18 days of November 2026 than in the same period in October."
 				],
-				proof: [sureWordWeb, sureWordApple, sureWordPlay]
+				proof: [{ label: "Run the refund and membership tests", href: `${publicEngineering}/sureword-membership` }, sureWordWeb, sureWordApple, sureWordPlay]
 			}
 		]
 	},
@@ -338,6 +339,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				],
 				media: [{ src: "/images/work/two-cities-live.webp", alt: "Two Cities Off Road homepage showing an off-road buggy and a link to browse fabrication builds", caption: "Two Cities Off Road · Live client site", shape: "landscape" }],
 				proof: [
+					{ label: "How SaveALife course registration works", href: `${publicEngineering}/savealife-registration` },
 					twoCities,
 					{ label: "Live content version", href: "https://twocitiesoffroad.com/build.json" },
 					{ label: "Gelateria Del Centro source", href: "https://github.com/spragginsdesigns/Gelateria-Del-Centro-WebApp" },
@@ -381,7 +383,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I built FileSteward AI in Kotlin so an assistant can organize files on Android with the person's approval. I saved tool progress and pending proposals so a restart can pick up where the assistant left off.",
 					"If Android closed the app halfway through moving a file, I couldn't assume the move had failed. I made the app check the file before retrying and flag uncertain changes for review. The source for the public v0.15.0 pre-release includes tests for both cases."
 				],
-				proof: [{ label: "FileSteward v0.15.0 pre-release", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.15.0" }]
+				proof: [{ label: "Run the file review and rename tests", href: `${publicEngineering}/filesteward-file-review` }, { label: "FileSteward v0.15.0 pre-release", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.15.0" }]
 			},
 			{
 				id: "experiments", label: "Evaluation & prototypes", title: "Make the result inspectable",
