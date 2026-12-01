@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			description: post.description,
 			type: "article",
 			publishedTime: post.date,
-			modifiedTime: post.date,
+			modifiedTime: post.updated ?? post.date,
 			url,
 			siteName: "Austin Spraggins - Senior Software Engineer",
 			locale: "en_US",
@@ -223,7 +223,7 @@ export default async function BlogPostPage({ params }: Props) {
 		headline: post.title,
 		description: post.description,
 		datePublished: post.date,
-		dateModified: post.date,
+		dateModified: post.updated ?? post.date,
 		keywords: post.tags.join(", "),
 		articleSection: post.tags[0],
 		wordCount,
@@ -377,6 +377,11 @@ export default async function BlogPostPage({ params }: Props) {
 							<span className="inline-flex items-center gap-2">
 								<Calendar className="w-4 h-4 text-primary/70" />
 								<time dateTime={post.date}>{formatDate(post.date)}</time>
+								{post.updated && (
+									<span>
+										· Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+									</span>
+								)}
 							</span>
 							<span className="inline-flex items-center gap-2">
 								<Clock className="w-4 h-4 text-primary/70" />

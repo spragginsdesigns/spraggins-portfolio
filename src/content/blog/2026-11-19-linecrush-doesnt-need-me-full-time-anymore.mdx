@@ -4,12 +4,15 @@ description: "Jay and I built a sports research company together. Here's how I w
 date: "2026-11-19"
 tags: ["Career", "AI", "Agents", "Startups", "Engineering"]
 readTime: "11 min"
+updated: "2026-11-30"
 featured: true
 ---
 
 Jay can ask for a change to LineCrush, go back to working on the product, and later see which version of the iPhone app has it. There used to be a person he had to ask about every step in between. That was me.
 
 I built the fleet that does that work and C2, the tracker Jay and I use to run it. I built both from a terminal with Claude Code and Codex. I planned how the pieces would fit, wrote the skills and custom commands the agents use, reviewed the code, and steered them when they went the wrong way. Some days that meant reading a diff. Other days it meant figuring out how a perfectly good test had managed to prove the wrong thing.
+
+I'm an expert at directing AI agents. I know how to brief them properly, how to review their work, and when to stop one that's headed the wrong way. The point of the fleet was that I didn't have to watch every change. The checks I built into it do most of that, and the agents run around the clock whether I'm at the keyboard or not.
 
 I'm still a co-founder and CTO. We have paying customers, the apps are live, and the company no longer needs me there full time. I'm looking for my next hands-on engineering job. I'm proud that Jay and I got here together, especially considering what the first version looked like.
 
@@ -23,7 +26,7 @@ Jay and I wanted native apps, so I started over in SwiftUI on iOS and Kotlin wit
 
 One of Apple's rejections said the Vibes page didn't load any content. The demo account had reports. Guest mode worked too. The useful detail was in the backend requests from the reviewer's iPad. They'd made a brand-new free account with Sign in with Apple. They opened the tab before they had a report.
 
-On the web that was a normal thing to do. On iOS my code turned an empty list into an error and offered a Retry button. You could tap Retry all day. What you actually needed was a way to make your first report. I reproduced it on an iPad simulator, had the tab show “No report yet,” and gave it a button that took you straight to the place you could generate one. I checked that tap on iPad and iPhone and resubmitted the same day. The app went public on September 19. [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
+On the web that was a normal thing to do. On iOS my code turned an empty list into an error and offered a Retry button. You could tap Retry all day. What you actually needed was a way to make your first report. I reproduced it on an iPad simulator, had the tab show “No report yet,” and gave it a button that took you straight to the place you could generate one. I checked that tap on iPad and iPhone and resubmitted the same day. Apple approved that build on September 5, and the app went public on September 19. [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
 
 That case is a good example of what I ask an agent for now. A screenshot from the paid account would have looked great. I wanted to see somebody with an empty account get to their first report.
 
@@ -37,7 +40,7 @@ That first worker had a database table for jobs and took one issue at a time. I 
 
 **How do you update the worker that's still doing the work?** Early on we waited for the queue to go quiet so we could load new worker code. On a busy day the queue never went quiet. On July 3 the logs showed three stretches of 29, 43 and 34 minutes when the fleet took no new jobs. Work was sitting right there.
 
-We changed the handoff. The old worker could keep its running jobs while a successor started on the new code and took new ones. Since the two could briefly be alive together, a job had to have one owner even during that overlap. The test I care about started with six jobs in flight, handed over to a second worker, then did it *again* before the first handoff had finished. In that isolated run nothing got killed or claimed twice. We also tried starting a broken successor. The old worker stayed in charge.
+We changed the handoff. The old worker could keep its running jobs while a successor started on the new code and took new ones. Since the two could briefly be alive together, a job had to have one owner even during that overlap. The test I care about started with six jobs in flight, handed over to a second worker, then did it *again* before the first handoff had finished. In that isolated run nothing got killed or claimed twice. We also tried starting a broken successor. The old worker stayed in charge. A deploy used to stop pickup for half an hour or more. After the change the gap was however long the new worker took to start, about eight seconds.
 
 **Then they all wanted to ship at once.** Each agent had its own Git clone, but I'd put a single lock around shipping. I checked the lock's own log. It was held for a little over four minutes on average. The average wait was nearly twenty. The log showed 430 timeout requeues. A worker could finish a fix and spend more time trying to get its turn than the next worker spent shipping.
 
@@ -47,9 +50,11 @@ Git already knows how to reject a push when someone else has moved the branch. I
 git merge-base --is-ancestor "$my_commit" "$deployed_commit"
 ```
 
+The next day we audited the first 21 hours without the lock. 121 jobs had finished with no shipping failures, and there had been 124 clean deploys.
+
 **One worker remembered a commit that no longer existed.** In September a Claude run hit a usage limit after committing a fix locally. The same worker picked the job up 22 seconds later. It resumed the conversation just fine. Meanwhile cleanup had deleted its clone, so it came back to a fresh copy of the remote branch. The transcript still described the fix. The unpushed commit and the log from testing it were gone.
 
-I'd already built recovery for Codex that kept the session and its checkout together. A change through the fleet extended that to Claude too. The regression test makes a real Git commit, leaves a file uncommitted, pauses the work and checks what the resumed worker can actually read. I put a small version on GitHub so you can try the fresh clone and the original checkout side by side. That's one of my favorite things the fleet has shipped. It fixed a bug in how it resumes its own work. [Run the Git example](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py)
+I'd already built recovery for Codex that kept the session and its checkout together. A change through the fleet extended that to Claude too. The regression test makes a real Git commit, leaves a file uncommitted, pauses the work and checks what the resumed worker can actually read. I put a small version on GitHub that runs the pause both ways, before the fix and after it. That's one of my favorite things the fleet has shipped. It fixed a bug in how it resumes its own work. [Run the Git example](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py)
 
 ## Moving off Linear while the fleet depended on it
 
@@ -69,27 +74,27 @@ One of the trickiest C2 bugs fit on two tickets. Job B depended on job A. C2 saw
 
 I changed C2 to keep B's request pending. But keeping every blocked request at the front of the line introduced another problem. Our test had 55 blocked issues, one newer issue ready to go, and a worker looking at 50 at a time. It could spend all day rediscovering the same 50 things it couldn't do. So runnable work gets considered first. On an isolated Postgres database we also delivered two requests for the same blocked issue, let two polls go by, then finished its dependency. On the next poll we got exactly one job, without sending another request for B.
 
-There's a second failure hiding in that last step. If you mark a request handled and crash before you create the job, the work disappears. If you create the job and crash before acknowledging the request, the next worker sees it again. I made recording the job and consuming its requests part of one transaction.
+There's a second failure hiding in that last step. If you mark a request handled and crash before you create the job, the work disappears. If you create the job and crash before acknowledging the request, the next worker sees it again. C2 already recorded the job and consumed its requests in one transaction. Both fixes had to keep that true.
 
-I put a smaller SQLite version on GitHub. Here are the two writes from the example, inside the same transaction. Several requests can point to the same issue. The job table has one row per issue.
+I put a smaller SQLite version on GitHub. It runs each failure the old way first, so you can watch the work go missing, then runs the fix. Here are the two writes from the example, inside the same transaction. Several requests can point to the same issue. The job table has one row per issue.
 
 ```python
 db.execute("INSERT INTO job VALUES (?) ON CONFLICT(issue) DO NOTHING", (issue,))
 db.execute("DELETE FROM wake WHERE issue = ?", (issue,))
 ```
 
-One of the tests forces the second write to fail. It checks that the first write rolled back, retries the request and gets the job. [Run the three C2 cases](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/test_dependencies.py)
+One of the tests forces the second write to fail. It checks that the first write rolled back, retries the request and gets the job. [Run the C2 cases](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/test_dependencies.py)
 
-By November 17 the fleet had completed 14,111 jobs since June, including 10,745 with a recorded commit link. That includes investigations and maintenance. If you want to see what one of those changes meant to a customer, look at version 2.9.0 on iOS. It added first-quarter passing, rushing and receiving leaders to Signals. Jay and I can follow work like that from the issue, through the run and its evidence, to the version people actually got. That's what I wanted from C2. [Follow the iOS release](https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering/linecrush-agent-fleet)
+By November 17 the fleet had completed 14,111 jobs since June, including 10,745 with a recorded commit link. That includes investigations and maintenance. If you want to see what one of those changes meant to a customer, look at version 2.9.0 on iOS. It added first-quarter passing, rushing and receiving leaders to Signals. Jay and I can follow work like that from the issue, through the run and its evidence, to the version people actually got. That's what I wanted from C2. [How we tracked that release](/work/linecrush#c2) · [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
 
 ## What I want to keep doing
 
-I still like sitting down with a problem myself. On SureWord, the Bible study app I built, I'd added a second model to check what the first one wrote. By November 6 a chat answer took a median of 63 seconds. In one day's logs a reviewer asked for more Scripture, the model rewrote its answer, and another review could send it around again. Meanwhile I already had the verse text. I changed the model's job to choosing the passage. When it streams a marker like `[[SCRIPTURE:John 3:16-18]]`, my server looks up that passage in the reader's selected translation and puts the actual words in the answer. That let me take the whole post-answer review out. [Try SureWord](https://sureword.app)
+I still like sitting down with a problem myself. On SureWord, the Bible study app I built, I'd added a second model to check what the first one wrote. By November 6 a chat answer took a median of 63 seconds. In one day's logs a reviewer asked for more Scripture, the model rewrote its answer, and another review could send it around again. Meanwhile I already had the verse text. I changed the model's job to choosing the passage. When it streams a marker like `[[SCRIPTURE:John 3:16-18]]`, my server looks up that passage in the reader's selected translation and puts the actual words in the answer. That let me take the whole post-answer review out. Every quote is exact now because it comes straight from the translation, the answer takes one model pass, and none get held back. Under the old review, more than 20% had been. [Try SureWord](https://sureword.app)
 
-And I finally made the game I'd wanted to make since I was a kid. I took Gunmetal Orbit from its first mining run in Godot to Steam in 67 days. After launch I sat down with my own Steam Deck and found I couldn't reach the third or fourth shop bay with the D-pad. Buying an upgrade rebuilt the shop and moved the cursor, too. I gave each bay its own column of controls and kept track of the bay across a purchase. The regression test sends controller input into the same Outfitter screen I play on. So yes, there's a test in my space game for going shopping. [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430)
+And I finally made the game I'd wanted to make since I was a kid. I took Gunmetal Orbit from its first mining run in Godot to Steam in 67 days. After launch I sat down with my own Steam Deck and found I couldn't reach the third or fourth shop bay with the D-pad. Buying an upgrade rebuilt the shop and moved the cursor, too. I gave each bay its own column of controls and kept track of the bay across a purchase. The regression test sends controller input into the same Outfitter screen I play on. So yes, there's a test in my space game for going shopping. SureWord and Gunmetal Orbit both have real users and earn revenue too. [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430)
 
 <Figure src="/images/games/gunmetal-orbit/screenshot-v2-1.jpg" alt="A boss fight beside the mining station in Gunmetal Orbit" caption="A run back at the mining station in Gunmetal Orbit." />
 
 Jay and I built a company together that has paying customers and can keep shipping while I do something else. I'm grateful to him for the last two and a half years. I want to spend the next ones on a team where I can bring what I've learned and sit next to somebody who knows how to do things I haven't tried yet.
 
-I'm in Fresno, California, working Pacific hours. I'm open to remote work, a local team or relocating for the right job. If you're building developer tools, an AI product, or something else you think I'd enjoy getting my hands into, I'd love to hear what you're working on. You can reach me at [spragginsdesigns@gmail.com](mailto:spragginsdesigns@gmail.com). [GitHub](https://github.com/spragginsdesigns) · [Résumé](/resume)
+I'm in Fresno, California, working Pacific hours. I'm open to remote work, a team in the Fresno area, or moving to Texas for the right job. If you're building developer tools, an AI product, or something else you think I'd enjoy getting my hands into, I'd love to hear what you're working on. You can reach me at [spragginsdesigns@gmail.com](mailto:spragginsdesigns@gmail.com). [GitHub](https://github.com/spragginsdesigns) · [Résumé](/resume)

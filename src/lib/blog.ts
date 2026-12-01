@@ -7,6 +7,7 @@ export interface BlogPost {
 	title: string;
 	description: string;
 	date: string;
+	updated?: string;
 	tags: string[];
 	readTime: string;
 	featured: boolean;
@@ -70,6 +71,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		title: data.title || "Untitled",
 		description: data.description || "",
 		date: data.date || new Date().toISOString().split("T")[0],
+		...(data.updated && { updated: String(data.updated) }),
 		tags: data.tags || [],
 		readTime: data.readTime || "5 min",
 		featured: data.featured || false,
