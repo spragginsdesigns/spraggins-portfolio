@@ -23,21 +23,10 @@
 @media (max-width: 919px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 599px) { .grid { grid-template-columns: 1fr; } .top { align-items: start; flex-direction: column; } .image { aspect-ratio: 1.85; } }
 
-@keyframes revealCardColor {
-  from { filter: grayscale(1); }
-  to { filter: grayscale(0); }
+@media (hover: none) and (pointer: coarse) {
+  .image[data-visible] img { filter: grayscale(0); }
 }
 
-@media (hover: none) and (pointer: coarse) {
-  .image img { filter: grayscale(0); }
-
-  @supports (animation-timeline: view()) and (animation-range: entry 10% entry 85%) {
-    @media (prefers-reduced-motion: no-preference) {
-      .image img {
-        animation: revealCardColor auto linear both;
-        animation-timeline: view(block);
-        animation-range: entry 10% entry 85%;
-      }
-    }
-  }
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  .image img { filter: grayscale(0); transition: none; }
 }

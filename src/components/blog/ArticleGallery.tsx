@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -7,8 +10,21 @@ import styles from "./ArticleGallery.module.css";
 
 export default function ArticleGallery({ posts, heading = "h2" }: { posts: BlogPostMeta[]; heading?: "h2" | "h3" }) {
 	const Heading = heading;
+	const gallery = useRef<HTMLUListElement>(null);
+
+	useEffect(() => {
+		const images = gallery.current?.querySelectorAll(`.${styles.image}`);
+		if (!images) return;
+		const observer = new IntersectionObserver(entries => {
+			for (const entry of entries) {
+				entry.target.toggleAttribute("data-visible", entry.intersectionRatio >= 0.35);
+			}
+		}, { threshold: 0.35 });
+		images.forEach(image => observer.observe(image));
+		return () => observer.disconnect();
+	}, [posts]);
 	return (
-		<ul className={styles.grid}>
+		<ul ref={gallery} className={styles.grid}>
 			{posts.map((post) => (
 				<li key={post.slug}>
 					<article className={styles.card}>
