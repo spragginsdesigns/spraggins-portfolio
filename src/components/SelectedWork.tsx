@@ -123,6 +123,27 @@ export default function SelectedWork() {
 					</div>
 				</article>
 
+				<article className={styles.game} id="tab-sweep" aria-labelledby="tab-sweep-title">
+					<div className={styles.sweepArt}>
+						<Image src="/images/work/tab-sweep.webp" width={1774} height={887}
+							alt="A lavender street sweeper clearing a pile of colorful browser tabs"
+							sizes="(max-width: 760px) 100vw, 48vw" />
+					</div>
+					<div className={styles.gameCopy}>
+						<p className={styles.projectRole}>Austin Spraggins · Spraggins Designs</p>
+						<h3 id="tab-sweep-title">Tab Sweep</h3>
+						<p className={styles.projectText}>
+							Claude and Codex kept leaving saved tab groups in my bookmarks bar. I built Tab Sweep
+							so I could see them all in one place, even after I’d closed their windows. You can rename
+							an open group or clear the whole list in one go.
+						</p>
+						<div className={styles.actions}>
+							<a href="https://github.com/spragginsdesigns/tab-sweep#install" className={styles.textAction}>Install for Chrome on Mac <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<a href="https://github.com/spragginsdesigns/tab-sweep" className={styles.textAction}><BrandIcon href="https://github.com" /> View source <ArrowUpRight size={16} aria-hidden="true" /></a>
+						</div>
+					</div>
+				</article>
+
 				<div className={styles.moreWork}>
 					<div id="local-websites">
 						<Store size={23} aria-hidden="true" />

@@ -314,7 +314,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		description: "Austin Spraggins's client engineering, public code, applied AI prototypes and open-source projects from 2023 to 2026.",
 		role: "Full-stack engineer & contributor",
 		result: "Live client work, published tooling and prototypes",
-		period: "Late 2023 to November 2026",
+		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Next.js", "AWS Lambda", "Cloudflare", "React", "Kotlin", "TypeScript", "Rust", "MCP"],
@@ -356,6 +356,16 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
+				id: "tab-sweep", label: "Chrome extension for Mac", title: "Clear the groups Claude and Codex leave behind",
+				paragraphs: [
+					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Swift helper uses Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
+				],
+				proof: [
+					{ label: "Tab Sweep source and install guide", href: "https://github.com/spragginsdesigns/tab-sweep" },
+					{ label: "Download the Mac release", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
+				]
+			},
+			{
 				id: "tty7", label: "Open source", title: "My tty7 pull requests",
 				paragraphs: [
 					"I have three PRs merged into tty7. I added Kimi Code detection and session resume without wiping existing settings, fixed input still being sent after a terminal session exited, and built a shortcut that jumps to the agent that's been waiting longest.",
@@ -378,7 +388,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I built FileSteward AI in Kotlin so an assistant can organize files on Android with the person's approval. I saved tool progress and pending proposals so a restart can pick up where the assistant left off.",
 					"If Android closed the app halfway through moving a file, I couldn't assume the move had failed. I made the app check the file before retrying and flag uncertain changes for review. The source for the public v0.15.0 pre-release includes tests for both cases."
 				],
-				proof: [{ label: "Run the file review and rename tests", href: `${publicEngineering}/filesteward-file-review` }, { label: "FileSteward v0.15.0 pre-release", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.15.0" }]
+				proof: [{ label: "Run the file review and rename tests", href: `${publicEngineering}/filesteward-file-review` }, { label: "FileSteward v0.19.0 Android prerelease", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.19.0" }]
 			},
 			{
 				id: "experiments", label: "Evaluation & prototypes", title: "Make the result inspectable",

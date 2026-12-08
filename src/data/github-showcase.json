@@ -1,5 +1,5 @@
 {
-	"updatedAt": "2026-12-01T19:55:00Z",
+	"updatedAt": "2026-12-08T13:20:28Z",
 	"user": {
 		"login": "spragginsdesigns",
 		"name": "Austin Spraggins",
@@ -7,9 +7,30 @@
 		"bio": "Senior Software Engineer | Full-Stack Product Engineering & Applied AI | Co-Founder at LineCrush\nI built our coding-agent fleet and C2 from the terminal.",
 		"followers": 40,
 		"following": 72,
-		"public_repos": 94
+		"public_repos": 95
 	},
 	"repos": [
+		{
+			"name": "tab-sweep",
+			"description": "Clear the Chrome tab groups Claude and Codex leave behind. Review saved groups, rename open groups, and delete the whole list on macOS.",
+			"stargazers_count": 0,
+			"forks_count": 0,
+			"open_issues_count": 0
+		},
+		{
+			"name": "item-icons-for-1password",
+			"description": "26 matching custom item icons for 1Password: one for every item type, plus extras for developer secrets. Unofficial, CC0.",
+			"stargazers_count": 0,
+			"forks_count": 0,
+			"open_issues_count": 1
+		},
+		{
+			"name": "filesteward-ai-releases",
+			"description": "Signed APK downloads for FileSteward AI, an Android file manager with an AI organizer.",
+			"stargazers_count": 0,
+			"forks_count": 0,
+			"open_issues_count": 0
+		},
 		{
 			"name": "jury-swarm",
 			"description": "AI judges on their own NEAR accounts rank every hackathon entry, stake on their rankings in a market only they can trade, and are paid by accuracy by a contract nobody can change.",

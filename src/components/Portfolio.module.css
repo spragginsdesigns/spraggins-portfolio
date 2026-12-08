@@ -415,6 +415,12 @@
 	object-fit: cover;
 }
 
+.sweepArt img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
 .gameCopy .actions {
 	margin-top: .55rem;
 	column-gap: 1.35rem;
