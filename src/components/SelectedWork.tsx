@@ -138,7 +138,7 @@ export default function SelectedWork() {
 							an open group or clear the whole list in one go.
 						</p>
 						<div className={styles.actions}>
-							<a href="https://github.com/spragginsdesigns/tab-sweep#install" className={styles.textAction}>Install for Chrome on Mac <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<a href="https://github.com/spragginsdesigns/tab-sweep#install" className={styles.textAction}>Install for Mac or Windows <ArrowUpRight size={16} aria-hidden="true" /></a>
 							<a href="https://github.com/spragginsdesigns/tab-sweep" className={styles.textAction}><BrandIcon href="https://github.com" /> View source <ArrowUpRight size={16} aria-hidden="true" /></a>
 						</div>
 					</div>

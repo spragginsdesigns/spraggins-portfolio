@@ -356,13 +356,13 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "tab-sweep", label: "Chrome extension for Mac", title: "Clear the groups Claude and Codex leave behind",
+				id: "tab-sweep", label: "Chrome extension for Mac and Windows", title: "Clear the groups Claude and Codex leave behind",
 				paragraphs: [
-					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Swift helper uses Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
+					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Mac and Windows helpers use Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
 				],
 				proof: [
 					{ label: "Tab Sweep source and install guide", href: "https://github.com/spragginsdesigns/tab-sweep" },
-					{ label: "Download the Mac release", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
+					{ label: "Download for Mac or Windows", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
 				]
 			},
 			{
