@@ -361,8 +361,9 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Mac and Windows helpers use Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
 				],
 				proof: [
+					{ label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },
 					{ label: "Tab Sweep source and install guide", href: "https://github.com/spragginsdesigns/tab-sweep" },
-					{ label: "Download for Mac or Windows", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
+					{ label: "Download the Mac or Windows helper", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
 				]
 			},
 			{
