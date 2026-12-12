@@ -32,6 +32,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { profiles, relatedProjects } from "@/lib/ask/explore";
 import { Explore, TourPicker } from "./ask/Explore";
+import { Dictate, ReadAloud } from "./ask/Voice";
 import AnswerMarkdown, { CopyButton } from "./ask/AnswerMarkdown";
 import { directRequest, isPlace, places, tours, validTour, placeForHref, type Place } from "@/lib/ask/guide";
 import type { Launch } from "./ask/Guide";
@@ -353,6 +354,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		controllerRef.current?.abort();
 		controllerRef.current = null;
 		setAnswers([]);
+		setQuote("");
 		outputRef.current?.scrollTo({ top: 0 });
 		setQuestion("");
 		setIsBusy(false);
@@ -405,6 +407,23 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 			window.visualViewport?.removeEventListener("scroll", sync);
 		};
 	}, [open]);
+
+	const [quote, setQuote] = useState("");
+	useEffect(() => {
+		if (!open || shellOpen) { setQuote(""); return; }
+		const select = () => {
+			const selection = window.getSelection();
+			const block = selection?.anchorNode?.parentElement?.closest("[data-answer]");
+			const valid = block && outputRef.current?.contains(block) && block.contains(selection?.focusNode ?? null);
+			setQuote(valid ? selection?.toString().trim().slice(0, 320) ?? "" : "");
+		};
+		document.addEventListener("selectionchange", select);
+		return () => document.removeEventListener("selectionchange", select);
+	}, [open, shellOpen]);
+	const append = (text: string) => {
+		setQuestion(old => [old.trim(), text].filter(Boolean).join(" ").slice(0, MAX_QUESTION_LENGTH));
+		inputRef.current?.focus({ preventScroll: true });
+	};
 
 	const selected = relatedProjects("this", current)[0];
 	const suggestions = [
@@ -464,7 +483,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 					<div className={styles.bubble}>{answer.question}</div>
 					<div className={styles.author}><Sparkles size={16}/> Portfolio guide</div>
 					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
-					{answer.text && <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/>}
+					{answer.text && <div data-answer><AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/></div>}
 					{answer.status === "complete" && (answer.sources.length > 0 || answer.stops) &&
 						<Explore question={answer.question} current={answer.context} stops={answer.stops} visit={visit} start={start}
 							story={answer.tools.some(t => t.id === "curated-story" && t.status === "done") ? answer.text : undefined}
@@ -475,12 +494,17 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 							<p>{answer.usage?.model ?? "Portfolio facts"} · {formatDuration(answer.elapsedMs ?? 0)}</p>
 							{answer.usage?.rounds ? <p>{answer.usage.rounds} model calls · {answer.usage.tokens ?? "Unknown"} tokens {typeof answer.usage.cost === "number" && " · $" + answer.usage.cost.toFixed(5)}</p> : <p>Using published portfolio text. Live AI is unavailable.</p>}
 							<ul>{answer.tools.map(tool => <ToolRow key={tool.id} tool={tool}/>)}</ul>
-						</details><CopyButton text={answer.text} label="Copy answer"/>
+						</details>{open && <ReadAloud text={answer.text}/>}<CopyButton text={answer.text} label="Copy answer"/>
 					</div>}
 					{(answer.status === "error" || answer.status === "stopped") && <p role="alert">{answer.error || "Stopped."} <button disabled={isBusy} className="text-primary" onClick={() => void ask(answer.question, answer)}><RotateCcw className="inline" size={14}/> Retry</button></p>}
 				</article>)}
 			</div>
 			{hasMoreBelow && <button className={styles.latest} onClick={() => outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight })}>Latest <ArrowDown size={13}/></button>}
+			{quote && <button className={styles.quote} onMouseDown={e => e.preventDefault()} onClick={() => {
+				append("Explain this in more detail: “" + quote + "”");
+				window.getSelection()?.removeAllRanges();
+				setQuote("");
+			}}>Ask about selection <ArrowUpRight size={14}/></button>}
 			<form onSubmit={submit} className={styles.composer}>
 				<div><textarea id="portfolio-question" aria-label="Ask a question about Austin" ref={inputRef} rows={1} maxLength={MAX_QUESTION_LENGTH}
 					value={question} onChange={e => setQuestion(e.target.value)}
@@ -490,6 +514,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 							if (!isBusy) void ask(question);
 						}
 					}} placeholder={answers.length ? "Ask a follow-up…" : "Ask about Austin’s work…"}/>
+					{open && !isBusy && <Dictate key={answers.length} append={append}/>}
 					{isBusy ? <button type="button" aria-label="Stop answer" onClick={() => controllerRef.current?.abort()}><Square size={16}/></button>
 						: <button type="submit" aria-label="Send question" disabled={!question.trim()}><ArrowUp size={20}/></button>}
 				</div>
