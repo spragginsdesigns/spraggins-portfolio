@@ -28,7 +28,6 @@ type CaseStudy = {
 	result: string;
 	period: string;
 	published: string;
-	accent: string;
 	cover: string;
 	stack: string[];
 	links: StudyLink[];
@@ -36,6 +35,7 @@ type CaseStudy = {
 	sections: CaseStudySection[];
 };
 
+const publicEngineering = "https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering";
 const lineCrushWeb = { label: "LineCrush web app", href: "https://www.linecrush.com" };
 const lineCrushApple = { label: "LineCrush on the App Store", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" };
 const lineCrushPlay = { label: "LineCrush on Google Play", href: "https://play.google.com/store/apps/details?id=com.linecrush.android" };
@@ -58,7 +58,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Operating subscription business · Web, iOS and Android",
 		period: "April 2024 to present",
 		published: "2026-11-17",
-		accent: "#80e9dc",
 		cover: "/images/work/linecrush-sunburst-26.webp",
 		stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis", "SwiftUI", "Kotlin", "Claude Code", "Codex"],
 		links: [{ ...lineCrushWeb, label: "Web app" }, { ...lineCrushApple, badgeProduct: "LineCrush" }, { ...lineCrushPlay, badgeProduct: "LineCrush" }],
@@ -87,7 +86,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "Admitted jobs completed", value: FMT.fleetCompletion }
 				],
 				metricNote: "Fleet ledger snapshot, November 17, 2026. Jobs include implementation, investigation and documentation. The commit-URL count measures job records with a link.",
-				proof: [{ ...lineCrushApple, label: "iOS 2.9.0 release notes" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
+				proof: [{ label: "Trace an agent fix into a release", href: `${publicEngineering}/linecrush-agent-fleet` }, { ...lineCrushApple, label: "iOS 2.9.0 release notes" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
 			},
 			{
 				id: "trading-infrastructure", label: "Trading infrastructure", title: "From paper trading to live execution",
@@ -184,14 +183,13 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	},
 	sureword: {
 		name: "SureWord",
-		title: "A Bible study that picks up where you left off.",
-		intro: "I created SureWord and shipped its web, Android, iPhone, iPad, and Mac apps myself. I built it to help people study Scripture and grow in their relationship with God. Reading, questions, and notes carry across devices. With memory enabled, what you choose to share can shape your next study. There's a free plan and optional Pro.",
-		description: "Austin Spraggins created and shipped SureWord across web, Android, iPhone, iPad, and Mac with exact Scripture quotations, user-controlled memory, and free and Pro plans.",
+		title: "A personal devotional for your daily walk with God.",
+		intro: "I built SureWord to help you apply God’s Word to what you’re facing today. I designed the AI to answer as a saved believer in Jesus Christ. Your Bible reading, questions and notes shape a daily devotional called Pick Up Your Cross. It gives you a passage, explains why it connects to your life and leaves you with a question to carry into the day.",
+		description: "Austin Spraggins built SureWord, an AI Bible study companion that turns your reading, questions and notes into a personal devotional for your daily walk with God.",
 		role: "Creator & product engineer",
 		result: "Web, Android, iPhone, iPad and Mac · Free plan and optional Pro",
 		period: "July 2024 to present",
 		published: "2026-11-17",
-		accent: "#f1cb92",
 		cover: "/images/work/sureword-sunburst-26.webp",
 		stack: ["Next.js", "AI SDK", "PostgreSQL", "pgvector", "Expo", "React Native", "SwiftUI"],
 		links: [{ ...sureWordWeb, label: "Web app" }, { ...sureWordApple, badgeProduct: "SureWord" }, { ...sureWordPlay, badgeProduct: "SureWord" }],
@@ -246,7 +244,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"On Android the same build can move through test tracks into production. On Apple I maintained separate build and signing paths for iPhone, iPad and Mac. I kept release notes with the code so we could check what changed against the actual build.",
 					"SureWord has a free plan and optional paid Pro. More new accounts started using SureWord in the first 18 days of November 2026 than in the same period in October."
 				],
-				proof: [sureWordWeb, sureWordApple, sureWordPlay]
+				proof: [{ label: "Run the refund and membership tests", href: `${publicEngineering}/sureword-membership` }, sureWordWeb, sureWordApple, sureWordPlay]
 			}
 		]
 	},
@@ -259,7 +257,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Steam release, Windows jam build and Quest competition build",
 		period: "July to November 2026",
 		published: "2026-11-18",
-		accent: "#f5c68c",
 		cover: "/images/work/games-sunburst-26.webp",
 		stack: ["Godot", "GDScript", "Steamworks", "Unreal Engine", "C++", "OpenXR"],
 		links: [{ ...steam, badgeProduct: "Gunmetal Orbit" }, { ...cutLoose, badgeProduct: "Cut Loose" }, { label: "LineCrush Games", href: "/games" }],
@@ -317,9 +314,8 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		description: "Austin Spraggins's client engineering, public code, applied AI prototypes and open-source projects from 2023 to 2026.",
 		role: "Full-stack engineer & contributor",
 		result: "Live client work, published tooling and prototypes",
-		period: "Late 2023 to November 2026",
+		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
-		accent: "#b8d5ff",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Next.js", "AWS Lambda", "Cloudflare", "React", "Kotlin", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "React Steam Deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
@@ -338,6 +334,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				],
 				media: [{ src: "/images/work/two-cities-live.webp", alt: "Two Cities Off Road homepage showing an off-road buggy and a link to browse fabrication builds", caption: "Two Cities Off Road · Live client site", shape: "landscape" }],
 				proof: [
+					{ label: "How SaveALife course registration works", href: `${publicEngineering}/savealife-registration` },
 					twoCities,
 					{ label: "Live content version", href: "https://twocitiesoffroad.com/build.json" },
 					{ label: "Gelateria Del Centro source", href: "https://github.com/spragginsdesigns/Gelateria-Del-Centro-WebApp" },
@@ -356,6 +353,17 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" },
 					{ label: "AI Docs Digest source", href: "https://github.com/spragginsdesigns/ai-docs-digest" },
 					{ label: "DocMagic source", href: "https://github.com/spragginsdesigns/doc-magic" }
+				]
+			},
+			{
+				id: "tab-sweep", label: "Chrome extension for Mac and Windows", title: "Clear the groups Claude and Codex leave behind",
+				paragraphs: [
+					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Mac and Windows helpers use Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
+				],
+				proof: [
+					{ label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },
+					{ label: "Tab Sweep source and install guide", href: "https://github.com/spragginsdesigns/tab-sweep" },
+					{ label: "Download the Mac or Windows helper", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
 				]
 			},
 			{
@@ -381,7 +389,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I built FileSteward AI in Kotlin so an assistant can organize files on Android with the person's approval. I saved tool progress and pending proposals so a restart can pick up where the assistant left off.",
 					"If Android closed the app halfway through moving a file, I couldn't assume the move had failed. I made the app check the file before retrying and flag uncertain changes for review. The source for the public v0.15.0 pre-release includes tests for both cases."
 				],
-				proof: [{ label: "FileSteward v0.15.0 pre-release", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.15.0" }]
+				proof: [{ label: "Run the file review and rename tests", href: `${publicEngineering}/filesteward-file-review` }, { label: "FileSteward v0.19.0 Android prerelease", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.19.0" }]
 			},
 			{
 				id: "experiments", label: "Evaluation & prototypes", title: "Make the result inspectable",

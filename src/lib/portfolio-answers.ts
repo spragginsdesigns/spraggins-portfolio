@@ -75,7 +75,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "sureword-product", topic: "sureword",
 		patterns: [/\bsure\s?word\b/, /\b(bible (study|app)|scripture|study (memory|context)|rag|retrieval|pgvector)\b/],
-		answer: "Austin created SureWord to support a person's relationship with God through Scripture. He built and shipped the Next.js web app, the Expo and React Native Android app, and the SwiftUI apps for iPhone, iPad, and Mac. He owns the product and engineering, using Claude Code and Codex throughout development. The server supplies exact Bible quotations, and readers can carry questions, reading, and notes across devices. Optional saved memory carries study context into later conversations. SureWord has a free plan and optional paid Pro.",
+		answer: "Austin built SureWord to help people grow in their daily walk with God. He designed the AI to answer as a saved believer in Jesus Christ. Pick Up Your Cross draws on each reader's Bible reading, questions and notes to prepare a personal devotional that connects Scripture to what they are facing that day. He built and shipped the Next.js web app, the Expo and React Native Android app, and the SwiftUI apps for iPhone, iPad, and Mac. He owns the product and engineering, using Claude Code and Codex throughout development. The server supplies exact Bible quotations, and readers can carry questions, reading, and notes across devices. Optional saved memory carries study context into later conversations. SureWord has a free plan and optional paid Pro.",
 		sources: [surewordSource, { label: "Try SureWord", href: "https://sureword.app" }, { label: "SureWord on the App Store", href: "https://apps.apple.com/app/id6820260211" }]
 	},
 	{
@@ -129,14 +129,14 @@ const entries: readonly Entry[] = [
 	{
 		id: "paid-client-work", topic: "clients",
 		patterns: [/\b(clients?|freelanc\w*|consult\w*|paid work|local (business|websites?)|savealife|cpr|two cities|gelateria|effycient|customer websites?)\b/],
-		answer: "Austin's public client work includes automated course registration for SaveALife CPR and a live catalog and inquiry site for Two Cities Off Road. His timeline also records paid full-stack development for Gelateria Del Centro during 2023 and 2024, owning implementation, content updates and search visibility. This adds direct business website work to his product portfolio. The public examples show delivered functionality without exposing private customer records or commercial details. His Fresno website service has its own page with the current offer and contact route.",
-		sources: [workSource, { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" }, { label: "Fresno business websites", href: "/local-websites" }]
+		answer: "Austin's public client work includes automated course registration for SaveALife CPR and a live catalog and inquiry site for Two Cities Off Road. His timeline also records paid full-stack development for Gelateria Del Centro during 2023 and 2024, owning implementation, content updates and search visibility. This adds direct business website work to his product portfolio. The public examples show delivered functionality without exposing private customer records or commercial details. Through Spraggins Designs, Austin offers mobile app development, custom software, AI integration and websites. The fixed price on the services page applies only to small business websites.",
+		sources: [workSource, { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" }, { label: "Spraggins Designs services", href: "/local-websites" }]
 	},
 	{
 		id: "public-code", topic: "opensource",
-		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm)\b/],
-		answer: "Austin has three PRs merged into tty7: #694 for Kimi Code support, #877 for the terminal session-exit fix, and #1164 for jumping to the longest-waiting agent. As of November 19, 2026, #1163, #1165, #1166, and #1167 are open and #1174 is an open draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search.",
-		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
+		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm|tab[ -]?sweep|chrome extension|tab groups?)\b/],
+		answer: "Austin has three PRs merged into tty7: #694 for Kimi Code support, #877 for the terminal session-exit fix, and #1164 for jumping to the longest-waiting agent. As of November 19, 2026, #1163, #1165, #1166, and #1167 are open and #1174 is an open draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that lists the saved tab groups Claude and Codex leave behind and deletes them together, with helpers for Mac and Windows.",
+		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
 	},
 	{
 		id: "why-looking", topic: "contact",
@@ -153,7 +153,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "engineering-level", topic: "fit",
 		patterns: [/\b(junior|senior|seniority|mid[ -]?level|entry[ -]?level|staff|principal|expert\w*|skilled|talented|beginner|novice)\b/, /\b(?:how|what) (?:good|strong|experienced|senior|skilled|level)\b/, /\b(?:any|actually|really) good\b/],
-		answer: "Austin's public record is senior-level engineering. He has been co-founder and CTO of LineCrush since April 2024, started its codebase, and owns architecture, releases and production problems across web, backend, data and two native apps, working with co-founder Jay. Dated examples of the judgment involved: he moved every account from Auth0 to Clerk without changing a user ID (June 19, 2026), took the web app to a Vercel Real Experience Score of 100 (March 16, 2026), and designed C2, which replaced Linear in 12 days after a full comparison of 18,931 issues found zero mismatches. Outside reviewers have passed his releases at Apple, Google Play, Valve and OpenAI. The limit is team scale: LineCrush is a two-founder company, so the record shows no management of a large engineering team.",
+		answer: "Austin's public record is senior-level engineering. He joined LineCrush in April 2024 as its senior software engineer, started its codebase, was promoted to CTO that October and is a co-founder, and owns architecture, releases and production problems across web, backend, data and two native apps, working with co-founder Jay. Dated examples of the judgment involved: he moved every account from Auth0 to Clerk without changing a user ID (June 19, 2026), took the web app to a Vercel Real Experience Score of 100 (March 16, 2026), and designed C2, which replaced Linear in 12 days after a full comparison of 18,931 issues found zero mismatches. Outside reviewers have passed his releases at Apple, Google Play, Valve and OpenAI. The limit is team scale: LineCrush is a two-founder company, so the record shows no management of a large engineering team.",
 		sources: [resumeSource, linecrushSource, c2Source]
 	},
 	{

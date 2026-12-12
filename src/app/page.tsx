@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import InteractiveTerminal from "@/components/InteractiveTerminal";
 import About from "@/components/About";
 import SelectedWork from "@/components/SelectedWork";
 import Expertise from "@/components/Expertise";
@@ -21,7 +20,7 @@ export default function Home() {
 
 	return (
 		<>
-			<a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-[#72f3df] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#0a1015]">
+			<a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-background">
 				Skip to content
 			</a>
 			<FaithHashRedirect />
@@ -32,7 +31,6 @@ export default function Home() {
 					<SelectedWork />
 				</WorkHandoff>
 				<About />
-				<InteractiveTerminal />
 				<BlogPreview posts={posts} />
 				<Expertise />
 				<WorkLedger />

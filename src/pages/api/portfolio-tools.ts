@@ -1,11 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { checkRateLimit, clientKey } from "@/lib/ask/rate-limit";
+import { admit, clientKey, retrySeconds } from "@/lib/ask/budget";
+import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { PORTFOLIO_TOOLS, findTool, runTool } from "@/lib/ask/tools";
 
 // Public, read-only access to the same tools the ask agent uses. The page's
 // WebMCP tools call this so a visitor's own browser agent can look up
 // Austin's work directly. No model runs here, so the limit is looser.
 
+export const config = { api: { bodyParser: { sizeLimit: "8kb" } } };
 const RATE = { perMinute: 30, perDay: 400 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -25,9 +27,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!findTool(name)) {
 		return res.status(404).json({ error: "Unknown tool. GET this endpoint for the list." });
 	}
-	const rateCheck = checkRateLimit("tools", clientKey(req), RATE);
-	if (!rateCheck.allowed) {
-		return res.status(429).json({ error: rateCheck.message });
+	const client = clientKey(req);
+	const { verdict } = await admit("tools", client, RATE);
+	if (verdict === "offline" ? !checkRateLimit("tools", client, RATE).allowed : verdict !== "ok") {
+		res.setHeader("Retry-After", retrySeconds(verdict));
+		return res.status(429).json({ error: "Lookup limit reached. Please try again later." });
 	}
 
 	const outcome = await runTool(name, req.body?.arguments, AbortSignal.timeout(12_000));

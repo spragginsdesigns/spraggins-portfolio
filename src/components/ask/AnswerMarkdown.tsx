@@ -5,14 +5,6 @@ import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-/** Only site-relative paths, https, mailto and tel links are ever rendered as links. */
-function safeHref(href: string | undefined): string | null {
-	if (!href) return null;
-	if (/^\/(?!\/)/.test(href) || /^#/.test(href)) return href;
-	if (/^https:\/\//i.test(href) || /^mailto:[^\s]+$/i.test(href) || /^tel:\+?[\d-]+$/i.test(href)) return href;
-	return null;
-}
-
 export function CopyButton({ text, label, className = "" }: { text: string; label: string; className?: string }) {
 	const [copied, setCopied] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>();
@@ -28,9 +20,9 @@ export function CopyButton({ text, label, className = "" }: { text: string; labe
 					timer.current = setTimeout(() => setCopied(false), 1500);
 				}).catch(() => undefined);
 			}}
-			className={`inline-flex h-7 w-7 items-center justify-center rounded text-slate-500 transition-colors hover:bg-white/[0.06] hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df] ${className}`}
+			className={`inline-flex h-7 w-7 items-center justify-center rounded text-slate-500 transition-colors hover:bg-white/[0.06] hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${className}`}
 		>
-			{copied ? <Check size={13} aria-hidden="true" className="text-[#72f3df]" /> : <Copy size={13} aria-hidden="true" />}
+			{copied ? <Check size={13} aria-hidden="true" className="text-primary" /> : <Copy size={13} aria-hidden="true" />}
 		</button>
 	);
 }
@@ -50,24 +42,16 @@ const components: Components = {
 	h4: ({ children }) => <h5 className="mb-2 mt-5 text-[15px] font-semibold text-slate-100 first:mt-0">{children}</h5>,
 	strong: ({ children }) => <strong className="font-semibold text-slate-50">{children}</strong>,
 	em: ({ children }) => <em className="text-slate-200">{children}</em>,
-	ul: ({ children }) => <ul className="my-3 list-disc space-y-1.5 pl-5 marker:text-[#72f3df]/60">{children}</ul>,
-	ol: ({ children }) => <ol className="my-3 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-[13px] marker:text-[#72f3df]/70">{children}</ol>,
+	ul: ({ children }) => <ul className="my-3 list-disc space-y-1.5 pl-5 marker:text-primary/60">{children}</ul>,
+	ol: ({ children }) => <ol className="my-3 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-[13px] marker:text-primary/70">{children}</ol>,
 	li: ({ children }) => <li className="pl-1 [&>p]:my-0">{children}</li>,
 	hr: () => <hr className="my-5 border-white/10" />,
-	blockquote: ({ children }) => <blockquote className="my-4 border-l-2 border-[#72f3df]/40 pl-4 text-slate-400">{children}</blockquote>,
-	a: ({ href, children }) => {
-		const safe = safeHref(href);
-		if (!safe) return <>{children}</>;
-		const external = safe.startsWith("https://");
-		return (
-			<a href={safe} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="rounded-sm text-[#8ff5e4] underline decoration-[#72f3df]/35 underline-offset-[3px] transition-colors hover:decoration-[#72f3df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#72f3df]">
-				{children}{external ? <span className="sr-only"> (opens in new tab)</span> : null}
-			</a>
-		);
-	},
+	blockquote: ({ children }) => <blockquote className="my-4 border-l-2 border-primary/40 pl-4 text-slate-400">{children}</blockquote>,
+	img: () => null,
+	a: ({ children }) => <>{children}</>,
 	code: ({ className, children }) => /language-/.test(className ?? "")
 		? <code className={className}>{children}</code>
-		: <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[0.85em] text-[#c9fbf3]">{children}</code>,
+		: <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[0.85em] text-primary">{children}</code>,
 	pre: ({ children }) => {
 		const child = Array.isArray(children) ? children[0] : children;
 		const language = child && typeof child === "object" && "props" in child
@@ -97,10 +81,12 @@ const components: Components = {
  * Renders the agent's Markdown. Raw HTML in the model output is dropped, and
  * links are limited to this site, https and mailto.
  */
-function AnswerMarkdown({ text, streaming }: { text: string; streaming: boolean }) {
+function AnswerMarkdown({ text, streaming, links }: { text: string; streaming: boolean; links: string[] }) {
 	return (
-		<div className={`break-words text-[15px] leading-7 text-slate-300 ${streaming ? "[&>*:last-child]:after:ml-0.5 [&>*:last-child]:after:animate-pulse [&>*:last-child]:after:text-[#72f3df] [&>*:last-child]:after:content-['▍'] motion-reduce:[&>*:last-child]:after:animate-none" : ""}`}>
-			<ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml components={components}>{text}</ReactMarkdown>
+		<div className={`break-words text-[15px] leading-7 text-slate-300 ${streaming ? "[&>*:last-child]:after:ml-0.5 [&>*:last-child]:after:animate-pulse [&>*:last-child]:after:text-primary [&>*:last-child]:after:content-['▍'] motion-reduce:[&>*:last-child]:after:animate-none" : ""}`}>
+			<ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml components={{ ...components, a: ({ href, children }) => href && links.includes(href)
+				? <a className="text-primary underline underline-offset-4" href={href} {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>
+				: <>{children}</> }}>{text}</ReactMarkdown>
 		</div>
 	);
 }

@@ -113,12 +113,12 @@ const GamesShowcase: React.FC = () => {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.6 }}
 					>
-						<Badge className="mb-6 border-violet-400/30 bg-violet-500/15 px-4 py-1.5 text-sm text-violet-300">
+						<Badge className="mb-6 border-primary/30 bg-primary/15 px-4 py-1.5 text-sm text-primary">
 							<span className="mr-2"><BrandIcon href={STUDIO.url} size={22} /></span>
 							{STUDIO.name} - {STUDIO.location}
 						</Badge>
 						<h1 className="mx-auto mb-5 max-w-3xl font-heading text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-							<span className="bg-gradient-to-r from-violet-300 via-primary to-cyan-300 bg-clip-text text-transparent">
+							<span className=" text-primary">
 								{STUDIO.motto}
 							</span>
 						</h1>
@@ -153,7 +153,7 @@ const GamesShowcase: React.FC = () => {
 						transition={{ duration: 0.6 }}
 						viewport={{ once: true }}
 					>
-						<Card className="overflow-hidden border-violet-500/25 bg-gradient-to-br from-card via-card to-violet-950/25">
+						<Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-card via-card to-primary/25">
 							<div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-2">
 								<div className="flex flex-col justify-center">
 									<div className="mb-4 flex flex-wrap items-center gap-2">
@@ -162,18 +162,18 @@ const GamesShowcase: React.FC = () => {
 										</Badge>
 										<Badge
 											variant="outline"
-											className="border-cyan-500/40 text-cyan-300"
+											className="border-primary/40 text-primary"
 										>
 											Steam · {GUNMETAL_ORBIT.releaseDateDisplay}
 										</Badge>
 										<Badge
 											variant="outline"
-											className="border-green-500/40 text-green-400"
+											className="border-primary/40 text-primary"
 										>
 											{GUNMETAL_ORBIT.price}
 										</Badge>
 									</div>
-									<h2 className="mb-3 bg-gradient-to-r from-violet-300 via-primary to-cyan-300 bg-clip-text font-heading text-4xl font-bold text-transparent md:text-5xl">
+									<h2 className="mb-3  font-heading text-4xl font-bold text-primary md:text-5xl">
 										{GUNMETAL_ORBIT.name}
 									</h2>
 									<p className="mb-4 text-sm font-medium uppercase tracking-[0.16em] text-primary/80">
@@ -196,7 +196,7 @@ const GamesShowcase: React.FC = () => {
 
 								<div className="flex flex-col justify-center gap-4">
 									<div className="relative">
-										<div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-violet-500/20 to-cyan-500/20 blur-3xl" />
+										<div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 to-primary/20 blur-3xl" />
 										<Image
 											src="/images/games/gunmetal-orbit/capsule-release.jpg"
 											alt={`${GUNMETAL_ORBIT.name} key art - an armored exosuit with multiple weapon mounts against an asteroid field`}
@@ -290,7 +290,7 @@ const GamesShowcase: React.FC = () => {
 								viewport={{ once: true }}
 							>
 								<Card className="h-full border-border/50 bg-card/40 p-5">
-									<div className="mb-3 w-fit rounded-lg bg-violet-500/10 p-2 text-violet-300">
+									<div className="mb-3 w-fit rounded-lg bg-primary/10 p-2 text-primary">
 										{item.icon}
 									</div>
 									<div className="font-semibold">{item.title}</div>
@@ -370,7 +370,7 @@ const GamesShowcase: React.FC = () => {
 						viewport={{ once: true }}
 						className="relative"
 					>
-						<div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-violet-500/20 via-primary/20 to-cyan-500/20 blur-xl opacity-60" />
+						<div className="absolute -inset-1 rounded-2xl bg-primary/15 blur-xl opacity-60" />
 						<Card className="relative border-primary/20 bg-card/60 p-8 text-center md:p-12">
 							<h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl">
 								{GUNMETAL_ORBIT.name} released{" "}

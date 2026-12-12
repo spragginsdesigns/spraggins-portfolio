@@ -2,13 +2,24 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+interface ArticleDesign {
+	image?: string;
+	headline: string[];
+	lead: string;
+	quote: string;
+	figures?: { caption: string; items: { value: string; label: string }[] };
+}
+
 export interface BlogPost {
+	feature?: ArticleDesign;
 	slug: string;
 	title: string;
 	description: string;
 	date: string;
+	updated?: string;
 	tags: string[];
 	readTime: string;
+	cover?: string;
 	featured: boolean;
 	content: string;
 }
@@ -20,6 +31,7 @@ export interface BlogPostMeta {
 	date: string;
 	tags: string[];
 	readTime: string;
+	cover?: string;
 	featured: boolean;
 }
 
@@ -39,6 +51,7 @@ export function getAllPosts(): BlogPostMeta[] {
 			const { data } = matter(fileContent);
 
 			const slug = file.replace(/\.mdx$/, "");
+			const cover = data.feature?.image ?? data.cover;
 
 			return {
 				slug,
@@ -47,6 +60,7 @@ export function getAllPosts(): BlogPostMeta[] {
 				date: data.date || new Date().toISOString().split("T")[0],
 				tags: data.tags || [],
 				readTime: data.readTime || "5 min",
+				cover: typeof cover === "string" ? cover : undefined,
 				featured: data.featured || false
 			};
 		})
@@ -70,9 +84,12 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		title: data.title || "Untitled",
 		description: data.description || "",
 		date: data.date || new Date().toISOString().split("T")[0],
+		...(data.updated && { updated: String(data.updated) }),
 		tags: data.tags || [],
 		readTime: data.readTime || "5 min",
+		cover: typeof data.cover === "string" ? data.cover : undefined,
 		featured: data.featured || false,
+		feature: data.feature,
 		content
 	};
 }

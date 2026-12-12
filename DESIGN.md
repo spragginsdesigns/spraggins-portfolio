@@ -1,21 +1,21 @@
 ---
 name: Austin Spraggins portfolio
-description: Dark cyan engineering portfolio with a scoped warm editorial faith section.
+description: Lime and near-black engineering portfolio with editorial writing and testimony pages.
 colors:
-  primary: "hsl(187 100% 68%)"
-  background: "hsl(0 0% 7%)"
+  primary: "hsl(64.23 80.68% 65.49%)"
+  background: "hsl(0 0% 3.92%)"
   foreground: "hsl(0 0% 100%)"
-  card: "hsl(0 0% 12%)"
+  card: "hsl(0 0% 10%)"
   muted-foreground: "hsl(0 0% 70%)"
   border: "hsl(0 0% 20%)"
   input: "hsl(0 0% 14.9%)"
-  faith-background: "#0b0b0a"
-  faith-foreground: "#f4eee3"
-  faith-body: "#d0cbc3"
-  faith-gold: "#ddb77b"
-  faith-rule: "#8b7045"
-  faith-hover: "#edcf9c"
-  faith-active: "#cca46a"
+  faith-background: "#0a0a0a"
+  faith-foreground: "#f4f4eb"
+  faith-body: "#cecec5"
+  faith-accent: "#e4ee60"
+  faith-rule: "#73764c"
+  faith-hover: "#f1f5ab"
+  faith-active: "#c7d151"
 typography:
   body:
     fontFamily: "Inter, sans-serif"
@@ -78,12 +78,12 @@ components:
     rounded: "{rounded.portfolio-card}"
     padding: "{spacing.card-padding}"
   contact-field:
-    backgroundColor: "hsl(0 0% 12% / 0.5)"
+    backgroundColor: "hsl(0 0% 10% / 0.5)"
     textColor: "{colors.foreground}"
     rounded: "{rounded.portfolio-field}"
     padding: "12px"
   faith-primary:
-    backgroundColor: "{colors.faith-gold}"
+    backgroundColor: "{colors.faith-accent}"
     textColor: "{colors.faith-background}"
     rounded: "{rounded.faith-control}"
     padding: "20px 24px"
@@ -92,7 +92,7 @@ components:
   faith-primary-active:
     backgroundColor: "{colors.faith-active}"
   faith-anchor:
-    textColor: "{colors.faith-gold}"
+    textColor: "{colors.faith-accent}"
 ---
 
 # Design System: Austin Spraggins portfolio
@@ -101,32 +101,32 @@ components:
 
 **Creative North Star: "Engineering clarity, personal conviction"**
 
-The established portfolio uses dark surfaces, cyan accents, Inter body text and Poppins headings. Its project cards and navigation support scanning professional work. The faith section is an approved local editorial treatment: warm charcoal, gold, large serif statements and illuminated cross imagery.
+The established portfolio uses dark surfaces, lime accents, Inter body text and Poppins headings. Its project cards and navigation support scanning professional work. The faith section is an approved local editorial treatment: near-black, lime, large serif statements and illuminated cross imagery.
 
 The faith treatment stays inside its section, which since November 18, 2026 is the whole `/faith` page (headline is the page `h1`, story and SureWord headings are `h2`). Its open composition gives readable testimony and Scripture room beside each other, then closes with a SureWord invitation. Source extraction records the implemented styles; refreshed browser acceptance belongs to the finish review.
 
 **Key Characteristics:**
 
-- Dark cyan portfolio with a scoped warm faith palette.
+- Lime controls and highlights on near-black surfaces throughout the portfolio.
 - Clear sans-serif interface paired locally with expressive serif typography.
 - Responsive editorial spacing, native links and visible keyboard focus.
 
 ## Colors
 
-The portfolio's electric cyan and cool dark neutrals remain the global identity. Warm gold and parchment tones belong to faith.
+The interface pairs the reference lime (#e4ee60) with near-black (#0a0a0a). Photography, product screenshots and categorical charts retain their own colors.
 
 ### Primary
 
-- **Electric Cyan** (`primary`): navigation, primary portfolio controls and global focus ring.
-- **Warm Gold** (`faith-gold`): faith emphasis, Scripture attribution, testimony link and SureWord action. Lighter and darker state colors are `faith-hover` and `faith-active`.
+- **Electric Lime** (`primary`): navigation, primary portfolio controls and global focus ring.
+- **Electric Lime** (`faith-accent`): faith emphasis, Scripture attribution, testimony link and SureWord action. Lighter and darker state colors are `faith-hover` and `faith-active`.
 
 ### Neutral
 
 - **Portfolio Charcoal** (`background`), **Raised Charcoal** (`card`), **White** (`foreground`), **Muted Gray** (`muted-foreground`): global reading and interface surfaces.
-- **Warm Charcoal** (`faith-background`), **Parchment** (`faith-foreground`), **Warm Gray** (`faith-body`): faith background, display text and prose.
-- **Bronze Rule** (`faith-rule`): faith separators, underlines and testimony focus outline.
+- **Near Black** (`faith-background`), **Parchment** (`faith-foreground`), **Warm Gray** (`faith-body`): faith background, display text and prose.
+- **Muted Olive Rule** (`faith-rule`): faith separators, underlines and testimony focus outline.
 
-**The Scoped Warmth Rule.** Keep faith colors and serif typography local; preserve the surrounding portfolio identity.
+**Shared accent.** Use the shared lime for emphasis, controls and focus. The testimony keeps its own serif typography.
 
 ## Typography
 
@@ -137,7 +137,7 @@ The portfolio's electric cyan and cool dark neutrals remain the global identity.
 ### Hierarchy
 
 - **Portfolio heading:** the documented heading token is the contact section's established heading treatment.
-- **Faith display:** use the `faith-display` token for the two-line opening. Its second line is italic and gold. At 767px and below it uses `clamp(44px, 10.3vw, 76px)` with line-height 1.08.
+- **Faith display:** use the `faith-display` token for the two-line opening. Its second line is italic and lime. At 767px and below it uses `clamp(44px, 10.3vw, 76px)` with line-height 1.08.
 - **Faith title:** the `faith-title` token serves story and SureWord headings. Mobile size is `clamp(33px, 7.8vw, 48px)`.
 - **Faith body:** the `faith-body` token serves testimony and SureWord copy. Introduction uses the same size with line-height 1.6 and a 500px maximum width.
 - **Scripture:** the `faith-scripture` token is italic. Mobile size is `clamp(30px, 6.7vw, 38px)`, with a 540px maximum width.
@@ -155,7 +155,7 @@ The decorative cross covers its image box at center top. Mobile moves it to 85% 
 
 ## Elevation & Depth
 
-The portfolio retains raised card surfaces, subtle shadows and a blurred header after scrolling. Faith has no card shadows or enclosing panels. Depth comes from the cross photograph, its fade into charcoal and the contrast between gold, parchment and body copy. Fine bronze rules divide Scripture and the final invitation.
+The portfolio retains raised card surfaces, subtle shadows and a blurred header after scrolling. Faith has no card shadows or enclosing panels. Depth comes from the cross photograph, its fade into charcoal and the contrast between lime, parchment and body copy. Fine olive rules divide Scripture and the final invitation.
 
 ## Shapes
 
@@ -165,11 +165,11 @@ Portfolio primitives use rounded controls and cards; header action chips are pil
 
 ### Buttons
 
-Portfolio primary buttons use cyan, dark text, a 36px default height and a one-pixel cyan focus ring. Disabled primitives suppress pointer events and reduce opacity to 0.5.
+Portfolio primary buttons use lime, dark text, a 36px default height and a one-pixel lime focus ring. Disabled primitives suppress pointer events and reduce opacity to 0.5.
 
-The faith SureWord action is a native link styled as a filled gold control. Desktop minimum height is 72px, with a 30px icon gap and 19px semibold text. Mobile minimum height is 60px, horizontal padding 26px and font size 17px. Hover and active colors use the documented state tokens.
+The faith SureWord action is a native link styled as a filled lime control. Desktop minimum height is 72px, with a 30px icon gap and 19px semibold text. Mobile minimum height is 60px, horizontal padding 26px and font size 17px. Hover and active colors use the documented state tokens.
 
-Faith links show a two-pixel gold focus outline offset by 7px. Color and arrow transitions last 180ms with ease-out; hover moves arrows 4px right. Under reduced motion, transitions and arrow movement stop.
+Faith links show a two-pixel lime focus outline offset by 7px. Color and arrow transitions last 180ms with ease-out; hover moves arrows 4px right. Under reduced motion, transitions and arrow movement stop.
 
 ### Cards / Containers
 
@@ -177,11 +177,11 @@ The existing portfolio card primitive uses a dark surface, border, shadow and 24
 
 ### Inputs / Fields
 
-Contact fields use a half-opacity card surface, half-opacity border, muted placeholders and 12px padding. Focus changes the border to cyan. These remain portfolio components; the faith section adds no fields.
+Contact fields use a half-opacity card surface, half-opacity border, muted placeholders and 12px padding. Focus changes the border to lime. These remain portfolio components; the faith section adds no fields.
 
 ### Navigation
 
-Existing portfolio navigation retains muted links with cyan hover and a mobile menu below 1024px. Faith's underlined "Read my testimony" link uses the native `#my-testimony` anchor. Its visible target is always present, has `tabIndex={-1}`, reserves 96px above it and has a one-pixel bronze focus outline offset by 12px.
+Existing portfolio navigation retains muted links with lime hover and a mobile menu below 1024px. Faith's underlined "Read my testimony" link uses the native `#my-testimony` anchor. Its visible target is always present, has `tabIndex={-1}`, reserves 96px above it and has a one-pixel olive focus outline offset by 12px.
 
 Faith is a labelled section with a heading hierarchy, decorative hidden artwork and semantic figure, blockquote and attribution. SureWord opens through an ordinary same-tab external link. Global reduced-motion styles disable smooth scrolling as well as CSS animation.
 
@@ -189,7 +189,7 @@ Faith is a labelled section with a heading hierarchy, decorative hidden artwork 
 
 ### Do:
 
-- **Do** preserve the global cyan, Inter and Poppins identity outside faith.
+- **Do** preserve the global lime accent and portfolio typography.
 - **Do** use DM Serif Display at weight 400 for faith display text and Scripture.
 - **Do** preserve native anchor behavior, visible focus and reduced-motion support.
 - **Do** keep testimony readable and visible without opening a modal or disclosure.

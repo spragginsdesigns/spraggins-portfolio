@@ -1,3 +1,4 @@
+import { HeroAsk } from "./ask/Guide";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, FileText, MapPin } from "lucide-react";
@@ -26,13 +27,11 @@ export default function Hero() {
 						<p className={styles.role}>Senior Software Engineer</p>
 						<p className={styles.heroHeadline}>I build products.<br /><span>From the interface<br className={styles.desktopBreak} /> to the infrastructure.</span></p>
 						<p className={styles.intro}>
-							Co-Founder &amp; CTO at LineCrush. I started the codebase, built the business with Jay,
-							and took native iOS and Android apps to both stores for LineCrush and SureWord.
-							LineCrush, SureWord, and Gunmetal Orbit all have real users and earn revenue.
-							LineCrush and SureWord have free and paid plans.
-							I direct AI agents every day. I brief them, review what they ship, and stop
-							the ones headed the wrong way.
+							I’m the co-founder and CTO of LineCrush. I started the codebase,
+							built the product with Jay and designed the AI fleet we use to ship it.
+							I also built SureWord and released Gunmetal Orbit on Steam.
 						</p>
+						<HeroAsk />
 						<div className={styles.actions}>
 							<a href="#projects" className={styles.primaryAction}>
 								See selected work <ArrowDownRight size={19} aria-hidden="true" />

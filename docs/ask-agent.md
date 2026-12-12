@@ -1,39 +1,15 @@
-# Portfolio agent ("Ask about my work")
+# Ask about Austin
 
-The homepage section at `/#terminal` is an agent that looks things up before it answers. It replaced the single-shot `gpt-4o` answerer on 2026-11-18.
+The root layout mounts the guide across routes. The hero, floating button, command palette, header and legacy /#terminal link open one lazy-loaded panel. Chat stays in React memory for this tab across Next.js navigation. The optional shell keeps its own session command history.
 
-## How an answer is produced
+## Answers and navigation
 
-1. `InteractiveTerminal.tsx` posts the question and up to six earlier completed turns to `/api/ask-ai` with `format: "ndjson"`.
-2. `src/lib/ask/agent.ts` calls the OpenAI Responses API (`gpt-6.2-sol`, reasoning effort `medium`, streaming, `store: false`). The model decides which tools to call. Tool calls in one turn run in parallel, their results go back to the model, and the loop repeats until it writes an answer.
-3. The route streams one JSON object per line: `tool_start`, `tool_end`, `delta`, `sources`, `usage`, then `done` (or `error`). A `replace` event means the output guard withdrew the answer and sent a fixed line in its place.
-4. The console shows each lookup as a row with its duration, renders the answer as Markdown (`src/components/ask/AnswerMarkdown.tsx`), and lists source pages.
-
-If `OPENAI_API_KEY` is missing, the site-wide daily ceiling has been reached, or the model fails before writing anything, the route answers from the curated facts in `src/lib/portfolio-answers.ts`, so the section never shows an empty result. A failure's cause is logged with `console.error` in the function log.
-
-The command-line shell (`PortfolioShell.tsx`, `ask` command) calls the same route without `format`. It gets a plain text stream, and the prompt switches to a no-Markdown mode for it. Its footer lists at most two sources.
-
-## Earlier turns are untrusted
-
-The browser sends earlier turns back with each question, so anyone can forge them. Until 2026-11-19 they were replayed to the model as its own assistant turns, which let a visitor plant a fake "answer" (a made-up fact, or an agreement to drop the rules) and build on it. `historyContext()` in `agent.ts` now passes them as one quoted block inside a user message, labelled unverified, and the prompt says to use them only to resolve what a follow-up refers to and to look facts up again. Follow-ups still work: "How long did that take?" after a C2 question returns the 12 days from the record.
-
-## Source chips
-
-The agent collects every source page its tools return, then `rankSources()` in `agent.ts` puts the ones the answer actually links first. With two or more linked pages, only those are shown (five at most). Otherwise the linked page is padded to three with other lookups. Before 2026-11-19 the chips were simply the first five returned, so an answer about seniority could show "Trading infrastructure".
-
-## Output guard
-
-`src/lib/ask/output-guard.ts` checks the answer as it streams, as a backstop to the prompt's privacy rules. The built-in deny list is private repository names and the names of sportsbooks, exchanges and odds providers across the industry (not a list of what LineCrush uses, so the agent can neither name nor guess a source). `ASK_DENY_TERMS` adds comma-separated terms without a deploy. Use it for anything that should not sit in a public repository: the names of Austin's children live there, so production must set it.
-
-- Text is released a few characters behind the stream, so a term split across two chunks is caught before any of it is sent.
-- A term the visitor typed themselves (in the question or the turns their browser sent) is not a leak, so "What is in the Context-Pro-AI repo?" can still be answered with "that is not public".
-- On a match the upstream request is closed, the console replaces what it had rendered with a fixed line, the plain-text shell appends that line, and `ask-ai: answer withheld` with the matched term goes to the function log.
-
-The guard only knows the terms on its list. It does not judge meaning, so the prompt rules still do the main work.
-
-## What visitors ask
-
-Every question writes one line to the function log (`ask-ai: {"question", "outcome", "tools", "rounds", "ms", "words", "structured"}`) and one `ask_question` event to Vercel Web Analytics with the same fields. The question is cut to 250 characters. No IP address and no history are recorded. `outcome` is `answered`, `curated` (no key or the model failed), `site-ceiling`, `withheld`, `incomplete` or `abandoned`. Read the events under Analytics, Events in the Vercel project to find weak answers. Custom events depend on the Vercel plan. If they do not appear, the function log line is the record.
+- The panel posts a question, up to six completed exchanges, a known destination ID when available and `format: "ndjson"` to /api/ask-ai. The shell uses the plain-text variant.
+- The route sends browser history as unverified user context. Never replay it as the assistant. Tool calls and results are constructed on the server. GLM 5.4 uses OpenRouter Chat Completions with low reasoning effort and zero data retention routing. Provider errors, private reasoning and argument strings stay off the wire.
+- The stream includes tool_start, tool_end, delta, sources, usage, proposal and done. A replace event withdraws blocked text. Partial failures end with error. The output guard checks model text including terms supplied in browser history. Links in Markdown must match returned sources. Embedded images and HTML are disabled.
+- The browser can act on a direct command recognized locally. A model suggestion needs a click. Only the fixed registry in src/lib/ask/guide.ts supplies destinations, labels, anchors and release tabs. Confirmation waits for the actual DOM target. No arbitrary navigation, external side effects or form submission.
+- Tours offer Back, Next, Ask, Share and End. Shared /#tour=c2,grounding,memory links contain three to five distinct registered IDs. Curated tours, navigation, comparisons and published facts still work when AI is offline.
+- Analytics record aggregate timings, outcomes, lookup names, guide destinations and tour completion. Do not log questions, history, arguments, provider error bodies, denied terms or answer text.
 
 ## Tools
 
@@ -41,6 +17,8 @@ All tools are in `src/lib/ask/tools.ts`. Every one is read-only and returns publ
 
 | Tool | Source | Live |
 |---|---|---|
+| `find_destination`, `create_tour` | Approved public destinations and guided routes | No |
+| `compare_projects` | Public case studies side by side | No |
 | `search_portfolio` | Curated facts, case studies, blog posts, games page, Fresno website offer | No (bundled) |
 | `get_case_study` | `src/lib/case-studies.ts` | No |
 | `get_engineering_stats` | `src/lib/stats.ts` with measurement dates and caveats | No |
@@ -66,7 +44,7 @@ To add a tool, add an entry to `PORTFOLIO_TOOLS` (name, label, description, stri
 
 ## Engineering record
 
-`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 45 stories, 23 decisions, 22 lessons, 46 milestones, 65 skills with evidence and 52 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
+`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 46 stories, 23 decisions, 22 lessons, 46 milestones, 65 skills with evidence and 52 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
 
 It was cut from Austin's private evidence notes, and this repository is public, so every entry was screened before it went in. The same screen applies to anything added later:
 
@@ -92,54 +70,32 @@ Three more hiring questions got their own curated facts and prompt guidance on 2
 - How fast he learns a new business (`learning-speed`): the dated record of first attempts (first paying customer about seven months after he joined, Android in 65 days, iOS in 88, first Steam game in 67, ChatGPT plugin approved in two weeks, C2 in 12 days) and its limit, that it comes from one company and his own products.
 - Whether he can tell when an agent is wrong (`agent-direction`): dated cases where he caught a wrong result or changed how work is checked. It sits ahead of `c2-delivery` in the list so it wins ties on steering questions, while fleet and C2 questions still select `c2-delivery` first. Its LineCrush example stays at what the portfolio already publishes.
 
-The model is set by `ASK_AI_MODEL` (optional, defaults to `gpt-6.2-sol`).
+The model is pinned to `z-ai/glm-5.4` in the server prompt module.
 
 ## WebMCP
 
-`src/components/ask/usePortfolioWebMcp.ts` registers the same tools with `document.modelContext` when the visitor's browser supports WebMCP, so their own browser agent can call them. Browsers without it do nothing, not even the fetch.
+The layout registers all public lookup tools when the browser supports WebMCP. The browser-only show_work_example tool accepts a known destination ID and returns whether that section appeared. GET /api/portfolio-tools lists read-only schemas. POST accepts name and arguments. Every call is validated on the server, including unknown keys and argument bounds.
 
-The tools are served by `/api/portfolio-tools`:
+## Limits and deployment
 
-- `GET` returns the tool list with input schemas.
-- `POST {"name": "...", "arguments": {...}}` runs one tool and returns `{ ok, result, sources }`.
+Set these server variables in each environment. Never use a shared model key.
 
-No model runs on that route.
+- OPENROUTER_API_KEY must have a daily USD limit of at most 1. The API checks /api/v1/key before inference and caches successful policy checks for one minute. Provider-side credit enforcement is independent of request counters. Verify a tool-capable zero-retention endpoint with the live evaluations.
+- UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN enable atomic Redis admission. ASK_HASH_SECRET optionally overrides the key used to hash addresses with the Pacific date. Use a dedicated Redis database.
+- ASK_DAILY_ANSWER_CEILING can lower the 300 daily site maximum. ASK_DENY_TERMS adds private phrases and is required in production, because the names of Austin's children live there and not in the repository. GITHUB_TOKEN is optional and should have public read access only.
 
-## Limits
+The Lua transaction enforces 8 requests per minute, 40 daily and one paid answer at a time per visitor. Lookups allow 30 per minute and 400 daily. Counters use Pacific days. Paid calls stop when Redis is unavailable. Free answers and public lookups fall back to local limits. Limit responses include Retry-After. Use Vercel ingress protection for flood mitigation.
 
-| Limit | Value | Where |
-|---|---|---|
-| Questions per IP | 8 a minute (in memory) | `ask-ai.ts`, `rate-limit.ts` |
-| Model answers per IP | 40 a day (Runtime Cache) | `budget.ts` |
-| Model answers, whole site | 300 a day, then curated facts only (`ASK_DAILY_ANSWER_CEILING`) | `budget.ts` |
-| Tool endpoint calls per IP | 30 a minute, 400 a day | `portfolio-tools.ts` |
-| Question length | 500 characters | `ask-ai.ts` |
-| Model turns per answer | 5 (the last with tools off) | `agent.ts` |
-| Tool calls per answer | 10 | `agent.ts` |
-| Output tokens per turn | 3,200 (reasoning included) | `agent.ts` |
-| Time per answer | 55 seconds | `ask-ai.ts` |
-
-The per-minute limiter is in memory per function instance (`src/lib/ask/rate-limit.ts`), so it only bounds bursts. The daily budget (`src/lib/ask/budget.ts`, added 2026-11-19) is counted in Vercel's Runtime Cache, which every instance shares and which survives deploys. Days are Pacific. The visitor's address is hashed with the date before it is used as a key. Its known limits: the cache is per region, the read-then-write is not atomic so a burst can overshoot by a few answers, and an entry can be evicted early. Each errs towards answering, and the per-answer caps still bound the cost of one. If the cache is unreachable the answer is allowed and `ask-ai: answer budget unavailable` is logged.
-
-Not done: a Vercel Firewall rate-limit rule on `POST /api/ask-ai`. It would stop a flood before a function starts. On 2026-11-19 the Vercel MCP connection was refused access to the firewall configuration and the Vercel CLI was not installed, so it has to be added from the dashboard (Firewall, Custom Rules: path equals `/api/ask-ai`, method `POST`, rate limit 30 requests per 60 seconds by IP, start in log mode).
-
-## Environment
-
-- `OPENAI_API_KEY`: required for model answers. The key must have access to `gpt-6.2-sol`.
-- `ASK_AI_MODEL`: optional model override.
-- `GITHUB_TOKEN`: optional, raises the GitHub rate limit. As of 2026-11-18 the token in Vercel is expired, so the GitHub tools run anonymously. Anonymous access is 60 requests an hour per IP and does run out (it did on the development PC on 2026-11-19, and the agent then says the GitHub lookup failed). Replace it with a fine-grained token that has read access to public repositories only.
-- `ASK_DAILY_ANSWER_CEILING`: optional, site-wide model answers per day (default 300).
-- `ASK_DENY_TERMS`: extra comma-separated terms for the output guard. Required in production: it holds the names of Austin's children.
-- `ASK_EVAL`: set to `1` on a local server to lift the per-visitor limits for the regression script. Ignored when `NODE_ENV` is `production`.
-
-Local development: a shell that exports an empty `OPENAI_API_KEY` overrides `.env.local`. Start the dev server with `env -u OPENAI_API_KEY pnpm dev` if answers come back instantly with no lookups.
+Questions are limited to 500 characters. The 60-second function reserves 53 seconds for provider requests and tools, five rounds, ten tool calls, 3,200 tokens per round and 14,000 characters per lookup. The final round cannot call tools.
 
 ## Verifying a change
 
 Run the regression script before shipping a change to the prompt, the tools or the route:
 
 ```bash
-ASK_EVAL=1 env -u OPENAI_API_KEY pnpm dev -p 3001   # one terminal
+pnpm ask:test       # offline tests
+$env:ASK_EVAL="1"    # local development only, bypasses Redis, still checks provider cap
+pnpm dev -p 3001     # one PowerShell terminal
 pnpm ask:eval                                       # another; `pnpm ask:eval level fraud` runs matching cases
 ```
 

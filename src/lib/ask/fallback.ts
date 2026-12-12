@@ -1,0 +1,51 @@
+import { findDeniedTerm } from "./output-guard";
+import { destinations, directRequest, isPlace, places, requestedTour, type Place } from "./guide";
+import { caseStudies, caseStudySlugs } from "../case-studies";
+import { selectPortfolioEvidence, type PortfolioSource } from "../portfolio-answers";
+
+export function privateQuestion(question: string) {
+	return !!findDeniedTerm(question, "") || /sportsbooks?|data sources|guardrails?|models? routed|system prompt|private repo|kids.? names|children.?s names|difficult period|salary|customer names/i.test(question);
+}
+
+export function fallbackSources(question: string, previousQuestion: string, current?: Place, plain = false) {
+	if (privateQuestion(question)) return { text: /kids|children|difficult period/i.test(question) ? "Austin describes a difficult period in his public testimony. The personal details are private." : "Those details are not public. I can answer questions about Austin’s published work and the decisions he’s written about.", sources: [] };
+	const tour = requestedTour(question);
+	const matches = destinations(question);
+	const id = directRequest(question) ?? matches[0] ?? (isPlace(current) && /this|here|tell me more/i.test(question) ? current : undefined);
+	if (tour) return {
+		text: "Here’s a route through Austin’s work. " + tour.map(stop => places[stop].label).join(" → ") + ".",
+		sources: tour.map(stop => ({ label: places[stop].label, href: places[stop].href }))
+	};
+	if (/compare|versus|\bvs\b|difference/i.test(question)) {
+		const projects = caseStudySlugs.filter(slug => matches.some(stop => places[stop].href.startsWith("/work/" + slug)));
+		if (projects.length >= 2) {
+			const [a, b] = projects.map(slug => caseStudies[slug]);
+			const rows = [["Role", a.role, b.role], ["Stack", a.stack.join(", "), b.stack.join(", ")], ["Result", a.result, b.result]];
+			return {
+				text: plain ? [a, b].map(p => p.name + ". " + p.role + ". " + p.result).join("\n\n")
+					: [["Project", a.name, b.name], ["---", "---", "---"], ...rows].map(row => "| " + row.join(" | ") + " |").join("\n"),
+				sources: projects.slice(0, 2).map(slug => ({ label: caseStudies[slug].name, href: "/work/" + slug }))
+			};
+		}
+	}
+	if (/mistake|own bug/i.test(question)) return {
+		text: "In May 2026, a database change passed a manual SQL test but never ran in the account-linking flow. Austin found an earlier unique constraint failure, reordered the merge in one transaction and verified it through the actual sign-in flow. He wrote up the incident so future fixes would be tested through the handler.",
+		sources: [{ label: "LineCrush engineering", href: "/work/linecrush" }]
+	};
+	if (id === "grounding" && /when|less ai/i.test(question)) return {
+		text: "On November 13, 2026, Austin removed a second AI review from SureWord. The review slowed answers down and sometimes withheld them. Now a model explains a passage and the server inserts the exact stored verse. It’s a good example of using code for a guarantee a model couldn’t reliably make.",
+		sources: [{ label: places.grounding.label, href: places.grounding.href }]
+	};
+	if (id && (directRequest(question) || ["grounding", "memory", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
+		const { note, label, href } = places[id];
+		return { text: note, sources: [{ label, href }] };
+	}
+	const evidence = selectPortfolioEvidence(question, previousQuestion || undefined);
+	const sources = new Map<string, PortfolioSource>();
+	evidence.forEach(item => item.sources.forEach(source => sources.set(source.href, source)));
+	if (!evidence.length && id) return { text: places[id].note, sources: [{ label: places[id].label, href: places[id].href }] };
+	return {
+		text: evidence.map(item => item.answer).join("\n\n") || "I can show you Austin’s projects, experience and published work. Try asking about C2 or SureWord.",
+		sources: Array.from(sources.values()).slice(0, 3)
+	};
+}

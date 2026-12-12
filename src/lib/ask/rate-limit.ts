@@ -1,9 +1,5 @@
-import type { NextApiRequest } from "next";
 
-// In-memory limiter shared by the ask agent and the public tool endpoint.
-// It resets when a function instance is recycled, so it bounds bursts and
-// casual abuse; the hard spend cap is the per-answer token and round limit.
-
+// Local fallback for free responses when shared counters are unavailable.
 interface Entry {
 	count: number;
 	resetTime: number;
@@ -20,13 +16,6 @@ const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const stores = new Map<string, Map<string, Entry>>();
 let checks = 0;
-
-export function clientKey(req: NextApiRequest): string {
-	const forwarded = req.headers["x-forwarded-for"];
-	return typeof forwarded === "string"
-		? forwarded.split(",")[0].trim()
-		: req.socket.remoteAddress || "unknown";
-}
 
 function sweep(now: number) {
 	stores.forEach((store) => {

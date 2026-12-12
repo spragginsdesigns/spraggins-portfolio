@@ -66,11 +66,10 @@ export default function SelectedWork() {
 					<div className={styles.projectCopy}>
 						<p className={styles.projectRole}>Creator &amp; Engineer</p>
 						<h3>SureWord</h3>
-						<p className={styles.projectTitle}>Personal Bible study that continues across devices</p>
+						<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
 						<p className={styles.projectText}>
-							I created SureWord and shipped the web, Android, iPhone, iPad, and Mac apps myself. Your reading,
-							notes, and questions carry across devices, and Bible quotations come from the stored Scripture text.
-							SureWord has a free plan and optional Pro.
+							I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
+							questions and notes to prepare a devotional for you each day. I shipped it on the web, iPhone, iPad, Mac and Android.
 						</p>
 						<p className={styles.projectStack}>Next.js · AI SDK · React Native · SwiftUI</p>
 						<Link className={styles.textAction} href="/work/sureword">
@@ -123,6 +122,28 @@ export default function SelectedWork() {
 					</div>
 				</article>
 
+				<article className={styles.game} id="tab-sweep" aria-labelledby="tab-sweep-title">
+					<div className={styles.sweepArt}>
+						<Image src="/images/work/tab-sweep.webp" width={1774} height={887}
+							alt="A lavender street sweeper clearing a pile of colorful browser tabs"
+							sizes="(max-width: 760px) 100vw, 48vw" />
+					</div>
+					<div className={styles.gameCopy}>
+						<p className={styles.projectRole}>Austin Spraggins · Spraggins Designs</p>
+						<h3 id="tab-sweep-title">Tab Sweep</h3>
+						<p className={styles.projectText}>
+							Claude and Codex kept leaving saved tab groups in my bookmarks bar. I built Tab Sweep
+							so I could see them all in one place, even after I’d closed their windows. You can rename
+							an open group or clear the whole list in one go.
+						</p>
+						<div className={styles.actions}>
+							<a href="https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" className={styles.textAction}><BrandIcon href="https://chromewebstore.google.com" /> Add to Chrome <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<a href="https://github.com/spragginsdesigns/tab-sweep#install" className={styles.textAction}>Get the Mac or Windows helper <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<a href="https://github.com/spragginsdesigns/tab-sweep" className={styles.textAction}><BrandIcon href="https://github.com" /> View source <ArrowUpRight size={16} aria-hidden="true" /></a>
+						</div>
+					</div>
+				</article>
+
 				<div className={styles.moreWork}>
 					<div id="local-websites">
 						<Store size={23} aria-hidden="true" />
@@ -130,7 +151,7 @@ export default function SelectedWork() {
 						<p>Automated course registration for SaveALife CPR and built a live catalog and inquiry site for Two Cities Off Road.</p>
 						<Link href="/work/independent#client-delivery" className={styles.textAction}>Explore client work <ArrowRight size={16} aria-hidden="true" /></Link>
 						<a href="https://twocitiesoffroad.com/" className={styles.textAction}><BrandIcon href="https://twocitiesoffroad.com/" /> Visit Two Cities Off Road <ArrowUpRight size={16} aria-hidden="true" /></a>
-						<Link href="/local-websites" className={styles.textAction}>Websites for Fresno businesses <ArrowRight size={16} aria-hidden="true" /></Link>
+						<Link href="/local-websites" className={styles.textAction}>Mobile apps, websites and custom software <ArrowRight size={16} aria-hidden="true" /></Link>
 					</div>
 					<div>
 						<Code2 size={23} aria-hidden="true" />

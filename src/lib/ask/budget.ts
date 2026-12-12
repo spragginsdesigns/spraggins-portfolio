@@ -1,63 +1,80 @@
-import { createHash } from "crypto";
-import { getCache } from "@vercel/functions";
+import { createHmac, randomUUID } from "node:crypto";
+import type { NextApiRequest } from "next";
 
-// Daily answer budget for the portfolio agent, counted in Vercel's Runtime
-// Cache so it is shared by every function instance and survives deploys.
-// The in-memory limiter in rate-limit.ts still handles per-minute bursts.
-//
-// Known limits, accepted for a personal site: the cache is per region, the
-// read-then-write is not atomic (a burst can overshoot by a few answers), and
-// an entry can be evicted early. Each of those errs towards answering, and
-// the per-answer round, tool and token caps still bound the cost of one.
+// One atomic admission per request across all function instances. A crashed
+// function can't hold the lease past its deadline or release a newer lease.
+export const admitScript = `
+local burst, daily, total, lease = unpack(KEYS)
+local now, minute, day, ceiling = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3]), tonumber(ARGV[4])
+redis.call("ZREMRANGEBYSCORE", burst, "-inf", now - 60000)
+if redis.call("ZCARD", burst) >= minute then return "minute" end
+redis.call("ZADD", burst, now, ARGV[5])
+redis.call("EXPIRE", burst, 61)
+if redis.call("EXISTS", lease) == 1 then return "busy" end
+if tonumber(redis.call("GET", daily) or "0") >= day then return "day" end
+if ceiling > 0 then
+  if tonumber(redis.call("GET", total) or "0") >= ceiling then return "site" end
+  redis.call("SET", lease, ARGV[5], "EX", 65)
+  redis.call("INCR", total)
+  redis.call("EXPIRE", total, 93600)
+end
+redis.call("INCR", daily)
+redis.call("EXPIRE", daily, 93600)
+return "ok"`;
 
-const TTL_SECONDS = 26 * 60 * 60;
-const CACHE_TIMEOUT_MS = 800;
-const DEFAULT_SITE_CEILING = 300;
+const releaseScript = `
+if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) end
+return 0`;
 
-export type BudgetVerdict = "ok" | "client-limit" | "site-ceiling";
+async function evalRedis(script: string, keys: string[], args: string[]) {
+	const url = process.env.UPSTASH_REDIS_REST_URL;
+	const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+	if (!url?.startsWith("https://") || !token) throw new Error("Missing Redis configuration");
+	const res = await fetch(url, {
+		method: "POST", cache: "no-store", signal: AbortSignal.timeout(1800),
+		headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+		body: JSON.stringify(["EVAL", script, keys.length, ...keys, ...args])
+	});
+	if (!res.ok) throw new Error("Counter unavailable");
+	return (await res.json()).result;
+}
 
-function pacificDay(): string {
+export function clientKey(req: NextApiRequest) {
+	const forwarded = process.env.VERCEL === "1" && (req.headers["x-vercel-forwarded-for"] ?? req.headers["x-real-ip"]);
+	const ip = typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.socket.remoteAddress || "unknown";
+	return createHmac("sha256", process.env.ASK_HASH_SECRET || process.env.UPSTASH_REDIS_REST_TOKEN || "local")
+		.update(pacificDay() + ":" + ip).digest("hex").slice(0, 32);
+}
+
+function pacificDay() {
 	return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 }
 
-function siteCeiling(): number {
-	const configured = Number(process.env.ASK_DAILY_ANSWER_CEILING);
-	return Number.isFinite(configured) && configured > 0 ? Math.floor(configured) : DEFAULT_SITE_CEILING;
-}
-
-function count(value: unknown): number {
-	return typeof value === "number" && Number.isFinite(value) ? value : 0;
-}
-
-function withTimeout<T>(work: Promise<T>): Promise<T> {
-	return Promise.race([
-		work,
-		new Promise<never>((_, reject) => { setTimeout(() => reject(new Error("Runtime cache timed out")), CACHE_TIMEOUT_MS); })
-	]);
-}
-
-/**
- * Counts one model answer against the visitor's daily allowance and the
- * site-wide daily ceiling. When the cache is unreachable the answer is
- * allowed, and the cause is logged.
- */
-export async function spendAnswerBudget(client: string, perClientPerDay: number): Promise<BudgetVerdict> {
+type Verdict = "minute" | "busy" | "day" | "site" | "ok" | "offline";
+export async function admit(scope: "ask" | "tools", client: string, rate: {perMinute: number; perDay: number}):
+	Promise<{ verdict: Verdict; release?: () => Promise<void> }> {
+	const key = "guide:" + (process.env.VERCEL_ENV || "local") + ":" + scope + ":";
+	const id = randomUUID();
 	const day = pacificDay();
-	// The address is hashed with the day, so no raw IP is stored and keys cannot be joined across days.
-	const clientKey = `ask:client:${day}:${createHash("sha256").update(`${day}:${client}`).digest("hex").slice(0, 24)}`;
-	const siteKey = `ask:site:${day}`;
+	const ceiling = scope === "ask" ? Math.min(300, Math.max(1, Math.floor(Number(process.env.ASK_DAILY_ANSWER_CEILING) || 300))) : 0;
+	const lease = key + client + ":lease";
 	try {
-		const cache = getCache({ namespace: "portfolio-agent" });
-		const [clientCount, siteCount] = await withTimeout(Promise.all([cache.get(clientKey), cache.get(siteKey)]));
-		if (count(clientCount) >= perClientPerDay) return "client-limit";
-		if (count(siteCount) >= siteCeiling()) return "site-ceiling";
-		await withTimeout(Promise.all([
-			cache.set(clientKey, count(clientCount) + 1, { ttl: TTL_SECONDS, name: "ask-client-daily" }),
-			cache.set(siteKey, count(siteCount) + 1, { ttl: TTL_SECONDS, name: "ask-site-daily" })
-		]));
-		return "ok";
-	} catch (error) {
-		console.error("ask-ai: answer budget unavailable:", error instanceof Error ? error.message : error);
-		return "ok";
-	}
+		const result = await evalRedis(admitScript, [key + client + ":burst", key + client + ":day", key + day, lease],
+			[Date.now(), rate.perMinute, rate.perDay, ceiling, id].map(String));
+		if (result === "ok") return { verdict: "ok", release: ceiling ? async () => {
+			await evalRedis(releaseScript, [lease], [id]).catch(() => undefined);
+		} : undefined };
+		if (["minute", "busy", "day", "site"].includes(result)) return { verdict: result };
+	} catch { /* No paid requests on counter failure. */ }
+	return { verdict: "offline" };
+}
+
+export function retrySeconds(verdict: string) {
+	if (verdict === "busy") return 5;
+	if (verdict !== "day") return 60;
+	const today = pacificDay();
+	let seconds = 60;
+	const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
+	while (seconds < 26 * 3600 && fmt.format(Date.now() + seconds * 1000) === today) seconds += 60;
+	return seconds;
 }

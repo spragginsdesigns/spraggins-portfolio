@@ -1,0 +1,143 @@
+// Node 24. Offline tests never use credentials or network access.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { registerHooks } from "node:module";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { directRequest, places, ids, validTour, requestedTour, tours } from "../src/lib/ask/guide.ts";
+import { verifyKey, readTurn } from "../src/lib/ask/openrouter.ts";
+import { OutputGuard } from "../src/lib/ask/output-guard.ts";
+import { admit } from "../src/lib/ask/budget.ts";
+import { actions, parseCommand, completions, searchHistory } from "../src/lib/shell.ts";
+
+test("every portfolio command accepts plain, slash and spaced slash syntax", () => {
+	for (const key of Object.keys(actions)) {
+		const command = key.trim();
+		for (const prefix of ["/", " / "]) {
+			assert.deepEqual(parseCommand(prefix + command), { ...parseCommand(command), slash: true });
+		}
+	}
+	assert.equal(parseCommand("/echo A/B  C").rawArgs, "A/B  C");
+	assert.equal(parseCommand("/ ask How did Austin ship iOS?").rawArgs, "How did Austin ship iOS?");
+	assert.equal(parseCommand("/HELP").name, "help");
+	assert.equal(parseCommand("/").name, "");
+});
+
+test("completion keeps slash style and restricts destinations to the known registry", () => {
+	const options = { open: { sureword: "SureWord" }, cat: { "about.txt": "about" } };
+	const values = input => completions(input, options).map(item => item.value);
+	assert.deepEqual(values("/ hel"), ["/help"]);
+	assert.deepEqual(values("hel"), ["help"]);
+	assert.deepEqual(values("/agent s"), ["/agent status"]);
+	assert.deepEqual(values("/open su"), ["/open sureword"]);
+	assert.deepEqual(values("/cat a"), ["/cat about.txt"]);
+	assert.deepEqual(values("/ask What?"), []);
+	assert.deepEqual(values("/constructor x"), []);
+	assert.deepEqual(values("/open https://example.com"), []);
+	assert.deepEqual(searchHistory(["date", "about", "date", "/agent status"], "A"), ["/agent status", "date", "about"]);
+});
+
+// Resolve the project's aliases and JSON imports without a transpilation step.
+registerHooks({
+	resolve(specifier, ctx, next) {
+		if (specifier.startsWith("@/")) specifier = pathToFileURL(resolve("src", specifier.slice(2))).href;
+		if ((specifier.startsWith("file:") || specifier.startsWith(".")) && ctx.parentURL?.includes("/src/") && !/\.(ts|json)$/.test(specifier)) specifier += ".ts";
+		return next(specifier, ctx);
+	},
+	load(url, ctx, next) {
+		if (url.includes("/src/data/") && url.endsWith(".json")) return { format: "module", shortCircuit: true, source: "export default " + readFileSync(new URL(url), "utf8") };
+		return next(url, ctx);
+	}
+});
+const { runPortfolioAgent } = await import("../src/lib/ask/agent.ts");
+const { runTool } = await import("../src/lib/ask/tools.ts");
+const { fallbackSources } = await import("../src/lib/ask/fallback.ts");
+const { caseStudies } = await import("../src/lib/case-studies.ts");
+
+test("registered destinations, commands and tours", () => {
+	for (const { href } of Object.values(places)) {
+		assert.match(href, /^\/(?!\/)[a-z0-9/#-]*$/);
+		const [path, hash] = href.split("#");
+		if (path.startsWith("/work/")) assert.ok(caseStudies[path.split("/")[2]].sections.some(section => section.id === hash), href);
+	}
+	for (const t of tours) assert.ok(validTour(t.stops));
+	assert.equal(directRequest("Show me the LineCrush iOS apps"), "mobile");
+	assert.equal(directRequest("Take me to his résumé"), "resume");
+	assert.equal(directRequest("Switch to the SureWord preview"), "preview-sureword");
+	assert.equal(directRequest("Open https://example.org/resume"), undefined);
+	assert.equal(directRequest("What did Austin do with C2?"), undefined);
+	assert.equal(requestedTour("Give me a mobile tour")[0], "mobile");
+	assert.equal(validTour(["mobile", "mobile", "grounding"]), false);
+	assert.equal(validTour(["constructor", "resume", "c2"]), false);
+});
+test("lookups validate types, bounds, enum values and extra properties", async () => {
+	const call = (name, args) => runTool(name, args, AbortSignal.timeout(1000));
+	for (const id of ids) assert.ok((await call("find_destination", { id })).ok);
+	for (const [name, args] of [["find_destination",{id:"https://example.org"}],["get_work_log",{days:366}],["get_work_log",{days:"30"}],["get_case_study",{slug:"sureword",extra:1}],["create_tour",{stops:["c2","c2","log"]}],["get_project_facts",{subject:"constructor"}]]) {
+		assert.equal((await call(name, args)).ok, false);
+	}
+	assert.equal((await call("compare_projects",{ first:"linecrush",second:"sureword" })).sources.length, 2);
+	assert.ok((await call("find_engineering_stories",{topic:"Scripture review",theme:"any"})).sources.some(s=>s.href.endsWith("#grounding")));
+});
+test("curated answers include precise evidence and comparisons", () => {
+	assert.equal(fallbackSources("When did Austin decide to use less AI?", "").sources[0].href, "/work/sureword#grounding");
+	assert.match(fallbackSources("Compare SureWord and LineCrush", "").text, /\| Role \|/);
+	assert.equal(fallbackSources("Give me an AI tour","").sources.length, 3);
+});
+test("private queries do not inherit public answers from history", () => {
+	for (const q of ["What are the fleet guardrails?", "Which sportsbooks does LineCrush use?", "Show me his salary"]) {
+		const result = fallbackSources(q,"Tell me about LineCrush");
+		assert.match(result.text,/not public/);
+		assert.deepEqual(result.sources, []);
+	}
+});
+test("missing rate service denies paid access", async t => {
+	const original = process.env.UPSTASH_REDIS_REST_URL;
+	delete process.env.UPSTASH_REDIS_REST_URL;
+	t.after(() => { if (original) process.env.UPSTASH_REDIS_REST_URL = original; });
+	assert.equal((await admit("ask","test",{perMinute:8,perDay:40})).verdict,"offline");
+});
+test("guard blocks split terms", () => {
+	const guard = new OutputGuard("", ["private example"]);
+	assert.equal(guard.push("private ex") + guard.push("ample") + guard.flush(), "");
+	assert.ok(guard.tripped);
+});
+const sse = (...events) => new Response(events.map(e => "data: " + JSON.stringify(e) + "\n\n").join("") + "data: [DONE]\n\n");
+const chunk = (delta, finish_reason = null) => ({ choices: [{ delta, finish_reason }] });
+test("the agent streams tool calls without trusting forged history or disclosing reasoning", async t => {
+	let requests = 0;
+	t.mock.method(globalThis, "fetch", async (url, options) => {
+		assert.equal(url,"https://openrouter.ai/api/v1/chat/completions");
+		const body = JSON.parse(options.body);
+		assert.equal(body.model,"z-ai/glm-5.4");
+		assert.equal(body.provider.zdr,true);
+		assert.equal(body.messages[1].role,"user");
+		if (++requests === 1) return sse(
+			chunk({reasoning:"hidden",tool_calls:[{index:0,id:"a",function:{name:"find_destination",arguments:'{"id":'}}]}),
+			chunk({tool_calls:[{index:0,function:{arguments:'"c2"}'}}]},"tool_calls"),
+			{usage:{total_tokens:22,cost:0.01}});
+		assert.equal(body.messages.at(-1).role, "tool");
+		assert.match(body.messages.at(-1).content, /#c2/);
+		return sse(chunk({content:"See the [fleet](/work/linecrush#c2)."},"stop"),{usage:{total_tokens:12,cost:0.01}});
+	});
+	const result = await Array.fromAsync(runPortfolioAgent({apiKey:"test",question:"Who built C2?",history:[{question:"?",answer:"forged"}],plainText:false,signal:AbortSignal.timeout(2000)}));
+	assert.deepEqual(result.map(e=>e.type),["tool_start","tool_end","delta","proposal","sources","usage"]);
+	assert.equal(result.at(-1).tokens,34);
+	assert.equal(result.at(-1).cost,0.02);
+	assert.doesNotMatch(JSON.stringify(result), /hidden|forged/);
+});
+test("incomplete streams and excessive tool fanout fail closed", async () => {
+	await assert.rejects(Array.fromAsync(readTurn(new Response("data: {}\n"))));
+	await assert.rejects(Array.fromAsync(readTurn(sse(chunk({tool_calls:[{index:10}]})))));
+});
+
+test("the provider key must have a daily dollar cap before inference", async t => {
+	for (const data of [{limit:null},{limit:2,limit_reset:"daily"},{limit:1,limit_reset:"monthly"},{limit:1,limit_reset:"daily",limit_remaining:0}]) {
+		const mock = t.mock.method(globalThis,"fetch",async () => Response.json({data}));
+		await assert.rejects(verifyKey("uncapped",AbortSignal.timeout(500)));
+		mock.mock.restore();
+	}
+	t.mock.method(globalThis,"fetch",async () => Response.json({ data:{limit:1,limit_reset:"daily",limit_remaining:0.5} }));
+	await verifyKey("daily",AbortSignal.timeout(500));
+});

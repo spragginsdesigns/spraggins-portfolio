@@ -1,5 +1,6 @@
 "use client";
 
+import { openGuide } from "./ask/Guide";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,11 +10,11 @@ import CommandPalette from "@/components/CommandPalette";
 const navLinks = [
 	{ label: "Selected work", href: "/#projects" },
 	{ label: "My story", href: "/#about" },
-	{ label: "Ask about me", href: "/#terminal" },
+	{ label: "Ask AI", href: "/#terminal" },
 	{ label: "Résumé", href: "/resume" },
 	{ label: "Games", href: "/games" },
 	{ label: "Blog", href: "/blog" },
-	{ label: "Local websites", href: "/local-websites" }
+	{ label: "Services", href: "/local-websites" }
 ];
 
 const Header: React.FC = () => {
@@ -51,6 +52,7 @@ const Header: React.FC = () => {
 						<Link
 							key={link.label}
 							href={link.href}
+							onClick={event => { if (link.href === "/#terminal") { event.preventDefault(); openGuide(); } }}
 							className="text-sm text-muted-foreground hover:text-primary transition-colors"
 						>
 							{link.label}
@@ -106,7 +108,7 @@ const Header: React.FC = () => {
 								key={link.label}
 								href={link.href}
 								className="py-3 text-sm text-muted-foreground hover:text-primary transition-colors"
-								onClick={() => setMenuOpen(false)}
+								onClick={event => { setMenuOpen(false); if (link.href === "/#terminal") { event.preventDefault(); openGuide(); } }}
 							>
 								{link.label}
 							</Link>

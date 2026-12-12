@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 		<LegalPage
 			eyebrow="Legal"
 			title="Privacy Policy"
-			updated="October 13, 2026"
+			updated="December 11, 2026"
 			intro={
 				<p>
 					SpragginsDesigns is a sole proprietorship operated by Austin Spraggins. This policy covers this website and
@@ -33,6 +33,14 @@ export default function PrivacyPage() {
 							processes the phone number and message content of its owner, who opted in by texting the assistant.
 						</p>
 					)
+				},
+				{
+					heading: "Portfolio guide",
+					body: <>
+						<p>The guide keeps your chat in memory in this tab. New chat clears it. Reloading the page also clears it. The optional terminal stores recent commands in this tab’s session storage.</p>
+						<p>For AI answers, the server sends your question, up to six earlier exchanges and a public page identifier through OpenRouter to a model provider with zero data retention routing enabled. Please leave private information out. The guide can look up public work and show pages. It cannot submit your contact form.</p>
+						<p>We measure response times, tool use, tour activity and errors. Guide analytics exclude message text. To limit abuse, short-lived counters in Upstash Redis use a daily hash of your network address.</p>
+					</>
 				},
 				{
 					heading: "Text messaging (SMS)",

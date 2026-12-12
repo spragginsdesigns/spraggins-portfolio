@@ -38,6 +38,7 @@ const hosts: Record<string, Brand> = {
 	"npmjs.com": "npm",
 	"chatgpt.com": "chatgpt",
 	"google.com": "google",
+	"chromewebstore.google.com": "google",
 	"share.google": "google"
 };
 

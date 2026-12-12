@@ -1,7 +1,19 @@
 {
-	"asOf": "2026-11-17",
+	"asOf": "2026-12-11",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
+		{
+			"id": "tab-sweep-chrome-store",
+			"title": "Cleaning up saved Chrome tab groups",
+			"area": "client-work",
+			"themes": ["developer-tools", "release"],
+			"when": "December 2026",
+			"situation": "Closing the last tab still left the saved group in Chrome.",
+			"action": "Austin built Tab Sweep and Mac and Windows helpers that use Chrome's menu to reach groups in closed windows. The extension uses Chrome's tab groups API for renaming.",
+			"result": "Tab Sweep is available on the Chrome Web Store with a public source and installation guide.",
+			"lesson": "Closing tabs and removing saved groups are separate operations.",
+			"attribution": "austin"
+		},
 		{
 			"id": "agents-terminating-each-other",
 			"title": "Agents were terminating each other during cleanup",
@@ -1035,7 +1047,7 @@
 		},
 		{
 			"date": "2024-04",
-			"event": "Joined LineCrush as Co-Founder and CTO, alongside co-founder Jay Raynor.",
+			"event": "Joined the project that became LineCrush as its Senior Software Engineer, working with Jay Raynor. Became CTO and a co-owner later that year (CTO from October 2024).",
 			"area": "leadership"
 		},
 		{

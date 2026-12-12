@@ -49,7 +49,7 @@ export default function ResumePage() {
 	return (
 		<>
 			<Header />
-			<main className="min-h-screen bg-[#0a1015] text-foreground">
+			<main className="min-h-screen bg-background text-foreground">
 			<section className="mx-auto max-w-6xl px-4 pb-20 pt-24 md:px-8 md:pt-32">
 				<Link
 					href="/"
@@ -58,34 +58,34 @@ export default function ResumePage() {
 					<ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to portfolio
 				</Link>
 
-				<div className="mt-5 rounded-2xl border border-[#3b5156] bg-[#111e25] p-5 md:p-10">
+				<div className="mt-5 rounded-2xl border border-border bg-card p-5 md:p-10">
 					<h1 className="font-heading text-4xl font-bold tracking-tight md:text-6xl">Austin Spraggins</h1>
-					<p className="mt-3 max-w-3xl text-xl font-semibold text-[#72f3df] md:text-2xl">
+					<p className="mt-3 max-w-3xl text-xl font-semibold text-primary md:text-2xl">
 						Senior Software Engineer
 					</p>
-					<p className="mt-2 max-w-3xl text-sm text-[#c0cccf] md:text-base">
+					<p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
 						Full-Stack Product Engineering · Applied AI · Co-Founder at LineCrush
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
 						<a
 							href={RESUME_URL}
 							download
-							className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#72f3df] px-4 py-3 font-bold text-[#0a1515] transition-opacity hover:opacity-90"
+							className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
 						>
 							<Download className="h-5 w-5" aria-hidden="true" /> Download résumé PDF
 						</a>
 						<a
 							href="mailto:spragginsdesigns@gmail.com"
-							className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#52696d] px-4 py-3 font-semibold transition-colors hover:border-primary/60 hover:text-primary"
+							className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold transition-colors hover:border-primary/60 hover:text-primary"
 						>
 							<Mail className="h-5 w-5" aria-hidden="true" /> Get in touch
 						</a>
 					</div>
-					<p className="mt-5 text-sm text-[#c0cccf]">Fresno, California · Pacific Time · Open to remote, hybrid or in-office work, and to relocating</p>
-					<p className="mt-3 max-w-3xl text-sm text-[#c0cccf] md:text-base">
+					<p className="mt-5 text-sm text-muted-foreground">Fresno, California · Pacific Time · Open to remote, hybrid or in-office work, and to relocating</p>
+					<p className="mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
 						<Link
 							href="/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore"
-							className="text-[#72f3df] underline underline-offset-4"
+							className="text-primary underline underline-offset-4"
 						>
 							LineCrush no longer needs me full time
 						</Link>
@@ -102,7 +102,7 @@ export default function ResumePage() {
 					))}
 				</div>
 
-				<nav aria-label="Selected work" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#72f3df]">
+				<nav aria-label="Selected work" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/linecrush"><BrandIcon href="/work/linecrush" size={18} /> LineCrush case study</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/sureword"><BrandIcon href="/work/sureword" size={18} /> SureWord case study</Link>
 				</nav>

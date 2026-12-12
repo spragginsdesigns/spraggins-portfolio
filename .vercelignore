@@ -1,0 +1,11 @@
+.env*
+.claude/
+.impeccable/
+output/
+assets/
+image/
+docs/
+scripts/
+*.tsbuildinfo
+codebase.md
+desktop.ini
