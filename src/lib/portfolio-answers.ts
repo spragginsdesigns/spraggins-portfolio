@@ -21,7 +21,7 @@ export const overviewEvidence: PortfolioEvidence = {
 	sources: [resumeSource, workSource, aboutSource]
 };
 
-type Topic = "ownership" | "native" | "linecrush" | "fleet" | "sureword" | "grounding" | "reliability" | "games" | "background" | "faith" | "metrics" | "stack" | "collaboration" | "clients" | "opensource" | "contact" | "fit";
+type Topic = "trading" | "ownership" | "native" | "linecrush" | "fleet" | "sureword" | "grounding" | "reliability" | "games" | "background" | "faith" | "metrics" | "stack" | "collaboration" | "clients" | "opensource" | "contact" | "fit";
 
 type Entry = PortfolioEvidence & {
 	topic: Topic;
@@ -50,7 +50,7 @@ const entries: readonly Entry[] = [
 		sources: [linecrushSource, { label: "LineCrush product", href: "https://www.linecrush.com" }, { label: "LineCrush on the App Store", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" }]
 	},
 	{
-		id: "trading-infrastructure", topic: "linecrush",
+		id: "trading-infrastructure", topic: "trading",
 		patterns: [/\btrad(?:e|er|ing)\b/, /\b(?:partial fills?|duplicate orders?|order reconciliation|paper[ -]trading|live execution)\b/],
 		answer: "Austin built LineCrush's first paper-trading engine and extended it to live execution across multiple venues. He built order tracking and reconciliation around partial fills and uncertain responses to protect against duplicate orders. In his AI-assisted order workflow, the model proposes an order from plain English and a person reviews and approves it before submission.",
 		sources: [{ label: "Trading infrastructure case study", href: "/work/linecrush#trading-infrastructure" }]
@@ -177,6 +177,7 @@ const explicitTopics = /\b(line\s?crush|c2|sure\s?word|gunmetal|steam|godot|tty7
 const contextualFollowUp = /^(?:(?:and|also|but|so)\s+)?(?:what about\b|how about\b|what (?:did|does|has|is|was) (?:he|it|that|this|his)\b|how (?:did|does|has|is|was|would|can) (?:he|it|that|this)\b|(?:can|could) you (?:explain|expand|elaborate)\b|tell me more\b|more (?:detail|about)\b|why\b|how\??$|examples?\??$)/;
 const generalAbout = /^(?:(?:tell me|what can you tell me|give me (?:an? )?(?:overview|summary)) (?:about )?|who (?:is|was) )?(?:austin(?: spraggins)?|yourself|him)[?.!\s]*$/;
 const focusPatterns: Partial<Record<Topic, RegExp>> = {
+	trading: /\b(?:trad(?:e|er|ing)|partial fills?|duplicate orders?|order reconciliation|live execution)\b/,
 	native: /\b(native|swiftui|kotlin|jetpack|android|ios|iphone|ipad|mobile)\b/,
 	linecrush: /\bline\s?crush\b/,
 	fleet: /\b(c2|fleet|agents?|autonomous)\b/,

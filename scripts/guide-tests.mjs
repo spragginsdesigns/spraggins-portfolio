@@ -85,6 +85,13 @@ test("curated answers include precise evidence and comparisons", () => {
 	assert.match(fallbackSources("Compare SureWord and LineCrush", "").text, /\| Role \|/);
 	assert.equal(fallbackSources("Give me an AI tour","").sources.length, 3);
 });
+test("the LineCrush preview stays on topic and explicit trading questions still work", () => {
+	const preview = fallbackSources("Tell me more about LineCrush preview", "");
+	assert.match(preview.text, /sports research|players and matchups/);
+	assert.doesNotMatch(preview.text, /trading|duplicate orders/i);
+	assert.match(fallbackSources("How did LineCrush handle partial fills?", "").text, /duplicate orders/);
+});
+
 test("private queries do not inherit public answers from history", () => {
 	for (const q of ["What are the fleet guardrails?", "Which sportsbooks does LineCrush use?", "Show me his salary"]) {
 		const result = fallbackSources(q,"Tell me about LineCrush");
