@@ -153,6 +153,7 @@ export default function RootLayout({
 					title="Austin Spraggins - Dev Blog"
 					href="/feed.xml"
 				/>
+				<link rel="describedby" type="text/markdown" href="/llms.txt" />
 				<meta name="msapplication-TileColor" content="#0a0a0a" />
 				<meta name="theme-color" content="#0a0a0a" />
 				<meta name="darkreader-lock" />

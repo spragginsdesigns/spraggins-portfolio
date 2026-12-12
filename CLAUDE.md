@@ -174,6 +174,7 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 - **Title:** "Austin Spraggins | Co-Founder & CTO | Senior Software Engineer"
 - **Sitemap:** Auto-generated at `/sitemap.xml`
 - **Robots:** Auto-generated at `/robots.txt`
+- **llms.txt:** `public/llms.txt` follows the llmstxt.org v2.1 format (H1, summary blockquote, `Base URL:` line, detail blocks, then descriptive H2 link sections; no `## Optional`). The root layout links it with `<link rel="describedby">`. It leaves out the phone number; contact is email, the contact form and LinkedIn.
 - **Open Graph & Twitter cards** configured for social sharing
 
 ## Content Guidelines
