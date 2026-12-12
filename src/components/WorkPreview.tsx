@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import styles from "./Portfolio.module.css";
@@ -35,6 +35,14 @@ export default function WorkPreview() {
 	const [active, setActive] = useState(0);
 	const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 	const product = products[active];
+	useEffect(() => {
+		const select = (event: Event) => {
+			const index = products.findIndex(item => item.id === (event as CustomEvent).detail);
+			if (index >= 0) setActive(index);
+		};
+		window.addEventListener("portfolio-preview", select);
+		return () => window.removeEventListener("portfolio-preview", select);
+	}, []);
 
 	function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
 		let next: number;
@@ -49,7 +57,7 @@ export default function WorkPreview() {
 	}
 
 	return (
-		<div className={styles.workPreview} data-preview={product.id}>
+		<div id="releases" className={styles.workPreview} data-preview={product.id}>
 			<p className={styles.previewEyebrow}>Selected releases</p>
 			<div className={styles.previewTabs} role="tablist" aria-label="Preview a shipped product">
 				{products.map((item, index) => (

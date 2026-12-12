@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import InteractiveTerminal from "@/components/InteractiveTerminal";
 import About from "@/components/About";
 import SelectedWork from "@/components/SelectedWork";
 import Expertise from "@/components/Expertise";
@@ -32,7 +31,6 @@ export default function Home() {
 					<SelectedWork />
 				</WorkHandoff>
 				<About />
-				<InteractiveTerminal />
 				<BlogPreview posts={posts} />
 				<Expertise />
 				<WorkLedger />

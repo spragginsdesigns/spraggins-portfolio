@@ -8,6 +8,7 @@
 // (/api/portfolio-tools) that the page's WebMCP tools call.
 
 import recordJson from "@/data/engineering-record.json";
+import { ids, isPlace, places, validTour, type Place } from "./guide";
 import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
@@ -121,6 +122,21 @@ function storyText(story: RecordStory): string {
 	return [story.situation, story.action, story.result, story.lesson, `Themes: ${story.themes.join(", ")}.`, story.when ? `When: ${story.when}.` : ""].filter(Boolean).join(" ");
 }
 
+function storySource(story: RecordStory): PortfolioSource {
+	const id = story.id;
+	const section = id.startsWith("sureword-") ? (/scripture|vector/.test(id) ? "grounding" : "delivery")
+		: id.startsWith("gunmetal-") || id.startsWith("games-") ? "games"
+		: id === "savealife-cpr-registration-rewrite" ? "clients"
+		: id === "tab-sweep-chrome-store" ? "tools"
+		: /web-performance|realtime-without|push-to-deploy/.test(id) ? "backend"
+		: undefined;
+	if (id === "cut-loose-four-day-unreal-jam") return { label: "Cut Loose", href: "/work/game-development#cut-loose" };
+	if (id === "chatgpt-plugin-approval") return { label: "Integrations", href: "/work/linecrush#integrations" };
+	if (!section) return areaSource(story.area);
+	const { label, href } = places[section];
+	return { label, href };
+}
+
 function presentStory(story: RecordStory) {
 	return {
 		title: story.title,
@@ -131,7 +147,7 @@ function presentStory(story: RecordStory) {
 		result: story.result,
 		lesson: story.lesson || undefined,
 		whoDidIt: ATTRIBUTION[story.attribution] ?? ATTRIBUTION.austin,
-		href: areaSource(story.area).href
+		href: storySource(story).href
 	};
 }
 
@@ -150,7 +166,7 @@ function findStories(args: Args): ToolOutcome {
 			? { recordAsOf: RECORD.asOf, stories: stories.map(presentStory) }
 			: { stories: [], note: "No recorded story matches. Try another wording or theme, or say the record has none.", themes: STORY_THEMES },
 		summary: stories.length ? `${stories.length} stor${stories.length === 1 ? "y" : "ies"}` : "No match",
-		sources: uniqueSources(stories.map((story) => areaSource(story.area)))
+		sources: uniqueSources(stories.map(storySource))
 	};
 }
 
@@ -349,7 +365,7 @@ function passages(): Passage[] {
 	});
 
 	for (const story of RECORD.stories) {
-		list.push({ id: `story:${story.id}`, title: `Engineering story: ${story.title}`, text: storyText(story), source: areaSource(story.area) });
+		list.push({ id: `story:${story.id}`, title: `Engineering story: ${story.title}`, text: storyText(story), source: storySource(story) });
 	}
 
 	passageCache = list;
@@ -659,7 +675,53 @@ async function steamListing(_args: Args, signal: AbortSignal): Promise<ToolOutco
 // Registry
 // ---------------------------------------------------------------------------
 
+const stopField = { type: "string", enum: ids };
+const projectField = { type: "string", enum: caseStudySlugs };
+
+function destinationResult(stops: Place[]): ToolOutcome {
+	return {
+		data: stops.map(id => ({ id, ...places[id] })),
+		summary: "Found " + stops.length + " stops",
+		sources: stops.map(id => ({ label: places[id].label, href: places[id].href }))
+	};
+}
+
 export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
+	{
+		name: "find_destination", label: "Found a destination",
+		description: "Find a specific public section, project preview or page. Returns its real link. This only suggests a visit.",
+		parameters: { type: "object", properties: { id: stopField }, required: ["id"], additionalProperties: false },
+		execute: async ({ id }) => {
+			if (!isPlace(id)) throw new ToolInputError("Unknown destination");
+			return destinationResult([id]);
+		}
+	},
+	{
+		name: "create_tour", label: "Planned a tour",
+		description: "Suggest an ordered tour of 3 to 5 distinct destinations matching the visitor's interests.",
+		parameters: { type: "object", properties: { stops: { type: "array", items: stopField, minItems: 3, maxItems: 5 } }, required: ["stops"], additionalProperties: false },
+		execute: async ({ stops }) => {
+			if (!validTour(stops)) throw new ToolInputError("Expected three to five distinct stops");
+			return destinationResult(stops);
+		}
+	},
+	{
+		name: "compare_projects", label: "Compared projects",
+		description: "Compare two case studies by Austin's role, stack, period and result. game-development includes Gunmetal Orbit.",
+		parameters: { type: "object", properties: { first: projectField, second: projectField }, required: ["first", "second"], additionalProperties: false },
+		execute: async ({ first, second }) => {
+			if (typeof first !== "string" || typeof second !== "string" || !isCaseStudySlug(first) || !isCaseStudySlug(second) || first === second) throw new ToolInputError("Choose two different projects");
+			const projects = [first, second];
+			return {
+				data: projects.map(slug => {
+					const { name, role, stack, period, result, intro } = caseStudies[slug];
+					return { name, role, stack, period, result, intro, href: "/work/" + slug };
+				}),
+				summary: "Compared two projects",
+				sources: projects.map(slug => ({ label: caseStudies[slug].name, href: "/work/" + slug }))
+			};
+		}
+	},
 	{
 		name: "search_portfolio",
 		label: "Searched the portfolio",
@@ -696,7 +758,7 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 					links: study.links
 				},
 				summary: `${study.name}, ${study.sections.length} sections`,
-				sources: [{ label: `${study.name} case study`, href: `/work/${slug}` }, ...study.links.slice(0, 2)]
+				sources: [{ label: `${study.name} case study`, href: `/work/${slug}` }, ...study.sections.map(section => ({ label: section.label, href: "/work/" + slug + "#" + section.id })), ...study.links.slice(0, 2)]
 			};
 		}
 	},
@@ -846,7 +908,17 @@ export async function runTool(name: string, rawArgs: unknown, signal: AbortSigna
 	const tool = byName.get(name);
 	if (!tool) return { ok: false, data: { error: `Unknown tool "${name}".` }, summary: "Unknown tool", sources: [] };
 	try {
-		const outcome = await tool.execute(isRecord(rawArgs) ? rawArgs : {}, signal);
+		const schema = tool.parameters;
+		if (!isRecord(rawArgs) || schema.required.some(key => !Object.hasOwn(rawArgs, key))) throw new ToolInputError("Missing arguments");
+		for (const [key, value] of Object.entries(rawArgs)) {
+			if (!Object.hasOwn(schema.properties, key)) throw new ToolInputError("Unknown argument");
+			const field = schema.properties[key] as { type: string; enum?: unknown[]; minimum?: number; maximum?: number };
+			const valid = field.type === "integer" ? typeof value === "number" && Number.isInteger(value) && value >= (field.minimum ?? 0) && value <= (field.maximum ?? 365)
+				: field.type === "array" ? validTour(value)
+				: typeof value === "string" && value.length <= 500 && !!value.trim() && (!field.enum || field.enum.includes(value));
+			if (!valid) throw new ToolInputError("Invalid argument");
+		}
+		const outcome = await tool.execute(rawArgs, signal);
 		return { ok: true, ...outcome };
 	} catch (error) {
 		const message = error instanceof ToolInputError ? error.message : "This source did not answer. Continue with the other evidence and say this lookup failed if it matters.";

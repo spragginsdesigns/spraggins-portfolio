@@ -139,3 +139,5 @@ body {
 		scroll-behavior: auto;
 	}
 }
+[data-guide-highlight] { outline: 2px solid #e4ee60b0 !important; outline-offset: 5px; scroll-margin-top: 94px; }
+body[data-guide-modal] { overflow: hidden; }

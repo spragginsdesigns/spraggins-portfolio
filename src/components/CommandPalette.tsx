@@ -15,6 +15,8 @@ import {
 	User,
 	Wrench,
 } from "lucide-react";
+import { openGuide } from "./ask/Guide";
+import { useRouter } from "next/navigation";
 import { BrandIcon } from "@/components/BrandIcon";
 import { PROFILES } from "@/lib/profiles";
 
@@ -36,6 +38,14 @@ const PALETTE_ITEMS: PaletteItem[] = [
 		icon: <Home className="h-4 w-4" />,
 		keywords: "home top hero start",
 		href: "/#",
+	},
+	{
+		id: "ask",
+		label: "Ask about Austin",
+		hint: "Portfolio guide",
+		icon: <Bot className="h-4 w-4" />,
+		keywords: "ask ai tour guide agent",
+		href: "/#terminal",
 	},
 	{
 		id: "terminal",
@@ -183,6 +193,7 @@ const PALETTE_ITEMS: PaletteItem[] = [
 ];
 
 export const CommandPalette: React.FC = () => {
+	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [activeIndex, setActiveIndex] = useState(0);
@@ -207,13 +218,15 @@ export const CommandPalette: React.FC = () => {
 	const runItem = useCallback(
 		(item: PaletteItem) => {
 			close();
-			if (item.external) {
+			if (item.id === "ask" || item.id === "terminal") {
+				openGuide({ shell: item.id === "terminal" });
+			} else if (item.external) {
 				window.open(item.href, "_blank", "noopener,noreferrer");
 			} else {
-				window.location.href = item.href;
+				router.push(item.href);
 			}
 		},
-		[close]
+		[close, router]
 	);
 
 	// Global shortcut: Cmd/Ctrl+K toggles, Escape closes

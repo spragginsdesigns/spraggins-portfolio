@@ -7,7 +7,6 @@ import {
 	ArrowUpRight,
 	BarChart3,
 	BookOpen,
-	ChevronDown,
 	CornerDownLeft,
 	FileText,
 	Gamepad2,
@@ -18,47 +17,25 @@ import {
 	Search,
 	Square,
 	Terminal,
-	TriangleAlert,
 	Wrench,
 	X,
 	type LucideIcon
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { BrandIcon } from "@/components/BrandIcon";
+
 import AnswerMarkdown, { CopyButton } from "./ask/AnswerMarkdown";
-import { usePortfolioWebMcp } from "./ask/usePortfolioWebMcp";
+import { directRequest, isPlace, places, tours, validTour, placeForHref, type Place } from "@/lib/ask/guide";
+import type { Launch } from "./ask/Guide";
+import styles from "./ask/Guide.module.css";
+import { useRouter } from "next/navigation";
 
 const PortfolioShell = dynamic(() => import("./PortfolioShell"), {
 	loading: () => <p className="p-5 text-sm text-slate-400" role="status">Opening the shell...</p>,
 });
 
-const MODEL_LABEL = "gpt-6.2-sol";
 const MAX_QUESTION_LENGTH = 500;
 /** Completed turns sent back so follow-ups keep their context. */
 const HISTORY_TURNS = 6;
-
-const SUGGESTED_QUESTIONS = [
-	{ label: "The level", question: "Is Austin a junior or senior engineer?" },
-	{ label: "The engineering", question: "What did Austin personally build?" },
-	{ label: "Directing agents", question: "How does Austin know when an AI agent is wrong?" },
-	{ label: "Live work log", question: "What has Austin been working on over the last two weeks?" },
-	{ label: "A hard bug", question: "Tell me about the hardest bug Austin has tracked down." },
-	{ label: "Public code", question: "What's in his public GitHub right now?" },
-	{ label: "The journey", question: "How did Austin go from trucking to CTO?" },
-	{ label: "The Bible companion", question: "How does SureWord keep its answers grounded?" },
-	{ label: "The Steam release", question: "What did Austin ship on Steam, and what does it cost today?" },
-	{ label: "Honest fit", question: "Where is Austin strongest, and what are the limits of his experience?" },
-];
-
-const CAPABILITIES: { icon: LucideIcon; label: string }[] = [
-	{ icon: Search, label: "Portfolio & case studies" },
-	{ icon: Activity, label: "Live work ledger" },
-	{ icon: FolderGit2, label: "Public GitHub" },
-	{ icon: BarChart3, label: "Verified stats" },
-	{ icon: BookOpen, label: "Stories & decisions" },
-	{ icon: Newspaper, label: "Blog posts" },
-	{ icon: Gamepad2, label: "Steam listing" },
-];
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
 	search_portfolio: Search,
@@ -98,6 +75,8 @@ interface Answer {
 	startedAt: number;
 	elapsedMs?: number;
 	error?: string;
+	stops?: Place[];
+	usage?: { model: string; tokens?: number; cost?: number; rounds: number };
 }
 
 // Citations come from the server's tool results. Never render model-supplied HTML.
@@ -152,7 +131,19 @@ function ToolRow({ tool }: { tool: ToolCall }) {
 	);
 }
 
-export default function InteractiveTerminal() {
+interface Props {
+	open: boolean;
+	launch: Launch;
+	current?: Place;
+	close: () => void;
+	visit: (id: Place) => Promise<boolean>;
+	start: (stops: Place[]) => void;
+}
+
+export default function InteractiveTerminal({ open, launch, current, close, visit, start }: Props) {
+	const router = useRouter();
+	const panel = useRef<HTMLDivElement>(null);
+	const handled = useRef<Launch>();
 	const [question, setQuestion] = useState("");
 	const [answers, setAnswers] = useState<Answer[]>([]);
 	const [isBusy, setIsBusy] = useState(false);
@@ -166,7 +157,7 @@ export default function InteractiveTerminal() {
 	const followOutputRef = useRef(true);
 	const inputRef = useRef<HTMLTextAreaElement>(null);
 
-	usePortfolioWebMcp();
+
 
 	useEffect(() => () => {
 		requestIdRef.current += 1;
@@ -214,6 +205,8 @@ export default function InteractiveTerminal() {
 		let text = "";
 		let tools: ToolCall[] = [];
 		let completed = false;
+		let withheld = false;
+		let approved: Place | undefined;
 		const update = (patch: Partial<Answer>) => {
 			if (requestIdRef.current !== requestId) return;
 			setAnswers((current) => current.map((item) => item.id === answer.id ? { ...item, ...patch } : item));
@@ -225,7 +218,7 @@ export default function InteractiveTerminal() {
 			const response = await fetch("/api/ask-ai", {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
-				body: JSON.stringify({ question: nextQuestion, history, format: "ndjson" }),
+				body: JSON.stringify({ question: nextQuestion, history, current, format: "ndjson" }),
 				signal: controller.signal,
 			});
 			if (!response.ok) {
@@ -269,8 +262,14 @@ export default function InteractiveTerminal() {
 				}
 				// The server withdrew what it had streamed and sent this in its place.
 				if (record.type === "replace" && typeof record.text === "string") {
+					withheld = true;
 					text = record.text;
 					update({ text, status: "writing" });
+				}
+				if (record.type === "usage") update({ usage: record });
+				if (record.type === "proposal" && (validTour(record.stops) || (Array.isArray(record.stops) && record.stops.length === 1 && isPlace(record.stops[0])))) {
+					approved = record.stops.length === 1 ? record.stops[0] : undefined;
+					update({ stops: record.stops });
 				}
 				if (record.type === "sources") update({ sources: readSources(record.sources) });
 				if (record.type === "error") throw new Error(typeof record.error === "string" ? record.error : "The connection ended early. Please try again.");
@@ -289,8 +288,12 @@ export default function InteractiveTerminal() {
 				}
 			}
 			if (!completed || !text.trim()) throw new Error("The connection ended before the answer finished. Please try again.");
-			update({ status: "complete", elapsedMs: Date.now() - answer.startedAt });
-			if (requestIdRef.current === requestId) setAnnouncement("Answer complete. Source links follow the answer.");
+			update({ status: "complete", tools: settledTools(), elapsedMs: Date.now() - answer.startedAt });
+			if (requestIdRef.current === requestId) {
+				setAnnouncement("Answer complete. Source links follow the answer.");
+				const id = directRequest(nextQuestion);
+				if (id && id === approved && !controller.signal.aborted && !retry && !withheld) void visit(id);
+			}
 		} catch (error) {
 			if (requestIdRef.current !== requestId) return;
 			if (controller.signal.aborted) {
@@ -326,164 +329,117 @@ export default function InteractiveTerminal() {
 		void ask(question);
 	};
 
-	const asked = new Set(answers.map((answer) => answer.question));
-	const followUps = SUGGESTED_QUESTIONS.filter((suggestion) => !asked.has(suggestion.question));
-	const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+	// Launch requests are consumed once, even when a route changes during a stream.
+	useEffect(() => {
+		if (!open) { controllerRef.current?.abort(); return; }
+		if (handled.current === launch) return;
+		handled.current = launch;
+		setShellOpen(!!launch.shell);
+		if (launch.question) void ask(launch.question);
+		requestAnimationFrame(() => (launch.shell ? panel.current : inputRef.current)?.focus({ preventScroll: true }));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [open, launch]);
 
-	return (
-		<section id="terminal" aria-labelledby="terminal-heading" className="relative scroll-mt-24 px-4 py-14 md:py-20">
-			<div className="mx-auto max-w-5xl">
-				<div className="mb-8 max-w-2xl">
-					<p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary"><Terminal size={15} aria-hidden="true" /> Portfolio agent</p>
-					<h2 id="terminal-heading" className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl md:text-5xl">Ask about my work</h2>
-					<p className="mt-4 text-base leading-7 text-slate-400 sm:text-lg">An agent that looks things up before it answers. It searches this portfolio, reads my live work ledger and public GitHub, and links every answer back to the source.</p>
-				</div>
+	useEffect(() => {
+		if (!open || !panel.current) return;
+		const mobile = window.matchMedia("(max-width: 640px)");
+		const sync = () => {
+			if (panel.current) {
+				panel.current.ariaModal = String(mobile.matches);
+				const viewport = window.visualViewport;
+				panel.current.style.height = mobile.matches && viewport ? viewport.height + "px" : "";
+				panel.current.style.top = mobile.matches && viewport ? viewport.offsetTop + "px" : "";
+			}
+			document.body.toggleAttribute("data-guide-modal", mobile.matches);
+		};
+		sync();
+		mobile.addEventListener("change", sync);
+		window.visualViewport?.addEventListener("resize", sync);
+		window.visualViewport?.addEventListener("scroll", sync);
+		return () => {
+			document.body.removeAttribute("data-guide-modal");
+			mobile.removeEventListener("change", sync);
+			window.visualViewport?.removeEventListener("resize", sync);
+			window.visualViewport?.removeEventListener("scroll", sync);
+		};
+	}, [open]);
 
-				<div className="overflow-clip rounded-2xl border border-primary/20 bg-background shadow-2xl shadow-black/30">
-					<div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/[0.08] bg-white/[0.02] px-4 sm:px-5">
-						<div className="flex min-w-0 items-center gap-3">
-							<span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${isBusy ? "animate-pulse bg-amber-300 motion-reduce:animate-none" : "bg-primary"}`} />
-							<span className="truncate font-mono text-xs text-slate-200">portfolio-agent</span>
-							<span className="hidden shrink-0 rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-primary sm:inline">{isBusy ? "Working" : "Ready"}</span>
-						</div>
-						<div className="flex shrink-0 items-center gap-1 sm:gap-3">
-							<span className="font-mono text-[11px] text-slate-500"><span className="hidden sm:inline">{MODEL_LABEL} · </span>read-only tools</span>
-							{answers.length ? <button type="button" onClick={clearConversation} className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-xs text-slate-400 hover:text-slate-100 ${focusRing}`}><X size={14} aria-hidden="true" /> Clear</button> : null}
-						</div>
-					</div>
-
-					<div className="relative">
-						<div
-							ref={outputRef}
-							tabIndex={0}
-							role="region"
-							aria-label="Conversation with the portfolio agent"
-							onScroll={(event) => {
-								const element = event.currentTarget;
-								const nearEnd = element.scrollHeight - element.scrollTop - element.clientHeight < 40;
-								followOutputRef.current = nearEnd;
-								setHasMoreBelow(!nearEnd);
-							}}
-							className={`${answers.length ? "h-[480px] md:h-[560px]" : ""} overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-color:rgba(255,255,255,0.16)_transparent] [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:px-6 sm:py-6`}
-						>
-							{answers.length === 0 ? (
-								<div>
-									<p className="font-mono text-[13px] leading-6 text-slate-400"><span aria-hidden="true" className="mr-2 text-primary">✻</span>Ready. Ask anything about Austin, or start with one of these.</p>
-									<ul aria-label="What the agent can look up" className="mt-4 flex flex-wrap gap-2">
-										{CAPABILITIES.map(({ icon: Icon, label }) => (
-											<li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-1 pl-2 pr-2.5 text-[12px] text-slate-400"><Icon size={12} aria-hidden="true" className="text-primary/80" />{label}</li>
-										))}
-									</ul>
-									<div className="mt-6 grid gap-2 sm:grid-cols-2">
-										{SUGGESTED_QUESTIONS.map((suggestion) => (
-											<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`group flex min-h-11 items-start justify-between gap-3 rounded-lg border border-white/[0.08] bg-white/[0.015] p-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5 disabled:cursor-wait disabled:opacity-40 sm:[&:last-child:nth-child(odd)]:col-span-2 ${focusRing}`}>
-												<span><span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-slate-500">{suggestion.label}</span><span className="block text-sm leading-5 text-slate-300 group-hover:text-slate-100">{suggestion.question}</span></span>
-												<CornerDownLeft size={14} aria-hidden="true" className="mt-1 shrink-0 text-slate-600 transition-colors group-hover:text-primary" />
-											</button>
-										))}
-									</div>
-								</div>
-							) : (
-								<div className="space-y-9 pb-2">
-									{answers.map((answer) => {
-										const live = answer.status === "waiting" || answer.status === "writing";
-										const lookupsRunning = answer.tools.some((tool) => tool.status === "running");
-										return (
-											<article key={answer.id} aria-label={answer.question} className="space-y-4">
-												<div className="flex gap-3 rounded-lg border border-white/[0.06] bg-white/[0.04] px-3 py-2.5">
-													<span aria-hidden="true" className="select-none font-mono text-[13px] leading-6 text-primary">›</span>
-													<h3 className="min-w-0 break-words text-[15px] font-medium leading-6 text-slate-100">{answer.question}</h3>
-												</div>
-
-												{answer.tools.length ? (
-													<div className="rounded-xl border border-white/[0.06] bg-white/[0.015]">
-														<p className="border-b border-white/[0.05] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">{answer.tools.length} {answer.tools.length === 1 ? "lookup" : "lookups"}</p>
-														<ul className="divide-y divide-white/[0.04]">{answer.tools.map((tool) => <ToolRow key={tool.id} tool={tool} />)}</ul>
-													</div>
-												) : null}
-
-												{live && !answer.text ? <WorkingLine startedAt={answer.startedAt} label={lookupsRunning ? "Looking it up" : answer.tools.length ? "Reading the results" : "Thinking"} /> : null}
-												{answer.text ? <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} /> : null}
-
-												{answer.status === "error" ? <p className="flex items-start gap-2 rounded-lg border border-rose-300/20 bg-rose-300/5 p-3 text-sm leading-6 text-rose-200"><TriangleAlert size={15} aria-hidden="true" className="mt-1 shrink-0" /><span>{answer.error}{answer.text ? " This answer is incomplete." : ""}</span></p> : null}
-												{answer.status === "stopped" ? <p className="text-sm text-amber-200">{answer.text ? "Stopped. This is a partial answer." : "Stopped before the answer arrived."}</p> : null}
-
-												{answer.sources.length && answer.text && !live ? (
-													<div className="flex flex-wrap items-center gap-2">
-														<span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Sources</span>
-														{answer.sources.map((source) => (
-															<a key={source.href} href={source.href} {...(source.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex min-h-8 items-center gap-1 rounded-md border border-primary/20 bg-primary/[0.035] px-2.5 text-xs text-primary hover:border-primary/60 hover:bg-primary/10 ${focusRing}`}>
-																<BrandIcon href={source.href} size={14} />{source.label}<ArrowUpRight size={12} aria-hidden="true" />{source.href.startsWith("https://") ? <span className="sr-only"> (opens in new tab)</span> : null}
-															</a>
-														))}
-													</div>
-												) : null}
-
-												{answer.status === "complete" ? (
-													<div className="flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2">
-														<p className="font-mono text-[11px] tabular-nums text-slate-500">
-															{answer.tools.length ? `${answer.tools.length} ${answer.tools.length === 1 ? "lookup" : "lookups"} · ` : ""}{typeof answer.elapsedMs === "number" ? formatDuration(answer.elapsedMs) : ""}<span className="hidden sm:inline"> · {MODEL_LABEL}</span>
-														</p>
-														<CopyButton text={answer.text} label="Copy answer" />
-													</div>
-												) : null}
-												{answer.status === "error" || answer.status === "stopped" ? <button type="button" disabled={isBusy} onClick={() => { void ask(answer.question, answer); }} className={`inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm text-primary hover:bg-white/5 disabled:opacity-40 ${focusRing}`}><RotateCcw size={14} aria-hidden="true" /> Retry this question</button> : null}
-											</article>
-										);
-									})}
-								</div>
-							)}
-						</div>
-						{hasMoreBelow ? <button type="button" onClick={() => { const output = outputRef.current; if (output) output.scrollTop = output.scrollHeight; followOutputRef.current = true; setHasMoreBelow(false); }} className={`absolute bottom-3 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/40 bg-card px-4 text-xs text-primary shadow-lg ${focusRing}`}>Latest <ArrowDown size={13} aria-hidden="true" /></button> : null}
-					</div>
-
-					<div className="border-t border-white/[0.08] bg-white/[0.02] p-3 sm:p-4">
-						{answers.length && followUps.length ? (
-							<div aria-label="Suggested questions" className="mb-3 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-								{followUps.map((suggestion) => (
-									<button key={suggestion.question} type="button" disabled={isBusy} onClick={() => { void ask(suggestion.question); }} className={`min-h-9 shrink-0 rounded-full border border-white/10 px-3 text-xs text-slate-400 transition-colors hover:border-primary/40 hover:text-slate-100 disabled:cursor-wait disabled:opacity-40 ${focusRing}`}>{suggestion.question}</button>
-								))}
-							</div>
-						) : null}
-						<form onSubmit={submit}>
-							<label htmlFor="portfolio-question" className="sr-only">Ask a question about Austin</label>
-							<div className="flex items-end gap-2 rounded-xl border border-white/[0.14] bg-card p-2 transition-colors focus-within:border-primary/70 focus-within:ring-1 focus-within:ring-primary/40">
-								<span aria-hidden="true" className="select-none pb-2.5 pl-2 font-mono text-base leading-6 text-primary">›</span>
-								<textarea
-									id="portfolio-question"
-									ref={inputRef}
-									rows={1}
-									maxLength={MAX_QUESTION_LENGTH}
-									value={question}
-									onChange={(event) => setQuestion(event.target.value)}
-									onKeyDown={(event) => {
-										if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-											event.preventDefault();
-											if (!isBusy) void ask(question);
-										}
-									}}
-									aria-describedby="portfolio-question-hint"
-									placeholder={answers.length ? "Ask a follow-up..." : "Ask about Austin's work..."}
-									className="block max-h-40 min-h-11 w-full resize-none bg-transparent px-1 py-2.5 text-base leading-6 text-slate-100 [field-sizing:content] placeholder:text-slate-500 focus:outline-none"
-								/>
-								{isBusy
-									? <button type="button" onClick={() => controllerRef.current?.abort()} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-white/20 px-4 text-sm font-medium text-slate-100 hover:bg-white/5 ${focusRing}`}><Square size={13} aria-hidden="true" /> Stop</button>
-									: <button type="submit" disabled={!question.trim()} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-background transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-offset-2 ${focusRing}`}>Ask <CornerDownLeft size={15} aria-hidden="true" /></button>}
-							</div>
-							<p id="portfolio-question-hint" className="mt-2 px-1 text-[11px] leading-5 text-slate-500"><span className="hidden sm:inline">Enter to ask · Shift+Enter for a new line · </span>AI can make mistakes. Check the linked work.</p>
-						</form>
-					</div>
-				</div>
-				<p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</p>
-
-				<details onToggle={(event) => setShellOpen(event.currentTarget.open)} className="group mt-5 rounded-xl border border-white/10 bg-background/70">
-					<summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 text-sm text-slate-400 transition-colors hover:text-slate-100 [&::-webkit-details-marker]:hidden ${focusRing}`}>
-						<span className="flex items-center gap-3"><Terminal size={17} aria-hidden="true" /><span>Prefer a command line?<span className="ml-2 hidden text-xs text-slate-500 sm:inline">help · agent run · ask</span></span></span>
-						<ChevronDown size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-					</summary>
-					{shellOpen ? <div className="px-3 pb-3 sm:px-4 sm:pb-4"><PortfolioShell /></div> : null}
-				</details>
+	const suggestions = [
+		current ? "Tell me more about " + places[current].label : "What did Austin personally build?",
+		"When did Austin decide to use less AI?",
+		"Compare LineCrush and SureWord",
+		"Tell me about a mistake Austin made."
+	];
+	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={styles.panel}
+		onKeyDown={event => {
+			if (event.key !== "Tab" || !panel.current || !window.matchMedia("(max-width: 640px)").matches) return;
+			const fields = Array.from(panel.current.querySelectorAll<HTMLElement>("a,button:not(:disabled),textarea,input,summary,[tabindex='0']")).filter(el => el.getClientRects().length);
+			if (event.shiftKey && document.activeElement === fields[0]) { event.preventDefault(); fields.at(-1)?.focus(); }
+			else if (!event.shiftKey && document.activeElement === fields.at(-1)) { event.preventDefault(); fields[0]?.focus(); }
+		}}
+		onClick={event => {
+			const href = (event.target as HTMLElement).closest("a")?.getAttribute("href");
+			if (!href?.startsWith("/") || event.ctrlKey || event.metaKey) return;
+			event.preventDefault();
+			const id = placeForHref(href, (event.target as HTMLElement).closest("a")?.textContent ?? "");
+			if (id) void visit(id);
+			else { close(); router.push(href); }
+		}}>
+		<header className={styles.bar}>
+			<div><strong>{shellOpen ? "Terminal" : "Ask about Austin"}</strong>
+				<small>{shellOpen ? "Portfolio shell" : "AI guide" + (current ? " / " + places[current].label : "")}</small>
 			</div>
-		</section>
-	);
+			<button title={shellOpen ? "Back to guide" : "Open terminal"} aria-label={shellOpen ? "Back to guide" : "Open terminal"} disabled={isBusy} onClick={() => setShellOpen(!shellOpen)}><Terminal size={17}/></button>
+			{!shellOpen && answers.length > 0 && <button onClick={clearConversation}>New chat</button>}
+			<button aria-label="Close guide" onClick={close}><X size={20}/></button>
+		</header>
+		{shellOpen ? <div className={styles.thread}><PortfolioShell/></div> : <>
+			<div ref={outputRef} className={styles.thread} onScroll={event => {
+				const el = event.currentTarget;
+				followOutputRef.current = el.scrollHeight - el.clientHeight - el.scrollTop < 45;
+				setHasMoreBelow(!followOutputRef.current);
+			}}>
+				{!answers.length && <>
+					<h2>What would you like to see?</h2>
+					<p>I can show you what Austin shipped, explain a decision or walk you through his work.</p>
+					<div className={styles.choices}>{tours.map(t => <button key={t.label} onClick={() => start(t.stops)}><span>{t.label}</span> {t.stops.length} stops <ArrowUpRight size={15}/></button>)}</div>
+					<small>TRY A QUESTION</small>
+					{suggestions.map(q => <button className={styles.prompt} key={q} onClick={() => void ask(q)}>{q}<CornerDownLeft size={14}/></button>)}
+				</>}
+				{answers.map(answer => <article key={answer.id}>
+					<div className={styles.bubble}>{answer.question}</div>
+					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
+					{answer.text && <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/>}
+					{answer.status === "complete" && answer.stops && <button className={styles.action} onClick={() => {
+						if (answer.stops?.length === 1) void visit(answer.stops[0]);
+						else if (answer.stops) start(answer.stops);
+					}}>{answer.stops.length === 1 ? "Show " + places[answer.stops[0]].label : "Start " + answer.stops.length + "-stop tour"} <ArrowUpRight size={15}/></button>}
+					<div className={styles.sources}>{answer.sources.map(s => <a href={s.href} key={s.href} {...(s.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{s.label}<ArrowUpRight size={12}/></a>)}</div>
+					{answer.status === "complete" && <div className={styles.info}>
+						<details><summary>{answer.usage?.model ?? "Portfolio facts"} · {formatDuration(answer.elapsedMs ?? 0)} · Details</summary>
+							{answer.usage?.rounds ? <p>{answer.usage.rounds} model calls · {answer.usage.tokens ?? "Unknown"} tokens {typeof answer.usage.cost === "number" && " · $" + answer.usage.cost.toFixed(5)}</p> : <p>Using published portfolio text. Live AI is unavailable.</p>}
+							<ul>{answer.tools.map(tool => <ToolRow key={tool.id} tool={tool}/>)}</ul>
+						</details><CopyButton text={answer.text} label="Copy answer"/>
+					</div>}
+					{(answer.status === "error" || answer.status === "stopped") && <p role="alert">{answer.error || "Stopped."} <button disabled={isBusy} className="text-primary" onClick={() => void ask(answer.question, answer)}><RotateCcw className="inline" size={14}/> Retry</button></p>}
+				</article>)}
+			</div>
+			{hasMoreBelow && <button className={styles.latest} onClick={() => outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight })}>Latest <ArrowDown size={13}/></button>}
+			<form onSubmit={submit} className={styles.composer}>
+				<div><textarea id="portfolio-question" aria-label="Ask a question about Austin" ref={inputRef} rows={1} maxLength={MAX_QUESTION_LENGTH}
+					value={question} onChange={e => setQuestion(e.target.value)}
+					onKeyDown={e => {
+						if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+							e.preventDefault();
+							if (!isBusy) void ask(question);
+						}
+					}} placeholder={answers.length ? "Ask a follow-up…" : "Ask about Austin’s work…"}/>
+					{isBusy ? <button type="button" aria-label="Stop answer" onClick={() => controllerRef.current?.abort()}><Square size={16}/></button>
+						: <button type="submit" aria-label="Send question" disabled={!question.trim()}><CornerDownLeft size={17}/></button>}
+				</div>
+				<p>AI can make mistakes. Keep private details out. <a href="/privacy">Privacy</a></p>
+			</form>
+			<span className="sr-only" role="status">{announcement}</span>
+		</>}
+	</div>;
 }

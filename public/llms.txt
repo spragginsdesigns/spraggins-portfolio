@@ -108,3 +108,9 @@ Austin moved from truck driving into software, became a web-development instruct
 ## Hiring Fit
 
 Austin is a strong fit for teams that need a senior builder who can architect AI-native products, create reliable agent workflows, own the full stack, and turn ambiguous product goals into proven production systems.
+
+## Portfolio guide and browser tools
+
+- Ask about Austin from any page. The guide can display evidence, compare projects and plan tours. Shared tour links carry only destination IDs, such as https://www.spragginsdesigns.xyz/#tour=c2,grounding,memory
+- GET https://www.spragginsdesigns.xyz/api/portfolio-tools lists the public lookup schemas. POST JSON with name and arguments for read-only results and source links. No model runs on that endpoint.
+- Browsers with WebMCP can access those lookups across routes. find_destination returns public page details by ID. show_work_example takes an id and displays a section in this tab. No contact form submission is available to the guide.

@@ -1,3 +1,4 @@
+import Guide from "@/components/ask/Guide";
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -165,7 +166,7 @@ export default function RootLayout({
 				/>
 			</head>
 			<body className="font-sans bg-background text-foreground">
-				<MotionProvider>{children}</MotionProvider>
+				<MotionProvider>{children}<Guide /></MotionProvider>
 				<Analytics />
 			</body>
 		</html>

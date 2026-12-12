@@ -1,5 +1,6 @@
 "use client";
 
+import { ids, isPlace, type Place } from "@/lib/ask/guide";
 import { useEffect } from "react";
 
 // WebMCP: when the visitor's browser exposes document.modelContext, register
@@ -29,12 +30,24 @@ function isDescriptor(value: unknown): value is ToolDescriptor {
 	return typeof tool.name === "string" && typeof tool.description === "string" && typeof tool.inputSchema === "object" && tool.inputSchema !== null;
 }
 
-export function usePortfolioWebMcp() {
+export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Promise<boolean>) {
 	useEffect(() => {
 		const context = (document as Document & { modelContext?: ModelContext }).modelContext
 			?? (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
 		if (!context?.registerTool) return;
 		const lifecycle = new AbortController();
+		try {
+			void Promise.resolve(context.registerTool({
+				name: "show_work_example",
+				description: "Show a public portfolio example in this tab by its destination ID.",
+				inputSchema: { type: "object", properties: { id: { type: "string", enum: ids } }, required: ["id"], additionalProperties: false },
+				annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+				execute: async (input, { signal }) => {
+					const id = (input as { id?: unknown } | null)?.id;
+					return JSON.stringify({ shown: isPlace(id) && await show(id, AbortSignal.any([signal, lifecycle.signal])) });
+				}
+			}, { signal: lifecycle.signal })).catch(() => undefined);
+		} catch { /* Older implementations may support lookups only. */ }
 
 		void fetch(ENDPOINT, { signal: lifecycle.signal })
 			.then((response) => response.ok ? response.json() : null)
@@ -66,5 +79,5 @@ export function usePortfolioWebMcp() {
 			.catch(() => undefined);
 
 		return () => lifecycle.abort();
-	}, []);
+	}, [show]);
 }
