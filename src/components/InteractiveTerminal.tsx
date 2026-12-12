@@ -12,6 +12,8 @@ import {
 	Gamepad2,
 	FolderGit2,
 	Loader2,
+	Maximize2,
+	Minimize2,
 	Newspaper,
 	RotateCcw,
 	Search,
@@ -148,6 +150,11 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 	const [answers, setAnswers] = useState<Answer[]>([]);
 	const [isBusy, setIsBusy] = useState(false);
 	const [shellOpen, setShellOpen] = useState(false);
+	const [expanded, setExpanded] = useState(false);
+	const backToGuide = () => {
+		setShellOpen(false);
+		requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+	};
 	const [hasMoreBelow, setHasMoreBelow] = useState(false);
 	const [announcement, setAnnouncement] = useState("");
 	const controllerRef = useRef<AbortController | null>(null);
@@ -336,7 +343,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		handled.current = launch;
 		setShellOpen(!!launch.shell);
 		if (launch.question) void ask(launch.question);
-		requestAnimationFrame(() => (launch.shell ? panel.current : inputRef.current)?.focus({ preventScroll: true }));
+		if (!launch.shell) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, launch]);
 
@@ -370,7 +377,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		"Compare LineCrush and SureWord",
 		"Tell me about a mistake Austin made."
 	];
-	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={styles.panel}
+	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={`${styles.panel} ${shellOpen ? styles.terminalPanel : ""} ${shellOpen && expanded ? styles.expanded : ""}`}
 		onKeyDown={event => {
 			if (event.key !== "Tab" || !panel.current || !window.matchMedia("(max-width: 640px)").matches) return;
 			const fields = Array.from(panel.current.querySelectorAll<HTMLElement>("a,button:not(:disabled),textarea,input,summary,[tabindex='0']")).filter(el => el.getClientRects().length);
@@ -389,11 +396,14 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 			<div><strong>{shellOpen ? "Terminal" : "Ask about Austin"}</strong>
 				<small>{shellOpen ? "Portfolio shell" : "AI guide" + (current ? " / " + places[current].label : "")}</small>
 			</div>
-			<button title={shellOpen ? "Back to guide" : "Open terminal"} aria-label={shellOpen ? "Back to guide" : "Open terminal"} disabled={isBusy} onClick={() => setShellOpen(!shellOpen)}><Terminal size={17}/></button>
+			{shellOpen && <button className={styles.expandButton} aria-label={expanded ? "Restore terminal" : "Expand terminal"} onClick={() => setExpanded(!expanded)}>
+				{expanded ? <Minimize2 size={17}/> : <Maximize2 size={17}/>}
+			</button>}
+			<button title={shellOpen ? "Back to guide" : "Open terminal"} aria-label={shellOpen ? "Back to guide" : "Open terminal"} disabled={isBusy} onClick={() => shellOpen ? backToGuide() : setShellOpen(true)}><Terminal size={17}/></button>
 			{!shellOpen && answers.length > 0 && <button onClick={clearConversation}>New chat</button>}
 			<button aria-label="Close guide" onClick={close}><X size={20}/></button>
 		</header>
-		{shellOpen ? <div className={styles.thread}><PortfolioShell/></div> : <>
+		{shellOpen ? (open && <PortfolioShell close={close} guide={backToGuide} visit={visit} start={start}/>) : <>
 			<div ref={outputRef} className={styles.thread} onScroll={event => {
 				const el = event.currentTarget;
 				followOutputRef.current = el.scrollHeight - el.clientHeight - el.scrollTop < 45;

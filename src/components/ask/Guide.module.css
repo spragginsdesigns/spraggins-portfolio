@@ -83,6 +83,11 @@
 .panel:not([hidden]) { display: flex; flex-direction: column; }
 .panel { height: min(700px, 100dvh - 98px); overflow: hidden; }
 .panel:focus { outline: none; }
+@media (min-width: 641px) {
+	.terminalPanel { width: min(590px, 100vw - 48px); height: min(735px, 100dvh - 48px); }
+	.terminalPanel.expanded { width: min(1100px, 100vw - 48px); height: calc(100dvh - 48px); }
+}
+@media (max-width: 640px) { .bar .expandButton { display: none; } }
 .bar { padding: 16px 16px 15px 20px; border-bottom: 1px solid var(--line); }
 .bar > div { flex: 1; min-width: 0; }
 .bar strong { font-size: 16px; letter-spacing: -.025em; }

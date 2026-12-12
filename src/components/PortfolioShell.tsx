@@ -3,6 +3,9 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { FMT, GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 
+import { actions, completions, help, parseCommand, searchHistory, shortcuts } from "@/lib/shell";
+import { ids, isPlace, places, tours, type Place } from "@/lib/ask/guide";
+
 interface CommandOutput {
 	type: "input" | "output" | "error" | "ascii" | "system";
 	content: string | React.ReactNode;
@@ -24,72 +27,7 @@ const box = (title: string, m = false): string => {
 const rule = (m = false): string => "─".repeat(m ? 30 : 61);
 
 const STATIC_COMMANDS: Record<string, (m?: boolean) => string> = {
-	help: (m = false) =>
-		m
-			? `
-${box("AVAILABLE COMMANDS", m)}
-
-  PORTFOLIO
-  ${rule(m)}
-  about · skills · experience
-  projects · agents · games
-  education · contact · resume
-  socials
-
-  LIVE DEMOS
-  ${rule(m)}
-  agent run → watch a delivery
-  ask <q>   → streaming AI
-
-  UNIX
-  ${rule(m)}
-  ls · pwd · whoami · cat
-  cd · echo · man · history
-  date · uptime · neofetch
-  clear (Ctrl+L)
-
-  Ctrl+C interrupts.
-  There are secrets. Explore.
-`
-			: `
-${box("AVAILABLE COMMANDS", m)}
-
-  PORTFOLIO
-  ${rule(m)}
-  about       →  Who is Austin Spraggins?
-  skills      →  Technical skills & expertise
-  experience  →  Work history & roles
-  projects    →  Featured projects
-  agents      →  Autonomous AI delivery system
-  games       →  LineCrush Games studio
-  education   →  Educational background
-  contact     →  Get in touch
-  resume      →  View full resume
-  socials     →  Social media links
-
-  LIVE DEMOS
-  ${rule(m)}
-  agent run       →  Watch an autonomous agent ship an issue
-  ask <question>  →  Ask AI anything about Austin (streams!)
-
-  UNIX COMMANDS
-  ${rule(m)}
-  ls          →  List files and directories
-  pwd         →  Print working directory
-  whoami      →  Display current user
-  cat <file>  →  View file contents
-  cd <dir>    →  Change directory
-  echo <msg>  →  Print a message
-  man <cmd>   →  Manual pages
-  history     →  Command history
-  date        →  Show current date/time
-  uptime      →  System uptime
-  neofetch    →  Display system info
-  clear       →  Clear terminal (or Ctrl+L)
-
-  Ctrl+C interrupts a running command.
-  There are secrets in here. Explore.
-`,
+	help: () => help,
 
 	about: (m = false) => `
 ${box("ABOUT AUSTIN SPRAGGINS", m)}
@@ -100,11 +38,12 @@ ${box("ABOUT AUSTIN SPRAGGINS", m)}
 
   ${rule(m)}
 
-  I'm a passionate software engineer who went from truck driver
-  to CTO. My journey taught me discipline, problem-solving, and
-  the value of hard work.
+  Senior software engineer with 8+ years of experience.
+  I build mobile apps, websites and custom software.
+  Jay and I grew LineCrush into a sports research
+  business with paying customers.
 
-  Today, I architect AI-native production systems at scale:
+  LineCrush platform:
   • ${FMT.commits} monorepo commits
   • ${FMT.tsxModules} tracked TSX modules and ${FMT.apiHandlers} API handlers
   • ${FMT.agentSkills} agent skills shared across autonomous workflows
@@ -234,7 +173,7 @@ ${box("FEATURED PROJECTS", m)}
 
   ★ SUREWORD (Personal Flagship)
   ${rule(m)}
-  AI Bible study on web, Google Play and the App Store
+  Personalized Bible study for your daily walk with God.
   Clients: Web | Android (Expo) | iPhone, iPad, Mac
   Tech: Next.js, AI SDK, pgvector RAG, Neon, Clerk
   URL: https://sureword.app
@@ -539,35 +478,17 @@ const CD_DIRS: Record<string, string> = {
 };
 
 // Candidates for tab completion and typo suggestions
-const COMPLETION_CANDIDATES = [
-	"help",
-	"about",
-	"skills",
-	"experience",
-	"projects",
-	"agents",
-	"agent run",
-	"agent status",
-	"games",
-	"education",
-	"contact",
-	"resume",
-	"socials",
-	"ask ",
-	"ls",
-	"pwd",
-	"whoami",
-	"cat ",
-	"cd ",
-	"echo ",
-	"man ",
-	"history",
-	"date",
-	"uptime",
-	"neofetch",
-	"clear",
-	"cowsay ",
-];
+const COMPLETION_CANDIDATES = Object.keys(actions);
+const destinations = Object.fromEntries(ids.map(id => [id, places[id].label]));
+const tourNames = ["hiring", "ai", "all"];
+const argumentsByName = {
+	open: destinations,
+	tour: Object.fromEntries(tours.map((tour, i) => [tourNames[i], tour.label])),
+	cat: CAT_FILES,
+	cd: CD_DIRS,
+	man: MAN_PAGES,
+	help: Object.fromEntries(Object.entries(actions).map(([name, hint]) => [name.trim(), hint]))
+};
 
 const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 
@@ -835,52 +756,7 @@ const KONAMI_SEQUENCE = [
 	"a",
 ];
 
-// Keep this short enough to fit the terminal viewport without scrolling,
-// otherwise the terminal captures the mouse wheel before the page does.
-const WELCOME_MESSAGE_DESKTOP = `
-  ╭─────────────────────────────────────────────────────────────╮
-  │   SpragginsOS v2.0 - Portfolio Edition                      │
-  ╰─────────────────────────────────────────────────────────────╯
-
-  Host:      Austin Spraggins
-  Role:      Co-Founder & CTO @ LineCrush
-  Uptime:    ${FMT.yearsInProduction} years in production
-  ───────────────────────────────────────────────────────────────
-  Commits:   ${FMT.commits} across the monorepo
-  APIs:      ${FMT.apiHandlers} tracked handlers
-  Agents:    ${FMT.agentSkills} skills · ${FMT.fleetCompletedJobs} jobs completed
-  Clients:   Web + iOS + Android + extensions
-  Games:     ${GUNMETAL_ORBIT.name} - Steam ${GUNMETAL_ORBIT.releaseDateDisplay}
-  ───────────────────────────────────────────────────────────────
-
-  Type 'help' for commands - or try 'agent run'.
-`;
-
-const WELCOME_MESSAGE_MOBILE = `
-╭──────────────────────────────╮
-│      SPRAGGINS OS v2.0       │
-│      Portfolio Edition       │
-╰──────────────────────────────╯
-
-  Host:     Austin Spraggins
-  Role:     Co-Founder & CTO
-  Company:  LineCrush Inc.
-  Uptime:   ${FMT.yearsInProduction} years production
-
-  ────────────────────────────
-
-  Commits:      ${FMT.commitsCompact}
-  APIs:         ${FMT.apiHandlers}
-  Agent skills: ${FMT.agentSkills}
-  Fleet jobs: ${FMT.fleetCompletedJobs}
-  Game builds:  ${FMT.gameBuilds}
-
-  ────────────────────────────
-
-  Type 'help' for commands.
-  Try 'agent run'.
-
-`;
+const welcome = "Austin Spraggins  /  Portfolio CLI\nSenior Software Engineer · Fresno, CA\n\nType / to browse or /help to get started.\nTry /projects, /tour ai or /chat.\n\nLocal simulation · /ask uses the portfolio guide.";
 
 const ASK_USAGE = `Usage: ask <question>
 
@@ -894,7 +770,22 @@ const ASK_USAGE = `Usage: ask <question>
 
 const HISTORY_STORAGE_KEY = "spraggins-terminal-history";
 
-const PortfolioShell: React.FC = () => {
+interface ShellProps {
+	close: () => void;
+	guide: () => void;
+	visit: (id: Place) => Promise<boolean>;
+	start: (stops: Place[]) => void;
+}
+
+const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
+	const [chat, setChat] = useState(false);
+	const [picker, setPicker] = useState<"commands" | "history" | null>(null);
+	const [selected, setSelected] = useState(0);
+	const draft = useRef("");
+	const turns = useRef<{question: string; answer: string}[]>([]);
+	const optionsRef = useRef<HTMLDivElement>(null);
+	const follow = useRef(true);
+	const [below, setBelow] = useState(false);
 	const [isMobile, setIsMobile] = useState(false);
 	const [history, setHistory] = useState<CommandOutput[]>([]);
 	const [currentInput, setCurrentInput] = useState("");
@@ -910,35 +801,24 @@ const PortfolioShell: React.FC = () => {
 	const konamiRef = useRef<string[]>([]);
 	const agentScenarioRef = useRef(0);
 
-	// Detect mobile, set initial welcome message, restore command history
+	// The guide can be narrow even on a wide monitor.
 	useEffect(() => {
-		const checkMobile = () => {
-			const mobile = window.innerWidth < 768;
-			setIsMobile(mobile);
-			return mobile;
-		};
-
-		const mobile = checkMobile();
-		if (!isInitialized) {
-			setHistory([
-				{ type: "ascii", content: mobile ? WELCOME_MESSAGE_MOBILE : WELCOME_MESSAGE_DESKTOP }
-			]);
-			try {
-				const saved = sessionStorage.getItem(HISTORY_STORAGE_KEY);
-				if (saved) setCommandHistory(JSON.parse(saved));
-			} catch {
-				// sessionStorage unavailable (private mode) - start fresh
-			}
-			setIsInitialized(true);
-		}
-
-		window.addEventListener("resize", checkMobile);
-		return () => window.removeEventListener("resize", checkMobile);
-	}, [isInitialized]);
+		const el = terminalRef.current!;
+		const observer = new ResizeObserver(() => setIsMobile(el.clientWidth < 610));
+		observer.observe(el);
+		setHistory([{ type: "ascii", content: welcome }]);
+		try {
+			const saved: unknown = JSON.parse(sessionStorage.getItem(HISTORY_STORAGE_KEY) ?? "[]");
+			if (Array.isArray(saved)) setCommandHistory(saved.filter(v => typeof v === "string" && v.length <= 520).slice(-50));
+		} catch { /* Storage is optional. */ }
+		setIsInitialized(true);
+		const focus = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+		return () => { observer.disconnect(); cancelAnimationFrame(focus); };
+	}, []);
 
 	// Persist command history for the session
 	useEffect(() => {
-		if (!isInitialized || commandHistory.length === 0) return;
+		if (!isInitialized) return;
 		try {
 			sessionStorage.setItem(
 				HISTORY_STORAGE_KEY,
@@ -951,7 +831,7 @@ const PortfolioShell: React.FC = () => {
 
 	// Auto-scroll to bottom
 	useEffect(() => {
-		if (terminalRef.current) {
+		if (terminalRef.current && follow.current) {
 			terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
 		}
 	}, [history]);
@@ -980,41 +860,10 @@ const PortfolioShell: React.FC = () => {
 
 	const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-	// Type output line by line
-	const typeOutput = useCallback(
-		async (output: string | React.ReactNode): Promise<void> => {
-			if (typeof output !== "string") {
-				setHistory((prev) => [...prev, { type: "output", content: output }]);
-				return;
-			}
-
-			setIsTyping(true);
-			const lines = output.split("\n");
-			let fullContent = "";
-
-			for (let i = 0; i < lines.length; i++) {
-				if (cancelRef.current) break;
-				fullContent += (i > 0 ? "\n" : "") + lines[i];
-				setHistory((prev) => {
-					const newHistory = [...prev];
-					if (newHistory[newHistory.length - 1]?.type === "output") {
-						newHistory[newHistory.length - 1] = {
-							type: "output",
-							content: fullContent,
-						};
-					} else {
-						newHistory.push({ type: "output", content: fullContent });
-					}
-					return newHistory;
-				});
-				// Small delay between lines for effect
-				await new Promise((resolve) => setTimeout(resolve, 15));
-			}
-
-			setIsTyping(false);
-		},
-		[]
-	);
+	// Static output is immediate. Only the demo and streamed answers run asynchronously.
+	const typeOutput = useCallback((output: string) => {
+		appendLine("output", output.trim());
+	}, [appendLine]);
 
 	// Animated spinner line that resolves to a checkmark
 	const spinLine = useCallback(
@@ -1078,6 +927,7 @@ const PortfolioShell: React.FC = () => {
 
 				if (cancelRef.current) return;
 				await sleep(400);
+				if (cancelRef.current) return;
 				appendLine(
 					"ascii",
 					`\n── Delivery complete in ${scenario.elapsed} (simulated) ──────────`
@@ -1110,6 +960,7 @@ const PortfolioShell: React.FC = () => {
 			}
 			if (cancelRef.current) return;
 			await sleep(500);
+			if (cancelRef.current) return;
 			appendLine("system", "\n  Wake up, visitor...");
 			await sleep(900);
 			if (cancelRef.current) return;
@@ -1128,20 +979,22 @@ const PortfolioShell: React.FC = () => {
 			setIsTyping(true);
 			cancelRef.current = false;
 			abortRef.current = new AbortController();
-			appendLine("system", "🤖 Thinking...");
+			appendLine("system", "Asking the portfolio guide…");
 
 			try {
 				const response = await fetch("/api/ask-ai", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ question }),
+					body: JSON.stringify({ question, history: turns.current }),
 					signal: abortRef.current.signal,
 				});
 
+				if (cancelRef.current) return;
 				const contentType = response.headers.get("content-type") || "";
 
 				if (!response.ok || contentType.includes("application/json")) {
 					const data = await response.json().catch(() => null);
+					if (cancelRef.current) return;
 					setHistory((prev) => prev.slice(0, -1));
 					appendLine(
 						"error",
@@ -1152,8 +1005,8 @@ const PortfolioShell: React.FC = () => {
 
 				// Remove the "Thinking..." message and stream into one entry
 				setHistory((prev) => prev.slice(0, -1));
-				appendLine("output", "🤖 ");
-				let text = "🤖 ";
+				appendLine("output", "");
+				let text = "";
 
 				const reader = response.body?.getReader();
 				if (!reader) {
@@ -1164,11 +1017,16 @@ const PortfolioShell: React.FC = () => {
 				const decoder = new TextDecoder();
 				while (true) {
 					const { done, value } = await reader.read();
+					if (cancelRef.current) return;
 					if (done) break;
 					text += decoder.decode(value, { stream: true });
 					replaceLastLine(text);
 				}
+				text += decoder.decode();
+				replaceLastLine(text || "No answer received. Try again.");
+				if (text) turns.current = [...turns.current, { question, answer: text.slice(0, 1800) }].slice(-6);
 			} catch (err) {
+				if (cancelRef.current) return;
 				setHistory((prev) =>
 					prev[prev.length - 1]?.type === "system" ? prev.slice(0, -1) : prev
 				);
@@ -1186,20 +1044,24 @@ const PortfolioShell: React.FC = () => {
 	// Handle command execution
 	const executeCommand = useCallback(
 		async (cmd: string) => {
-			const trimmed = cmd.trim();
+			const input = cmd.trim();
+			if (!input) return;
+			const repeated = input === "!!" && !vimMode && !chat;
+			const original = repeated ? commandHistory.at(-1) : input;
+			if (!original) return appendLine("error", "No command to repeat.");
+			const { slash, command: trimmed, name, args, rawArgs } = parseCommand(original);
 			const lower = trimmed.toLowerCase();
 			cancelRef.current = false;
-
-			// Echo the input line
-			setHistory((prev) => [
-				...prev,
-				{ type: "input", content: `visitor@austin-portfolio:~$ ${cmd}` },
-			]);
-
-			if (trimmed) {
-				setCommandHistory((prev) => [...prev, trimmed]);
+			follow.current = true;
+			setBelow(false);
+			appendLine("input", (chat ? "› " : "$ ") + original);
+			if (!vimMode && chat && !slash) {
+				if (original.length > 500) return appendLine("error", "Keep questions to 500 characters.");
+				return handleAskCommand(original);
 			}
-			if (!trimmed) return;
+			if (!vimMode && name !== "ask" && name !== "new") {
+				setCommandHistory(prev => [...prev, original].slice(-50));
+			}
 
 			// Vim trap intercepts everything until you escape
 			if (vimMode) {
@@ -1228,20 +1090,53 @@ const PortfolioShell: React.FC = () => {
 				return;
 			}
 
-			const [name, ...args] = lower.split(/\s+/);
-			const rawArgs = trimmed.slice(name.length).trim();
-
 			switch (name) {
+				case "":
+				case "help":
+					if (rawArgs) {
+						const key = rawArgs.toLowerCase().replace(/^\//, "");
+						const hint = Object.hasOwn(MAN_PAGES, key) ? MAN_PAGES[key] :
+							Object.entries(actions).find(([k]) => k.trim() === key)?.[1];
+						appendLine(hint ? "output" : "error", hint || "Unknown command. Type / to browse.");
+					} else typeOutput(help);
+					return;
+				case "shortcuts":
+					return typeOutput(shortcuts);
+				case "chat":
+					setChat(!chat);
+					return appendLine("system", chat ? "Command mode." : "Chat mode · Type a question. Use /chat to return or /new to reset.");
+				case "status":
+					return appendLine("system", [chat ? "Chat mode" : "Command mode", commandHistory.length + " commands in this tab", turns.current.length + " follow-ups in context", "Simulated shell · No system access"].join("\n"));
+				case "guide": return guide();
+				case "open":
+					if (isPlace(args[0])) { void visit(args[0]); return; }
+					return typeOutput("Use /open <section>\n" + ids.join("  "));
+				case "tour": {
+					const tour = tours[tourNames.indexOf(args[0])];
+					if (tour) return start(tour.stops);
+					return typeOutput("Choose a tour with /tour hiring, /tour ai or /tour all.");
+				}
+				case "copy": {
+					const result = [...history].reverse().find(row => row.type === "output" || row.type === "ascii");
+					if (!result || typeof result.content !== "string") return appendLine("error", "No result to copy.");
+					try {
+						await navigator.clipboard.writeText(result.content);
+						appendLine("system", "Copied last result.");
+					} catch { appendLine("error", "Clipboard unavailable. Select the output to copy it."); }
+					return;
+				}
+				case "new":
+					turns.current = [];
+					setCommandHistory([]);
+					setChat(false);
+					setHistory([{ type: "ascii", content: welcome }]);
+					return;
 				case "clear":
-					setHistory([
-						{
-							type: "ascii",
-							content: isMobile ? WELCOME_MESSAGE_MOBILE : WELCOME_MESSAGE_DESKTOP,
-						},
-					]);
+					setHistory([]);
 					return;
 
 				case "ask":
+					if (rawArgs.length > 500) return appendLine("error", "Keep questions to 500 characters.");
 					if (rawArgs) {
 						await handleAskCommand(rawArgs);
 					} else {
@@ -1285,7 +1180,7 @@ const PortfolioShell: React.FC = () => {
 						await typeOutput(STATIC_COMMANDS.help(isMobile));
 						return;
 					}
-					const page = MAN_PAGES[args[0]];
+					const page = Object.hasOwn(MAN_PAGES, args[0]) ? MAN_PAGES[args[0]] : undefined;
 					if (page) {
 						appendLine("output", `\n  ${args[0].toUpperCase()}(1)\n\n  ${page}\n`);
 					} else {
@@ -1299,7 +1194,7 @@ const PortfolioShell: React.FC = () => {
 						appendLine("output", "Usage: cat <filename>\n\n  Try: 'cat about.txt' or 'ls' to see files");
 						return;
 					}
-					const target = CAT_FILES[args[0]];
+					const target = Object.hasOwn(CAT_FILES, args[0]) ? CAT_FILES[args[0]] : undefined;
 					if (target) {
 						await typeOutput(STATIC_COMMANDS[target](isMobile));
 					} else {
@@ -1316,7 +1211,7 @@ const PortfolioShell: React.FC = () => {
 						);
 						return;
 					}
-					const dir = CD_DIRS[args[0]];
+					const dir = Object.hasOwn(CD_DIRS, args[0]) ? CD_DIRS[args[0]] : undefined;
 					if (dir) {
 						await typeOutput(STATIC_COMMANDS[dir](isMobile));
 					} else {
@@ -1364,8 +1259,7 @@ const PortfolioShell: React.FC = () => {
 				case "exit":
 				case "logout":
 				case "quit":
-					appendLine("output", "\n  There is no exit. Only scroll. 👇\n  (or type 'contact' - that's the real exit)");
-					return;
+					return close();
 
 				case "matrix":
 					await runMatrix();
@@ -1379,23 +1273,23 @@ const PortfolioShell: React.FC = () => {
 			}
 
 			// Single-word static commands
-			const handler = STATIC_COMMANDS[lower];
+			const handler = Object.hasOwn(STATIC_COMMANDS, lower) ? STATIC_COMMANDS[lower] : undefined;
 			if (handler) {
 				await typeOutput(handler(isMobile));
 				return;
 			}
 
-			const suggestion = suggestCommand(lower);
+			const suggestion = lower.length <= 32 ? suggestCommand(lower) : null;
 			appendLine(
 				"error",
 				`Command not found: ${trimmed}.${
-					suggestion ? ` Did you mean '${suggestion}'?` : ""
-				} Type 'help' for available commands.`
+					suggestion ? ` Did you mean '${slash ? '/' : ''}${suggestion}'?` : ""
+				} Type /help for commands.`
 			);
 		},
 		[
 			appendLine,
-			commandHistory,
+			commandHistory, chat, close, guide, history, start, visit,
 			handleAskCommand,
 			isMobile,
 			runAgentSimulation,
@@ -1413,151 +1307,209 @@ const PortfolioShell: React.FC = () => {
 			appendLine("error", "^C");
 			// Keep the command locked until its async task has observed cancellation.
 		} else {
-			appendLine("input", `visitor@austin-portfolio:~$ ${currentInput}^C`);
+			appendLine("input", `$ ${currentInput}^C`);
 			setCurrentInput("");
 		}
 	}, [appendLine, currentInput, isTyping]);
 
-	// Handle key events
-	const handleKeyDown = useCallback(
-		(e: React.KeyboardEvent<HTMLInputElement>) => {
-			// Konami code tracker
-			konamiRef.current = [...konamiRef.current, e.key].slice(
-				-KONAMI_SEQUENCE.length
-			);
-			if (
-				konamiRef.current.length === KONAMI_SEQUENCE.length &&
-				konamiRef.current.every(
-					(k, i) => k.toLowerCase() === KONAMI_SEQUENCE[i].toLowerCase()
-				)
-			) {
-				konamiRef.current = [];
+	const searching = picker === "history";
+	const options = searching
+		? searchHistory(commandHistory, currentInput).map(value => ({ value, label: "Recall" }))
+		: picker === "commands" ? completions(currentInput, argumentsByName) : [];
+	const active = options[selected];
+	const showMenu = !isTyping && (searching || options.length > 0);
+
+	useEffect(() => {
+		if (showMenu) optionsRef.current?.children[selected]?.scrollIntoView({ block: "nearest" });
+	}, [selected, showMenu, currentInput]);
+
+	function update(value: string, show = false) {
+		setCurrentInput(value);
+		setHistoryIndex(-1);
+		setSelected(0);
+		setPicker(!vimMode && (show || value.trimStart().startsWith("/")) ? "commands" : null);
+	}
+
+	function recall(value: string) {
+		setCurrentInput(value);
+		setPicker(null);
+		setSelected(0);
+		inputRef.current?.focus();
+	}
+
+	function run(value: string) {
+		if (isTyping || !value.trim()) return;
+		update("");
+		draft.current = "";
+		inputRef.current?.focus({ preventScroll: true });
+		void executeCommand(value);
+	}
+
+	function choose(value: string, completeOnly = false) {
+		if (searching) return recall(value);
+		if (completeOnly || value.endsWith(" ")) {
+			update(value);
+			if (!value.endsWith(" ") && value !== "/") setPicker(null);
+			inputRef.current?.focus();
+		} else run(value);
+	}
+
+	function submit() {
+		if (showMenu && active) choose(active.value);
+		else if (!searching) run(currentInput);
+	}
+
+	function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+		if (e.nativeEvent.isComposing) return;
+		const key = e.key;
+		const ctrl = e.ctrlKey ? key.toLowerCase() : "";
+		if (key === "Escape" || ctrl === "c") {
+			if (ctrl && (window.getSelection()?.toString() || e.currentTarget.selectionStart !== e.currentTarget.selectionEnd)) return;
+			if (key === "Escape" && !isTyping && !picker && !currentInput && !vimMode) return;
+			e.preventDefault();
+			e.stopPropagation();
+			if (isTyping) interrupt();
+			else if (searching) recall(draft.current);
+			else if (ctrl) { interrupt(); update(""); }
+			else if (picker) setPicker(null);
+			else if (vimMode) { setVimMode(false); update(""); }
+			else update("");
+			return;
+		}
+		if (isTyping) {
+			if (key === "Enter") e.preventDefault();
+			return;
+		}
+		if (ctrl === "l" || ctrl === "u") {
+			e.preventDefault();
+			if (ctrl === "l") setHistory([]);
+			else update("");
+			return;
+		}
+		if (ctrl === "r" && !vimMode) {
+			e.preventDefault();
+			if (!searching) {
+				draft.current = currentInput;
 				setCurrentInput("");
-				appendLine("system", "\n  🎮 KONAMI CODE ACCEPTED - cheat mode enabled\n");
+				setSelected(0);
+				setPicker("history");
+			} else if (options.length) setSelected((selected + 1) % options.length);
+			return;
+		}
+		if (key === "Tab" && !e.shiftKey && active && showMenu) {
+			e.preventDefault();
+			e.stopPropagation();
+			choose(active.value, true);
+			return;
+		}
+		if (!vimMode && !searching && (ctrl === " " || (key === "Tab" && !e.shiftKey && currentInput && !chat))) {
+			const matches = completions(currentInput, argumentsByName);
+			if (!matches.length || (matches.length === 1 && matches[0].value === currentInput)) return;
+			e.preventDefault();
+			e.stopPropagation();
+			if (matches.length === 1) choose(matches[0].value, true);
+			else { setSelected(0); setPicker("commands"); }
+			return;
+		}
+		if (key === "Enter") {
+			e.preventDefault();
+			submit();
+			return;
+		}
+		if (!showMenu && !chat && !vimMode) {
+			konamiRef.current = [...konamiRef.current, key].slice(-KONAMI_SEQUENCE.length);
+			if (KONAMI_SEQUENCE.every((k, i) => k.toLowerCase() === konamiRef.current[i]?.toLowerCase())) {
+				e.preventDefault();
+				konamiRef.current = [];
+				update("");
+				appendLine("system", "Konami code accepted!");
 				typeOutput(STATIC_COMMANDS["sudo hire austin"](isMobile));
 				return;
 			}
-
-			if (e.ctrlKey && (e.key === "c" || e.key === "C")) {
-				e.preventDefault();
-				interrupt();
-				return;
-			}
-
-			if (e.ctrlKey && (e.key === "l" || e.key === "L")) {
-				e.preventDefault();
-				if (!isTyping) {
-					setHistory([
-						{
-							type: "ascii",
-							content: isMobile ? WELCOME_MESSAGE_MOBILE : WELCOME_MESSAGE_DESKTOP,
-						},
-					]);
-				}
-				return;
-			}
-
-			if (e.key === "Enter" && !isTyping) {
-				executeCommand(currentInput);
-				setCurrentInput("");
-				setHistoryIndex(-1);
-			} else if (e.key === "ArrowUp") {
-				e.preventDefault();
-				if (commandHistory.length > 0) {
-					const newIndex =
-						historyIndex < commandHistory.length - 1
-							? historyIndex + 1
-							: historyIndex;
-					setHistoryIndex(newIndex);
-					setCurrentInput(
-						commandHistory[commandHistory.length - 1 - newIndex] || ""
-					);
-				}
-			} else if (e.key === "ArrowDown") {
-				e.preventDefault();
-				if (historyIndex > 0) {
-					const newIndex = historyIndex - 1;
-					setHistoryIndex(newIndex);
-					setCurrentInput(
-						commandHistory[commandHistory.length - 1 - newIndex] || ""
-					);
-				} else {
-					setHistoryIndex(-1);
-					setCurrentInput("");
-				}
-			} else if (e.ctrlKey && e.code === "Space") {
-				e.preventDefault();
-				const query = currentInput.toLowerCase();
-				if (!query) return;
-				const matches = COMPLETION_CANDIDATES.filter((c) =>
-					c.startsWith(query)
-				);
-				if (matches.length === 1) {
-					setCurrentInput(matches[0]);
-				} else if (matches.length > 1) {
-					// Complete to the shared prefix, then list candidates
-					let prefix = matches[0];
-					for (const m of matches) {
-						while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
-					}
-					if (prefix.length > query.length) {
-						setCurrentInput(prefix);
-					} else {
-						appendLine(
-							"output",
-							matches.map((m) => m.trim()).join("    ")
-						);
-					}
-				}
-			}
-		},
-		[
-			appendLine,
-			commandHistory,
-			currentInput,
-			executeCommand,
-			historyIndex,
-			interrupt,
-			isMobile,
-			isTyping,
-			typeOutput,
-		]
-	);
-
-	const submitCommand = () => {
-		if (isTyping || !currentInput.trim()) return;
-		void executeCommand(currentInput);
-		setCurrentInput("");
-		setHistoryIndex(-1);
-	};
+		}
+		if (key !== "ArrowUp" && key !== "ArrowDown") return;
+		e.preventDefault();
+		const step = key === "ArrowUp" ? 1 : -1;
+		if (showMenu) {
+			if (options.length) setSelected((selected - step + options.length) % options.length);
+			return;
+		}
+		if (chat || !commandHistory.length || (historyIndex === -1 && step < 0)) return;
+		if (historyIndex === -1) draft.current = currentInput;
+		const next = Math.min(commandHistory.length - 1, Math.max(-1, historyIndex + step));
+		setHistoryIndex(next);
+		recall(next < 0 ? draft.current : commandHistory[commandHistory.length - 1 - next]);
+	}
 
 	return (
-		<div className="overflow-hidden rounded-xl border border-white/10 bg-background">
-			<div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-				<span className="font-mono text-xs text-primary">
-					{vimMode ? "visitor@portfolio: vim" : "visitor@portfolio: bash"}
-				</span>
-				<span className="text-xs text-slate-400">Simulated shell. Real portfolio.</span>
+		<div className="flex min-h-0 flex-1 flex-col bg-[#0b0c0b] font-mono">
+			<div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs">
+				<span className="text-primary">{vimMode ? "vim" : chat ? "guide / chat" : "visitor@portfolio:~"}</span>
+				<span role="status" className="text-zinc-400">{isTyping ? "Working…" : "Simulated shell"}</span>
 			</div>
-			<div ref={terminalRef} tabIndex={0} aria-label="Shell command output" className="h-[340px] overflow-auto p-4 font-mono text-xs leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:h-[420px] sm:text-sm">
+			<div ref={terminalRef} tabIndex={0} role="log" aria-label="Shell command output" aria-busy={isTyping}
+				onScroll={event => {
+					const el = event.currentTarget;
+					follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 36;
+					setBelow(!follow.current);
+				}}
+				className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 text-[13px] leading-relaxed [scrollbar-width:thin]">
 				{history.map((item, index) => (
-					<div key={index} className={`mb-1 whitespace-pre-wrap break-words ${
-						item.type === "input" ? "text-primary" :
+					<div key={index} className={`mb-2 whitespace-pre-wrap [overflow-wrap:anywhere] ${
+						item.type === "input" ? "mt-4 font-semibold text-primary" :
 						item.type === "error" ? "text-rose-300" :
 						item.type === "ascii" ? "text-primary" :
-						item.type === "system" ? "text-amber-200" : "text-slate-300"
+						item.type === "system" ? "text-amber-200" : "text-zinc-200"
 					}`}>{item.content}</div>
 				))}
 			</div>
-			<form onSubmit={(event) => { event.preventDefault(); submitCommand(); }} className="flex items-center gap-2 border-t border-white/10 p-3">
-				<label htmlFor="portfolio-shell-command" className="font-mono text-sm text-primary">$<span className="sr-only"> Shell command</span></label>
-				<input id="portfolio-shell-command" ref={inputRef} value={currentInput} onChange={(event) => setCurrentInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); handleKeyDown(event); }} className="min-h-11 min-w-0 flex-1 rounded-md bg-white/5 px-3 font-mono text-base text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-primary" placeholder={vimMode ? ":q! to escape" : "help, agent run, ask..."} spellCheck={false} autoComplete="off" autoCapitalize="none" />
-				{isTyping ? <button type="button" onClick={interrupt} className="min-h-11 rounded-md border border-white/20 px-3 text-sm text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Stop</button> : <button type="submit" disabled={!currentInput.trim()} className="min-h-11 rounded-md bg-primary px-3 text-sm font-semibold text-background disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Run</button>}
-			</form>
-			<div className="flex flex-wrap gap-2 border-t border-white/10 p-3">
-				{["help", "agent run", "about", "skills", "projects", "games", "contact"].map((command) => <button key={command} type="button" disabled={isTyping} onClick={() => { void executeCommand(command); }} className="min-h-11 rounded-md border border-white/10 px-3 font-mono text-xs text-slate-300 transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{command}</button>)}
+			{below && <button className="py-1 text-xs text-primary" onClick={() => {
+				const el = terminalRef.current!;
+				el.scrollTop = el.scrollHeight;
+				setBelow(false);
+				follow.current = true;
+			}}>↓ Latest output</button>}
+			<div className="relative border-t border-white/15 bg-[#161715]">
+				{showMenu && <div className="absolute inset-x-2 bottom-full mb-1 overflow-hidden rounded-xl border border-white/20 bg-[#1b1c19] shadow-2xl">
+					<div className="flex justify-between px-3 py-2 text-xs text-zinc-400"><span>{searching ? "History search" : "Commands"} · {options.length}</span><span>↑↓ select · Esc cancel</span></div>
+					<div ref={optionsRef} role="listbox" id="shell-options" aria-label={searching ? "History" : "Commands"} className="max-h-[min(32dvh,250px)] overflow-y-auto overscroll-contain">
+						{options.map(({ value, label }, i) => (
+							<button type="button" role="option" id={"shell-item-" + i} key={value} tabIndex={-1} aria-selected={selected === i}
+								onMouseDown={e => e.preventDefault()} onClick={() => choose(value)}
+								className={`flex min-h-10 w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-white/10 ${selected === i ? "bg-primary/15 text-primary" : "text-white"}`}>
+								<span className="min-w-0 truncate">{value}</span><span className="truncate text-xs text-zinc-300">{label}</span>
+							</button>
+						))}
+						{!options.length && <p className="p-3 text-xs">No matching commands</p>}
+					</div>
+				</div>}
+				<form onSubmit={e => { e.preventDefault(); submit(); }} className="flex items-center gap-2 px-3 py-2">
+					<label htmlFor="portfolio-shell-command" className="text-primary">{searching ? "?" : chat ? "›" : "$"}<span className="sr-only"> Shell command</span></label>
+					<input id="portfolio-shell-command" ref={inputRef} value={currentInput}
+						role="combobox" aria-autocomplete="list" aria-expanded={showMenu}
+						aria-controls={showMenu ? "shell-options" : undefined}
+						aria-activedescendant={showMenu && active ? "shell-item-" + selected : undefined}
+						onChange={event => {
+							if (searching) { setCurrentInput(event.target.value); setSelected(0); }
+							else update(event.target.value);
+						}}
+						onKeyDown={handleKeyDown}
+						placeholder={searching ? "Search history" : vimMode ? ":q! to escape" : chat ? "Ask a follow-up…" : "Type / for commands"}
+						className="min-h-11 min-w-0 flex-1 rounded-md bg-black/30 px-2 text-base text-white"
+						spellCheck={false} autoComplete="off" autoCapitalize="none" autoCorrect="off" />
+					{isTyping ? <button type="button" onClick={interrupt} className="min-h-11 px-3 text-rose-300">Stop</button> :
+						<button type="submit" disabled={searching ? !active : !currentInput.trim() && !active} className="min-h-11 rounded-md bg-primary px-3 text-sm font-bold text-background disabled:opacity-40">{searching ? "Recall" : chat ? "Send" : "Run"}</button>}
+				</form>
+				<div className="flex items-center gap-1 overflow-x-auto px-2 pb-1 text-xs text-zinc-300">
+					{(searching ? ["Cancel"] : vimMode ? [":q!"] : ["/", "/help", "/ask ", "/projects", "/tour ", "/clear"]).map(command =>
+						<button key={command} type="button" disabled={isTyping} className="min-h-9 shrink-0 rounded-md px-2 hover:bg-white/10 hover:text-primary" onClick={() => {
+							if (searching) recall(draft.current);
+							else choose(command, command === "/");
+						}}>{command}</button>
+					)}
+				</div>
+				<p className="hidden border-t border-white/10 px-4 py-2 text-[11px] text-zinc-400 sm:block">Tab complete · ↑↓ history · Ctrl+R search · Esc stop</p>
 			</div>
-			<p className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-slate-400">↑↓ history · Ctrl+Space autocomplete · Ctrl+C interrupt · Ctrl+L clear. The agent run is an illustrative delivery demo.</p>
 		</div>
 	);
 };

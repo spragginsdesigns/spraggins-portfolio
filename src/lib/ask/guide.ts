@@ -14,7 +14,7 @@ export const places = {
 	mobile: { label: "Native iOS & Android", href: "/work/linecrush#native-apps", note: "Austin wrote the first month of both LineCrush apps. His fleet now writes most feature code, and he owns releases and store review." },
 	backend: { label: "Platform engineering", href: "/work/linecrush#platform", note: "See how Austin tracked a sluggish interface to GPU compositing and measured the result on the live site." },
 	operations: { label: "Production reliability", href: "/work/linecrush#production", note: "A backup completed. Could it be restored? Austin checked the actual files and repository to find out." },
-	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built a Bible study companion around what each reader is learning and where they left off." },
+	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built SureWord to personalize daily Bible study around your questions, reading and walk with God." },
 	grounding: { label: "Exact Scripture quotations", href: "/work/sureword#grounding", note: "A second model used to review quotations. Austin replaced that step with a lookup. The model explains the passage and the server supplies the exact text." },
 	memory: { label: "Reader-controlled memory", href: "/work/sureword#memory", note: "Readers can choose what SureWord remembers and what it uses to personalize future study." },
 	delivery: { label: "One backend, four clients", href: "/work/sureword#delivery", note: "Austin shipped SureWord across web, Android, iPhone and Mac with a shared backend." },

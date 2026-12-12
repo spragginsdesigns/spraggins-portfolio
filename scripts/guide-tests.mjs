@@ -9,6 +9,34 @@ import { directRequest, places, ids, validTour, requestedTour, tours } from "../
 import { verifyKey, readTurn } from "../src/lib/ask/openrouter.ts";
 import { OutputGuard } from "../src/lib/ask/output-guard.ts";
 import { admit } from "../src/lib/ask/budget.ts";
+import { actions, parseCommand, completions, searchHistory } from "../src/lib/shell.ts";
+
+test("every portfolio command accepts plain, slash and spaced slash syntax", () => {
+	for (const key of Object.keys(actions)) {
+		const command = key.trim();
+		for (const prefix of ["/", " / "]) {
+			assert.deepEqual(parseCommand(prefix + command), { ...parseCommand(command), slash: true });
+		}
+	}
+	assert.equal(parseCommand("/echo A/B  C").rawArgs, "A/B  C");
+	assert.equal(parseCommand("/ ask How did Austin ship iOS?").rawArgs, "How did Austin ship iOS?");
+	assert.equal(parseCommand("/HELP").name, "help");
+	assert.equal(parseCommand("/").name, "");
+});
+
+test("completion keeps slash style and restricts destinations to the known registry", () => {
+	const options = { open: { sureword: "SureWord" }, cat: { "about.txt": "about" } };
+	const values = input => completions(input, options).map(item => item.value);
+	assert.deepEqual(values("/ hel"), ["/help"]);
+	assert.deepEqual(values("hel"), ["help"]);
+	assert.deepEqual(values("/agent s"), ["/agent status"]);
+	assert.deepEqual(values("/open su"), ["/open sureword"]);
+	assert.deepEqual(values("/cat a"), ["/cat about.txt"]);
+	assert.deepEqual(values("/ask What?"), []);
+	assert.deepEqual(values("/constructor x"), []);
+	assert.deepEqual(values("/open https://example.com"), []);
+	assert.deepEqual(searchHistory(["date", "about", "date", "/agent status"], "A"), ["/agent status", "date", "about"]);
+});
 
 // Resolve the project's aliases and JSON imports without a transpilation step.
 registerHooks({

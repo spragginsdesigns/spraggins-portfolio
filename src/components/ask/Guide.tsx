@@ -143,7 +143,7 @@ export default function Guide() {
 		const launchGuide = (event: Event) => show((event as CustomEvent<Launch>).detail);
 		const readLink = () => {
 			const hash = location.hash;
-			if (hash === "#terminal") show();
+			if (hash === "#terminal") show({ shell: true });
 			else if (hash.startsWith("#tour=")) {
 				const stops = hash.slice(6).split(",");
 				if (validTour(stops)) start(stops);
