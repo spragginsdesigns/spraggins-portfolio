@@ -16,7 +16,7 @@ import { ArticleFeature } from "@/components/blog/ArticleFeature";
 import { FleetResults, WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
 import { InterviewBoardDemo } from "@/components/blog/InterviewBoardDemo";
 import ReadingProgress from "@/components/ReadingProgress";
-import type { TocHeading } from "@/components/TableOfContents";
+import { articleSections, slugifyHeading } from "@/lib/article-headings";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -103,41 +103,6 @@ const mdxOptions: NonNullable<MDXRemoteProps["options"]>["mdxOptions"] = {
 
 // --- Heading anchors + table of contents -----------------------------------
 
-function slugifyHeading(text: string): string {
-	return text
-		.toLowerCase()
-		.replace(/[^a-z0-9\s-]/g, "")
-		.trim()
-		.replace(/\s+/g, "-");
-}
-
-// Strip inline markdown (links, bold, italics, code) down to plain text so the
-// regex-extracted TOC entries match what the rendered headings display.
-function stripInlineMarkdown(text: string): string {
-	return text
-		.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-		.replace(/[*_`~]/g, "")
-		.trim();
-}
-
-function extractHeadings(content: string): TocHeading[] {
-	const withoutCodeBlocks = content.replace(/```[\s\S]*?```/g, "");
-	const headings: TocHeading[] = [];
-	const headingRegex = /^(#{2,3})\s+(.+)$/gm;
-	let match: RegExpExecArray | null;
-
-	while ((match = headingRegex.exec(withoutCodeBlocks)) !== null) {
-		const text = stripInlineMarkdown(match[2]);
-		headings.push({
-			id: slugifyHeading(text),
-			text,
-			level: match[1].length === 2 ? 2 : 3
-		});
-	}
-
-	return headings;
-}
-
 function nodeToText(node: ReactNode): string {
 	if (typeof node === "string" || typeof node === "number") {
 		return String(node);
@@ -208,7 +173,7 @@ export default async function BlogPostPage({ params }: Props) {
 	}
 
 	const url = `${SITE_URL}/blog/${slug}`;
-	const headings = extractHeadings(post.content);
+	const headings = articleSections(post.content).map(section => section.heading);
 	const wordCount = post.content.split(/\s+/).filter(Boolean).length;
 	const readMinutes = parseInt(post.readTime, 10);
 
@@ -285,7 +250,7 @@ export default async function BlogPostPage({ params }: Props) {
 	};
 
 	return (
-		<main className="min-h-screen bg-background relative">
+		<main data-post={post.slug} data-post-title={post.title} className="min-h-screen bg-background relative">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
