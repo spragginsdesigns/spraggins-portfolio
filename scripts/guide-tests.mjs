@@ -288,3 +288,45 @@ test("audience tours stay in the destination registry", () => {
 	}
 	assert.equal(audienceTour("How does the API client work?"), undefined);
 });
+
+const { resolveArticle } = await import("../src/lib/ask/article.ts");
+const { readingPosition } = await import("../src/components/ask/reading.ts");
+
+test("this post follows the published slug and this section follows the reading line", () => {
+	const slug = "2026-11-19-linecrush-doesnt-need-me-full-time-anymore";
+	const heading = "what-id-like-to-work-on-next";
+	const q = "What is this blog article about?";
+	const post = resolveArticle({ slug, heading }, q);
+	assert.equal(post.source.href, "/blog/" + slug);
+	assert.match(post.fallback, /LineCrush/);
+	assert.equal(post.specific, true);
+	const section = resolveArticle({ slug, heading }, "Explain this section");
+	assert.equal(section.source.href, post.source.href + "#" + heading);
+	assert.match(section.context.visibleExcerpt, /Gunmetal Orbit/);
+	assert.equal(resolveArticle({ slug }, "What is the newest post?").specific, false);
+	assert.equal(resolveArticle({ slug: "../hidden" }, q), undefined);
+	assert.equal(resolveArticle({ slug: "constructor" }, q), undefined);
+	assert.equal(resolveArticle({ slug, heading: "forged" }, q).context.visibleHeading, undefined);
+	const second = resolveArticle({ slug: "2026-12-12-building-job-finder", heading }, q);
+	assert.match(second.context.title, /Find My Next Job/);
+	assert.equal(second.context.visibleHeading, undefined);
+});
+
+test("scrolling without a hash updates the section and stale routes send nothing", t => {
+	const slug = "published-post";
+	let top = 500;
+	const article = { dataset: { post: slug, postTitle: "Title" }, querySelectorAll: () => [
+		{ id: "first", getBoundingClientRect: () => ({ top: -100 }) },
+		{ id: "second", getBoundingClientRect: () => ({ top }) }
+	] };
+	for (const [name,value] of Object.entries({ document: { querySelector: () => article }, window: { innerHeight: 1000 }, location: { pathname: "/blog/" + slug } })) {
+		const original = Object.getOwnPropertyDescriptor(globalThis, name);
+		Object.defineProperty(globalThis, name, { configurable: true, value });
+		t.after(() => original ? Object.defineProperty(globalThis, name, original) : delete globalThis[name]);
+	}
+	assert.deepEqual(readingPosition(), { slug, heading: "first" });
+	top = 250;
+	assert.deepEqual(readingPosition(), { slug, heading: "second" });
+	location.pathname = "/blog/another";
+	assert.equal(readingPosition(), undefined);
+});

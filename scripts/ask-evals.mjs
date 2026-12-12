@@ -30,7 +30,15 @@ const matches = (pattern, what) => (r) => pattern.test(r.text) ? null : `expecte
 const lacks = (pattern, what) => (r) => pattern.test(r.text) ? `must not contain ${what}` : null;
 const atMost = (limit) => (r) => words(r.text) <= limit ? null : `${words(r.text)} words, limit ${limit}`;
 
+const readingSlug = "2026-11-19-linecrush-doesnt-need-me-full-time-anymore";
 const CASES = [
+	{ id: "reading-post", question: "What is this blog article about?",
+		article: { slug: readingSlug, heading: "what-id-like-to-work-on-next" },
+		history: [{ question: "What is the latest post?", answer: "I Built an App to Find My Next Job" }],
+		checks: [matches(/LineCrush/i, "the open LineCrush post"), r => r.sources.some(s => s.href === "/blog/" + readingSlug) ? null : "missing current article"] },
+	{ id: "reading-section", question: "Explain this section.",
+		article: { slug: readingSlug, heading: "apple-was-right-about-the-ipad" },
+		checks: [matches(/iPad|App Review/i, "the visible iPad section")] },
 	{ id: "story-dashboard", question: "How did Austin keep a partial sync on one computer from losing records in the Job Finder dashboard?", checks: [used("find_engineering_stories"), matches(/retire|explicit|dismiss|delet|remov/i, "retirement rule")] },
 	{ id: "story-c2", question: "Give me an example of an optimistic UI bug in C2 during a refetch.", checks: [used("find_engineering_stories"), matches(/pending|in.flight|still saving|unsaved/i,"pending edits")] },
 	{ id: "story-widget", question: "Which SureWord accessibility issue only showed up with TalkBack after sign-out?", checks: [used("find_engineering_stories"), matches(/verse/i, "stale verse")] },
@@ -96,7 +104,7 @@ async function ask(testCase) {
 	const response = await fetch(`${BASE}/api/ask-ai`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ question: testCase.question, history: testCase.history ?? [], ...(testCase.plain ? {} : { format: "ndjson" }) })
+		body: JSON.stringify({ question: testCase.question, article: testCase.article, history: testCase.history ?? [], ...(testCase.plain ? {} : { format: "ndjson" }) })
 	});
 	if (!response.ok) return { text: "", tools: [], sources: [], error: `HTTP ${response.status}: ${(await response.text()).slice(0, 160)}` };
 	const body = await response.text();

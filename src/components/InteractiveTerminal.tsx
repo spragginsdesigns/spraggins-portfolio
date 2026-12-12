@@ -1,5 +1,7 @@
 "use client";
 
+import { currentArticle, readingPosition } from "./ask/reading";
+
 import dynamic from "next/dynamic";
 import {
 	Activity,
@@ -37,7 +39,7 @@ import AnswerMarkdown, { CopyButton } from "./ask/AnswerMarkdown";
 import { directRequest, isPlace, places, tours, validTour, placeForHref, type Place } from "@/lib/ask/guide";
 import type { Launch } from "./ask/Guide";
 import styles from "./ask/Guide.module.css";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 const PortfolioShell = dynamic(() => import("./PortfolioShell"), {
 	loading: () => <p className="p-5 text-sm text-slate-400" role="status">Opening the shell...</p>,
@@ -255,7 +257,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 			const response = await fetch("/api/ask-ai", {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
-				body: JSON.stringify({ question: nextQuestion, history, current, format: "ndjson" }),
+				body: JSON.stringify({ question: nextQuestion, history, current, article: tourProgress ? undefined : readingPosition(), format: "ndjson" }),
 				signal: controller.signal,
 			});
 			if (!response.ok) {
@@ -425,8 +427,17 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		inputRef.current?.focus({ preventScroll: true });
 	};
 
+	const pathname = usePathname();
+	const [articleTitle, setArticleTitle] = useState<string>();
+	useEffect(() => {
+		setArticleTitle(open && !tourProgress ? currentArticle()?.title : undefined);
+	}, [pathname, open, tourProgress]);
 	const selected = relatedProjects("this", current)[0];
-	const suggestions = [
+	const suggestions = articleTitle ? [
+		"What is this article about?",
+		"Explain this section.",
+		"What did Austin learn in this post?"
+	] : [
 		current ? "Tell me more about " + places[current].label : "What did Austin personally build?",
 		selected ? profiles[selected].question : "When did Austin decide to use less AI?",
 		selected && selected !== "linecrush" && selected !== "sureword" ? "Compare this project with LineCrush" : "Compare LineCrush and SureWord",
@@ -450,7 +461,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		<header className={styles.bar}>
 			{!shellOpen && <span className={styles.mark}><Sparkles size={20}/></span>}
 			<div><strong>{shellOpen ? "Terminal" : "Ask about Austin"}</strong>
-				<small>{shellOpen ? "Portfolio shell" : "AI guide" + (current ? " · " + places[current].label : "")}</small>
+				<small title={articleTitle}>{shellOpen ? "Portfolio shell" : articleTitle ? "Reading · " + articleTitle : "AI guide" + (current ? " · " + places[current].label : "")}</small>
 			</div>
 			{!shellOpen && answers.length > 0 && <button title="New chat" aria-label="New chat" onClick={clearConversation}><SquarePen size={17}/></button>}
 			<button className={styles.expandButton} aria-label={(expanded ? "Restore " : "Expand ") + (shellOpen ? "terminal" : "guide")} onClick={() => setExpanded(!expanded)}>

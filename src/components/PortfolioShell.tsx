@@ -1,5 +1,7 @@
 "use client";
 
+import { readingPosition } from "./ask/reading";
+
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { FMT, GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 
@@ -979,7 +981,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				const response = await fetch("/api/ask-ai", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ question, history: turns.current }),
+					body: JSON.stringify({ question, article: readingPosition(), history: turns.current }),
 					signal: abortRef.current.signal,
 				});
 

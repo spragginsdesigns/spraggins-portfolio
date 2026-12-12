@@ -310,7 +310,7 @@ function tokens(value: string): string[] {
 	return value.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9+#.]+/).map((token) => token.replace(/^\.+|\.+$/g, "")).filter((token) => token.length > 1 && !STOPWORDS.has(token));
 }
 
-function stripMdx(content: string): string {
+export function stripMdx(content: string): string {
 	return content
 		.replace(/```[\s\S]*?```/g, " ")
 		.replace(/^import .*$/gm, "")
