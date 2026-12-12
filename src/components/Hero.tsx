@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, FileText, MapPin } from "lucide-react";
 import styles from "./Portfolio.module.css";
-import WorkPreview from "./WorkPreview";
+import ProjectDeck from "./ProjectDeck";
 
 export default function Hero() {
 	return (
@@ -42,7 +42,7 @@ export default function Hero() {
 						</div>
 						<Link href="/faith" className={styles.faithLink}>Saved by grace through faith in Jesus Christ</Link>
 					</div>
-					<WorkPreview />
+					<ProjectDeck />
 				</div>
 			</div>
 		</section>

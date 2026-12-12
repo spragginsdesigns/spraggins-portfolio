@@ -26,10 +26,14 @@ export default function WorkHandoff({ children }: { children: ReactNode }) {
 			// Hash navigation can round the anchor position to a whole pixel.
 			const phase = y + 1 >= finish ? "docked" : y >= sourceTop - holdTop ? "moving" : "start";
 			if (group.dataset.workHandoff !== phase) group.dataset.workHandoff = phase;
-			if (phase !== "moving") return;
+			if (phase !== "moving") {
+				source.style.removeProperty("opacity");
+				return;
+			}
 
 			// Hold the frame in the viewport, then release it into the measured destination.
 			const progress = Math.max(0, Math.min(1, (y - settle) / Math.max(1, finish - settle)));
+			source.style.opacity = String(Math.min(1, (y + 1 - sourceTop + holdTop) / 90));
 			const eased = progress * progress * (3 - 2 * progress);
 			const pinned = y + holdTop - sourceTop;
 			const fade = Math.max(0, Math.min(1, (y - sourceTop + holdTop * 0.3) / fadeDistance));
@@ -42,6 +46,7 @@ export default function WorkHandoff({ children }: { children: ReactNode }) {
 			if (!group || !source || !destination || !preview || !work) return;
 			if (!motion.matches || preview.dataset.preview !== "linecrush") {
 				layout = null;
+				source.style.removeProperty("opacity");
 				delete group.dataset.workHandoff;
 				return;
 			}
@@ -50,7 +55,10 @@ export default function WorkHandoff({ children }: { children: ReactNode }) {
 			const from = source.getBoundingClientRect();
 			const to = destination.getBoundingClientRect();
 			const sourceTop = from.top + y;
-			const holdTop = Math.max(108, Math.min(176, window.innerHeight * 0.19));
+			// Keep the deck visible when the guide scrolls directly to #releases.
+			const anchorOffset = parseFloat(getComputedStyle(preview).scrollMarginTop) || 0;
+			const anchorTop = preview.getBoundingClientRect().top + y - anchorOffset;
+			const holdTop = Math.min(sourceTop - Math.max(0, anchorTop) - 24, Math.max(108, Math.min(176, window.innerHeight * 0.19)));
 			const margin = Number.parseFloat(getComputedStyle(work).scrollMarginTop) || 0;
 			const finish = work.getBoundingClientRect().top + y - margin;
 			layout = {
