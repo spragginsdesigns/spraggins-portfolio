@@ -14,6 +14,7 @@ import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { ArticleFeature } from "@/components/blog/ArticleFeature";
 import { FleetResults, WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
+import { InterviewBoardDemo } from "@/components/blog/InterviewBoardDemo";
 import ReadingProgress from "@/components/ReadingProgress";
 import type { TocHeading } from "@/components/TableOfContents";
 import CopyLinkButton from "@/components/CopyLinkButton";
@@ -298,7 +299,7 @@ export default async function BlogPostPage({ params }: Props) {
 			<ReadingProgress />
 
 			<ArticleFeature post={post} headings={headings}>
-				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay, FleetResults }} options={{ mdxOptions }} />
+				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay, FleetResults, InterviewBoardDemo }} options={{ mdxOptions }} />
 			</ArticleFeature>
 
 			{/* Divider */}
