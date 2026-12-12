@@ -126,6 +126,8 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`${inter.variable} ${poppins.variable}`}>
 			<head>
+				{/* Public WebMCP trial, exact production origin only. Expires March 29, 2027. */}
+				<meta httpEquiv="origin-trial" content="AqF757/+hf7Ll8ZAhPmVAVZzYFwLSVXz4JRzs6n6Z8eOtzQN7Ofvz71DJlctAe5VDTotIU9snl+yDZcdeLPwZQ4AAABYeyJvcmlnaW4iOiJodHRwczovL3d3dy5zcHJhZ2dpbnNkZXNpZ25zLnh5ejo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" />
 				<link
 					rel="apple-touch-icon"
 					sizes="180x180"

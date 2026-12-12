@@ -19,6 +19,7 @@ interface PageTool extends ToolDescriptor {
 }
 
 interface ModelContext {
+	waitForToolsUntil?(pending: Promise<unknown>): void;
 	registerTool(tool: PageTool, options: { signal: AbortSignal }): void | Promise<void>;
 }
 
@@ -49,34 +50,35 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 			}, { signal: lifecycle.signal })).catch(() => undefined);
 		} catch { /* Older implementations may support lookups only. */ }
 
-		void fetch(ENDPOINT, { signal: lifecycle.signal })
+		const pending = fetch(ENDPOINT, { credentials: "omit", redirect: "error", signal: lifecycle.signal })
 			.then((response) => response.ok ? response.json() : null)
 			.then((body: { tools?: unknown } | null) => {
 				const tools = Array.isArray(body?.tools) ? body.tools.filter(isDescriptor) : [];
-				for (const tool of tools) {
+				return Promise.all(tools.map(async (tool) => {
 					try {
-						void Promise.resolve(context.registerTool({
+						await context.registerTool({
 							...tool,
 							// GitHub READMEs and store text pass through these results.
 							annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
 							execute: async (input, { signal }) => {
 								const response = await fetch(ENDPOINT, {
 									method: "POST",
+									credentials: "omit",
+									redirect: "error",
 									headers: { "Content-Type": "application/json" },
 									body: JSON.stringify({ name: tool.name, arguments: input }),
 									signal: AbortSignal.any([signal, lifecycle.signal])
 								});
 								return JSON.stringify(await response.json());
 							}
-						}, { signal: lifecycle.signal })).catch(() => {
-							// An experimental API failing to register must not affect the page.
-						});
+						}, { signal: lifecycle.signal });
 					} catch {
 						// Unsupported runtime: the page works as usual.
 					}
-				}
+				}));
 			})
 			.catch(() => undefined);
+		try { context.waitForToolsUntil?.(pending); } catch { /* Optional in Chrome 160+. */ }
 
 		return () => lifecycle.abort();
 	}, [show]);
