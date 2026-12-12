@@ -3,7 +3,18 @@
 Reference for anyone (human or agent) touching the Spraggins Designs Google
 Business Profile (GBP). The profile is the second thing a Fresno business owner
 sees after a pitch, right after spragginsdesigns.xyz, so it has to match the
-site and the pitch exactly. Last verified: 2026-09-11.
+site and the pitch exactly. Owner dashboard checked December 11, 2026.
+
+## December 11, 2026 owner check
+
+The owner panel shows the September post as rejected. The blank post editor opens, but
+that alone cannot establish whether posting has been restored. No later clearance was
+found in the two connected inboxes. No changes were submitted during this check.
+
+[Prepared description, six service descriptions and photos](google-business-copy.md)
+are separate from the existing values below. Apply changes one at a time after clearance.
+The visible services and the website agree on $299 to build and $19 a month to host.
+The rejected September post quoted $379. Do not reuse that post.
 
 ## The profile
 
@@ -16,7 +27,7 @@ site and the pitch exactly. Last verified: 2026-09-11.
 | Phone | (559) 818-0467 (call and SMS) |
 | Website | https://www.spragginsdesigns.xyz/local-websites |
 | Service area | Fresno, Clovis, Madera, Sanger (CA) |
-| Main hours | Monday to Friday, 9:00 AM to 5:00 PM (matches the online service hours) |
+| Main hours | Monday to Friday, 9:00 AM to 5:00 PM (Friday online service hours incorrectly show 24 hours) |
 | Opening date | January 12, 2020 (see "Known inconsistencies") |
 | Public share link | https://share.google/4dXY6UKSVBh3YUIvT |
 | Social profiles | LinkedIn, YouTube (shadowgaming99), X (Shadow_Gaming99) |
@@ -26,7 +37,7 @@ The share link is also stored as `googleProfileUrl` in `src/lib/local-websites.t
 and rendered as a chip in `src/components/local-websites/CredibilityStrip.tsx`,
 plus listed as `sameAs` in the ProfessionalService JSON-LD on `/local-websites`.
 
-### Description (live)
+### Description visible December 11
 
 > Spraggins Designs builds websites for local businesses in Fresno, Clovis, and
 > the surrounding area: auto shops, dental offices, landscapers, law offices,
@@ -38,8 +49,7 @@ plus listed as `sameAs` in the ProfessionalService JSON-LD on `/local-websites`.
 > by Austin Spraggins, a Fresno software engineer who has been building websites
 > for local businesses for almost 10 years. Call or text to get started.
 
-691 of 750 characters. It deliberately has no prices, no URL, and no phone
-number, because Google's description policy forbids all three.
+Keep prices, links and phone numbers out of the description.
 
 ### Services (under Website designer)
 
@@ -61,29 +71,22 @@ When any of it changes, update the site constants first, then bring the profile
 in line in the same session. The two must never disagree, because the pitch,
 the demo footer, the site, and the profile all quote the same numbers.
 
-## Posting is currently disabled (as of 2026-09-11)
+## Posting restriction reported September 11, 2026
 
 An Update post published 2026-09-11 was rejected for violating the posts
 content policy (Google email, Routing ID DPNB), and Google turned off posting
-for the profile. Cause: the post body contained the phone number and
-"call or text," plus two dollar amounts. Phone numbers in post text are an
-explicit violation; stacked with prices it reads as spam.
+for the profile. The rejected text included a phone number and prices. Google did not identify the exact trigger.
+The separate category rejection cited a change of business identity.
 
-This was not the first strike. Before this session the profile already had
-rejected category edits ("Engineer" as primary, "Software company") and a
-services list that Google had rewritten. Each rejection lowers the profile's
-trust, which is why the post got an automatic strike instead of a review.
-
-**To restore posting:** Austin files an appeal at
-https://support.google.com/business under "Appeal a decision," selects the
-Spraggins Designs profile and the posts restriction, and states that the post
-contained a phone number, has been removed, and future posts will follow the
-policy. Do not file this from an agent; it needs his account and a human
-explanation. Do not make further profile edits until the appeal clears.
+**Appeal:** Austin handles appeals personally. Do not file from an agent.
+Do not make further profile edits until the appeal clears.
+For a US business, [Google’s appeal instructions](https://support.google.com/business/answer/13597551?hl=en)
+direct restricted media issues to [Contact us](https://support.google.com/business/gethelp).
+The rejected post was still present in the dashboard in December. Do not say it was deleted.
 
 ## Rules for any future edit
 
-Follow these or the profile gets another strike.
+Keep these project rules in place.
 
 - **Posts:** no phone number, no email, no "call or text" in the body. The
   profile's Call button covers that. One link, through the post button, never
@@ -91,13 +94,15 @@ Follow these or the profile gets another strike.
   caps, no urgency, no stacked selling points.
 - **Description:** no prices, no URLs, no phone numbers. Max 750 characters.
 - **Categories:** keep Website designer primary. Do not add Engineer, Software
-  company, or anything Google already rejected. Category churn is what put the
-  profile under scrutiny in the first place.
+  company, or anything Google already rejected. Google rejected the September category edit as a change of business identity.
 - **Services:** prices belong here. Keep names under 120 characters and
   descriptions under 300.
 - **Hours:** if main hours change, change the online service hours to match.
-- **One change at a time.** Each edit goes into a review queue. Batching many
-  edits in one day looks like an account takeover to Google's classifier.
+- **One change at a time.** Check the result before moving to the next field. Keep pending edits separate from published values.
+
+See Google’s [business information guidelines](https://support.google.com/business/answer/3038177?hl=en),
+[services guidance](https://support.google.com/business/answer/9455399?hl=en)
+and [photo requirements](https://support.google.com/business/answer/6103862?hl=en).
 
 ## How to edit the profile
 
@@ -110,37 +115,21 @@ Chrome session.
    panel appears above the results.
 2. Use the panel buttons: Edit profile (name, category, description, contact,
    location, hours), Edit services, Posts, Photos, Read reviews.
-3. Every edit dialog shows "Your edit is pending" after Save. Most fields
-   publish in about 10 minutes; services can take a day.
+3. Check the current value and any pending or rejected status in the owner panel, then verify the public result independently.
 
 ### Notes for agents driving Chrome
 
-- The edit dialogs render inside an iframe. Accessibility-tree tools
-  (`find`, `read_page`, `form_input`) cannot see them. Drive them with
-  coordinate clicks from screenshots and the `type` action.
-- The Photos uploader's file input is inside that iframe too, so logo and cover
-  uploads cannot be automated. Prepare the image and hand it to Austin.
-- Category and service-area fields are autocomplete pickers. Type the value,
-  wait a second, then click the first suggestion. Typing alone does not commit.
-- The Services panel is locked ("Review changes" banner) while a category edit
-  is pending. Resolve the category first.
-- Claude Code's permission classifier intermittently blocks `type` calls on
-  this page as "Real-World Transactions." A plain retry almost always goes
-  through. Do not try to route around it with JavaScript.
+Use the official Chrome extension. The owner dialogs are inside an iframe. The December
+check could read them with a frame locator, including the service prices, hours, logo
+and cover slots. Inspect the live UI before each action. Leave category settings alone.
 
 ## Known inconsistencies
 
-- **Opening date** is January 12, 2020, but the pitch and the site say "almost
-  10 years building sites for local businesses." Set the real start year once
-  posting is restored and the profile is quiet.
-- **No logo or cover photo.** A 720x720 logo built from
-  `public/images/sd-logo-banner.png` on a #121212 background was prepared on
-  2026-09-11 for Austin to upload by hand. `public/og-image.png` (1424x752)
-  works as a cover.
-- **Service area** stops at four cities. Selma, Fowler, Kerman, Reedley, and
-  Kingsburg are reasonable additions once the profile is out of review.
-- **No reviews yet.** The panel offers a "Get reviews" share link; use it with
-  the first paying customers.
+- The existing X link leads to an unavailable account. The YouTube channel has a new handle.
+- Friday online hours differ from main hours. See the proposed corrections in the copy file.
+- There is one older blue brand image in the gallery. Both the logo and cover slots were empty.
+- The opening date is distinct from years of professional experience. Leave it unchanged without direct evidence.
+- Preserve the four verified cities. There is no evidence to support expanding the service area.
 
 ## History
 

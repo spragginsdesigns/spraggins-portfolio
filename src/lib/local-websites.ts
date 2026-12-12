@@ -1,9 +1,4 @@
-/**
- * Single source of truth for the Spraggins Designs local-business website
- * offer. Both the homepage section and the /local-websites page read from
- * here so the price, phone number, and copy never drift apart.
- */
-
+/** Shared by the Google landing page, its structured data and the portfolio agent. */
 export const LOCAL_SITES = {
 	businessName: "Spraggins Designs",
 	phoneDisplay: "559-818-0467",
@@ -12,45 +7,29 @@ export const LOCAL_SITES = {
 	email: "spragginsdesigns@gmail.com",
 	city: "Fresno",
 	region: "CA",
-	yearsDisplay: "almost 10 years",
+	serviceAreas: ["Fresno", "Clovis", "Madera", "Sanger"],
 	buildPrice: "$299",
 	buildPriceValue: "299",
 	hostingPrice: "$19 a month",
 	hostingPriceValue: "19",
-	sampleUrl: "https://gievs.com",
-	sampleLabel: "gievs.com",
 	googleProfileUrl: "https://share.google/4dXY6UKSVBh3YUIvT",
-	pageUrl: "https://www.spragginsdesigns.xyz/local-websites"
+	pageUrl: "https://www.spragginsdesigns.xyz/local-websites",
+	logo: "/images/spraggins-designs-relay.png"
 } as const;
 
 export const SAMPLE_SITES = [
 	{
-		name: "Sample site",
-		url: "https://gievs.com",
-		preview: "/images/work/gievs-preview.webp",
-		label: "gievs.com",
-		note: "The base sample every demo starts from"
-	},
-	{
 		name: "Walters & Associates",
-		url: "https://gievs.com/walters-associates",
+		url: "https://fresnosites.com/walters-associates",
 		preview: "/images/work/walters-associates-preview.webp",
-		label: "gievs.com/walters-associates",
-		note: "Professional services demo"
+		note: "A law office where visitors can find help by topic and ask for a call back."
 	},
 	{
 		name: "Woodward Park Optometric Group",
-		url: "https://gievs.com/woodward-park-optometric-group",
+		url: "https://fresnosites.com/woodward-park-optometric-group",
 		preview: "/images/work/woodward-optometric-preview.webp",
-		label: "gievs.com/woodward-park-optometric-group",
-		note: "Medical office demo"
+		note: "An eye care office with insurance information, exam details and directions."
 	}
-] as const;
-
-export const CREDIBILITY_ITEMS = [
-	`${LOCAL_SITES.city} based`,
-	`${LOCAL_SITES.yearsDisplay} building sites for local businesses`,
-	`Call or text ${LOCAL_SITES.phoneDisplay}`
 ] as const;
 
 export interface OfferItem {
@@ -60,73 +39,53 @@ export interface OfferItem {
 
 export const WHAT_YOU_GET: OfferItem[] = [
 	{
-		title: "Built from your listings and photos",
-		description:
-			"I start with your Google listing, your photos, your hours, and the services you already offer. You don't have to write anything from scratch."
+		title: "A site built around your work",
+		description: "I write the pages using your business listing, photos and the services you offer. You check the details before the site goes live."
 	},
 	{
-		title: "Reads right on a phone",
-		description:
-			"Most of your customers will find you from their phone, so I design for the phone first and make sure it holds up on a desktop too."
+		title: "Easy contact on a phone",
+		description: "Customers can tap to call or text you. If they use the contact form, their message goes straight to your email."
 	},
 	{
-		title: "Google friendly",
-		description:
-			"Fast, clean pages with your name, address, hours, and services marked up the way Google wants to see them."
+		title: "Local search setup",
+		description: "I label your hours, services and location so search engines can read the same details your customers see."
 	},
 	{
-		title: "Contact form to your email",
-		description:
-			"A customer fills out a short form and it lands in your inbox. Tap to call and tap to text on every page."
-	},
-	{
-		title: "Domain, hosting, and SSL handled",
-		description:
-			"Your domain name, the hosting, and the padlock in the address bar are all covered by hosting. Nothing for you to set up."
-	},
-	{
-		title: "No contract",
-		description:
-			"Month to month. If you ever want to leave, the site and the domain are yours and I'll help you move them."
+		title: "Domain and hosting",
+		description: "I connect your domain or register one for you. Monthly hosting includes your domain, a secure connection and the contact form."
 	}
 ];
 
 export const HOW_IT_LANDS: OfferItem[] = [
 	{
-		title: "Text me your business name",
-		description:
-			"Or fill out the short form below. That's all I need to get started."
+		title: "Send me your business name",
+		description: "Text me your name and what you do. If you already have a website or a Google listing, send that along too."
 	},
 	{
-		title: "I build it and send you a link",
-		description:
-			"I put the site together from your listings and photos and send you a link to look over on your phone."
+		title: "Review the site on your phone",
+		description: "I send you a link. Look through the photos, check the hours and tell me what you want changed."
 	},
 	{
-		title: "You approve it and it goes live",
-		description:
-			"Once you're happy with it, it goes live on your domain. Usually within a day."
+		title: "Give me the go-ahead",
+		description: "Once you approve the site, I publish it on your domain. Most sites can go live within a day."
 	}
 ];
 
 export const FAQ_ITEMS: OfferItem[] = [
 	{
-		title: "Do I own the website?",
-		description:
-			"Yes. The site, the domain, the photos, and the words on the page are yours. If you ever want to leave, I'll hand over the files and point the domain wherever you tell me."
+		title: "What does the website cost?",
+		description: `The one-time build is ${LOCAL_SITES.buildPrice}. After that, ${LOCAL_SITES.hostingPrice} covers your domain, hosting, SSL and contact form. Hosting is month to month with no contract.`
 	},
 	{
-		title: "Can I use a domain I already have?",
-		description:
-			"Yes. If you already own a domain, I'll connect it. If you don't, I'll register one for you and it's covered by the monthly hosting."
+		title: "Can I keep my current domain?",
+		description: "Yes. I can connect the new site to the web address your customers already know."
 	},
 	{
-		title: "What if I want changes later?",
-		description:
-			"Text me. Small changes like new hours or a photo swap are quick. Anything bigger, like a whole new page, I'll quote up front before I start."
+		title: "What if my hours or services change?",
+		description: "Text me the new hours or send me a photo to swap in. For bigger changes like adding a page, I'll give you a price before I start."
 	},
 	{
-		title: "What does the hosting cover?",
-		description: `${LOCAL_SITES.hostingPrice} covers your domain, hosting, SSL (the padlock), the contact form, and keeping the site online. No contract, cancel any time.`
+		title: "What happens if I cancel hosting?",
+		description: "You keep your site and domain. I'll send you the files and help point the domain to your new host."
 	}
 ];

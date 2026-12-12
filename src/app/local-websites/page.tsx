@@ -6,8 +6,8 @@ import { FAQ_ITEMS, LOCAL_SITES } from "@/lib/local-websites";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
 
-const title = `Websites for ${LOCAL_SITES.city} Businesses | ${LOCAL_SITES.businessName}`;
-const description = `A full website for your ${LOCAL_SITES.city} business, built from your listings and photos and live in a day. ${LOCAL_SITES.buildPrice} to build, ${LOCAL_SITES.hostingPrice} hosting, no contract. Call or text ${LOCAL_SITES.phoneDisplay}.`;
+const title = `Small Business Web Design in ${LOCAL_SITES.city} | ${LOCAL_SITES.businessName}`;
+const description = `Austin Spraggins builds websites for small businesses in ${LOCAL_SITES.city}, Clovis, Madera and Sanger. ${LOCAL_SITES.buildPrice} to build, then ${LOCAL_SITES.hostingPrice} for hosting. No contract.`;
 
 export const metadata: Metadata = {
 	title,
@@ -15,32 +15,32 @@ export const metadata: Metadata = {
 	keywords:
 		"Fresno web design, Fresno website designer, small business website Fresno, local business website, Clovis web design, Spraggins Designs, Austin Spraggins",
 	alternates: {
-		canonical: `${BASE_URL}/local-websites`
+		canonical: LOCAL_SITES.pageUrl
 	},
 	openGraph: {
 		title,
 		description,
-		url: `${BASE_URL}/local-websites`,
+		url: LOCAL_SITES.pageUrl,
 		siteName: "Austin Spraggins - Spraggins Designs",
 		images: [
 			{
-				url: "/og-image.png",
-				width: 1200,
-				height: 630,
-				alt: `${LOCAL_SITES.businessName} - websites for ${LOCAL_SITES.city} businesses`
+				url: LOCAL_SITES.logo,
+				width: 1024,
+				height: 1024,
+				alt: `${LOCAL_SITES.businessName} logo`
 			}
 		],
 		locale: "en_US",
 		type: "website"
 	},
 	twitter: {
-		card: "summary_large_image",
+		card: "summary",
 		title,
 		description,
 		images: [
 			{
-				url: "/og-image.png",
-				alt: `${LOCAL_SITES.businessName} - websites for ${LOCAL_SITES.city} businesses`
+				url: LOCAL_SITES.logo,
+				alt: `${LOCAL_SITES.businessName} logo`
 			}
 		]
 	}
@@ -51,15 +51,23 @@ const serviceJsonLd = {
 	"@type": "ProfessionalService",
 	name: LOCAL_SITES.businessName,
 	description,
-	url: `${BASE_URL}/local-websites`,
-	telephone: "+1-559-818-0467",
+	url: LOCAL_SITES.pageUrl,
+	telephone: LOCAL_SITES.phoneTel.slice(4),
+	logo: BASE_URL + LOCAL_SITES.logo,
+	image: BASE_URL + "/images/profile_pic_main2_lessthan1MB.png",
+	openingHoursSpecification: {
+		"@type": "OpeningHoursSpecification",
+		dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+		opens: "09:00",
+		closes: "17:00"
+	},
 	email: LOCAL_SITES.email,
 	sameAs: [LOCAL_SITES.googleProfileUrl],
 	priceRange: "$",
-	areaServed: {
+	areaServed: LOCAL_SITES.serviceAreas.map(city => ({
 		"@type": "City",
-		name: `${LOCAL_SITES.city}, ${LOCAL_SITES.region}`
-	},
+		name: `${city}, ${LOCAL_SITES.region}`
+	})),
 	address: {
 		"@type": "PostalAddress",
 		addressLocality: LOCAL_SITES.city,
@@ -77,7 +85,7 @@ const serviceJsonLd = {
 			name: "Local business website build",
 			price: LOCAL_SITES.buildPriceValue,
 			priceCurrency: "USD",
-			url: `${BASE_URL}/local-websites`
+			url: LOCAL_SITES.pageUrl
 		},
 		{
 			"@type": "Offer",
@@ -91,7 +99,7 @@ const serviceJsonLd = {
 				billingIncrement: 1,
 				unitCode: "MON"
 			},
-			url: `${BASE_URL}/local-websites`
+			url: LOCAL_SITES.pageUrl
 		}
 	]
 };

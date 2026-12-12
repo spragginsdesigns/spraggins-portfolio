@@ -70,7 +70,7 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 			<AnimatePresence mode="wait">
 				{isSubmitted ? (
 					<motion.div
-						key="done"
+						key="done" role="status"
 						initial={{ opacity: 0, y: 10 }}
 						animate={{ opacity: 1, y: 0 }}
 						exit={{ opacity: 0 }}
@@ -133,7 +133,7 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 								htmlFor={`${idPrefix}-phone`}
 								className="mb-1.5 block text-sm font-medium"
 							>
-								Your phone
+								Phone number
 							</label>
 							<input
 								id={`${idPrefix}-phone`}
@@ -152,7 +152,7 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 								htmlFor={`${idPrefix}-about`}
 								className="mb-1.5 block text-sm font-medium"
 							>
-								What you do
+								What does your business do?
 							</label>
 							<textarea
 								id={`${idPrefix}-about`}
@@ -170,16 +170,16 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 							className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-background transition-all hover:shadow-lg hover:shadow-primary/25 disabled:opacity-60"
 						>
 							{isSubmitting ? (
-								<span className="h-5 w-5 animate-spin rounded-full border-r-2 border-t-2 border-background" />
+								<span role="status">Sending…</span>
 							) : (
 								<>
 									<Send className="h-4 w-4" />
-									Send me the details
+									Request a text back
 								</>
 							)}
 						</button>
 						{error && (
-							<p className="text-center text-sm text-red-400">{error}</p>
+							<p role="alert" className="text-center text-sm text-red-400">{error}</p>
 						)}
 					</motion.form>
 				)}
