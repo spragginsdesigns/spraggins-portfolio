@@ -240,3 +240,18 @@ test("the public engineering record stays out of the initial prompt and tool sch
 		assert.doesNotMatch(JSON.stringify(story), /LC-\d+|[\w.]+@[\w.]+|[a-f0-9]{40}|[A-Z]:\\/i);
 	}
 });
+
+test("offline chat calls the story tool, respects privacy and skips repeated stories", async () => {
+	const { storyFallback } = await import("../src/lib/ask/story-fallback.ts");
+	const events = [];
+	const emit = e => events.push(e.type);
+	const question = "How did Austin keep a partial sync on one computer from losing records in the Job Finder dashboard?";
+	const first = await storyFallback(question, [], emit);
+	assert.match(first.text, /explicit dismissal/);
+	assert.deepEqual(events, ["tool_start", "tool_end"]);
+	const next = await storyFallback("Another example?", [{ question, answer: first.text }], emit);
+	assert.ok(next && next.text !== first.text);
+	assert.equal(await storyFallback("Which employers are in the Job Finder dashboard?", [], emit), undefined);
+	assert.equal(await storyFallback("How did C2 fix optimistic UI during a refetch?", [], emit).then(s => s.text.includes("pending edits")), true);
+	assert.match((await storyFallback("SureWord TalkBack after sign-out", [], emit)).text, /verse/);
+});

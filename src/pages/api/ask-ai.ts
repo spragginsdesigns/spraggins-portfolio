@@ -6,6 +6,7 @@ import { admit, claimLocalMessage, clientKey, retrySeconds } from "@/lib/ask/bud
 import { OutputGuard, WITHHELD_ANSWER } from "@/lib/ask/output-guard";
 import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { fallbackSources, privateQuestion } from "@/lib/ask/fallback";
+import { storyFallback } from "@/lib/ask/story-fallback";
 import { directRequest, requestedTour, isPlace, type Place } from "@/lib/ask/guide";
 import { type PortfolioSource } from "@/lib/portfolio-answers";
 
@@ -198,7 +199,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!sentAnswer) {
 		// No key or the model failed before writing: answer from the curated facts.
 		outcome = "curated";
-		const fallback = fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
+		const story = command || restricted || stops ? undefined : await storyFallback(question, history, event => {
+			if (event.type === "tool_start") toolNames.push(event.name);
+			write(event);
+		});
+		const fallback = story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
 		write({ type: "delta", text: fallback.text });
 		write({ type: "sources", sources: fallback.sources });
 	}
