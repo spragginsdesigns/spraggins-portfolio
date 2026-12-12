@@ -76,6 +76,8 @@ The model is pinned to `z-ai/glm-5.4` in the server prompt module.
 
 ## WebMCP
 
+See [WebMCP operations](webmcp.md) for all 18 tools, security boundaries, production checks and trial renewal.
+
 The layout registers all public lookup tools when the browser supports WebMCP. The browser-only show_work_example tool accepts a known destination ID and returns whether that section appeared. GET /api/portfolio-tools lists read-only schemas. POST accepts name and arguments. Every call is validated on the server, including unknown keys and argument bounds.
 
 ## Limits and deployment
