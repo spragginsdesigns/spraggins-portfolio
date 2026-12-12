@@ -9,7 +9,7 @@ const inputClass =
 	"bg-card/50 border border-border/50 text-foreground placeholder:text-muted-foreground/60 text-base rounded-lg focus:ring-primary focus:border-primary outline-none block w-full p-3 transition-colors";
 
 /**
- * Three-field intake for business owners: name, phone, what you do.
+ * Project inquiry with a name, phone number and project description.
  * Posts to the existing contact handler, which accepts a phone number in
  * place of an email for this source.
  */
@@ -115,15 +115,15 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 								htmlFor={`${idPrefix}-business`}
 								className="mb-1.5 block text-sm font-medium"
 							>
-								Business name
+								Your name or business
 							</label>
 							<input
 								id={`${idPrefix}-business`}
 								name="business"
 								type="text"
-								autoComplete="organization"
+								autoComplete="name"
 								maxLength={100}
-								placeholder="Valley Auto Repair"
+								placeholder="Name or company"
 								className={inputClass}
 								required
 							/>
@@ -152,14 +152,14 @@ const IntakeForm: React.FC<{ idPrefix?: string }> = ({
 								htmlFor={`${idPrefix}-about`}
 								className="mb-1.5 block text-sm font-medium"
 							>
-								What does your business do?
+								What do you want to build or improve?
 							</label>
 							<textarea
 								id={`${idPrefix}-about`}
 								name="about"
 								rows={3}
 								maxLength={1000}
-								placeholder="Auto repair and smog checks on Blackstone"
+								placeholder="We need an app where customers can book appointments and see their service history."
 								className={inputClass}
 								required
 							/>

@@ -11,7 +11,7 @@ The owner panel shows the September post as rejected. The blank post editor open
 that alone cannot establish whether posting has been restored. No later clearance was
 found in the two connected inboxes. No changes were submitted during this check.
 
-[Prepared description, six service descriptions and photos](google-business-copy.md)
+[Prepared description, six existing services, two proposed services and photos](google-business-copy.md)
 are separate from the existing values below. Apply changes one at a time after clearance.
 The visible services and the website agree on $299 to build and $19 a month to host.
 The rejected September post quoted $379. Do not reuse that post.
@@ -66,7 +66,7 @@ Custom services added 2026-09-11 (prices are allowed here):
 
 ## Single source of truth
 
-The offer (price, phone, hosting, copy) lives in `src/lib/local-websites.ts`.
+Software services and the separate small business website package (price, phone, hosting, copy) live in `src/lib/local-websites.ts`.
 When any of it changes, update the site constants first, then bring the profile
 in line in the same session. The two must never disagree, because the pitch,
 the demo footer, the site, and the profile all quote the same numbers.

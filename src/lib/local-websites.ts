@@ -17,6 +17,29 @@ export const LOCAL_SITES = {
 	logo: "/images/spraggins-designs-relay.png"
 } as const;
 
+export const ENGINEERING_SERVICES = [
+	{
+		title: "Mobile app development",
+		description: "I build iPhone and Android apps, connect them to your backend and handle testing, store review and releases."
+	},
+	{
+		title: "Custom web applications",
+		description: "I build tools people use to run a business, from class registration and customer accounts to product catalogs your staff can update."
+	},
+	{
+		title: "AI and automation",
+		description: "I build search and Q&A tools that cite their sources, and automate repetitive work like assigning tasks and tracking results."
+	},
+	{
+		title: "Backend systems and APIs",
+		description: "I design databases and connect services so your website, mobile apps and internal tools can share the same information."
+	},
+	{
+		title: "Website design and development",
+		description: "I design and build sites that show your work and make it easy to book a class, ask about a product or get in touch."
+	}
+] as const;
+
 export const SAMPLE_SITES = [
 	{
 		name: "Walters & Associates",
@@ -73,7 +96,19 @@ export const HOW_IT_LANDS: OfferItem[] = [
 
 export const FAQ_ITEMS: OfferItem[] = [
 	{
-		title: "What does the website cost?",
+		title: "What if I only have an idea for an app?",
+		description: "Tell me who would use it and what they need to do. We can work out the smallest useful version and decide whether it makes sense to start on the web, on a phone or both."
+	},
+	{
+		title: "Can you work on software I already have?",
+		description: "Yes. Tell me what works today and where people get stuck. That helps me see whether you need a new feature, a fix or a change to how your systems connect."
+	},
+	{
+		title: "How much does a custom project cost?",
+		description: "Custom work is quoted separately. The price depends on the features, platforms and integrations you need. The fixed website package only covers a small business site."
+	},
+	{
+		title: "What does the small business website package cost?",
 		description: `The one-time build is ${LOCAL_SITES.buildPrice}. After that, ${LOCAL_SITES.hostingPrice} covers your domain, hosting, SSL and contact form. Hosting is month to month with no contract.`
 	},
 	{

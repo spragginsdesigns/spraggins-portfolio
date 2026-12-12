@@ -129,8 +129,8 @@ const entries: readonly Entry[] = [
 	{
 		id: "paid-client-work", topic: "clients",
 		patterns: [/\b(clients?|freelanc\w*|consult\w*|paid work|local (business|websites?)|savealife|cpr|two cities|gelateria|effycient|customer websites?)\b/],
-		answer: "Austin's public client work includes automated course registration for SaveALife CPR and a live catalog and inquiry site for Two Cities Off Road. His timeline also records paid full-stack development for Gelateria Del Centro during 2023 and 2024, owning implementation, content updates and search visibility. This adds direct business website work to his product portfolio. The public examples show delivered functionality without exposing private customer records or commercial details. His Fresno website service has its own page with the current offer and contact route.",
-		sources: [workSource, { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" }, { label: "Fresno business websites", href: "/local-websites" }]
+		answer: "Austin's public client work includes automated course registration for SaveALife CPR and a live catalog and inquiry site for Two Cities Off Road. His timeline also records paid full-stack development for Gelateria Del Centro during 2023 and 2024, owning implementation, content updates and search visibility. This adds direct business website work to his product portfolio. The public examples show delivered functionality without exposing private customer records or commercial details. Through Spraggins Designs, Austin offers mobile app development, custom software, AI integration and websites. The fixed price on the services page applies only to small business websites.",
+		sources: [workSource, { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" }, { label: "Spraggins Designs services", href: "/local-websites" }]
 	},
 	{
 		id: "public-code", topic: "opensource",

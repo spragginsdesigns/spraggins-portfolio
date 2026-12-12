@@ -152,7 +152,7 @@ export default function SelectedWork() {
 						<p>Automated course registration for SaveALife CPR and built a live catalog and inquiry site for Two Cities Off Road.</p>
 						<Link href="/work/independent#client-delivery" className={styles.textAction}>Explore client work <ArrowRight size={16} aria-hidden="true" /></Link>
 						<a href="https://twocitiesoffroad.com/" className={styles.textAction}><BrandIcon href="https://twocitiesoffroad.com/" /> Visit Two Cities Off Road <ArrowUpRight size={16} aria-hidden="true" /></a>
-						<Link href="/local-websites" className={styles.textAction}>Websites for Fresno businesses <ArrowRight size={16} aria-hidden="true" /></Link>
+						<Link href="/local-websites" className={styles.textAction}>Mobile apps, websites and custom software <ArrowRight size={16} aria-hidden="true" /></Link>
 					</div>
 					<div>
 						<Code2 size={23} aria-hidden="true" />

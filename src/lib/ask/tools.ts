@@ -12,7 +12,7 @@ import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
-import { FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
+import { ENGINEERING_SERVICES, FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
 import { portfolioEvidence, selectPortfolioEvidence, type PortfolioSource } from "@/lib/portfolio-answers";
 import { FMT, GUNMETAL_ORBIT, STATS, STUDIO } from "@/lib/stats";
 import {
@@ -343,9 +343,9 @@ function passages(): Passage[] {
 
 	list.push({
 		id: "offer:local-websites",
-		title: `${LOCAL_SITES.businessName}: websites for ${LOCAL_SITES.city} businesses`,
-		text: `${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...WHAT_YOU_GET, ...HOW_IT_LANDS, ...FAQ_ITEMS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
-		source: { label: "Fresno business websites", href: "/local-websites" }
+		title: `${LOCAL_SITES.businessName}: software engineering in ${LOCAL_SITES.city}`,
+		text: `Austin Spraggins is a senior software engineer with more than eight years of experience and co-founder and CTO of LineCrush. Custom projects are quoted separately. Only the small business website package costs ${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...ENGINEERING_SERVICES, ...FAQ_ITEMS, ...WHAT_YOU_GET, ...HOW_IT_LANDS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
+		source: { label: "Spraggins Designs services", href: "/local-websites" }
 	});
 
 	for (const story of RECORD.stories) {
@@ -663,7 +663,7 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "search_portfolio",
 		label: "Searched the portfolio",
-		description: "Search everything published on Austin's portfolio: curated facts about his work and background, the LineCrush and SureWord case studies, every blog post, the game studio page and the Fresno website offer. Returns the best matching passages with their source pages. Use it first for almost any question, and call it again with different wording when the first results miss.",
+		description: "Search everything published on Austin's portfolio: curated facts about his work and background, the LineCrush and SureWord case studies, every blog post, the game studio page and Spraggins Designs software services. Returns the best matching passages with their source pages. Use it first for almost any question, and call it again with different wording when the first results miss.",
 		parameters: { type: "object", properties: { query: { type: "string", description: "What to look for, in plain words. Include product or topic names." } }, required: ["query"], additionalProperties: false },
 		execute: async (args) => searchPortfolio(text(args, "query", 200))
 	},

@@ -86,7 +86,7 @@ export default async function handler(
 	) {
 		return res.status(400).json({
 			error: isLocalInquiry
-				? "Business name, phone, and a short description are required"
+				? "Name, phone and a short project description are required"
 				: "Name, email, and message are required"
 		});
 	}
@@ -135,12 +135,12 @@ export default async function handler(
 	const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br />");
 
 	const heading = isLocalInquiry
-		? "New Website Inquiry"
+		? "New Project Inquiry"
 		: "New Contact Form Submission";
-	const nameLabel = isLocalInquiry ? "Business" : "Name";
-	const messageLabel = isLocalInquiry ? "What they do" : "Message";
+	const nameLabel = isLocalInquiry ? "Name or business" : "Name";
+	const messageLabel = isLocalInquiry ? "Project" : "Message";
 	const footerNote = isLocalInquiry
-		? "Sent from the Websites for Fresno Businesses intake form."
+		? "Sent from the Spraggins Designs project form."
 		: "This email was sent from your portfolio website contact form.";
 
 	const htmlTemplate = `
@@ -180,7 +180,7 @@ export default async function handler(
     `;
 
 	const subject = isLocalInquiry
-		? `Website inquiry: ${name.trim().slice(0, 80)}`
+		? `Project inquiry: ${name.trim().slice(0, 80)}`
 		: `New Contact from ${name.trim().slice(0, 80)}`;
 
 	try {

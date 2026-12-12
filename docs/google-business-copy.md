@@ -5,13 +5,41 @@ See [the profile record](google-business-profile.md) for the posting restriction
 
 ## Business description
 
-I’m Austin Spraggins. I design websites for small businesses in Fresno, Clovis, Madera and Sanger. I start with your Google listing and photos, write the pages and send you a link to review on your phone. Your customers can see your work, check your hours, call or text you, or send a message straight to your inbox. Once you approve the site, I put it online and handle the domain and hosting. You own the website and the domain. If your hours change or you want to swap out a photo, you can text me directly.
+I’m Austin Spraggins, a senior software engineer in Fresno with more than eight years of experience. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
 
-510 of 750 characters.
+I’m also the co-founder and CTO of LineCrush, a sports research startup with paying customers and apps on the web, iPhone and Android. I built SureWord, a Bible study app that lets you read offline and pick up your notes across devices.
+
+If you’re starting with an idea or you already have software that needs work, you’ll work directly with me. I can help you decide what to build first, develop it and get it into your customers’ hands.
+
+646 of 750 characters.
 
 ## Services
 
-Edit the existing entries under Website designer, keeping the two prices in the separate price fields. Leave unverified offerings and categories unchanged.
+Update six existing entries by name and keep the two website prices in their own fields. AI integration and backend development are proposed additions. Leave Google’s business categories unchanged.
+
+### Application development
+
+I build custom software for businesses and startups, from the screens customers use to the databases and APIs behind them. At LineCrush, I started the web app and helped grow it into a subscription product with paying customers.
+
+### Mobile app development
+
+I build iPhone and Android apps and take them through App Store and Google Play review. I built SureWord for both platforms and started both native apps at LineCrush, where I lead releases.
+
+### AI integration and automation
+
+I build AI features into apps and automate repetitive work. In SureWord, readers can ask a question and check the answer against the passages it cites. At LineCrush, I built tools to assign and track work across AI agents.
+
+### Backend development and API integration
+
+I build the services behind web and mobile apps. I connect databases and APIs so customers can use the same account across devices and your team can manage the information in one place.
+
+### Website Development
+
+I build websites with features your customers can use, like class registration and product catalogs. For Two Cities Off Road, I built a parts catalog, a fabrication gallery and an editor the owner uses to update the site.
+
+### Website Design
+
+I design websites around the questions your customers ask. For a repair shop, that might mean showing examples of your work, listing the services you offer and making it easy to request a quote from a phone.
 
 ### Small business website design
 
@@ -25,22 +53,6 @@ Replace “Website hosting with domain, SSL, and contact form”. Keep the fixed
 
 I connect your existing domain or register one for you. The monthly fee covers your domain, hosting, SSL and contact form. Cancel anytime. You keep the site and domain, and I’ll help you move them.
 
-### Website Design
-
-I organize your services, photos and hours around what customers need to find first. You can review the layout on your phone and tell me what to change before it goes live.
-
-### Website Development
-
-I build custom features like product catalogs, photo galleries, registration forms and pages you can update yourself. For example, I built a parts catalog and inquiry form for Two Cities Off Road.
-
-### Application development
-
-I build web apps for tasks like taking class registrations and updating a product catalog. For Two Cities Off Road, I built an editor so the owner can change photos and products and decide when to publish them.
-
-### Mobile app development
-
-I build iPhone and Android apps. My work includes SureWord, a Bible study app with an offline reader and a place to save notes.
-
 ## Visuals
 
 | Logo | Owner photo |
@@ -53,7 +65,7 @@ I build iPhone and Android apps. My work includes SureWord, a Bible study app wi
 | Owner photo | [Austin Spraggins, 768 × 1271](../public/images/profile_pic_main2_lessthan1MB.png), the original public portrait. Check the framing before saving any crop. |
 | Cover | Use the portrait only if the crop keeps the full face. A landscape photo of Austin at his desk with a public project on screen would work better. Keep private screens, addresses and customer information out of the shot. |
 
-Keep the [Two Cities Off Road project](https://twocitiesoffroad.com/) on the [website](https://www.spragginsdesigns.xyz/local-websites). A screenshot of the vehicle on its own could make this look like an auto shop. The law and optometry sites are design examples.
+The [LineCrush case study](https://www.spragginsdesigns.xyz/work/linecrush) and [SureWord case study](https://www.spragginsdesigns.xyz/work/sureword) show released web and mobile software. Keep screenshots in context on the landing page. Use genuine work photos for the listing.
 
 ## Correct these fields
 
@@ -64,6 +76,6 @@ Keep the [Two Cities Off Road project](https://twocitiesoffroad.com/) on the [we
 
 ## Optional update after posting is restored
 
-I built the website for Two Cities Off Road here in Fresno. You can look through the fabrication gallery, browse parts and ask about a build. I also made an editor so the owner can change photos and update the catalog without waiting on me. The finished site and two local business demos are on my portfolio.
+I’m Austin Spraggins, a senior software engineer here in Fresno. I co-founded LineCrush and took our iPhone and Android apps through both app stores. I also built SureWord, a Bible study app that works across your phone and computer. I put together a few examples of my work so you can see how I approach a project, from the first screen to the software running behind it.
 
-Use the Learn more button with [the local websites page](https://www.spragginsdesigns.xyz/local-websites). Leave the rejected September post alone.
+Use the Learn more button with [the software services page](https://www.spragginsdesigns.xyz/local-websites). Leave the rejected September post alone.

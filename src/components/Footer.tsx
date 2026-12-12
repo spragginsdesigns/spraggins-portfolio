@@ -46,7 +46,7 @@ const Footer: React.FC = () => {
 							href="/local-websites"
 							className="hover:text-primary transition-colors"
 						>
-							Local Websites
+							Software services
 						</Link>
 						<Link
 							href="/#expertise"

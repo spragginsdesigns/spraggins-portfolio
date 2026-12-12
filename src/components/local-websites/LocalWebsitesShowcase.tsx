@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import CredibilityStrip from "./CredibilityStrip";
 import CallTextButtons from "./CallTextButtons";
 import IntakeForm from "./IntakeForm";
-import { FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, SAMPLE_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
+import { ENGINEERING_SERVICES, FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, SAMPLE_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
 
 const heading = "font-heading text-3xl font-bold tracking-tight md:text-4xl";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.16em] text-primary";
@@ -12,40 +13,93 @@ const split = "grid gap-8 border-b py-14 md:grid-cols-[2fr_3fr] md:gap-16 md:py-
 export default function LocalWebsitesShowcase() {
 	return (
 		<div className="mx-auto max-w-[79.5rem] px-5 pt-16 md:px-7">
-			<section className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[.95fr_1.05fr] lg:gap-14 lg:py-24">
+			<section className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:py-20">
 				<div>
-					<p className={eyebrow}>{LOCAL_SITES.businessName}</p>
+					<p className={eyebrow}>{LOCAL_SITES.businessName} · {LOCAL_SITES.city}, CA</p>
 					<h1 className="mt-5 font-heading text-[clamp(2.5rem,5.1vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.05em]">
-						Websites for <span className="text-primary">{LOCAL_SITES.city} small businesses</span>
+						Senior Software <span className="text-primary">Engineer</span>
 					</h1>
-					<p className="mt-6 max-w-xl leading-relaxed text-muted-foreground md:text-lg">
-						I’m Austin Spraggins. I turn your Google listing and photos into a website where customers can see your work, check your hours and reach you from their phone.
+					<p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
+						I’m Austin Spraggins. I have more than eight years of experience building software, from local business websites to full-scale web and mobile apps.
 					</p>
-					<p className="mb-6 mt-5 leading-7">
-						<strong>{LOCAL_SITES.buildPrice}</strong> to build, then <strong>{LOCAL_SITES.hostingPrice}</strong> for hosting.
-						<span className="block text-muted-foreground">Most sites can go live within a day. No contract.</span>
+					<p className="mb-7 mt-4 max-w-xl leading-relaxed text-muted-foreground md:text-lg">
+						I’m the co-founder and CTO of LineCrush. I started the web app, and Jay Raynor and I grew it into a sports research business with paying customers. I started both native apps and lead our iPhone and Android releases.
 					</p>
 					<CallTextButtons />
-					<a href="#get-started" className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-primary">
-						Send your business details <ArrowDown size={16} aria-hidden />
-					</a>
+					<div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+						<a href="#get-started" className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-primary">
+							Tell me about your project <ArrowDown size={16} aria-hidden />
+						</a>
+						<a href="#websites" className="text-muted-foreground underline underline-offset-4 hover:text-primary">
+							Website package
+						</a>
+					</div>
 				</div>
-				<figure className="min-w-0">
-					<a className="group block" href="https://twocitiesoffroad.com/" target="_blank" rel="noopener noreferrer">
-						<Image src="/images/work/two-cities-live.webp" alt="Two Cities Off Road website with a custom buggy crossing the desert" width={1080} height={650} priority sizes="(min-width: 1024px) 600px, 95vw" className="w-full rounded-xl border transition-colors group-hover:border-primary" />
-						<span className="mt-4 flex items-center justify-between gap-3 font-heading text-xl font-bold group-hover:text-primary">
-							Two Cities Off Road <ArrowUpRight aria-hidden />
-						</span>
-					</a>
-					<figcaption className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						Custom client project in Fresno. I built the parts catalog, fabrication gallery and inquiry form, plus an editor for the owner.
-					</figcaption>
-				</figure>
+				<div className="mx-auto grid w-full max-w-[30rem] grid-cols-2 gap-4 sm:gap-6">
+					{[
+						{ name: "LineCrush", href: "/work/linecrush", image: "linecrush-research", alt: "Player statistics and research charts in the LineCrush app", caption: "Co-founder & CTO" },
+						{ name: "SureWord", href: "/work/sureword", image: "sureword-study", alt: "Bible study question with cited passages in the SureWord app", caption: "Creator & developer" }
+					].map(app => (
+						<Link key={app.name} href={app.href} className="group self-start even:mt-9">
+							<Image src={`/images/work/${app.image}.webp`} alt={app.alt} width={720} height={1564} priority sizes="(max-width: 520px) 45vw, 228px" className="w-full rounded-2xl border transition-colors group-hover:border-primary" />
+							<span className="mt-3 flex items-center justify-between font-heading font-bold group-hover:text-primary">
+								{app.name} <ArrowUpRight size={18} aria-hidden />
+							</span>
+							<span className="text-xs text-muted-foreground sm:text-sm">{app.caption}</span>
+						</Link>
+					))}
+				</div>
 			</section>
 
 			<CredibilityStrip />
 			<section className={split}>
-				<h2 className={heading}>What’s included</h2>
+				<div>
+					<h2 className={heading}>What I build</h2>
+					<p className="mt-4 leading-relaxed text-muted-foreground">
+						You work directly with me, from deciding what to build first to getting it into your customers’ hands.
+					</p>
+				</div>
+				<div className="space-y-6">
+					{ENGINEERING_SERVICES.map(item => (
+						<div key={item.title}>
+							<h3 className="text-lg font-semibold">{item.title}</h3>
+							<p className="mt-1 leading-relaxed text-muted-foreground">{item.description}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section className="border-b py-14 md:py-20">
+				<h2 className={heading}>Software people use</h2>
+				<div className="mt-8 grid gap-9 md:grid-cols-2">
+					{[
+						{ title: "SureWord", href: "https://sureword.app", image: "sureword-social.jpg", alt: "SureWord Bible study app", body: "I built SureWord for the web, iPhone, iPad, Mac and Android. Readers can study offline, keep their notes across devices and check AI answers against the Bible passages they cite." },
+						{ title: "Two Cities Off Road", href: "https://twocitiesoffroad.com/", image: "two-cities-live.webp", alt: "Two Cities Off Road website featuring a custom buggy", body: "I built the parts catalog, fabrication gallery and inquiry form for this Fresno shop. The owner can change products and photos, preview the changes and publish them." }
+					].map(project => (
+						<a key={project.title} href={project.href} className="group">
+							<div className="relative aspect-[1200/630] overflow-hidden rounded-xl border group-hover:border-primary">
+								<Image src={`/images/work/${project.image}`} alt={project.alt} fill sizes="(max-width: 767px) 95vw, 590px" className="object-cover" />
+							</div>
+							<h3 className="mt-4 flex items-center justify-between font-heading text-xl font-bold group-hover:text-primary">
+								{project.title} <ArrowUpRight aria-hidden />
+							</h3>
+							<p className="mt-2 leading-relaxed text-muted-foreground">{project.body}</p>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<section id="websites" className={split}>
+				<div>
+					<p className={eyebrow}>Fixed-price package</p>
+					<h2 className={`mt-3 ${heading}`}>Small business websites</h2>
+					<p className="mt-5 text-lg">
+						<strong>{LOCAL_SITES.buildPrice}</strong> to build, then <strong>{LOCAL_SITES.hostingPrice}</strong> for hosting.
+					</p>
+					<p className="mt-2 leading-relaxed text-muted-foreground">
+						Most sites can go live within a day. No contract. I quote apps and custom software separately.
+					</p>
+				</div>
 				<div className="grid gap-7 sm:grid-cols-2">
 					{WHAT_YOU_GET.map(item => (
 						<div key={item.title}>
@@ -75,7 +129,7 @@ export default function LocalWebsitesShowcase() {
 			</section>
 
 			<section className={split}>
-				<h2 className={heading}>From first text to launch</h2>
+				<h2 className={heading}>How the website package works</h2>
 				<ol className="space-y-7">
 					{HOW_IT_LANDS.map((item, i) => (
 						<li key={item.title} className="flex gap-5">
@@ -109,7 +163,7 @@ export default function LocalWebsitesShowcase() {
 						<Image src="/images/profile_pic_main2_lessthan1MB.png" width={72} height={72} alt="" className="h-[72px] rounded-full object-cover object-[50%_25%]" />
 						<div><p className="font-semibold">Austin Spraggins</p><p className="text-sm text-muted-foreground">{LOCAL_SITES.businessName}</p></div>
 					</div>
-					<h2 className={heading}>Tell me about your business</h2>
+					<h2 className={heading}>Tell me about your project</h2>
 					<p className="mb-6 mt-4 leading-relaxed text-muted-foreground">Call or text me directly, or send the form and I’ll text you back within one business day.</p>
 					<CallTextButtons />
 					<a href={`mailto:${LOCAL_SITES.email}`} className="mt-5 inline-block break-all text-primary hover:underline">{LOCAL_SITES.email}</a>

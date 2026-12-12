@@ -80,10 +80,10 @@ const PALETTE_ITEMS: PaletteItem[] = [
 	},
 	{
 		id: "local-websites",
-		label: "Websites for Fresno Businesses",
-		hint: "$299 build, live in a day",
+		label: "Spraggins Designs services",
+		hint: "Mobile apps, software and websites",
 		icon: <Store className="h-4 w-4" />,
-		keywords: "local websites fresno business small business web design spraggins designs",
+		keywords: "software engineering mobile apps ios android ai automation api local websites fresno business small business web design spraggins designs",
 		href: "/local-websites",
 	},
 	{

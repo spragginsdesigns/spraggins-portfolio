@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LocalWebsitesShowcase from "@/components/local-websites/LocalWebsitesShowcase";
-import { FAQ_ITEMS, LOCAL_SITES } from "@/lib/local-websites";
+import { ENGINEERING_SERVICES, FAQ_ITEMS, LOCAL_SITES } from "@/lib/local-websites";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
 
-const title = `Small Business Web Design in ${LOCAL_SITES.city} | ${LOCAL_SITES.businessName}`;
-const description = `Austin Spraggins builds websites for small businesses in ${LOCAL_SITES.city}, Clovis, Madera and Sanger. ${LOCAL_SITES.buildPrice} to build, then ${LOCAL_SITES.hostingPrice} for hosting. No contract.`;
+const title = `Custom Software & Mobile App Development in ${LOCAL_SITES.city} | ${LOCAL_SITES.businessName}`;
+const description = `Austin Spraggins is a senior software engineer in ${LOCAL_SITES.city} with 8+ years of experience. The LineCrush co-founder builds mobile apps, websites and custom software.`;
 
 export const metadata: Metadata = {
 	title,
 	description,
 	keywords:
-		"Fresno web design, Fresno website designer, small business website Fresno, local business website, Clovis web design, Spraggins Designs, Austin Spraggins",
+		"Fresno software engineer, iOS and Android app development, custom software, website design, API integration, Spraggins Designs, Austin Spraggins",
 	alternates: {
 		canonical: LOCAL_SITES.pageUrl
 	},
@@ -63,7 +63,6 @@ const serviceJsonLd = {
 	},
 	email: LOCAL_SITES.email,
 	sameAs: [LOCAL_SITES.googleProfileUrl],
-	priceRange: "$",
 	areaServed: LOCAL_SITES.serviceAreas.map(city => ({
 		"@type": "City",
 		name: `${city}, ${LOCAL_SITES.region}`
@@ -77,9 +76,15 @@ const serviceJsonLd = {
 	founder: {
 		"@type": "Person",
 		name: "Austin Spraggins",
+		jobTitle: "Senior Software Engineer",
 		url: BASE_URL
 	},
 	makesOffer: [
+		...ENGINEERING_SERVICES.map(({ title, description }) => ({
+			"@type": "Offer",
+			itemOffered: { "@type": "Service", name: title, description },
+			url: LOCAL_SITES.pageUrl
+		})),
 		{
 			"@type": "Offer",
 			name: "Local business website build",

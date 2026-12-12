@@ -13,7 +13,7 @@ const navLinks = [
 	{ label: "Résumé", href: "/resume" },
 	{ label: "Games", href: "/games" },
 	{ label: "Blog", href: "/blog" },
-	{ label: "Local websites", href: "/local-websites" }
+	{ label: "Services", href: "/local-websites" }
 ];
 
 const Header: React.FC = () => {
