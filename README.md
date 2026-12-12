@@ -73,7 +73,7 @@ Create `.env.local` with server-only secrets as needed:
 ```
 GMAIL_APP_PASSWORD=your_gmail_app_password
 YOUTUBE_API_KEY=your_youtube_api_key
-OPENROUTER_API_KEY=   # dedicated portfolio key with daily limit of $1 or less
+OPENROUTER_API_KEY=   # server key, default daily limit of $1 or less
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 ```
@@ -94,4 +94,4 @@ MIT License - feel free to use this as inspiration for your own portfolio!
 
 ## Portfolio guide
 
-Ask about Austin from any page or use the hero to start a tour. The guide uses GLM 5.4 through OpenRouter when its dedicated key and distributed counters are available. Direct navigation, curated answers and guided tours work without credentials. Run `pnpm ask:test` offline. See [guide operations and live evaluations](docs/ask-agent.md).
+Ask about Austin from any page or use the hero to start a tour. The guide uses GLM 5.4 through OpenRouter when its server key and distributed counters are available. Direct navigation, curated answers and guided tours work without credentials. Run `pnpm ask:test` offline. See [guide operations and live evaluations](docs/ask-agent.md).

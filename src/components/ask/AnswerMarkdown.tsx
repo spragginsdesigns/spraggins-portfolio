@@ -83,7 +83,7 @@ const components: Components = {
  */
 function AnswerMarkdown({ text, streaming, links }: { text: string; streaming: boolean; links: string[] }) {
 	return (
-		<div className={`break-words text-[15px] leading-7 text-slate-300 ${streaming ? "[&>*:last-child]:after:ml-0.5 [&>*:last-child]:after:animate-pulse [&>*:last-child]:after:text-primary [&>*:last-child]:after:content-['▍'] motion-reduce:[&>*:last-child]:after:animate-none" : ""}`}>
+		<div className={`break-words text-[15px] leading-7 text-[#deded9] ${streaming ? "[&>*:last-child]:after:ml-0.5 [&>*:last-child]:after:animate-pulse [&>*:last-child]:after:text-primary [&>*:last-child]:after:content-['▍'] motion-reduce:[&>*:last-child]:after:animate-none" : ""}`}>
 			<ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml components={{ ...components, a: ({ href, children }) => href && links.includes(href)
 				? <a className="text-primary underline underline-offset-4" href={href} {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>
 				: <>{children}</> }}>{text}</ReactMarkdown>

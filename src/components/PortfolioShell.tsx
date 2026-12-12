@@ -32,30 +32,23 @@ const STATIC_COMMANDS: Record<string, (m?: boolean) => string> = {
 	about: (m = false) => `
 ${box("ABOUT AUSTIN SPRAGGINS", m)}
 
-  👤 Austin Spraggins
-  📍 Fresno, California
-  💼 Co-Founder & CTO at LineCrush Inc.
+  I'm Austin. I'm a dad of two and a software engineer
+  in Fresno, California. I used to drive trucks. I went
+  back to school for web design and ended up teaching
+  web development here in Fresno.
 
-  ${rule(m)}
+  Jay and I started LineCrush in 2024. I wrote the first
+  version of the site and later built our iPhone and
+  Android apps. I'm still the CTO and I handle both
+  app store releases.
 
-  Senior software engineer with 8+ years of experience.
-  I build mobile apps, websites and custom software.
-  Jay and I grew LineCrush into a sports research
-  business with paying customers.
+  My faith in Jesus Christ is why I built SureWord.
+  I wanted to help people take what they're reading
+  in the Bible and apply it to what they're going
+  through that day.
 
-  LineCrush platform:
-  • ${FMT.commits} monorepo commits
-  • ${FMT.tsxModules} tracked TSX modules and ${FMT.apiHandlers} API handlers
-  • ${FMT.agentSkills} agent skills shared across autonomous workflows
-  • ${FMT.fleetCompletedJobs} jobs completed by the fleet (${FMT.fleetCompletion} of admitted work)
-  • Web, iOS, Android, and browser-extension clients
-  • ${GUNMETAL_ORBIT.name} on Steam ${GUNMETAL_ORBIT.releaseDateDisplay}
-
-  I believe technology should extend human gifts, not replace
-  them. My mission is to build tools that make the world more
-  intelligent, loving, and just.
-
-  Family man. Christian. Builder.
+  Type 'projects' to see what I've shipped or
+  'experience' for more on my work at LineCrush.
 `,
 
 	skills: (m = false) =>
@@ -131,17 +124,20 @@ ${box("WORK EXPERIENCE", m)}
   LineCrush Inc. | 2024 - Present
   ${rule(m)}
 
-  Technical co-founder of an AI-powered sports intelligence
-  platform serving users across web, mobile, and extensions.
+  I started the codebase and built LineCrush with Jay.
+  People use it to research sports on the web, on iOS
+  and Android, and through our browser extension.
 
-  Key Achievements:
-  • Started the codebase and built the product with Jay
-  • Started and shipped the LineCrush iOS and Android apps; built SureWord's apps himself
-  • Platform scale: ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} API handlers
-  • Ships AI picks, signal search, vision analysis, and reports
-  • Created a ${FMT.agentSkills}-skill agent operating system for delivery
-  • ${FMT.commits} team and fleet commits across the monorepo
-  • Agent fleet: ${FMT.fleetCompletedJobs} jobs completed since ${FMT.fleetSince}
+  I wrote the first month of both mobile apps myself.
+  These days the coding agents I built write most of
+  the new features. Jay and I run the fleet together.
+  I still work on the apps and handle store review.
+
+  Across the team and fleet as of November 17, 2026
+  • ${FMT.commits} commits in the shared repository
+  • ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} API handlers
+  • ${FMT.agentSkills} shared agent skills
+  • ${FMT.fleetCompletedJobs} jobs completed by the fleet (${FMT.fleetCompletion} of admitted work)
 
   ${rule(m)}
 
@@ -149,17 +145,17 @@ ${box("WORK EXPERIENCE", m)}
   Bitwise Industries / Geekwise Academy | Jan 2022 - Jul 2023
   ${rule(m)}
 
-  Taught web development fundamentals to aspiring developers.
-  • HTML, CSS, JavaScript, React
-  • Developed curriculum and hands-on projects
+  I put together the curriculum and taught students
+  HTML, CSS, JavaScript and React by building projects.
 `,
 
 	projects: (m = false) => `
 ${box("FEATURED PROJECTS", m)}
 
-  ★ LINECRUSH (Flagship)
+  ★ LINECRUSH
   ${rule(m)}
-  Sports analytics platform with AI-powered insights
+  Jay and I built LineCrush so people can research
+  players and matchups. It has free and paid plans.
   Tech: Next.js, Python, PostgreSQL, Redis, AWS
   Systems: product AI | autonomous agents | ${FMT.productClients} clients
   URL: https://linecrush.com
@@ -171,9 +167,11 @@ ${box("FEATURED PROJECTS", m)}
   Steam store: ${GUNMETAL_ORBIT.steamUrl}
   Type 'games' for the full studio.
 
-  ★ SUREWORD (Personal Flagship)
+  ★ SUREWORD
   ${rule(m)}
-  Personalized Bible study for your daily walk with God.
+  Your Bible reading, notes and questions help shape
+  your daily devotional. You can use SureWord for free
+  or upgrade to SureWord Pro.
   Clients: Web | Android (Expo) | iPhone, iPad, Mac
   Tech: Next.js, AI SDK, pgvector RAG, Neon, Clerk
   URL: https://sureword.app
@@ -197,16 +195,12 @@ ${box("AUTONOMOUS DELIVERY SYSTEM", m)}
       ↓
   Investigate → Build → Prove → Review → Gate → Ship
 
-  • Durable Codex and Claude sessions
-  • Provider-neutral recovery and model routing
-  • ${FMT.agentSkills} shared agent skills and custom MCP tooling
-  • Real product-path evidence before closeout
-  • Web, Python, SwiftUI, Kotlin, and infrastructure lanes
+  I built C2 so Jay and I can follow an issue from the
+  original report to the fix. We can open the issue
+  and see what changed and how the agent tested it.
 
-  Fleet ledger since ${FMT.fleetSince}:
+  Fleet ledger from ${FMT.fleetSince} through November 17, 2026
   ${FMT.fleetCompletedJobs} jobs completed · ${FMT.fleetCompletion} of admitted · ${FMT.fleetPerDay} new issues/day
-
-  The goal isn't code generation. It's trustworthy delivery.
 
   ▶ Watch it in action: type 'agent run'
 `,

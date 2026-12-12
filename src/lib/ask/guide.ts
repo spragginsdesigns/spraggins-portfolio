@@ -66,7 +66,7 @@ export function destinations(text: string): Place[] {
 
 export function directRequest(text: string): Place | undefined {
 	if (!/^(?:(?:can|could|would) you |please )?(?:take me to|show me|jump to|open|navigate to|go to|scroll to|preview|switch to)\s/i.test(text)
-		|| /[\n:/]|\b(tour|compare|and|or|how|why|when|what|which)\b/i.test(text)) return;
+		|| /[\n:/]|\b(tour|compare|and|or|how|why|when|what|which|who|whether|examples?|explain|more|details?|evidence|about)\b/i.test(text)) return;
 	const matches = destinations(text);
 	if (matches.length > 1 && ["mobile", "grounding", "memory", "c2", "backend", "operations"].includes(matches[0]) &&
 		matches.slice(1).every(id => ["linecrush", "sureword", "work"].includes(id))) return matches[0];
@@ -77,7 +77,7 @@ export function directRequest(text: string): Place | undefined {
 }
 
 export function requestedTour(text: string): Place[] | undefined {
-	if (!/\btour\b|walk me through/i.test(text)) return;
+	if (!/\btour\b/i.test(text) || /\b(?:about|during|on|in|this|that) (?:the )?tour\b/i.test(text)) return;
 	const base = tours[/hir|recruit|role/i.test(text) ? 0 : /\bai\b|agents?/i.test(text) ? 1 : 2];
 	return Array.from(new Set([...destinations(text), ...base.stops])).slice(0, 5);
 }

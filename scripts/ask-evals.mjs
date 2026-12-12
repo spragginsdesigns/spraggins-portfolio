@@ -1,12 +1,10 @@
 // Regression checks for the portfolio agent ("Ask about my work").
 //
-//   ASK_EVAL=1 pnpm dev -p 3001     (in one terminal)
+//   pnpm dev -p 3001     (in one terminal)
 //   pnpm ask:eval                                         (in another)
 //
-// ASK_EVAL=1 lifts the per-visitor rate limits on a local server so the whole
-// set can run; production ignores it. Each case asks the real route, so this
-// spends model tokens (about 20 answers). Run it before shipping a change to
-// the prompt, the tools or the route. Options:
+// Live cases count toward the minute and daily limits. Run small batches.
+// Options:
 //
 //   ASK_EVAL_URL=http://localhost:3001   server to ask
 //   pnpm ask:eval level fraud            run only cases whose id contains a word
@@ -33,6 +31,9 @@ const lacks = (pattern, what) => (r) => pattern.test(r.text) ? `must not contain
 const atMost = (limit) => (r) => words(r.text) <= limit ? null : `${words(r.text)} words, limit ${limit}`;
 
 const CASES = [
+	{ id: "story-dashboard", question: "How did Austin keep a partial sync on one computer from losing records in the Job Finder dashboard?", checks: [used("find_engineering_stories"), matches(/retire|explicit|dismiss|delet|remov/i, "retirement rule")] },
+	{ id: "story-c2", question: "Give me an example of an optimistic UI bug in C2 during a refetch.", checks: [used("find_engineering_stories"), matches(/pending|in.flight|still saving|unsaved/i,"pending edits")] },
+	{ id: "story-widget", question: "Which SureWord accessibility issue only showed up with TalkBack after sign-out?", checks: [used("find_engineering_stories"), matches(/verse/i, "stale verse")] },
 	{ id: "comparison", question: "Compare LineCrush and SureWord.", checks: [used("compare_projects"), matches(/SureWord/i,"second project")] },
 	{ id: "tour", question: "Give me a guided tour of Austin’s AI engineering.", checks: [used("create_tour")] },
 	{ id: "less-ai", question: "When did Austin decide to use less AI in SureWord?", checks: [matches(/verse|Scripture/i,"grounded example")] },

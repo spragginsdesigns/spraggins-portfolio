@@ -17,11 +17,11 @@ const workSource = { label: "Selected work", href: "/#projects" };
 
 export const overviewEvidence: PortfolioEvidence = {
 	id: "overview",
-	answer: "Austin Spraggins is a Fresno-based product engineer and the co-founder and CTO of LineCrush. He started its codebase in 2024 and built the sports research product with Jay. He started LineCrush's native iOS and Android apps and took them through store review, and he built SureWord's apps himself. He designed the C2 engineering delivery system and released Gunmetal Orbit on Steam. LineCrush, SureWord, and Gunmetal Orbit all have real users and earn revenue. LineCrush and SureWord have free and paid plans. Before founding products, he drove trucks, returned to college, and taught web development.",
+	answer: "Austin Spraggins is a software engineer in Fresno, California. He drove trucks before going back to school for web design and eventually taught web development.\n\nIn 2024 he started the LineCrush codebase and built the sports research business with his co-founder, Jay. As CTO, he started both mobile apps, took them through store review and built C2 to track work across the coding agents he designed. He also built SureWord for Bible study and released Gunmetal Orbit on Steam.",
 	sources: [resumeSource, workSource, aboutSource]
 };
 
-type Topic = "ownership" | "native" | "linecrush" | "fleet" | "sureword" | "grounding" | "reliability" | "games" | "background" | "faith" | "metrics" | "stack" | "collaboration" | "clients" | "opensource" | "contact" | "fit";
+type Topic = "trading" | "ownership" | "native" | "linecrush" | "fleet" | "sureword" | "grounding" | "reliability" | "games" | "background" | "faith" | "metrics" | "stack" | "collaboration" | "clients" | "opensource" | "contact" | "fit";
 
 type Entry = PortfolioEvidence & {
 	topic: Topic;
@@ -34,7 +34,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "personal-ownership", topic: "ownership",
 		patterns: [/\b(personally|himself|hands[ -]on|own hands|actually (build|built|code|coded))\b/, /\bwhat (did|does|has) (austin|he) (build|built|make|made|ship|shipped|own|create|created)\b/, /\b(ownership|individual contribution|his contribution)\b/, /\b(?:only|just) (?:use |using )?(?:ai|agents?)\b/, /\b(?:ai|agents?).{0,30}\b(?:write|wrote|code|coded|coding)\b/],
-		answer: "Austin started LineCrush's codebase and built the business with Jay. He started both LineCrush mobile apps from scratch, in SwiftUI for iOS and Kotlin with Jetpack Compose for Android, and wrote their first month himself. Since then most of their feature code has come from the engineering fleet he designed and directs, and he owns their releases and store review. He also built SureWord's web, iOS and Android apps himself. At LineCrush, examples of his mobile work include the first iOS research cards, the Kotlin API client, Android authentication and the swipeable research deck. He designed C2 and the engineering fleet, which contributes to ongoing implementation and releases.",
+		answer: "Austin wrote the first version of LineCrush and the first month of both mobile apps. He built the research cards in SwiftUI on iOS. On Android he wrote the Kotlin API client, sign-in flow and swipeable research deck.\n\nHe also built C2 and the coding agents that now write most new mobile features. He and Jay run the fleet together, and Austin handles store review and releases. He built SureWord himself for the web, Android, iPhone, iPad and Mac.",
 		sources: [linecrushSource, surewordSource, c2Source]
 	},
 	{
@@ -46,11 +46,11 @@ const entries: readonly Entry[] = [
 	{
 		id: "linecrush-product", topic: "linecrush",
 		patterns: [/\bline\s?crush\b/, /\b(sports research|sports analytics|flagship|production platform)\b/],
-		answer: `LineCrush is the paid sports research platform whose codebase Austin started in 2024 and that he built with co-founder Jay. As CTO, he works across application code, backend services, data, infrastructure, native clients and releases. The product is available on web, iOS and Android. The public portfolio records ${FMT.apiHandlers} API handlers and ${FMT.postgresTables} database tables as platform scale, not as a count of code personally written by Austin. His case study also shows how new-account failures and release maintenance became part of ongoing product ownership.`,
+		answer: "LineCrush helps people research players and matchups on the web, iOS and Android. It has free and paid plans.\n\nAustin wrote the first version in 2024 and built the business with Jay. He still handles app releases. During App Review, Apple saw an error that never showed up on the demo account. Austin reproduced it on an iPad simulator with a new account that had no history, fixed it and added that case to release testing.",
 		sources: [linecrushSource, { label: "LineCrush product", href: "https://www.linecrush.com" }, { label: "LineCrush on the App Store", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" }]
 	},
 	{
-		id: "trading-infrastructure", topic: "linecrush",
+		id: "trading-infrastructure", topic: "trading",
 		patterns: [/\btrad(?:e|er|ing)\b/, /\b(?:partial fills?|duplicate orders?|order reconciliation|paper[ -]trading|live execution)\b/],
 		answer: "Austin built LineCrush's first paper-trading engine and extended it to live execution across multiple venues. He built order tracking and reconciliation around partial fills and uncertain responses to protect against duplicate orders. In his AI-assisted order workflow, the model proposes an order from plain English and a person reviews and approves it before submission.",
 		sources: [{ label: "Trading infrastructure case study", href: "/work/linecrush#trading-infrastructure" }]
@@ -75,7 +75,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "sureword-product", topic: "sureword",
 		patterns: [/\bsure\s?word\b/, /\b(bible (study|app)|scripture|study (memory|context)|rag|retrieval|pgvector)\b/],
-		answer: "Austin built SureWord to help people grow in their daily walk with God. He designed the AI to answer as a saved believer in Jesus Christ. Pick Up Your Cross draws on each reader's Bible reading, questions and notes to prepare a personal devotional that connects Scripture to what they are facing that day. He built and shipped the Next.js web app, the Expo and React Native Android app, and the SwiftUI apps for iPhone, iPad, and Mac. He owns the product and engineering, using Claude Code and Codex throughout development. The server supplies exact Bible quotations, and readers can carry questions, reading, and notes across devices. Optional saved memory carries study context into later conversations. SureWord has a free plan and optional paid Pro.",
+		answer: "Austin built SureWord to help people apply Scripture to what they're going through. Its daily devotional, Pick Up Your Cross, draws on what you've been reading in the Bible, the notes you've taken and the questions you've asked. With saved memory turned on, you can pick up a study in a later conversation.\n\nHe built the web app in Next.js, the Android app in Expo and React Native, and the iPhone, iPad and Mac apps in SwiftUI. There's a free plan and an optional paid plan, SureWord Pro.",
 		sources: [surewordSource, { label: "Try SureWord", href: "https://sureword.app" }, { label: "SureWord on the App Store", href: "https://apps.apple.com/app/id6820260211" }]
 	},
 	{
@@ -177,6 +177,7 @@ const explicitTopics = /\b(line\s?crush|c2|sure\s?word|gunmetal|steam|godot|tty7
 const contextualFollowUp = /^(?:(?:and|also|but|so)\s+)?(?:what about\b|how about\b|what (?:did|does|has|is|was) (?:he|it|that|this|his)\b|how (?:did|does|has|is|was|would|can) (?:he|it|that|this)\b|(?:can|could) you (?:explain|expand|elaborate)\b|tell me more\b|more (?:detail|about)\b|why\b|how\??$|examples?\??$)/;
 const generalAbout = /^(?:(?:tell me|what can you tell me|give me (?:an? )?(?:overview|summary)) (?:about )?|who (?:is|was) )?(?:austin(?: spraggins)?|yourself|him)[?.!\s]*$/;
 const focusPatterns: Partial<Record<Topic, RegExp>> = {
+	trading: /\b(?:trad(?:e|er|ing)|partial fills?|duplicate orders?|order reconciliation|live execution)\b/,
 	native: /\b(native|swiftui|kotlin|jetpack|android|ios|iphone|ipad|mobile)\b/,
 	linecrush: /\bline\s?crush\b/,
 	fleet: /\b(c2|fleet|agents?|autonomous)\b/,

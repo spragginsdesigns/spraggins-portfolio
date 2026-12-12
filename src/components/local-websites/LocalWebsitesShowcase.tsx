@@ -1,3 +1,4 @@
+import ProjectDeck from "../ProjectDeck";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
@@ -35,20 +36,7 @@ export default function LocalWebsitesShowcase() {
 						</a>
 					</div>
 				</div>
-				<div className="mx-auto grid w-full max-w-[30rem] grid-cols-2 gap-4 sm:gap-6">
-					{[
-						{ name: "LineCrush", href: "/work/linecrush", image: "linecrush-research", alt: "Player statistics and research charts in the LineCrush app", caption: "Co-founder & CTO" },
-						{ name: "SureWord", href: "/work/sureword", image: "sureword-study", alt: "Bible study question with cited passages in the SureWord app", caption: "Creator & developer" }
-					].map(app => (
-						<Link key={app.name} href={app.href} className="group self-start even:mt-9">
-							<Image src={`/images/work/${app.image}.webp`} alt={app.alt} width={720} height={1564} priority sizes="(max-width: 520px) 45vw, 228px" className="w-full rounded-2xl border transition-colors group-hover:border-primary" />
-							<span className="mt-3 flex items-center justify-between font-heading font-bold group-hover:text-primary">
-								{app.name} <ArrowUpRight size={18} aria-hidden />
-							</span>
-							<span className="text-xs text-muted-foreground sm:text-sm">{app.caption}</span>
-						</Link>
-					))}
-				</div>
+				<ProjectDeck local />
 			</section>
 
 			<CredibilityStrip />

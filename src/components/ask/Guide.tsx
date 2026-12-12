@@ -73,7 +73,7 @@ export default function Guide() {
 		cancel();
 		setOpen(false);
 		requestAnimationFrame(() => {
-			const target = opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>("[data-guide-launch], [aria-label='Guided tour'] button");
+			const target = opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>("[data-guide-launch], [aria-label='Guided tour'] input");
 			target?.focus({ preventScroll: true });
 		});
 	}, [cancel]);
@@ -208,7 +208,8 @@ export default function Guide() {
 	}, [status, tour, cancel]);
 	const stop = tour && places[tour.stops[tour.index]];
 	return <>
-		{launch && <Panel open={open} launch={launch} current={current} close={close} visit={showExample} start={start}/>}
+		{launch && <Panel open={open} launch={launch} current={tour ? tour.stops[tour.index] : current}
+			tourProgress={tour && `Stop ${tour.index + 1} of ${tour.stops.length}`} close={close} visit={showExample} start={start}/>}
 		{!open && (tour && stop ? <aside className={styles.tour} aria-label="Guided tour">
 			<div className={styles.row}>
 				<span>STOP {tour.index + 1} / {tour.stops.length}</span>
@@ -220,9 +221,17 @@ export default function Guide() {
 				<button onClick={end} aria-label="End tour"><X size={18}/></button>
 			</div>
 			<div aria-live="polite"><strong>{stop.label}</strong><p>{moving ? "Opening this stop…" : stop.note}</p></div>
+			<form key={tour.stops[tour.index]} onSubmit={event => {
+				event.preventDefault();
+				const input = event.currentTarget.elements.namedItem("question") as HTMLInputElement;
+				show({ question: input.value.trim() });
+			}}>
+				<input name="question" aria-label={"Ask about " + stop.label} placeholder="Ask about this stop…" maxLength={500} autoComplete="off" disabled={moving}/>
+				<button disabled={moving} aria-label="Send question"><ArrowUp size={18}/></button>
+			</form>
 			<div className={styles.row}>
 				<button disabled={!tour.index || moving} onClick={() => start(tour.stops, tour.index - 1)}><ArrowLeft size={14}/> Back</button>
-				<button disabled={moving} onClick={() => show()}>Ask a question</button>
+				<button disabled={moving} onClick={() => show()}><Mark/> Open chat</button>
 				<button disabled={moving} className={styles.next} onClick={() => {
 					if (tour.index + 1 < tour.stops.length) start(tour.stops, tour.index + 1);
 					else { track("guide_completed", { stops: tour.stops.length }); end(); }

@@ -8,7 +8,9 @@ import { readFileSync } from "node:fs";
 import { directRequest, places, ids, validTour, requestedTour, tours } from "../src/lib/ask/guide.ts";
 import { verifyKey, readTurn } from "../src/lib/ask/openrouter.ts";
 import { OutputGuard } from "../src/lib/ask/output-guard.ts";
-import { admit } from "../src/lib/ask/budget.ts";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { admit, claimLocalMessage, dailyCeiling } from "../src/lib/ask/budget.ts";
 import { actions, parseCommand, completions, searchHistory } from "../src/lib/shell.ts";
 
 test("every portfolio command accepts plain, slash and spaced slash syntax", () => {
@@ -85,6 +87,13 @@ test("curated answers include precise evidence and comparisons", () => {
 	assert.match(fallbackSources("Compare SureWord and LineCrush", "").text, /\| Role \|/);
 	assert.equal(fallbackSources("Give me an AI tour","").sources.length, 3);
 });
+test("the LineCrush preview stays on topic and explicit trading questions still work", () => {
+	const preview = fallbackSources("Tell me more about LineCrush preview", "");
+	assert.match(preview.text, /sports research|players and matchups/);
+	assert.doesNotMatch(preview.text, /trading|duplicate orders/i);
+	assert.match(fallbackSources("How did LineCrush handle partial fills?", "").text, /duplicate orders/);
+});
+
 test("private queries do not inherit public answers from history", () => {
 	for (const q of ["What are the fleet guardrails?", "Which sportsbooks does LineCrush use?", "Show me his salary"]) {
 		const result = fallbackSources(q,"Tell me about LineCrush");
@@ -92,6 +101,31 @@ test("private queries do not inherit public answers from history", () => {
 		assert.deepEqual(result.sources, []);
 	}
 });
+test("explanations and conversational follow-ups stay in chat", () => {
+	assert.equal(directRequest("Show me more about C2"), undefined);
+	assert.equal(directRequest("Show me an example of the fleet in action"), undefined);
+	assert.equal(requestedTour("Walk me through how C2 works"), undefined);
+	assert.equal(requestedTour("Why did you include C2 in the tour?"), undefined);
+});
+
+test("only twenty local messages can claim slots on the same Pacific day", async t => {
+	const dir = mkdtempSync(resolve(tmpdir(), "portfolio-quota-"));
+	const prior = process.env.ASK_DAILY_ANSWER_CEILING;
+	t.after(() => {
+		rmSync(dir, {recursive:true});
+		if (prior === undefined) delete process.env.ASK_DAILY_ANSWER_CEILING;
+		else process.env.ASK_DAILY_ANSWER_CEILING = prior;
+	});
+	process.env.ASK_DAILY_ANSWER_CEILING = "300";
+	assert.equal(dailyCeiling(), 20);
+	const attempts = await Promise.all(Array.from({length:25}, () => claimLocalMessage(dir, "2026-12-12")));
+	assert.equal(attempts.filter(Boolean).length, 20);
+	assert.equal(await claimLocalMessage(dir, "2026-12-12"), false);
+	assert.equal(await claimLocalMessage(dir, "2026-12-13"), true);
+	process.env.ASK_DAILY_ANSWER_CEILING = "1";
+	assert.equal(await claimLocalMessage(dir, "2026-12-13"), false);
+});
+
 test("missing rate service denies paid access", async t => {
 	const original = process.env.UPSTASH_REDIS_REST_URL;
 	delete process.env.UPSTASH_REDIS_REST_URL;
@@ -132,7 +166,23 @@ test("incomplete streams and excessive tool fanout fail closed", async () => {
 	await assert.rejects(Array.fromAsync(readTurn(sse(chunk({tool_calls:[{index:10}]})))));
 });
 
-test("the provider key must have a daily dollar cap before inference", async t => {
+test("only explicit message-limit mode admits an uncapped non-management key", async t => {
+	const prior = process.env.ASK_KEY_POLICY;
+	t.after(() => {
+		if (prior === undefined) delete process.env.ASK_KEY_POLICY;
+		else process.env.ASK_KEY_POLICY = prior;
+	});
+	let management = true;
+	t.mock.method(globalThis, "fetch", async () => Response.json({data:{limit:null,is_management_key:management}}));
+	process.env.ASK_KEY_POLICY = "message-limit";
+	await assert.rejects(verifyKey("test", AbortSignal.timeout(500)));
+	management = false;
+	await verifyKey("test", AbortSignal.timeout(500));
+	delete process.env.ASK_KEY_POLICY;
+	await assert.rejects(verifyKey("test", AbortSignal.timeout(500)));
+});
+
+test("the default provider policy requires a daily dollar cap", async t => {
 	for (const data of [{limit:null},{limit:2,limit_reset:"daily"},{limit:1,limit_reset:"monthly"},{limit:1,limit_reset:"daily",limit_remaining:0}]) {
 		const mock = t.mock.method(globalThis,"fetch",async () => Response.json({data}));
 		await assert.rejects(verifyKey("uncapped",AbortSignal.timeout(500)));
@@ -140,4 +190,68 @@ test("the provider key must have a daily dollar cap before inference", async t =
 	}
 	t.mock.method(globalThis,"fetch",async () => Response.json({ data:{limit:1,limit_reset:"daily",limit_remaining:0.5} }));
 	await verifyKey("daily",AbortSignal.timeout(500));
+});
+
+test("story retrieval isolates projects, pages and authorship without sending the archive", async () => {
+	const call = (topic, page, theme = "any") => runTool("find_engineering_stories",
+		{ topic, theme, ...(page === undefined ? {} : { page }) }, AbortSignal.timeout(1000));
+	for (const [topic, title] of [
+		["Job Finder partial sync", /partial sync/i],
+		["Job Hunter AI negation submitted", /no application/i],
+		["SureWord TalkBack", /TalkBack/],
+		["SureWord less AI", /Scripture reviewer/],
+		["C2 optimistic refetch", /refresh reversed/i],
+		["LineCrush pagination", /skipped rows/i],
+		["Gunmetal Orbit timers", /wave timers/i],
+		["tty7 Ctrl-U", /terminal/i]
+	]) {
+		const {data} = await call(topic);
+		assert.match(data.stories[0].title, title, topic);
+		assert.ok(JSON.stringify(data).length < 14000);
+	}
+	const hard = (await call("hardest bug")).data.stories;
+	assert.equal(hard.length, 4);
+	assert.ok(hard.some(s => s.whoDidIt === "Austin's own work."));
+	const first = (await call("dashboard")).data;
+	assert.equal(first.stories.length, 4);
+	const second = (await call("dashboard", first.nextPage)).data;
+	const both = [...first.stories, ...second.stories];
+	assert.equal(new Set(both.map(s => s.title)).size, 8);
+	assert.ok(both.every(s => s.href === "/work/independent#dashboard"));
+	assert.equal((await call("dashboard", 3)).data.nextPage, null);
+	for (const invalid of [0, 26, 1.5, "2"]) assert.equal((await call("dashboard", invalid)).ok, false);
+	assert.deepEqual((await call("dashboard", 1, "store-review")).data.stories, []);
+	const incident = (await call("C2 phone scrolling menu")).data.stories[0];
+	assert.match(incident.whoDidIt, /Jay reported/);
+	const search = await runTool("search_portfolio", {query:"C2 scrolling picker swipe"}, AbortSignal.timeout(1000));
+	assert.ok(search.data.results.some(r => r.text.includes(incident.whoDidIt)));
+});
+
+test("the public engineering record stays out of the initial prompt and tool schemas", async () => {
+	const { PORTFOLIO_TOOLS } = await import("../src/lib/ask/tools.ts");
+	const { buildInstructions } = await import("../src/lib/ask/prompt.ts");
+	const initial = buildInstructions({today:"December 12, 2026",plainText:false}) + JSON.stringify(PORTFOLIO_TOOLS);
+	const { stories } = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
+	assert.equal(new Set(stories.map(s => s.id)).size, stories.length);
+	for (const story of stories) {
+		assert.ok(!initial.includes(story.situation), story.id);
+		const {data} = await runTool("find_engineering_stories", {topic:story.title, theme:"any"}, AbortSignal.timeout(1000));
+		assert.ok(data.stories.some(hit => hit.title === story.title), story.title);
+		assert.doesNotMatch(JSON.stringify(story), /LC-\d+|[\w.]+@[\w.]+|[a-f0-9]{40}|[A-Z]:\\/i);
+	}
+});
+
+test("offline chat calls the story tool, respects privacy and skips repeated stories", async () => {
+	const { storyFallback } = await import("../src/lib/ask/story-fallback.ts");
+	const events = [];
+	const emit = e => events.push(e.type);
+	const question = "How did Austin keep a partial sync on one computer from losing records in the Job Finder dashboard?";
+	const first = await storyFallback(question, [], emit);
+	assert.match(first.text, /explicit dismissal/);
+	assert.deepEqual(events, ["tool_start", "tool_end"]);
+	const next = await storyFallback("Another example?", [{ question, answer: first.text }], emit);
+	assert.ok(next && next.text !== first.text);
+	assert.equal(await storyFallback("Which employers are in the Job Finder dashboard?", [], emit), undefined);
+	assert.equal(await storyFallback("How did C2 fix optimistic UI during a refetch?", [], emit).then(s => s.text.includes("pending edits")), true);
+	assert.match((await storyFallback("SureWord TalkBack after sign-out", [], emit)).text, /verse/);
 });

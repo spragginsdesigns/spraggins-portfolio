@@ -4,10 +4,15 @@ import dynamic from "next/dynamic";
 import {
 	Activity,
 	ArrowDown,
+	ArrowLeft,
 	ArrowUpRight,
 	BarChart3,
 	BookOpen,
-	CornerDownLeft,
+	ArrowUp,
+	ArrowRight,
+	SquarePen,
+	Sparkles,
+	ChevronDown,
 	FileText,
 	Gamepad2,
 	FolderGit2,
@@ -133,16 +138,30 @@ function ToolRow({ tool }: { tool: ToolCall }) {
 	);
 }
 
+function TourArt({ index }: { index: number }) {
+	return <svg aria-hidden="true" viewBox="0 0 100 54" fill="none" stroke="currentColor" strokeWidth="1.2">
+		{index === 0 ? [12, 6, 0].map(y => <path key={y} transform={`translate(0 ${y})`} d="M21 21 50 6 79 21 50 36Z" fill="var(--surface)"/>) :
+			index === 1 ? <>
+				{[0, 60, 120].map(angle => <ellipse key={angle} cx="50" cy="27" rx="26" ry="10" transform={`rotate(${angle} 50 27)`}/>)}
+				<circle cx="50" cy="27" r="3" fill="currentColor"/>
+			</> : <g transform="rotate(28 50 27)">
+				{[8, 16, 22].map(rx => <ellipse key={rx} cx="50" cy="27" rx={rx} ry="22"/>)}
+				<path d="M28 27h44M31 16h38M31 38h38"/>
+			</g>}
+	</svg>;
+}
+
 interface Props {
 	open: boolean;
 	launch: Launch;
 	current?: Place;
+	tourProgress?: string;
 	close: () => void;
 	visit: (id: Place) => Promise<boolean>;
 	start: (stops: Place[]) => void;
 }
 
-export default function InteractiveTerminal({ open, launch, current, close, visit, start }: Props) {
+export default function InteractiveTerminal({ open, launch, current, tourProgress, close, visit, start }: Props) {
 	const router = useRouter();
 	const panel = useRef<HTMLDivElement>(null);
 	const handled = useRef<Launch>();
@@ -175,10 +194,15 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 	useEffect(() => {
 		answersRef.current = answers;
 		const output = outputRef.current;
-		if (!output) return;
-		if (followOutputRef.current) output.scrollTop = output.scrollHeight;
+		if (!output || !open || !answers.length) return;
+		const turn = output.lastElementChild;
+		if (turn && followOutputRef.current) {
+			// Stop at the question so a long answer never scrolls past its first line.
+			const start = output.scrollTop + turn.getBoundingClientRect().top - output.getBoundingClientRect().top - 20;
+			output.scrollTop = Math.max(0, start);
+		}
 		setHasMoreBelow(output.scrollHeight - output.scrollTop - output.clientHeight > 40);
-	}, [answers]);
+	}, [answers, open, shellOpen, expanded]);
 
 	const ask = async (rawQuestion: string, retry?: Answer) => {
 		const nextQuestion = rawQuestion.trim();
@@ -208,6 +232,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		setAnnouncement("Looking up Austin's public work.");
 		setAnswers((current) => retry ? current.map((item) => item.id === retry.id ? answer : item) : [...current.slice(-9), answer]);
 		if (!retry) setQuestion("");
+		inputRef.current?.focus({ preventScroll: true });
 
 		let text = "";
 		let tools: ToolCall[] = [];
@@ -324,6 +349,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		controllerRef.current?.abort();
 		controllerRef.current = null;
 		setAnswers([]);
+		outputRef.current?.scrollTo({ top: 0 });
 		setQuestion("");
 		setIsBusy(false);
 		setHasMoreBelow(false);
@@ -340,10 +366,15 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 	useEffect(() => {
 		if (!open) { controllerRef.current?.abort(); return; }
 		if (handled.current === launch) return;
-		handled.current = launch;
 		setShellOpen(!!launch.shell);
-		if (launch.question) void ask(launch.question);
-		if (!launch.shell) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+		// A Strict Mode mount can be cleaned up before paint. Only consume a
+		// launch once the panel survives that cleanup and can own the request.
+		const frame = requestAnimationFrame(() => {
+			handled.current = launch;
+			if (launch.question) void ask(launch.question);
+			if (!launch.shell) inputRef.current?.focus({ preventScroll: true });
+		});
+		return () => cancelAnimationFrame(frame);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, launch]);
 
@@ -377,7 +408,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		"Compare LineCrush and SureWord",
 		"Tell me about a mistake Austin made."
 	];
-	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={`${styles.panel} ${shellOpen ? styles.terminalPanel : ""} ${shellOpen && expanded ? styles.expanded : ""}`}
+	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={`${styles.panel} ${shellOpen ? styles.terminalPanel : ""} ${expanded ? styles.expanded : ""}`}
 		onKeyDown={event => {
 			if (event.key !== "Tab" || !panel.current || !window.matchMedia("(max-width: 640px)").matches) return;
 			const fields = Array.from(panel.current.querySelectorAll<HTMLElement>("a,button:not(:disabled),textarea,input,summary,[tabindex='0']")).filter(el => el.getClientRects().length);
@@ -393,40 +424,49 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 			else { close(); router.push(href); }
 		}}>
 		<header className={styles.bar}>
+			{!shellOpen && <span className={styles.mark}><Sparkles size={20}/></span>}
 			<div><strong>{shellOpen ? "Terminal" : "Ask about Austin"}</strong>
-				<small>{shellOpen ? "Portfolio shell" : "AI guide" + (current ? " / " + places[current].label : "")}</small>
+				<small>{shellOpen ? "Portfolio shell" : "AI guide" + (current ? " · " + places[current].label : "")}</small>
 			</div>
-			{shellOpen && <button className={styles.expandButton} aria-label={expanded ? "Restore terminal" : "Expand terminal"} onClick={() => setExpanded(!expanded)}>
+			{!shellOpen && answers.length > 0 && <button title="New chat" aria-label="New chat" onClick={clearConversation}><SquarePen size={17}/></button>}
+			<button className={styles.expandButton} aria-label={(expanded ? "Restore " : "Expand ") + (shellOpen ? "terminal" : "guide")} onClick={() => setExpanded(!expanded)}>
 				{expanded ? <Minimize2 size={17}/> : <Maximize2 size={17}/>}
-			</button>}
+			</button>
 			<button title={shellOpen ? "Back to guide" : "Open terminal"} aria-label={shellOpen ? "Back to guide" : "Open terminal"} disabled={isBusy} onClick={() => shellOpen ? backToGuide() : setShellOpen(true)}><Terminal size={17}/></button>
-			{!shellOpen && answers.length > 0 && <button onClick={clearConversation}>New chat</button>}
 			<button aria-label="Close guide" onClick={close}><X size={20}/></button>
 		</header>
 		{shellOpen ? (open && <PortfolioShell close={close} guide={backToGuide} visit={visit} start={start}/>) : <>
+			{tourProgress && <button className={styles.resumeTour} onClick={close}>
+				<ArrowLeft size={15}/> Back to tour <span>{tourProgress}</span>
+			</button>}
 			<div ref={outputRef} className={styles.thread} onScroll={event => {
+				if (!answers.length) return;
 				const el = event.currentTarget;
 				followOutputRef.current = el.scrollHeight - el.clientHeight - el.scrollTop < 45;
 				setHasMoreBelow(!followOutputRef.current);
 			}}>
 				{!answers.length && <>
-					<h2>What would you like to see?</h2>
-					<p>I can show you what Austin shipped, explain a decision or walk you through his work.</p>
-					<div className={styles.choices}>{tours.map(t => <button key={t.label} onClick={() => start(t.stops)}><span>{t.label}</span> {t.stops.length} stops <ArrowUpRight size={15}/></button>)}</div>
-					<small>TRY A QUESTION</small>
-					{suggestions.map(q => <button className={styles.prompt} key={q} onClick={() => void ask(q)}>{q}<CornerDownLeft size={14}/></button>)}
+					<h2>{tourProgress && current ? places[current].label : "Chat about Austin’s work"}</h2>
+					<p className="mb-5">{tourProgress ? "Ask about this stop or pick up another topic. Your tour is paused." : "Ask a question, follow up, or start a tour."}</p>
+					{!tourProgress && <div className={styles.choices}>{tours.map((t, i) => <button key={t.label} onClick={() => start(t.stops)}>
+						<TourArt index={i}/><span>{t.label}</span>{t.stops.length} stops
+					</button>)}</div>}
+					<small>Suggested questions</small>
+					{suggestions.map(q => <button className={styles.prompt} key={q} onClick={() => void ask(q)}>{q}<ArrowRight size={16}/></button>)}
 				</>}
 				{answers.map(answer => <article key={answer.id}>
 					<div className={styles.bubble}>{answer.question}</div>
+					<div className={styles.author}><Sparkles size={16}/> Portfolio guide</div>
 					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
 					{answer.text && <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/>}
-					{answer.status === "complete" && answer.stops && <button className={styles.action} onClick={() => {
+					{answer.status === "complete" && answer.stops && !(answer.stops.length === 1 && answer.stops[0] === current) && <button className={styles.action} onClick={() => {
 						if (answer.stops?.length === 1) void visit(answer.stops[0]);
 						else if (answer.stops) start(answer.stops);
 					}}>{answer.stops.length === 1 ? "Show " + places[answer.stops[0]].label : "Start " + answer.stops.length + "-stop tour"} <ArrowUpRight size={15}/></button>}
 					<div className={styles.sources}>{answer.sources.map(s => <a href={s.href} key={s.href} {...(s.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{s.label}<ArrowUpRight size={12}/></a>)}</div>
 					{answer.status === "complete" && <div className={styles.info}>
-						<details><summary>{answer.usage?.model ?? "Portfolio facts"} · {formatDuration(answer.elapsedMs ?? 0)} · Details</summary>
+						<details><summary>Details <ChevronDown size={14}/></summary>
+							<p>{answer.usage?.model ?? "Portfolio facts"} · {formatDuration(answer.elapsedMs ?? 0)}</p>
 							{answer.usage?.rounds ? <p>{answer.usage.rounds} model calls · {answer.usage.tokens ?? "Unknown"} tokens {typeof answer.usage.cost === "number" && " · $" + answer.usage.cost.toFixed(5)}</p> : <p>Using published portfolio text. Live AI is unavailable.</p>}
 							<ul>{answer.tools.map(tool => <ToolRow key={tool.id} tool={tool}/>)}</ul>
 						</details><CopyButton text={answer.text} label="Copy answer"/>
@@ -445,7 +485,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 						}
 					}} placeholder={answers.length ? "Ask a follow-up…" : "Ask about Austin’s work…"}/>
 					{isBusy ? <button type="button" aria-label="Stop answer" onClick={() => controllerRef.current?.abort()}><Square size={16}/></button>
-						: <button type="submit" aria-label="Send question" disabled={!question.trim()}><CornerDownLeft size={17}/></button>}
+						: <button type="submit" aria-label="Send question" disabled={!question.trim()}><ArrowUp size={20}/></button>}
 				</div>
 				<p>AI can make mistakes. Keep private details out. <a href="/privacy">Privacy</a></p>
 			</form>
