@@ -95,6 +95,8 @@ Run `node scripts/check-webmcp.mjs` from the web package to verify production HT
 
 ## Trial operations
 
+The [production health workflow](../.github/workflows/webmcp-health.yml) runs Mondays at 17:23 UTC and on manual dispatch. Its credential-free HTTP probe checks the public homepages of SureWord, Spraggins Designs, LineCrush and LineCrush Games. Missing, duplicate, mismatched, third-party or wildcard WebMCP tokens fail the check, as do 30 or fewer full days left. Check Actions failures and notification settings. The probe reads metadata only. It cannot verify Chrome's signature acceptance. Retire individual hosts from the list when verified stable browser support replaces enrollment.
+
 The [Chrome WebMCP trial](https://developer.chrome.com/origintrials/#/view_trial/4163014905550602241) registration is for **https://www.spragginsdesigns.xyz** only, through **March 29, 2027**. The public token is in [the root layout](../src/app/layout.tsx). Third-party matching and subdomain matching are off. Previews and localhost cannot use this token. Enrollment used the estimated 0 to 10,000 daily feature page views band. It is not a traffic measurement.
 
 - **Diagnose** by checking the final hostname after redirects, the initial HTML head for one `http-equiv="origin-trial"` meta tag and Chrome DevTools under Application > Frames > top > Origin Trials for validity. Check the [current API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) if discovery or execution changes. A browser without the API should still serve the ordinary site. Agent support varies.
