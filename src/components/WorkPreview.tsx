@@ -16,7 +16,7 @@ const products = [
 	{
 		id: "sureword", name: "SureWord", category: "Bible study",
 		platform: "Native iPad app", role: "Creator & Engineer",
-		description: "Bible study with Scripture at its center.",
+		description: "Personalized Bible study for your daily walk with God.",
 		image: "/images/work/editorial-sureword.webp", width: 687, height: 908,
 		alt: "The shipped SureWord iPad app answering Bible study questions with quoted Scripture and verse references",
 		href: "/work/sureword", link: "Read the case study", stack: "Next.js / AI SDK / React Native / SwiftUI"

@@ -7,11 +7,13 @@ See [the profile record](google-business-profile.md) for the posting restriction
 
 I’m Austin Spraggins, a senior software engineer in Fresno with more than eight years of experience. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
 
-I’m also the co-founder and CTO of LineCrush, a sports research startup with paying customers and apps on the web, iPhone and Android. I built SureWord, a Bible study app that lets you read offline and pick up your notes across devices.
+I’m the co-founder and CTO of LineCrush, a sports research startup with paying customers and apps on the web, iPhone and Android.
 
-If you’re starting with an idea or you already have software that needs work, you’ll work directly with me. I can help you decide what to build first, develop it and get it into your customers’ hands.
+I built SureWord to help you grow in your daily walk with God. I designed the AI to answer as a saved believer in Jesus Christ. Each day, it draws on your Bible reading, questions and notes to prepare a personal devotional that helps you apply God’s Word to what you’re facing.
 
-646 of 750 characters.
+Whether you have an idea for an app or need help with existing software, you’ll work directly with me.
+
+720 of 750 characters.
 
 ## Services
 
@@ -27,7 +29,7 @@ I build iPhone and Android apps and take them through App Store and Google Play 
 
 ### AI integration and automation
 
-I build AI features into apps and automate repetitive work. In SureWord, readers can ask a question and check the answer against the passages it cites. At LineCrush, I built tools to assign and track work across AI agents.
+I build AI features that adapt to the person using them. In SureWord, your questions, notes and reading shape a daily devotional that connects Scripture to your life. At LineCrush, I built tools that assign tasks to AI agents and track their work.
 
 ### Backend development and API integration
 
@@ -76,6 +78,6 @@ The [LineCrush case study](https://www.spragginsdesigns.xyz/work/linecrush) and 
 
 ## Optional update after posting is restored
 
-I’m Austin Spraggins, a senior software engineer here in Fresno. I co-founded LineCrush and took our iPhone and Android apps through both app stores. I also built SureWord, a Bible study app that works across your phone and computer. I put together a few examples of my work so you can see how I approach a project, from the first screen to the software running behind it.
+I’m Austin Spraggins, a senior software engineer here in Fresno. I co-founded LineCrush and took our iPhone and Android apps through both app stores. I also built SureWord to help you grow in your daily walk with God. Its AI draws on what you’ve been reading and asking about to prepare a devotional for you each day. I put together a few examples of my work so you can see how I approach a project, from the first screen to the software running behind it.
 
 Use the Learn more button with [the software services page](https://www.spragginsdesigns.xyz/local-websites). Leave the rejected September post alone.

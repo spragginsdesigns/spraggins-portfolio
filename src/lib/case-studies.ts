@@ -183,9 +183,9 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	},
 	sureword: {
 		name: "SureWord",
-		title: "A Bible study that picks up where you left off.",
-		intro: "I created SureWord and shipped its web, Android, iPhone, iPad, and Mac apps myself. I built it to help people study Scripture and grow in their relationship with God. Reading, questions, and notes carry across devices. With memory enabled, what you choose to share can shape your next study. There's a free plan and optional Pro.",
-		description: "Austin Spraggins created and shipped SureWord across web, Android, iPhone, iPad, and Mac with exact Scripture quotations, user-controlled memory, and free and Pro plans.",
+		title: "A personal devotional for your daily walk with God.",
+		intro: "I built SureWord to help you apply God’s Word to what you’re facing today. I designed the AI to answer as a saved believer in Jesus Christ. Your Bible reading, questions and notes shape a daily devotional called Pick Up Your Cross. It gives you a passage, explains why it connects to your life and leaves you with a question to carry into the day.",
+		description: "Austin Spraggins built SureWord, an AI Bible study companion that turns your reading, questions and notes into a personal devotional for your daily walk with God.",
 		role: "Creator & product engineer",
 		result: "Web, Android, iPhone, iPad and Mac · Free plan and optional Pro",
 		period: "July 2024 to present",

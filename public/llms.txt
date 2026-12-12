@@ -19,7 +19,7 @@ Austin is a born-again Christian, saved by grace through faith in Jesus Christ. 
 - [Portfolio](https://www.spragginsdesigns.xyz): Main portfolio
 - [Engineering résumé](https://www.spragginsdesigns.xyz/resume): Experience and PDF download
 - [LineCrush case study](https://www.spragginsdesigns.xyz/work/linecrush): Co-founding and engineering leadership, the web platform, native apps, integrations, and C2
-- [SureWord case study](https://www.spragginsdesigns.xyz/work/sureword): Scripture-grounded AI, study memory, and cross-platform release
+- [SureWord case study](https://www.spragginsdesigns.xyz/work/sureword): Personalized daily devotionals, Scripture and study memory
 - [Game development case study](https://www.spragginsdesigns.xyz/work/game-development): Gunmetal Orbit on Steam, Cut Loose, and the Seven Days Quest competition build
 - [Client work and public tools](https://www.spragginsdesigns.xyz/work/independent): Client sites, booking automation, open-source contributions, developer tools, and prototypes
 - [LineCrush](https://www.linecrush.com): Production sports research platform
@@ -96,7 +96,7 @@ Austin moved from truck driving into software, became a web-development instruct
 ## Independent Public Projects
 
 - LineCrush, SureWord, and Gunmetal Orbit are live products with real users and revenue. LineCrush and SureWord have free and paid plans.
-- [SureWord](https://sureword.app): Austin created and shipped this personal Bible study companion across the web, Android (Expo/React Native), and iPhone, iPad and Mac (SwiftUI). It shares one Next.js backend for exact Scripture quotations, offline KJV reading, synchronized study, and user-controlled memory, with a free plan and optional paid Pro.
+- [SureWord](https://sureword.app): Austin built SureWord to help people grow in their daily walk with God. He designed its AI to answer as a saved believer in Jesus Christ. Pick Up Your Cross uses each reader’s Bible reading, questions and notes to prepare a personal daily devotional. Austin shipped the web, Android (Expo/React Native), iPhone, iPad and Mac (SwiftUI) apps. They share one Next.js backend for exact Scripture quotations, offline KJV reading, synchronized study, and user-controlled memory, with a free plan and optional paid Pro.
 - [tty7 pull requests](https://www.spragginsdesigns.xyz/work/independent#tty7): Austin has three merged PRs (#694, #877, #1164), four open PRs (#1163, #1165, #1166, #1167), and one open draft (#1174), checked November 19, 2026.
 - [Tab Sweep on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk): Austin's free, MIT-licensed Chrome extension for Windows and macOS. It lists the saved tab groups that Claude Code, Codex and OpenCode leave behind, renames the ones worth keeping and deletes the rest together. [Source](https://github.com/spragginsdesigns/tab-sweep)
 - [react-steam-deck on npm](https://www.npmjs.com/package/react-steam-deck): Published React component

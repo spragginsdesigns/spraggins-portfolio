@@ -73,7 +73,7 @@ export default function LocalWebsitesShowcase() {
 				<h2 className={heading}>Software people use</h2>
 				<div className="mt-8 grid gap-9 md:grid-cols-2">
 					{[
-						{ title: "SureWord", href: "https://sureword.app", image: "sureword-social.jpg", alt: "SureWord Bible study app", body: "I built SureWord for the web, iPhone, iPad, Mac and Android. Readers can study offline, keep their notes across devices and check AI answers against the Bible passages they cite." },
+						{ title: "SureWord", href: "https://sureword.app", image: "sureword-social.jpg", alt: "SureWord Bible study app", body: "I built SureWord to help you grow in your daily walk with God. I designed the AI to answer as a saved believer in Jesus Christ. Each day, it draws on your Bible reading, questions and notes to prepare a personal devotional that helps you apply God’s Word to what you’re facing." },
 						{ title: "Two Cities Off Road", href: "https://twocitiesoffroad.com/", image: "two-cities-live.webp", alt: "Two Cities Off Road website featuring a custom buggy", body: "I built the parts catalog, fabrication gallery and inquiry form for this Fresno shop. The owner can change products and photos, preview the changes and publish them." }
 					].map(project => (
 						<a key={project.title} href={project.href} className="group">

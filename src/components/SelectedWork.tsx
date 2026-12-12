@@ -66,11 +66,10 @@ export default function SelectedWork() {
 					<div className={styles.projectCopy}>
 						<p className={styles.projectRole}>Creator &amp; Engineer</p>
 						<h3>SureWord</h3>
-						<p className={styles.projectTitle}>Personal Bible study that continues across devices</p>
+						<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
 						<p className={styles.projectText}>
-							I created SureWord and shipped the web, Android, iPhone, iPad, and Mac apps myself. Your reading,
-							notes, and questions carry across devices, and Bible quotations come from the stored Scripture text.
-							SureWord has a free plan and optional Pro.
+							I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
+							questions and notes to prepare a devotional for you each day. I shipped it on the web, iPhone, iPad, Mac and Android.
 						</p>
 						<p className={styles.projectStack}>Next.js · AI SDK · React Native · SwiftUI</p>
 						<Link className={styles.textAction} href="/work/sureword">
