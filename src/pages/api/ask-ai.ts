@@ -2,17 +2,18 @@ import { track } from "@vercel/analytics/server";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { runPortfolioAgent, type AgentEvent, type AskTurn } from "@/lib/ask/agent";
 import { verifyKey } from "@/lib/ask/openrouter";
-import { admit, clientKey, retrySeconds } from "@/lib/ask/budget";
+import { admit, claimLocalMessage, clientKey, retrySeconds } from "@/lib/ask/budget";
 import { OutputGuard, WITHHELD_ANSWER } from "@/lib/ask/output-guard";
 import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { fallbackSources, privateQuestion } from "@/lib/ask/fallback";
-import { destinations, directRequest, requestedTour, isPlace, type Place } from "@/lib/ask/guide";
+import { storyFallback } from "@/lib/ask/story-fallback";
+import { directRequest, requestedTour, isPlace, type Place } from "@/lib/ask/guide";
 import { type PortfolioSource } from "@/lib/portfolio-answers";
 
 export const config = { maxDuration: 60, api: { bodyParser: { sizeLimit: "64kb" } } };
 
 const LIMITS = {
-	rate: { perMinute: 8, perDay: 40 },
+	rate: { perMinute: 8, perDay: 20 },
 	questionLength: 500,
 	historyTurns: 6,
 	historyAnswerLength: 1800,
@@ -25,15 +26,20 @@ type AnswerEvent =
 	| { type: "error"; error: string }
 	| { type: "done" };
 
-type Outcome = "answered" | "curated" | "site-ceiling" | "withheld" | "incomplete" | "abandoned";
+type Outcome = "answered" | "curated" | "withheld" | "incomplete" | "abandoned";
 
 const INCOMPLETE_ANSWER = "The response stopped early. Try the question again, or open the sources below.";
 /** Plain-terminal sources are a footer, not a list of everything looked up. */
 const PLAIN_TEXT_SOURCES = 2;
 const WITHHELD_PLAIN = WITHHELD_ANSWER.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 at $2");
 
-// Local evaluation runs (scripts/ask-evals.mjs) ask more than a visitor may. Never honoured in production.
-const evalMode = process.env.NODE_ENV === "development" && !process.env.VERCEL && process.env.ASK_EVAL === "1";
+function localChatKey(req: NextApiRequest) {
+	if (process.env.NODE_ENV !== "development" || process.env.VERCEL) return;
+	if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "")) return;
+	if (!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host ?? "")) return;
+	if (req.headers.origin && req.headers.origin !== "http://" + req.headers.host) return;
+	return process.env.ASK_LOCAL_OPENROUTER_KEY;
+}
 
 function readHistory(value: unknown): AskTurn[] {
 	if (!Array.isArray(value)) return [];
@@ -49,7 +55,7 @@ function readHistory(value: unknown): AskTurn[] {
 async function recordAsk(req: NextApiRequest, entry: { outcome: Outcome; tools: string[]; rounds: number; ms: number; words: number; structured: boolean }) {
 	const record = { ...entry, tools: entry.tools.join(",") };
 	console.log(`ask-ai: ${JSON.stringify(record)}`);
-	if (evalMode) return;
+	if (process.env.NODE_ENV === "development") return;
 	await track("ask_question", record, { request: req }).catch(() => undefined);
 }
 
@@ -71,13 +77,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	const client = clientKey(req);
 	const command = body?.format === "ndjson" ? directRequest(question) : undefined;
 	const restricted = privateQuestion(question);
-	const apiKey = command || restricted ? undefined : process.env.OPENROUTER_API_KEY;
-	const budget = evalMode ? { verdict: "ok", release: undefined } : apiKey
-		? await admit("ask", client, LIMITS.rate) : { verdict: "offline", release: undefined };
-	if (["day", "minute", "busy"].includes(budget.verdict) ||
-		(budget.verdict === "offline" && !checkRateLimit("ask", client, LIMITS.rate).allowed)) {
-		res.setHeader("Retry-After", retrySeconds(budget.verdict));
-		return res.status(429).json({ error: budget.verdict === "busy" ? "An answer is already running. Please wait." : "Question limit reached. Please try again later." });
+	const localKey = command || restricted ? undefined : localChatKey(req);
+	const apiKey = command || restricted ? undefined : localKey || process.env.OPENROUTER_API_KEY;
+	const budget = localKey || !apiKey ? { verdict: "offline", release: undefined }
+		: await admit("ask", client, LIMITS.rate);
+	if (budget.verdict === "offline") {
+		const rate = checkRateLimit(command ? "navigation" : "ask", client, LIMITS.rate);
+		if (!rate.allowed) budget.verdict = rate.daily ? "day" : "minute";
+	}
+	if (localKey && budget.verdict === "offline") {
+		try {
+			budget.verdict = await claimLocalMessage(".vercel/ask-budget") ? "ok" : "site";
+		} catch {
+			// Keep published answers available if the local counter cannot be written.
+		}
+	}
+	if (budget.verdict !== "ok" && budget.verdict !== "offline") {
+		const daily = budget.verdict === "site" || budget.verdict === "day";
+		res.setHeader("Retry-After", retrySeconds(daily ? "day" : budget.verdict));
+		const error = daily ? "Daily chat limit reached. Try again after midnight Pacific time."
+			: budget.verdict === "busy" ? "An answer is already running. Please wait." : "Please wait a minute before asking again.";
+		return res.status(429).json({ error });
 	}
 	const current = isPlace(body.current) ? body.current : undefined;
 	const history = readHistory(body?.history);
@@ -113,7 +133,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	try {
 		if (apiKey && budget.verdict === "ok") {
 			const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(LIMITS.answerTimeoutMs)]);
-			await verifyKey(apiKey, signal);
+			if (!localKey) await verifyKey(apiKey, signal);
 			for await (const event of runPortfolioAgent({ apiKey, question, history, current, plainText: !structured, signal })) {
 				if (event.type === "delta") {
 					release(guard.push(event.text));
@@ -177,15 +197,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		write({ type: "delta", text: `\n\n${INCOMPLETE_ANSWER}` });
 	}
 	if (!sentAnswer) {
-		// No key, the daily ceiling, or the model failed before writing: answer from the curated facts.
-		outcome = budget.verdict === "site" ? "site-ceiling" : "curated";
-		const fallback = fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
+		// No key or the model failed before writing: answer from the curated facts.
+		outcome = "curated";
+		const story = command || restricted || stops ? undefined : await storyFallback(question, history, event => {
+			if (event.type === "tool_start") toolNames.push(event.name);
+			write(event);
+		});
+		const fallback = story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
 		write({ type: "delta", text: fallback.text });
 		write({ type: "sources", sources: fallback.sources });
 	}
 	if (structured && !restricted && outcome !== "incomplete") {
-		const target = command ?? destinations(question)[0];
-		if (!stops && target && !/compare|versus|\bvs\b/i.test(question)) stops = [target];
+		if (!stops && command) stops = [command];
 		if (stops) write({ type: "proposal", stops });
 	}
 	if (!structured && sources.length) {

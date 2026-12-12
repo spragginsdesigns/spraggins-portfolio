@@ -8,7 +8,9 @@ import { readFileSync } from "node:fs";
 import { directRequest, places, ids, validTour, requestedTour, tours } from "../src/lib/ask/guide.ts";
 import { verifyKey, readTurn } from "../src/lib/ask/openrouter.ts";
 import { OutputGuard } from "../src/lib/ask/output-guard.ts";
-import { admit } from "../src/lib/ask/budget.ts";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { admit, claimLocalMessage, dailyCeiling } from "../src/lib/ask/budget.ts";
 import { actions, parseCommand, completions, searchHistory } from "../src/lib/shell.ts";
 
 test("every portfolio command accepts plain, slash and spaced slash syntax", () => {
@@ -99,6 +101,31 @@ test("private queries do not inherit public answers from history", () => {
 		assert.deepEqual(result.sources, []);
 	}
 });
+test("explanations and conversational follow-ups stay in chat", () => {
+	assert.equal(directRequest("Show me more about C2"), undefined);
+	assert.equal(directRequest("Show me an example of the fleet in action"), undefined);
+	assert.equal(requestedTour("Walk me through how C2 works"), undefined);
+	assert.equal(requestedTour("Why did you include C2 in the tour?"), undefined);
+});
+
+test("only twenty local messages can claim slots on the same Pacific day", async t => {
+	const dir = mkdtempSync(resolve(tmpdir(), "portfolio-quota-"));
+	const prior = process.env.ASK_DAILY_ANSWER_CEILING;
+	t.after(() => {
+		rmSync(dir, {recursive:true});
+		if (prior === undefined) delete process.env.ASK_DAILY_ANSWER_CEILING;
+		else process.env.ASK_DAILY_ANSWER_CEILING = prior;
+	});
+	process.env.ASK_DAILY_ANSWER_CEILING = "300";
+	assert.equal(dailyCeiling(), 20);
+	const attempts = await Promise.all(Array.from({length:25}, () => claimLocalMessage(dir, "2026-12-12")));
+	assert.equal(attempts.filter(Boolean).length, 20);
+	assert.equal(await claimLocalMessage(dir, "2026-12-12"), false);
+	assert.equal(await claimLocalMessage(dir, "2026-12-13"), true);
+	process.env.ASK_DAILY_ANSWER_CEILING = "1";
+	assert.equal(await claimLocalMessage(dir, "2026-12-13"), false);
+});
+
 test("missing rate service denies paid access", async t => {
 	const original = process.env.UPSTASH_REDIS_REST_URL;
 	delete process.env.UPSTASH_REDIS_REST_URL;
@@ -139,7 +166,23 @@ test("incomplete streams and excessive tool fanout fail closed", async () => {
 	await assert.rejects(Array.fromAsync(readTurn(sse(chunk({tool_calls:[{index:10}]})))));
 });
 
-test("the provider key must have a daily dollar cap before inference", async t => {
+test("only explicit message-limit mode admits an uncapped non-management key", async t => {
+	const prior = process.env.ASK_KEY_POLICY;
+	t.after(() => {
+		if (prior === undefined) delete process.env.ASK_KEY_POLICY;
+		else process.env.ASK_KEY_POLICY = prior;
+	});
+	let management = true;
+	t.mock.method(globalThis, "fetch", async () => Response.json({data:{limit:null,is_management_key:management}}));
+	process.env.ASK_KEY_POLICY = "message-limit";
+	await assert.rejects(verifyKey("test", AbortSignal.timeout(500)));
+	management = false;
+	await verifyKey("test", AbortSignal.timeout(500));
+	delete process.env.ASK_KEY_POLICY;
+	await assert.rejects(verifyKey("test", AbortSignal.timeout(500)));
+});
+
+test("the default provider policy requires a daily dollar cap", async t => {
 	for (const data of [{limit:null},{limit:2,limit_reset:"daily"},{limit:1,limit_reset:"monthly"},{limit:1,limit_reset:"daily",limit_remaining:0}]) {
 		const mock = t.mock.method(globalThis,"fetch",async () => Response.json({data}));
 		await assert.rejects(verifyKey("uncapped",AbortSignal.timeout(500)));

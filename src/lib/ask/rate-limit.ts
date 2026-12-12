@@ -4,7 +4,7 @@ interface Entry {
 	count: number;
 	resetTime: number;
 	dailyCount: number;
-	dailyResetTime: number;
+	day: string;
 }
 
 export interface RateLimit {
@@ -13,24 +13,25 @@ export interface RateLimit {
 }
 
 const MINUTE = 60 * 1000;
-const DAY = 24 * 60 * MINUTE;
+const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
 const stores = new Map<string, Map<string, Entry>>();
 let checks = 0;
 
-function sweep(now: number) {
+function sweep(day: string) {
 	stores.forEach((store) => {
 		const expired: string[] = [];
 		store.forEach((entry, key) => {
-			if (now > entry.dailyResetTime) expired.push(key);
+			if (day !== entry.day) expired.push(key);
 		});
 		expired.forEach((key) => store.delete(key));
 	});
 }
 
 /** Each scope ("ask", "tools") keeps its own counters for the same client. */
-export function checkRateLimit(scope: string, key: string, limit: RateLimit): { allowed: boolean; message?: string } {
+export function checkRateLimit(scope: string, key: string, limit: RateLimit): { allowed: boolean; daily?: boolean; message?: string } {
 	const now = Date.now();
-	if (++checks % 100 === 0) sweep(now);
+	const day = calendar.format(now);
+	if (++checks % 100 === 0) sweep(day);
 
 	let store = stores.get(scope);
 	if (!store) {
@@ -40,19 +41,19 @@ export function checkRateLimit(scope: string, key: string, limit: RateLimit): { 
 
 	const entry = store.get(key);
 	if (!entry) {
-		store.set(key, { count: 1, resetTime: now + MINUTE, dailyCount: 1, dailyResetTime: now + DAY });
+		store.set(key, { count: 1, resetTime: now + MINUTE, dailyCount: 1, day });
 		return { allowed: true };
 	}
 	if (now > entry.resetTime) {
 		entry.count = 0;
 		entry.resetTime = now + MINUTE;
 	}
-	if (now > entry.dailyResetTime) {
+	if (day !== entry.day) {
 		entry.dailyCount = 0;
-		entry.dailyResetTime = now + DAY;
+		entry.day = day;
 	}
 	if (entry.dailyCount >= limit.perDay) {
-		return { allowed: false, message: "Daily limit reached. Please try again tomorrow." };
+		return { allowed: false, daily: true, message: "Daily limit reached. Please try again tomorrow." };
 	}
 	if (entry.count >= limit.perMinute) {
 		return { allowed: false, message: "Too many requests. Please wait a minute before asking again." };

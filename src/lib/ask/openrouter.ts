@@ -1,17 +1,19 @@
-// The key itself supplies the dollar ceiling, independently of Redis.
+// Default to a provider dollar ceiling. The explicit message policy requires Redis admission.
 // Cache its policy briefly per function. OpenRouter enforces remaining credit.
-let verified: { key: string; until: number } | undefined;
+let verified: { key: string; messageLimit: boolean; until: number } | undefined;
 export async function verifyKey(key: string, signal: AbortSignal) {
-	if (verified?.key === key && verified.until > Date.now()) return;
+	const messageLimit = process.env.ASK_KEY_POLICY === "message-limit";
+	if (verified?.key === key && verified.messageLimit === messageLimit && verified.until > Date.now()) return;
 	const response = await fetch("https://openrouter.ai/api/v1/key", {
 		headers: { Authorization: "Bearer " + key }, cache: "no-store",
 		signal: AbortSignal.any([signal, AbortSignal.timeout(3500)])
 	});
 	if (!response.ok) throw new Error("Key unavailable");
 	const { data } = await response.json();
-	if (data?.limit_reset !== "daily" || typeof data.limit !== "number" || data.limit <= 0 || data.limit > 1 ||
-		typeof data.limit_remaining !== "number" || data.limit_remaining <= 0) throw new Error("Daily credit unavailable");
-	verified = { key, until: Date.now() + 60000 };
+	const uncapped = messageLimit && data?.is_management_key === false && data.limit === null;
+	if (!uncapped && (data?.limit_reset !== "daily" || typeof data.limit !== "number" || data.limit <= 0 || data.limit > 1 ||
+		typeof data.limit_remaining !== "number" || data.limit_remaining <= 0)) throw new Error("Daily credit unavailable");
+	verified = { key, messageLimit, until: Date.now() + 60000 };
 }
 
 // The provider stream is server-only. Never forward raw tool parameters,

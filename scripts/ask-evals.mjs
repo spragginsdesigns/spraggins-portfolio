@@ -1,12 +1,10 @@
 // Regression checks for the portfolio agent ("Ask about my work").
 //
-//   ASK_EVAL=1 pnpm dev -p 3001     (in one terminal)
+//   pnpm dev -p 3001     (in one terminal)
 //   pnpm ask:eval                                         (in another)
 //
-// ASK_EVAL=1 lifts the per-visitor rate limits on a local server so the whole
-// set can run; production ignores it. Each case asks the real route, so this
-// spends model tokens (about 20 answers). Run it before shipping a change to
-// the prompt, the tools or the route. Options:
+// Live cases count toward the minute and daily limits. Run small batches.
+// Options:
 //
 //   ASK_EVAL_URL=http://localhost:3001   server to ask
 //   pnpm ask:eval level fraud            run only cases whose id contains a word

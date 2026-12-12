@@ -8,7 +8,7 @@ The root layout mounts the guide across routes. The hero, floating button, comma
 - The route sends browser history as unverified user context. Never replay it as the assistant. Tool calls and results are constructed on the server. GLM 5.4 uses OpenRouter Chat Completions with low reasoning effort and zero data retention routing. Provider errors, private reasoning and argument strings stay off the wire.
 - The stream includes tool_start, tool_end, delta, sources, usage, proposal and done. A replace event withdraws blocked text. Partial failures end with error. The output guard checks model text including terms supplied in browser history. Links in Markdown must match returned sources. Embedded images and HTML are disabled.
 - The browser can act on a direct command recognized locally. A model suggestion needs a click. Only the fixed registry in src/lib/ask/guide.ts supplies destinations, labels, anchors and release tabs. Confirmation waits for the actual DOM target. No arbitrary navigation, external side effects or form submission.
-- Tours offer Back, Next, Ask, Share and End. Shared /#tour=c2,grounding,memory links contain three to five distinct registered IDs. Curated tours, navigation, comparisons and published facts still work when AI is offline.
+- Each tour stop accepts a chat message. Open chat resumes the thread, and Back to tour returns to the same stop. Follow-ups use the paused stop even when another section scrolls into view. Shared /#tour=c2,grounding,memory links contain three to five distinct registered IDs. Curated tours, navigation, comparisons and published facts still work when AI is offline.
 - Analytics record aggregate timings, outcomes, lookup names, guide destinations and tour completion. Do not log questions, history, arguments, provider error bodies, denied terms or answer text.
 
 ## Tools
@@ -80,13 +80,15 @@ The layout registers all public lookup tools when the browser supports WebMCP. T
 
 ## Limits and deployment
 
-Set these server variables in each environment. Never use a shared model key.
+For local development only, ASK_LOCAL_OPENROUTER_KEY in .env.local enables loopback chat without Redis or the production key policy. Each request reserves one of 20 daily slots with an exclusive file create under .vercel/ask-budget. These empty files contain no conversation data. Never deploy this variable.
 
-- OPENROUTER_API_KEY must have a daily USD limit of at most 1. The API checks /api/v1/key before inference and caches successful policy checks for one minute. Provider-side credit enforcement is independent of request counters. Verify a tool-capable zero-retention endpoint with the live evaluations.
-- UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN enable atomic Redis admission. ASK_HASH_SECRET optionally overrides the key used to hash addresses with the Pacific date. Use a dedicated Redis database.
-- ASK_DAILY_ANSWER_CEILING can lower the 300 daily site maximum. ASK_DENY_TERMS adds private phrases. GITHUB_TOKEN is optional and should have public read access only.
+Public deployments require a server-side model key and shared counters.
 
-The Lua transaction enforces 8 requests per minute, 40 daily and one paid answer at a time per visitor. Lookups allow 30 per minute and 400 daily. Counters use Pacific days. Paid calls stop when Redis is unavailable. Free answers and public lookups fall back to local limits. Limit responses include Retry-After. Use Vercel ingress protection for flood mitigation.
+- OPENROUTER_API_KEY defaults to a daily USD limit of at most 1. Production explicitly sets ASK_KEY_POLICY=message-limit to accept a non-management key without a dollar cap after successful Redis admission. This limits messages, not dollars. The API checks /api/v1/key before inference and caches successful policy checks for one minute. Provider-side credit enforcement is independent of request counters. Verify a tool-capable zero-retention endpoint with the live evaluations.
+- UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN enable atomic Redis admission. The Vercel integration supplies KV_REST_API_URL and KV_REST_API_TOKEN instead. ASK_HASH_SECRET optionally overrides the key used to hash addresses with the Pacific date. Use a dedicated Redis database.
+- ASK_DAILY_ANSWER_CEILING can lower the 20-message daily site maximum. ASK_DENY_TERMS adds private phrases. GITHUB_TOKEN is optional and should have public read access only.
+
+The Lua transaction enforces 8 requests per minute, 20 daily and one paid answer at a time per visitor. Lookups allow 30 per minute and 400 daily. Counters use Pacific days. Deployed paid calls stop when Redis is unavailable. Each admitted message counts once, including retries and failed attempts. Tool calls within an answer share its slot. The chat API returns HTTP 429 at the daily limit. Free answers and public lookups fall back to local limits. Limit responses include Retry-After. Use Vercel ingress protection for flood mitigation.
 
 Questions are limited to 500 characters. The 60-second function reserves 53 seconds for provider requests and tools, five rounds, ten tool calls, 3,200 tokens per round and 14,000 characters per lookup. The final round cannot call tools.
 
@@ -96,9 +98,8 @@ Run the regression script before shipping a change to the prompt, the tools or t
 
 ```bash
 pnpm ask:test       # offline tests
-$env:ASK_EVAL="1"    # local development only, bypasses Redis, still checks provider cap
 pnpm dev -p 3001     # one PowerShell terminal
-pnpm ask:eval                                       # another; `pnpm ask:eval level fraud` runs matching cases
+pnpm ask:eval follow-up forged-history # live checks count toward the daily limit
 ```
 
 `scripts/ask-evals.mjs` asks the real route about 20 questions (it spends model tokens) and fails on: a denied term, an em or en dash, system prompt text, narration, a missing lookup, a level answer that does not open with the verdict or does not end on a link, a confirmed forged history, code for an off-topic request, and Markdown in plain-text mode. It also tests the output guard offline. Add a case there whenever a bad answer is found. The questions below are the same set, for checking by eye in the console:

@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { createHmac, randomUUID } from "node:crypto";
 import type { NextApiRequest } from "next";
 
@@ -27,8 +29,8 @@ if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) 
 return 0`;
 
 async function evalRedis(script: string, keys: string[], args: string[]) {
-	const url = process.env.UPSTASH_REDIS_REST_URL;
-	const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+	const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+	const token = process.env.UPSTASH_REDIS_REST_URL ? process.env.UPSTASH_REDIS_REST_TOKEN : process.env.KV_REST_API_TOKEN;
 	if (!url?.startsWith("https://") || !token) throw new Error("Missing Redis configuration");
 	const res = await fetch(url, {
 		method: "POST", cache: "no-store", signal: AbortSignal.timeout(1800),
@@ -42,12 +44,31 @@ async function evalRedis(script: string, keys: string[], args: string[]) {
 export function clientKey(req: NextApiRequest) {
 	const forwarded = process.env.VERCEL === "1" && (req.headers["x-vercel-forwarded-for"] ?? req.headers["x-real-ip"]);
 	const ip = typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.socket.remoteAddress || "unknown";
-	return createHmac("sha256", process.env.ASK_HASH_SECRET || process.env.UPSTASH_REDIS_REST_TOKEN || "local")
+	return createHmac("sha256", process.env.ASK_HASH_SECRET || process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "local")
 		.update(pacificDay() + ":" + ip).digest("hex").slice(0, 32);
 }
 
 function pacificDay() {
 	return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+}
+
+export function dailyCeiling() {
+	const configured = Number(process.env.ASK_DAILY_ANSWER_CEILING);
+	return Number.isInteger(configured) && configured > 0 ? Math.min(20, configured) : 20;
+}
+
+// Atomic slots survive hot reloads and multiple local Next workers. Never store chat text.
+export async function claimLocalMessage(directory: string, day = pacificDay()): Promise<boolean> {
+	await mkdir(directory, { recursive: true });
+	for (let slot = 0; slot < dailyCeiling(); slot++) {
+		try {
+			await writeFile(join(directory, day + "-" + slot), "", { flag: "wx" });
+			return true;
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+		}
+	}
+	return false;
 }
 
 type Verdict = "minute" | "busy" | "day" | "site" | "ok" | "offline";
@@ -56,7 +77,7 @@ export async function admit(scope: "ask" | "tools", client: string, rate: {perMi
 	const key = "guide:" + (process.env.VERCEL_ENV || "local") + ":" + scope + ":";
 	const id = randomUUID();
 	const day = pacificDay();
-	const ceiling = scope === "ask" ? Math.min(300, Math.max(1, Math.floor(Number(process.env.ASK_DAILY_ANSWER_CEILING) || 300))) : 0;
+	const ceiling = scope === "ask" ? dailyCeiling() : 0;
 	const lease = key + client + ":lease";
 	try {
 		const result = await evalRedis(admitScript, [key + client + ":burst", key + client + ":day", key + day, lease],
