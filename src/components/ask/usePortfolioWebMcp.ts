@@ -1,6 +1,7 @@
 "use client";
 
 import { ids, isPlace, type Place } from "@/lib/ask/guide";
+import { measureTool } from "@/lib/measure-webmcp";
 import { useEffect } from "react";
 
 // WebMCP: when the visitor's browser exposes document.modelContext, register
@@ -35,18 +36,33 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 	useEffect(() => {
 		const context = (document as Document & { modelContext?: ModelContext }).modelContext
 			?? (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
-		if (!context?.registerTool) return;
+		if (!context?.registerTool || !window.isSecureContext || window.top !== window) return;
 		const lifecycle = new AbortController();
+		// Lazy-load public evidence only in browsers with WebMCP. The dedicated
+		// hiring and business tools compute locally, so their inputs never reach
+		// the HTTP lookup endpoint, chat provider, analytics or browser storage.
+		const localPending = import("@/lib/portfolio-browser-tools")
+			.then(({ PORTFOLIO_BROWSER_TOOLS }) => Promise.all(PORTFOLIO_BROWSER_TOOLS.map(async tool => {
+				if (lifecycle.signal.aborted) return;
+				try {
+					await context.registerTool({
+						...tool,
+						execute: (input, { signal }) => measureTool(tool.name, () => tool.execute(input, { signal: AbortSignal.any([signal, lifecycle.signal]) }))
+					}, { signal: lifecycle.signal });
+				} catch { /* Unsupported runtime: ordinary navigation still works. */ }
+			})))
+			.catch(() => undefined);
 		try {
 			void Promise.resolve(context.registerTool({
 				name: "show_work_example",
 				description: "Show a public portfolio example in this tab by its destination ID.",
 				inputSchema: { type: "object", properties: { id: { type: "string", enum: ids } }, required: ["id"], additionalProperties: false },
 				annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
-				execute: async (input, { signal }) => {
-					const id = (input as { id?: unknown } | null)?.id;
+				execute: (input, { signal }) => measureTool("show_work_example", async () => {
+					if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length !== 1 || !Object.hasOwn(input, "id")) return JSON.stringify({ shown: false });
+					const id = (input as { id?: unknown }).id;
 					return JSON.stringify({ shown: isPlace(id) && await show(id, AbortSignal.any([signal, lifecycle.signal])) });
-				}
+				})
 			}, { signal: lifecycle.signal })).catch(() => undefined);
 		} catch { /* Older implementations may support lookups only. */ }
 
@@ -60,7 +76,7 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 							...tool,
 							// GitHub READMEs and store text pass through these results.
 							annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
-							execute: async (input, { signal }) => {
+							execute: (input, { signal }) => measureTool(tool.name, async () => {
 								const response = await fetch(ENDPOINT, {
 									method: "POST",
 									credentials: "omit",
@@ -70,7 +86,7 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 									signal: AbortSignal.any([signal, lifecycle.signal])
 								});
 								return JSON.stringify(await response.json());
-							}
+							})
 						}, { signal: lifecycle.signal });
 					} catch {
 						// Unsupported runtime: the page works as usual.
@@ -78,7 +94,7 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 				}));
 			})
 			.catch(() => undefined);
-		try { context.waitForToolsUntil?.(pending); } catch { /* Optional in Chrome 160+. */ }
+		try { context.waitForToolsUntil?.(Promise.all([pending, localPending])); } catch { /* Optional in Chrome 160+. */ }
 
 		return () => lifecycle.abort();
 	}, [show]);

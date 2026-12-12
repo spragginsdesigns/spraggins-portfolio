@@ -31,6 +31,37 @@ On a portfolio page, an agent can locate a project, compare it with another, and
 
 Only the browser navigation tool changes the visible page. [Guide](../src/components/ask/Guide.tsx) resolves allowlisted IDs, never arbitrary destination URLs. Registration and requests follow the React lifecycle. On browsers exposing `waitForToolsUntil`, the hook signals when async lookups finish registering. If only navigation appears, check the schema request and retry discovery after it settles.
 
+## Dedicated hiring and business tools
+
+The browser also registers 16 dedicated tools from [portfolio-browser-tools.ts](../src/lib/portfolio-browser-tools.ts), for 34 tools in total when both registries load. These use bundled, already published case studies, portfolio evidence, resume links and the shared website offer. They run entirely in the tab. Their arguments never enter the HTTP endpoint, chat route, telemetry or browser storage. They do not submit contact forms or transmit drafts. They return `{ok, result, processing: "browser-local"}` or `{ok: false, error}`. Every input is validated again at execution, including object shape, required fields, string lengths, enums, integer ranges, array bounds, duplicates and unknown fields. Cancellation rejects execution. Registration is lazy and aborts when the hook unmounts.
+
+| Tool | Example input | Result |
+| --- | --- | --- |
+| `match_job_requirements` | `{"requirements":["SwiftUI iOS app releases","Kubernetes certification"]}` | Related cited evidence and explicit public-record gaps |
+| `find_relevant_projects` | `{"query":"SwiftUI Kotlin mobile","limit":2}` | Keyword-ranked projects and ownership |
+| `get_verified_achievements` | `{"project":"linecrush"}` | Published outcomes with publication dates and citations |
+| `get_architecture_examples` | `{"topic":"PostgreSQL backend"}` | Cited public architecture sections |
+| `get_production_experience` | `{"project":"sureword"}` | Product scope and production examples |
+| `get_public_resume` | `{}` | Canonical resume page and PDF link, no download |
+| `build_candidate_summary` | `{"role":"Mobile engineer","requirements":["SwiftUI","Kubernetes certification"]}` | Evidence packet with requirements and gaps |
+| `get_contact_options` | `{"purpose":"hiring"}` | Published contact links, no contact action |
+| `get_service_catalog` | `{}` | Custom engineering services and fixed website package |
+| `estimate_website_cost` | `{"scope":"small-business-website","months":12,"features":["contact-form"]}` | $299 + 12 x $19 = $527; custom features require a quote |
+| `check_service_area` | `{"city":"Fresno"}` | Explicit listed-area match or contact-to-confirm |
+| `match_business_to_service` | `{"businessType":"Law office","needs":"A website with a contact form"}` | Service suggestions from stated needs |
+| `get_sample_websites` | `{"query":"law"}` | Published demonstration links labeled as samples |
+| `compare_service_options` | `{"first":"small-business-website","second":"web-applications"}` | Two distinct published scopes and prices |
+| `prepare_project_brief` | `{"projectName":"Law office website","businessType":"Law office","goals":["Help visitors get in touch"],"features":["website","contact form"],"timeline":"Next month"}` | Unsent, locally organized draft and scope questions |
+| `get_engagement_process` | `{"scope":"small-business-website"}` | Published review and approval process |
+
+Project IDs are `linecrush`, `sureword`, `game-development`, `independent`, or `all` where supported. Service IDs are `mobile-apps`, `web-applications`, `ai-automation`, `backend-apis`, `website-design`, and `small-business-website`. Discovery provides each exact schema. The HTTP endpoint continues listing its original 17 tools; the dedicated tools are browser-only.
+
+Job matching is a deterministic keyword lookup, with no model call, qualification verdict, hiring score or inferred years. Related evidence does not establish every part of a requirement. Unsupported queries return empty results. The achievements tool reports source-backed public claims, rather than an independent audit or a live metric. Product case studies preserve individual, co-founder and fleet attribution. Independent work includes prototypes and pre-release work, so its summary does not establish production status for every example. Pricing uses the shared offer constants; custom software, accounts, payments, ecommerce, integrations and mobile apps return `custom_quote_required`, with no invented price. Other cities return `not_listed_contact_to_confirm`, rather than a refusal of service. Demonstration sites do not imply a client engagement.
+
+All tool executions also update bounded, per-tool aggregate timing counters through [measure-webmcp.ts](../src/lib/measure-webmcp.ts). These local diagnostics contain fixed tool names, outcomes, durations and counts only. User text and tool arguments are excluded.
+
+Offline validation: `node --no-warnings --test scripts/portfolio-browser-tools-tests.mjs`. The suite exercises every dedicated tool with network disabled and checks unsupported requirements, empty searches, custom pricing, invalid bounds, cancelled execution and unsent briefs. Repeat every example above through the real Chrome registry after deployment. Negative controls: COBOL mainframe requirements and architecture queries return no evidence; New York is not a listed service area; requesting payments requires a custom quote; `months: 37` and unknown fields return errors.
+
 ## Production check
 
 Open [www.spragginsdesigns.xyz/](https://www.spragginsdesigns.xyz/) in Chrome with normal settings. Wait for hydration, then run this in the page's DevTools console. This checks the browser registry and executes the published handlers. A successful HTTP request or the presence of a meta tag alone cannot establish that an agent can use them.
@@ -53,6 +84,14 @@ Open [www.spragginsdesigns.xyz/](https://www.spragginsdesigns.xyz/) in Chrome wi
   console.log(await call("show_work_example", { id: "sureword" }));
 }
 ```
+
+## Repeatable checks and local measurements
+
+[Public example arguments](https://www.spragginsdesigns.xyz/webmcp-examples.json) describe the page, scope and UI effects. The browser registry owns the actual schema. Run the [Chrome smoke script](../scripts/webmcp-chrome.js) in DevTools on [the test page](https://www.spragginsdesigns.xyz/). It checks registration and calls the read-only tools with fixed examples. It never executes inputs from remote documentation. Inspect the reported results and exercise UI changes separately. Error states, changed sports schedules and third-party outages need separate diagnosis.
+
+In the same tab, run `console.table(performance.getEntriesByType("measure").filter(m => m.name.startsWith("webmcp:")).map(m => ({name:m.name, ms:m.duration, ...m.detail})))`. Each tool keeps its latest latency and per-outcome counts in that document. There is no cross-visitor tracking, storage, raw payload or analytics transmission in this measurement. This does not suppress normal application traffic or browser behavior.
+
+Run `node scripts/check-webmcp.mjs` from the web package to verify production HTML, the exact origin, public catalog, schema markup and sitemap. It exits nonzero within 30 days of token expiry. Chrome is the authority on token validity and native API behavior.
 
 ## Trial operations
 

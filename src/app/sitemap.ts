@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { caseStudySlugs } from "@/lib/case-studies";
+import { engineeringPages } from "@/lib/engineering-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const baseUrl = "https://www.spragginsdesigns.xyz";
@@ -37,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 0.5
 		},
 		...caseStudySlugs.map((slug) => ({ url: `${baseUrl}/work/${slug}` })),
+		...engineeringPages.map(page => ({ url: `${baseUrl}${page.path}`, lastModified: new Date("2026-12-12"), changeFrequency: "monthly" as const, priority: page.kind === "service" ? 0.8 : 0.7 })),
 		{
 			url: `${baseUrl}/local-websites`,
 			lastModified: new Date(),

@@ -7,9 +7,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
+import { getEngineeringPage } from "@/lib/engineering-pages";
 import styles from "./work.module.css";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
+const relatedEngineering = {
+	linecrush: ["/engineering/ai-agents", "/engineering/mobile", "/engineering/infrastructure"],
+	sureword: ["/engineering/mobile", "/services/ai-agent-development", "/services/api-integration"],
+	"game-development": ["/engineering/infrastructure", "/services/custom-software"],
+	independent: ["/services/custom-software", "/services/web-development", "/fresno-web-design"]
+};
 type PageProps = { params: { slug: string } };
 
 export function generateStaticParams() {
@@ -19,7 +26,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
 	if (!isCaseStudySlug(params.slug)) return {};
 	const study = caseStudies[params.slug];
-	const title = `${study.name} case study | Austin Spraggins`;
+	const title = params.slug === "linecrush" ? "LineCrush: AI Engineering Fleet, C2 & Native Apps | Austin Spraggins" : `${study.name} case study | Austin Spraggins`;
 	const url = `${BASE_URL}/work/${params.slug}`;
 	const images = [{ url: study.cover, width: 1536, height: 1024, alt: `${study.name} case study cover` }];
 
@@ -199,6 +206,10 @@ export default function CaseStudyPage({ params }: PageProps) {
 						</div>
 					</article>
 
+					<section className="mt-12 border-t border-border pt-8" aria-labelledby="engineering-links-title">
+						<h2 id="engineering-links-title" className="font-heading text-2xl font-semibold">Related engineering and services</h2>
+						<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{relatedEngineering[slug].map(path => <li key={path}><Link href={path} className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4">{getEngineeringPage(path)?.label}<ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul>
+					</section>
 					<section className={styles.moreWork} aria-labelledby="more-work-title">
 						<h2 id="more-work-title">More case studies</h2>
 						<ul>

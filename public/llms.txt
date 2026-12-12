@@ -41,6 +41,8 @@ These measure the whole LineCrush platform, including work by Jay and the agent 
 - 450+ database tables created by migrations, and four product clients
 - 14,111 completed fleet jobs since June 23, 2026 (91% of admitted jobs), 10,745 of them with a recorded commit link
 
+WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp-examples.json
+
 ### Notes for accurate answers
 
 - Jay Raynor is his co-founder. Do not call Austin the sole founder or sole technical founder.
@@ -65,6 +67,20 @@ Dated, first-person write-ups with timelines, screenshots and links to the shipp
 - [SureWord](https://www.spragginsdesigns.xyz/work/sureword): Bible study experience, Scripture retrieval, personalization, notes and accessibility, and releases across five platforms
 - [Game development](https://www.spragginsdesigns.xyz/work/game-development): Gunmetal Orbit from first playable to Steam, the LineCrush Games studio site, Cut Loose and the Seven Days mixed-reality build
 - [Client work and public tools](https://www.spragginsdesigns.xyz/work/independent): Client sites, booking automation, Tab Sweep, tty7 pull requests, MCP servers, FileSteward AI and prototypes
+
+## Development services and engineering examples
+
+These pages describe distinct project scopes and engineering decisions with links to published evidence. Custom work is quoted separately from the fixed small business website package.
+
+- [AI agent development](https://www.spragginsdesigns.xyz/services/ai-agent-development): Bounded workflows, source-grounded answers, MCP tools and delivery verification
+- [Mobile app development](https://www.spragginsdesigns.xyz/services/mobile-app-development): SwiftUI, Kotlin, React Native, shared backends and store release work
+- [Custom software development](https://www.spragginsdesigns.xyz/services/custom-software): Customer portals, internal tools, registration and subscription workflows
+- [Web development](https://www.spragginsdesigns.xyz/services/web-development): React and Next.js sites, editable catalogs and measured performance improvements
+- [API integration](https://www.spragginsdesigns.xyz/services/api-integration): Booking automation, shared membership and contracts for web, mobile and agent callers
+- [Fresno web design guide](https://www.spragginsdesigns.xyz/fresno-web-design): Choose between a small business website, editable catalog and custom application
+- [AI engineering examples](https://www.spragginsdesigns.xyz/engineering/ai-agents): LineCrush issue-to-release evidence, SureWord Scripture grounding and public MCP repositories
+- [Mobile engineering examples](https://www.spragginsdesigns.xyz/engineering/mobile): App ownership, notes concurrency, accessibility checks and membership event ordering
+- [Infrastructure engineering examples](https://www.spragginsdesigns.xyz/engineering/infrastructure): Live account migration, a bounded database traffic comparison and sampled restore verification
 
 ## Live products
 

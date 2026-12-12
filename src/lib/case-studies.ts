@@ -51,7 +51,7 @@ const github = { label: "Austin's GitHub", href: "https://github.com/spragginsde
 export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	linecrush: {
 		name: "LineCrush",
-		title: "The AI fleet, C2, and two native apps.",
+		title: "LineCrush: an AI engineering fleet, C2 and native apps.",
 		intro: "I built LineCrush's self-sustaining, self-improving AI engineering fleet and C2, our replacement for Linear. I started the web codebase and grew LineCrush into a paid sports research product with Jay. I started both native apps from scratch and took them through store review and release.",
 		description: "Austin Spraggins started the LineCrush codebase, built its AI fleet and C2, and took both native apps from their first commits to the stores.",
 		role: "Co-founder & CTO",
