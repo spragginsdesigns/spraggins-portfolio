@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
+import { profiles, relatedProjects } from "@/lib/ask/explore";
+import { Explore, TourPicker } from "./ask/Explore";
 import AnswerMarkdown, { CopyButton } from "./ask/AnswerMarkdown";
 import { directRequest, isPlace, places, tours, validTour, placeForHref, type Place } from "@/lib/ask/guide";
 import type { Launch } from "./ask/Guide";
@@ -73,6 +75,7 @@ interface ToolCall {
 	ms?: number;
 }
 interface Answer {
+	context?: Place;
 	id: number;
 	question: string;
 	text: string;
@@ -212,6 +215,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		const answer: Answer = {
 			id: requestId,
 			question: nextQuestion,
+			context: current,
 			text: "",
 			tools: [],
 			sources: [],
@@ -402,10 +406,11 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		};
 	}, [open]);
 
+	const selected = relatedProjects("this", current)[0];
 	const suggestions = [
 		current ? "Tell me more about " + places[current].label : "What did Austin personally build?",
-		"When did Austin decide to use less AI?",
-		"Compare LineCrush and SureWord",
+		selected ? profiles[selected].question : "When did Austin decide to use less AI?",
+		selected && selected !== "linecrush" && selected !== "sureword" ? "Compare this project with LineCrush" : "Compare LineCrush and SureWord",
 		"Tell me about a mistake Austin made."
 	];
 	return <div ref={panel} hidden={!open} tabIndex={-1} role="dialog" aria-label="Austin’s portfolio guide" className={`${styles.panel} ${shellOpen ? styles.terminalPanel : ""} ${expanded ? styles.expanded : ""}`}
@@ -451,6 +456,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 					{!tourProgress && <div className={styles.choices}>{tours.map((t, i) => <button key={t.label} onClick={() => start(t.stops)}>
 						<TourArt index={i}/><span>{t.label}</span>{t.stops.length} stops
 					</button>)}</div>}
+					{!tourProgress && <TourPicker start={start}/>}
 					<small>Suggested questions</small>
 					{suggestions.map(q => <button className={styles.prompt} key={q} onClick={() => void ask(q)}>{q}<ArrowRight size={16}/></button>)}
 				</>}
@@ -459,10 +465,10 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 					<div className={styles.author}><Sparkles size={16}/> Portfolio guide</div>
 					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
 					{answer.text && <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/>}
-					{answer.status === "complete" && answer.stops && !(answer.stops.length === 1 && answer.stops[0] === current) && <button className={styles.action} onClick={() => {
-						if (answer.stops?.length === 1) void visit(answer.stops[0]);
-						else if (answer.stops) start(answer.stops);
-					}}>{answer.stops.length === 1 ? "Show " + places[answer.stops[0]].label : "Start " + answer.stops.length + "-stop tour"} <ArrowUpRight size={15}/></button>}
+					{answer.status === "complete" && (answer.sources.length > 0 || answer.stops) &&
+						<Explore question={answer.question} current={answer.context} stops={answer.stops} visit={visit} start={start}
+							story={answer.tools.some(t => t.id === "curated-story" && t.status === "done") ? answer.text : undefined}
+							ask={ask} latest={!isBusy && answer === answers.at(-1)}/>}
 					<div className={styles.sources}>{answer.sources.map(s => <a href={s.href} key={s.href} {...(s.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{s.label}<ArrowUpRight size={12}/></a>)}</div>
 					{answer.status === "complete" && <div className={styles.info}>
 						<details><summary>Details <ChevronDown size={14}/></summary>
