@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import {
 	Activity,
 	ArrowDown,
+	ArrowLeft,
 	ArrowUpRight,
 	BarChart3,
 	BookOpen,
@@ -154,12 +155,13 @@ interface Props {
 	open: boolean;
 	launch: Launch;
 	current?: Place;
+	tourProgress?: string;
 	close: () => void;
 	visit: (id: Place) => Promise<boolean>;
 	start: (stops: Place[]) => void;
 }
 
-export default function InteractiveTerminal({ open, launch, current, close, visit, start }: Props) {
+export default function InteractiveTerminal({ open, launch, current, tourProgress, close, visit, start }: Props) {
 	const router = useRouter();
 	const panel = useRef<HTMLDivElement>(null);
 	const handled = useRef<Launch>();
@@ -230,6 +232,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 		setAnnouncement("Looking up Austin's public work.");
 		setAnswers((current) => retry ? current.map((item) => item.id === retry.id ? answer : item) : [...current.slice(-9), answer]);
 		if (!retry) setQuestion("");
+		inputRef.current?.focus({ preventScroll: true });
 
 		let text = "";
 		let tools: ToolCall[] = [];
@@ -363,10 +366,15 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 	useEffect(() => {
 		if (!open) { controllerRef.current?.abort(); return; }
 		if (handled.current === launch) return;
-		handled.current = launch;
 		setShellOpen(!!launch.shell);
-		if (launch.question) void ask(launch.question);
-		if (!launch.shell) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+		// A Strict Mode mount can be cleaned up before paint. Only consume a
+		// launch once the panel survives that cleanup and can own the request.
+		const frame = requestAnimationFrame(() => {
+			handled.current = launch;
+			if (launch.question) void ask(launch.question);
+			if (!launch.shell) inputRef.current?.focus({ preventScroll: true });
+		});
+		return () => cancelAnimationFrame(frame);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, launch]);
 
@@ -428,6 +436,9 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 			<button aria-label="Close guide" onClick={close}><X size={20}/></button>
 		</header>
 		{shellOpen ? (open && <PortfolioShell close={close} guide={backToGuide} visit={visit} start={start}/>) : <>
+			{tourProgress && <button className={styles.resumeTour} onClick={close}>
+				<ArrowLeft size={15}/> Back to tour <span>{tourProgress}</span>
+			</button>}
 			<div ref={outputRef} className={styles.thread} onScroll={event => {
 				if (!answers.length) return;
 				const el = event.currentTarget;
@@ -435,11 +446,11 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 				setHasMoreBelow(!followOutputRef.current);
 			}}>
 				{!answers.length && <>
-					<h2>Explore Austin’s work</h2>
-					<p>Take a guided tour or ask about a project.</p>
-					<div className={styles.choices}>{tours.map((t, i) => <button key={t.label} onClick={() => start(t.stops)}>
+					<h2>{tourProgress && current ? places[current].label : "Chat about Austin’s work"}</h2>
+					<p className="mb-5">{tourProgress ? "Ask about this stop or pick up another topic. Your tour is paused." : "Ask a question, follow up, or start a tour."}</p>
+					{!tourProgress && <div className={styles.choices}>{tours.map((t, i) => <button key={t.label} onClick={() => start(t.stops)}>
 						<TourArt index={i}/><span>{t.label}</span>{t.stops.length} stops
-					</button>)}</div>
+					</button>)}</div>}
 					<small>Suggested questions</small>
 					{suggestions.map(q => <button className={styles.prompt} key={q} onClick={() => void ask(q)}>{q}<ArrowRight size={16}/></button>)}
 				</>}
@@ -448,7 +459,7 @@ export default function InteractiveTerminal({ open, launch, current, close, visi
 					<div className={styles.author}><Sparkles size={16}/> Portfolio guide</div>
 					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
 					{answer.text && <AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/>}
-					{answer.status === "complete" && answer.stops && <button className={styles.action} onClick={() => {
+					{answer.status === "complete" && answer.stops && !(answer.stops.length === 1 && answer.stops[0] === current) && <button className={styles.action} onClick={() => {
 						if (answer.stops?.length === 1) void visit(answer.stops[0]);
 						else if (answer.stops) start(answer.stops);
 					}}>{answer.stops.length === 1 ? "Show " + places[answer.stops[0]].label : "Start " + answer.stops.length + "-stop tour"} <ArrowUpRight size={15}/></button>}

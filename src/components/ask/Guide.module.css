@@ -6,7 +6,7 @@
 	font-size: 14px;
 }
 .heroAsk { margin-top: 1.45rem; max-width: 32rem; }
-.heroAsk form, .composer > div {
+.heroAsk form, .tour form, .composer > div {
 	display: flex;
 	align-items: center;
 	gap: .8rem;
@@ -16,8 +16,8 @@
 	background: linear-gradient(105deg, #202119, #151514 65%);
 	color: var(--lime);
 }
-.heroAsk form:focus-within, .composer > div:focus-within { border-color: var(--lime); }
-.heroAsk input, .composer textarea {
+.heroAsk form:focus-within, .tour form:focus-within, .composer > div:focus-within { border-color: var(--lime); }
+.heroAsk input, .tour input, .composer textarea {
 	flex: 1;
 	min-width: 0;
 	background: transparent;
@@ -25,8 +25,8 @@
 	outline: none;
 	font-size: 16px;
 }
-.heroAsk input::placeholder, .composer textarea::placeholder { color: #bdbdb4; }
-.heroAsk form button, .composer button, .next, .action {
+.heroAsk input::placeholder, .tour input::placeholder, .composer textarea::placeholder { color: #bdbdb4; }
+.heroAsk form button, .tour form button, .composer button, .next, .action {
 	display: inline-flex;
 	justify-content: center;
 	align-items: center;
@@ -177,6 +177,10 @@
 }
 @media (max-width: 355px) { .mark { display: none; } }
 .tour { width: min(375px, 100vw - 32px); padding: 10px 16px 14px; }
+.tour form { margin-top: 12px; padding: 5px 6px 5px 12px; }
+.tour form button { min-width: 34px; min-height: 34px; }
+.resumeTour { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: #e4ee600b; color: var(--lime); font-size: 13px; }
+.resumeTour span { margin-left: auto; color: var(--dim); }
 .tour strong { display: block; margin: 4px 0; font-size: 18px; }
 .row { justify-content: space-between; }
 .row span { margin-right: auto; }
@@ -190,6 +194,6 @@
 	.links { gap: 0 14px; }
 	.links button { font-size: 12px; }
 	.row button { padding: 0 4px; }
-	.tour { max-height: 45dvh; overflow: auto; }
+	.tour { max-height: 60dvh; overflow: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .launch:hover { transform: none; } }
