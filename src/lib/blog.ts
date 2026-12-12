@@ -29,6 +29,7 @@ export interface BlogPostMeta {
 	title: string;
 	description: string;
 	date: string;
+	updated?: string;
 	tags: string[];
 	readTime: string;
 	cover?: string;
@@ -58,6 +59,7 @@ export function getAllPosts(): BlogPostMeta[] {
 				title: data.title || "Untitled",
 				description: data.description || "",
 				date: data.date || new Date().toISOString().split("T")[0],
+				...(data.updated && { updated: String(data.updated) }),
 				tags: data.tags || [],
 				readTime: data.readTime || "5 min",
 				cover: typeof cover === "string" ? cover : undefined,

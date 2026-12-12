@@ -13,7 +13,7 @@ import { isValidElement } from "react";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { ArticleFeature } from "@/components/blog/ArticleFeature";
-import { WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
+import { FleetResults, WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
 import ReadingProgress from "@/components/ReadingProgress";
 import type { TocHeading } from "@/components/TableOfContents";
 import CopyLinkButton from "@/components/CopyLinkButton";
@@ -298,7 +298,7 @@ export default async function BlogPostPage({ params }: Props) {
 			<ReadingProgress />
 
 			<ArticleFeature post={post} headings={headings}>
-				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay }} options={{ mdxOptions }} />
+				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay, FleetResults }} options={{ mdxOptions }} />
 			</ArticleFeature>
 
 			{/* Divider */}

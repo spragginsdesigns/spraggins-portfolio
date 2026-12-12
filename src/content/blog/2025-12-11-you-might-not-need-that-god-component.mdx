@@ -1,12 +1,12 @@
 ---
 title: "You Might Not Need That God Component"
-description: "What 4,000 lines of React taught me about file organization, AI readability, and why your future self will thank you."
-cover: "/images/blog/covers/component-study.webp"
+description: "I spent a week taking apart a React dashboard. Some of the code I was trying to move didn't need to be there at all."
+cover: "/images/blog/prints/component.webp"
 feature:
-  image: "/images/blog/features/component-assembly.webp"
+  image: "/images/blog/prints/component.webp"
   headline: ["You Might Not", "Need That", "*God Component*"]
-  lead: "Last week I refactored a component that had grown to nearly 4,000 lines."
-  quote: "Can I explain what this file does in one sentence?"
+  lead: "It took me 20 minutes to find code I wrote myself."
+  quote: "Why am I keeping a second copy of the list?"
   figures:
     caption: "Inside the Dashboard example"
     items:
@@ -14,22 +14,15 @@ feature:
       - {"value": "12", "label": "useEffect hooks"}
       - {"value": "8", "label": "Fetch calls"}
 date: "2025-12-11"
+updated: "2026-12-12"
 tags: ["React", "Architecture", "Engineering", "Refactoring"]
-readTime: "7 min"
+readTime: "4 min"
 featured: true
 ---
 
-Last week I refactored a component that had grown to nearly 4,000 lines. One file. Dozens of responsibilities. A monument to "just one more feature."
+I spent all of last week refactoring one React component. It was almost 4,000 lines long and the funny thing is I could've given you a reason for putting just about everything in there. Where do the dashboard filters go? Well, on the dashboard. Where am I going to use the results? Same place.
 
-It worked. It shipped. Users were happy.
-
-But every time I needed to change something, I'd lose 20 minutes just *finding* where that logic lived. And when I asked Claude Code to help? It would hallucinate, miss context, or just give up.
-
-Here's what I learned breaking it apart - and why you might want to do the same.
-
-## The Temptation: "It's All Related"
-
-When you're building fast, the easiest path is the one you're already on:
+And then you go to change one of those filters and 20 minutes later you're still looking for all the places you have to change it. I wrote the thing. Imagine trying to explain it to somebody who just started working with me.
 
 ```tsx title="The original Dashboard"
 // 🔴 The "God Component" pattern
@@ -49,57 +42,11 @@ function Dashboard() {
 }
 ```
 
-"It's all the dashboard," you tell yourself. "It makes sense to keep it together."
+I use Claude Code every day and I'd have it looking through that same file with me. Sometimes it'd miss where I was using a value further down, or make a suggestion that would've broken something else on the page. Other times it'd just give up. I was having a hard enough time reviewing my own code and now I had to go through the whole file again to review its changes.
 
-Until it doesn't.
+## Where I'd start pulling things out
 
-## The Real Cost
-
-**For you:** Every change requires understanding the entire file. Context-switching between 47 pieces of state becomes a memory game you'll eventually lose.
-
-**For your teammates:** Onboarding takes forever. "Where does X happen?" becomes an archaeological expedition.
-
-**For AI assistants:** Modern LLMs work best with focused context. Feed them 4,000 lines and they'll miss the forest for the trees. Feed them 200 focused lines and they'll nail it.
-
-**For future you:** You *will* forget why you did things. Smaller files with clear names are documentation that doesn't go stale.
-
-## The Better Way: Single Responsibility
-
-```text title="Dashboard directory after the split"
-// ✅ Clear boundaries, clear purpose
-src/
-├── components/
-│   └── Dashboard/
-│       ├── index.tsx              // Orchestration only
-│       ├── DashboardHeader.tsx    // Header UI + logic
-│       ├── StatsGrid.tsx          // Stats display
-│       ├── ActivityFeed.tsx       // Recent activity
-│       └── hooks/
-│           ├── useDashboardData.ts    // Data fetching
-│           └── useDashboardFilters.ts // Filter state
-```
-
-Each file does **one thing**. The name tells you what. The size lets you hold it in your head.
-
-## The Rule of Thumb
-
-Ask yourself: **"Can I explain what this file does in one sentence?"**
-
-- ✅ "DashboardHeader renders the header with user info and navigation"
-- ✅ "useDashboardData fetches and caches dashboard statistics"
-- 🔴 "Dashboard handles the header, stats, activity feed, filters, user preferences, notifications, and also some shared state that other components need"
-
-If your explanation has "and also" in it, that's a split waiting to happen.
-
----
-
-## Bonus: You Might Not Need That useEffect
-
-While refactoring, I found something else lurking in those god components: **useEffect abuse**.
-
-The React team wrote a [fantastic article](https://react.dev/learn/you-might-not-need-an-effect) about this. Here's the cliff notes version from my own codebase:
-
-### Pattern 1: Derived State
+Say you want to show just the active items. You've already got all the items back from the API. Why am I keeping a second copy of the list?
 
 ```tsx title="Derived state"
 // 🔴 Avoid: useEffect to sync state
@@ -115,9 +62,9 @@ const [items, setItems] = useState([]);
 const filteredItems = items.filter(item => item.active);
 ```
 
-**Why it matters:** The "avoid" version renders twice - once when `items` changes, then again when the effect runs. The "good" version renders once.
+In the first example, React renders with the new items and the old filtered list. Then the effect runs and I have to render again to get the right list on the page. In the second one they're always going to agree. And now there's one less thing I have to figure out where to put.
 
-### Pattern 2: Responding to Events
+I ran into the same thing with forms. I knew exactly when somebody submitted the form because I was the one handling the submit. So why was I setting a flag just to have something else watch for it?
 
 ```tsx title="Responding to a submission"
 // 🔴 Avoid: Effect to respond to form submission
@@ -141,12 +88,9 @@ const handleSubmit = () => {
 };
 ```
 
-**The question to ask:** "Is this happening because the user *did* something, or because the component *appeared*?"
+Try submitting the first one twice. After the first submit, `submitted` is already true. Setting it to true again won't rerun that effect. In the second example the handler runs both times. If I want a success message after the server accepts the form, that's where I'd put it.
 
-- User action → Event handler
-- Component appeared → useEffect (maybe)
-
-### Pattern 3: Fetching on Mount (The Only Valid One)
+### What I kept in an effect
 
 ```tsx title="Fetching on mount"
 // ✅ Actually good: Data fetching on mount
@@ -155,69 +99,30 @@ useEffect(() => {
 }, []);
 ```
 
-This is the one place useEffect makes sense - synchronizing with an external system (your API) when the component mounts. Even then, consider using a data fetching library that handles caching, deduplication, and loading states for you.
+Here I need to get data from another system when the dashboard opens. That's a good reason to use an effect. Once I'm dealing with caching and multiple components asking for the same thing, I'd look at a data fetching library too.
 
----
+The React team explains this really well in [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect). I'd definitely read that before spending a week moving a bunch of effects into their own files.
 
-## The AI Readability Factor
+## What stayed in Dashboard
 
-Here's something I didn't expect: **smaller files make AI dramatically better at helping you.**
+I listed out everything the page did and grouped the things that changed together. I pulled the data fetching and filters into hooks first. Once I knew what each section actually needed from those hooks, it was pretty easy to pull out the UI.
 
-When I point Claude Code at a 4,000-line file:
-- It sometimes misses important context
-- Suggestions might break things in distant parts of the file
-- It can't hold the whole thing in working memory
+```text title="Dashboard directory after the split"
+// ✅ Clear boundaries, clear purpose
+src/
+├── components/
+│   └── Dashboard/
+│       ├── index.tsx              // Orchestration only
+│       ├── DashboardHeader.tsx    // Header UI + logic
+│       ├── StatsGrid.tsx          // Stats display
+│       ├── ActivityFeed.tsx       // Recent activity
+│       └── hooks/
+│           ├── useDashboardData.ts    // Data fetching
+│           └── useDashboardFilters.ts // Filter state
+```
 
-When I point it at a 150-line focused component:
-- It understands the full context immediately
-- Suggestions are precise and relevant
-- It catches edge cases I missed
+If I change the way we poll for stats, I want to be able to find `useDashboardPolling.ts` without opening every file called `usePolling.ts`. Same reason I'd call a component `UserProfileCard.tsx` instead of `Card.tsx`. And if I'm having a hard time naming the file I'll ask myself, "Can I explain what this file does in one sentence?"
 
-I use AI assistance every single day now. My role has shifted from "person who writes code" to "person who designs systems and reviews AI output." Organizing for AI readability isn't optional anymore - it's a competitive advantage.
+That's what I'd tell myself 18 months ago. I would've done this a lot sooner. Even with a 150 or 200 line component I can give Claude the whole thing, read the suggested change and usually see pretty quickly if it missed something. Sometimes it'll catch something I missed.
 
----
-
-## The Refactor Checklist
-
-When I find a god component now, here's my process:
-
-1. **Map the responsibilities** - List every distinct thing the component does
-2. **Draw the boundaries** - Group related responsibilities
-3. **Extract hooks first** - Pull out stateful logic into custom hooks
-4. **Extract components second** - Split UI into focused pieces
-5. **Name everything clearly** - If you can't name it simply, you haven't found the right boundary
-
-The goal isn't perfection. It's **understanding at a glance**.
-
----
-
-## What I'd Do Differently
-
-If I could go back 18 months and talk to myself:
-
-1. **Split early, not late.** The longer you wait, the harder it gets. Those tangled dependencies compound.
-
-2. **Name files for what they do, not what they contain.** `UserProfileCard.tsx` beats `Card.tsx`. `useDashboardPolling.ts` beats `usePolling.ts`.
-
-3. **Treat AI readability as a feature.** It's not just about you anymore. Your codebase has another reader now - make it easy for them too.
-
-4. **Read the React docs.** Seriously. [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect) should be required reading.
-
----
-
-## The Payoff
-
-After breaking up that 4,000-line component:
-
-- **Finding code:** Seconds instead of minutes
-- **Making changes:** Confident instead of anxious
-- **AI assistance:** Actually useful instead of hit-or-miss
-- **Onboarding:** "Look at the folder structure" instead of "good luck"
-
-The best part? The code still does exactly what it did before. Users don't see the difference.
-
-But I do. Every single day.
-
----
-
-*The refactor took a week. The peace of mind is permanent.*
+If you used the dashboard the day before I started and came back a week later, it looked and worked exactly the same. The next time I went looking for something it took me a few seconds.

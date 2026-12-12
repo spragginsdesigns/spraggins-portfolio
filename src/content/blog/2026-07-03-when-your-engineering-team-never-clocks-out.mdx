@@ -1,87 +1,64 @@
 ---
 title: "When Your Engineering Team Never Clocks Out"
-description: "What I learned handing real engineering chores to scheduled AI agents - and why the boring parts of the setup matter more than the AI."
-cover: "/images/blog/stepping-back/fleet.webp"
+description: "I handed my 6 AM checks to a few scheduled AI agents. By day three I was glad the first one couldn't push."
+cover: "/images/blog/prints/morning.webp"
 feature:
-  image: "/images/blog/features/morning-handoff.webp"
+  image: "/images/blog/prints/morning.webp"
   headline: ["When Your", "Engineering Team", "*Never Clocks Out*"]
-  lead: "For two years I’ve been the guy who does the 6 AM check."
-  quote: "It’s not that the work happens at 3 AM instead of 9 AM. It’s what the mornings become."
+  lead: "For two years I started my day checking on the night before."
+  quote: "I knew what I meant by clean up. I just hadn't told it."
   figures:
-    caption: "The morning check, before automation"
+    caption: "My old morning routine"
     items:
       - {"value": "6 AM", "label": "Start time"}
       - {"value": "15 min", "label": "Daily check"}
       - {"value": "2 years", "label": "Doing it by hand"}
 date: "2026-07-03"
+updated: "2026-12-12"
 tags: ["AI", "Automation", "Engineering", "Workflow"]
-readTime: "6 min"
+readTime: "3 min"
 featured: true
 ---
 
-For two years I've been the guy who does the 6 AM check. Did the overnight jobs run? Did anything silently fail? Is there a dependency alert sitting in the inbox? It's fifteen minutes of work that quietly owns the first hour of every day.
+For about two years now I've been the one getting on the computer at 6 in the morning to see if everything ran overnight at LineCrush. And if you would've asked me how long that took I'd have told you about 15 minutes.
 
-Last month I started handing that work to scheduled AI agents - autonomous runs that kick off on a cron schedule, do a defined job, and report back. No human at the keyboard.
+That's if everything ran.
 
-It's the closest thing I've felt to hiring since we started the company. And like every hire, the interesting lessons weren't about talent. They were about onboarding.
+Say one of the jobs didn't finish and never gave me an error. Well now I'm looking into why it didn't finish. I still haven't checked the rest of them or looked at the dependency alerts in my email and there goes the first hour of my day.
 
-## The Pitch Is Obvious. The Reality Is Specific.
+Last month I started scheduling AI agents to do some of that for me. I already had jobs running on a schedule. Now I had one that could go look into what happened to the other ones.
 
-The pitch writes itself: an engineering team that never sleeps, never gets bored of repetitive work, and never forgets a step in the runbook.
-
-The reality is that an agent is only as good as the boundaries you draw around it. Here's what my first weeks actually looked like:
+## I was glad that push failed
 
 <figure data-timeline="">
-<figcaption>The first two weeks</figcaption>
+<figcaption>My first two weeks</figcaption>
 
-1. **Day one:** Agent runs perfectly, writes exactly what I asked for, then fails to push because the integration it runs under only has *read* access to the repo.
-2. **Day three:** Agent completes the task but interprets "clean up" more ambitiously than I intended. Nothing was lost - because it couldn't push - but it was a wake-up call.
-3. **Week two:** Agent catches a real problem I would have missed until Monday.
+1. On day one the agent finished the work, wrote exactly what I asked for and couldn't push it. The integration only had read access.
+2. On day three I asked it to "clean up" and it went quite a bit further than I wanted it to. It still couldn't push, so I didn't lose anything.
+3. By the second week it caught an issue I wouldn't have seen until Monday.
 
 </figure>
 
-Notice the pattern? The failures were never intelligence failures. They were *permissions, scope, and specification* failures. The same failures a new junior engineer would hit - except a junior engineer would walk over and ask.
+I knew what I meant by clean up. I just hadn't told it. If I was sitting next to somebody showing them how to do this and they started changing something I wanted left alone, I'd stop them right there. At 3 in the morning I'm asleep.
 
-## Treat Agents Like New Hires, Not Like Cron Jobs
+So I started writing it out the way I'd explain it to somebody I just hired. What am I looking for when I log in? If everything looks good, how do I know it ran? If it didn't, how far do I want them to go with it before they come get me?
 
-A cron job does exactly what it's told and breaks loudly when the world changes. An agent adapts to the world changing - which is the whole point - but that means it needs the things you'd give a person:
+## Trying to write down my own job
 
-**A written runbook.** Vague prompts produce vague work. My scheduled tasks now read like onboarding docs: here's the goal, here's what done looks like, here's what you must never touch, here's how to report what happened.
+You'd think after doing the same thing every day for two years I'd be able to sit down and type it out pretty easily. I found stuff I was still checking out of habit that didn't even matter anymore. And there were checks I should've been doing that somewhere along the way I'd just quit doing.
 
-**Least privilege, granted deliberately.** My first agent couldn't push code. Annoying? Yes. But it made me *decide* what write access it should have instead of defaulting to everything. I'd rather chase a failed push than wake up to an unreviewed change on the main branch.
+If you're going to try this I'd pick something you already do every day and have the agent report back to you first. Give it enough access to read what it needs. For the first couple weeks I'd read every report, especially the ones where it couldn't finish. That's how I found out what I'd left out of my instructions and which things it couldn't get to with the account it was using.
 
-**A review gate.** Everything an agent produces lands on a branch, as a draft, or in a report. A human merges. This isn't distrust - it's the same PR discipline I'd expect from any engineer, including myself.
+At this point I get a report of what ran and what still needs me. If there's code to look at, it's on a branch or in a draft. A human still merges it.
 
-**A paper trail.** Every run ends with a summary: what it did, what it couldn't do, and what it needs from me. The runs that fail are often more valuable than the ones that succeed, because they show me where my systems have friction that a human was silently absorbing.
+## What I get back in the evening
 
-## The Uncomfortable Mirror
+I can actually sit down in the morning and start working on something I wanted to build. But I'm also a dad of two. How many times have I gone to do one more check before dinner knowing good and well what happens if I find something?
 
-Here's the part I didn't expect.
+I appreciate having that time with my kids a lot more than I do getting 15 minutes back at 6 AM.
 
-Writing runbooks for agents exposed how much of my own operational knowledge lived nowhere but my head. The morning check I'd done for two years? When I sat down to write it as instructions, I found steps I did out of habit that no longer mattered, and checks I *should* have been doing that I'd quietly dropped.
+<aside aria-label="August follow-up">
 
-The agent didn't just take work off my plate. It forced me to look at the plate.
+A month later I had to take back what I said about a human merging every change. I wrote about that in [No Humans in the Merge Loop](/blog/2026-08-08-no-humans-in-the-merge-loop).
 
-If you can't explain a task clearly enough for an agent to do it, that's rarely the agent's problem. It usually means the task was never actually defined - it was just absorbed by whoever cared the most. In a small company, that person is you, and it doesn't scale.
-
-## What Never Clocking Out Actually Buys You
-
-It's not that the work happens at 3 AM instead of 9 AM. It's what the mornings become.
-
-I used to start my day in reactive mode: checking, verifying, triaging. Now I start it by reading reports - here's what ran, here's what's healthy, here's the one thing that needs a decision. The checking still happens. I'm just no longer the one doing it.
-
-That shift - from performing the routine to *reviewing* the routine - is the real return. Deep work in the morning instead of janitorial work. Presence at dinner instead of "one more check" at night. As a dad of two, that last one isn't a productivity metric, but it's the one I care about most.
-
-## Where I'd Tell You to Start
-
-If you're thinking about handing work to scheduled agents, don't start with your most impressive task. Start with your most *boring* one:
-
-1. **Pick a chore you already do on a schedule.** Something with a clear definition of done.
-2. **Write the runbook first.** If you can't, the agent won't save you.
-3. **Give it read access only.** Let it earn write access the way a new hire earns trust - by producing reviewable work.
-4. **Read every report for the first two weeks.** You're not checking the agent's work so much as debugging your own instructions.
-5. **Expect the failures to be plumbing.** Permissions, credentials, access scopes. Boring. Fixable. And each one is a fix you only make once.
-
-The technology gets the headlines. But the teams that get real leverage from agents won't be the ones with the cleverest prompts. They'll be the ones who did the unglamorous work of defining their tasks, scoping their permissions, and building review gates - the same disciplines that made human teams work all along.
-
-Your engineering team can now work while you sleep. Just make sure you've told it what the job actually is - and that you're still the one who signs off in the morning.
+</aside>
