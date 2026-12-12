@@ -255,3 +255,36 @@ test("offline chat calls the story tool, respects privacy and skips repeated sto
 	assert.equal(await storyFallback("How did C2 fix optimistic UI during a refetch?", [], emit).then(s => s.text.includes("pending edits")), true);
 	assert.match((await storyFallback("SureWord TalkBack after sign-out", [], emit)).text, /verse/);
 });
+
+const { relatedProjects, profiles, projectIds } = await import("../src/lib/ask/explore.ts");
+const { projects } = await import("../src/lib/projects.ts");
+const { audienceTour } = await import("../src/lib/ask/guide.ts");
+
+test("all project previews, images, comparisons and follow-ups resolve offline", () => {
+	assert.equal(projectIds.length, 6);
+	for (const id of projectIds) {
+		const { preview, stop, question } = profiles[id];
+		assert.equal(places[preview].preview, id);
+		assert.equal(directRequest("Preview " + projects[id].name), preview);
+		assert.ok(readFileSync("public" + projects[id].image).length);
+		assert.deepEqual(relatedProjects("What is this?", preview), [id]);
+		assert.equal(fallbackSources(question, "").sources[0].href, places[stop].href);
+		for (const other of projectIds.filter(key => key !== id)) {
+			const prompt = "Compare " + projects[id].name + " and " + projects[other].name;
+			assert.deepEqual(relatedProjects(prompt), [id, other]);
+			assert.equal(fallbackSources(prompt, "").sources.length, 2);
+		}
+	}
+	assert.deepEqual(relatedProjects("Compare this with SureWord", "preview-tools"), ["tabs", "sureword"]);
+	assert.deepEqual(fallbackSources("Show me Gievs customer names", "").sources, []);
+	assert.equal(directRequest("Preview Gievs and Tab Sweep"), undefined);
+});
+
+test("audience tours stay in the destination registry", () => {
+	for (const [role, first] of [["Recruiter","linecrush"], ["Engineering manager","backend"], ["Potential client","clients"], ["Hiring an AI engineer","c2"]]) {
+		const stops = audienceTour(role);
+		assert.ok(validTour(stops));
+		assert.equal(stops[0], first);
+	}
+	assert.equal(audienceTour("How does the API client work?"), undefined);
+});
