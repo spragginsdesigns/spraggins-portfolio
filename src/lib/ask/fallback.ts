@@ -29,11 +29,11 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 		}
 	}
 	if (/mistake|own bug/i.test(question)) return {
-		text: "In May 2026, a database change passed a manual SQL test but never ran in the account-linking flow. Austin found an earlier unique constraint failure, reordered the merge in one transaction and verified it through the actual sign-in flow. He wrote up the incident so future fixes would be tested through the handler.",
+		text: "Austin tested a database fix by running the SQL himself. It worked, so he shipped it. People still couldn't link their Discord accounts.\n\nOn May 20, 2026, he found out why. The sign-in code tried to save the same ID on two accounts, so the database rejected the change before it ever reached his fix. He changed the order of the merge and went through the whole sign-in process to check it. Now a database fix has to pass through the code that actually runs it.",
 		sources: [{ label: "LineCrush engineering", href: "/work/linecrush" }]
 	};
 	if (id === "grounding" && /when|less ai/i.test(question)) return {
-		text: "On November 13, 2026, Austin removed a second AI review from SureWord. The review slowed answers down and sometimes withheld them. Now a model explains a passage and the server inserts the exact stored verse. It’s a good example of using code for a guarantee a model couldn’t reliably make.",
+		text: "On November 13, 2026, Austin removed a second AI check from SureWord. It slowed down replies and sometimes blocked the whole answer.\n\nNow the model explains the passage and gives the verse reference. The server looks up the verse in the stored Bible and puts the exact words into the reply.",
 		sources: [{ label: places.grounding.label, href: places.grounding.href }]
 	};
 	if (id && (directRequest(question) || ["grounding", "memory", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
