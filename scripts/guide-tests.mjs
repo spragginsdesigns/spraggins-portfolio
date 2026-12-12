@@ -148,3 +148,52 @@ test("the provider key must have a daily dollar cap before inference", async t =
 	t.mock.method(globalThis,"fetch",async () => Response.json({ data:{limit:1,limit_reset:"daily",limit_remaining:0.5} }));
 	await verifyKey("daily",AbortSignal.timeout(500));
 });
+
+test("story retrieval isolates projects, pages and authorship without sending the archive", async () => {
+	const call = (topic, page, theme = "any") => runTool("find_engineering_stories",
+		{ topic, theme, ...(page === undefined ? {} : { page }) }, AbortSignal.timeout(1000));
+	for (const [topic, title] of [
+		["Job Finder partial sync", /partial sync/i],
+		["Job Hunter AI negation submitted", /no application/i],
+		["SureWord TalkBack", /TalkBack/],
+		["SureWord less AI", /Scripture reviewer/],
+		["C2 optimistic refetch", /refresh reversed/i],
+		["LineCrush pagination", /skipped rows/i],
+		["Gunmetal Orbit timers", /wave timers/i],
+		["tty7 Ctrl-U", /terminal/i]
+	]) {
+		const {data} = await call(topic);
+		assert.match(data.stories[0].title, title, topic);
+		assert.ok(JSON.stringify(data).length < 14000);
+	}
+	const hard = (await call("hardest bug")).data.stories;
+	assert.equal(hard.length, 4);
+	assert.ok(hard.some(s => s.whoDidIt === "Austin's own work."));
+	const first = (await call("dashboard")).data;
+	assert.equal(first.stories.length, 4);
+	const second = (await call("dashboard", first.nextPage)).data;
+	const both = [...first.stories, ...second.stories];
+	assert.equal(new Set(both.map(s => s.title)).size, 8);
+	assert.ok(both.every(s => s.href === "/work/independent#dashboard"));
+	assert.equal((await call("dashboard", 3)).data.nextPage, null);
+	for (const invalid of [0, 26, 1.5, "2"]) assert.equal((await call("dashboard", invalid)).ok, false);
+	assert.deepEqual((await call("dashboard", 1, "store-review")).data.stories, []);
+	const incident = (await call("C2 phone scrolling menu")).data.stories[0];
+	assert.match(incident.whoDidIt, /Jay reported/);
+	const search = await runTool("search_portfolio", {query:"C2 scrolling picker swipe"}, AbortSignal.timeout(1000));
+	assert.ok(search.data.results.some(r => r.text.includes(incident.whoDidIt)));
+});
+
+test("the public engineering record stays out of the initial prompt and tool schemas", async () => {
+	const { PORTFOLIO_TOOLS } = await import("../src/lib/ask/tools.ts");
+	const { buildInstructions } = await import("../src/lib/ask/prompt.ts");
+	const initial = buildInstructions({today:"December 12, 2026",plainText:false}) + JSON.stringify(PORTFOLIO_TOOLS);
+	const { stories } = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
+	assert.equal(new Set(stories.map(s => s.id)).size, stories.length);
+	for (const story of stories) {
+		assert.ok(!initial.includes(story.situation), story.id);
+		const {data} = await runTool("find_engineering_stories", {topic:story.title, theme:"any"}, AbortSignal.timeout(1000));
+		assert.ok(data.stories.some(hit => hit.title === story.title), story.title);
+		assert.doesNotMatch(JSON.stringify(story), /LC-\d+|[\w.]+@[\w.]+|[a-f0-9]{40}|[A-Z]:\\/i);
+	}
+});

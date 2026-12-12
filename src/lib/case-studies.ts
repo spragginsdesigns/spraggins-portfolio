@@ -343,6 +343,13 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
+				id: "dashboard", label: "Personal software", title: "Keeping a job search dashboard in sync",
+				paragraphs: [
+					"The dashboard brings interviews, assignments and reminders onto one board. An open reminder can mean work is underway or waiting on a reply. The board keeps that distinction when it syncs, even after someone reopens a completed task.",
+					"The Mac and PC can each discover listings the other machine hasn’t seen. A partial import used to make missing listings disappear. Now a listing needs an explicit reason to drop off the board. A background refresh also preserves the version an edit started from, so an older draft can’t silently overwrite a newer change."
+				]
+			},
+			{
 				id: "developer-tools", label: "Developer tooling", title: "Publish small tools that someone else can use",
 				paragraphs: [
 					"I open-sourced MCP servers for Perplexity search and Neon Postgres. I also published react-steam-deck on npm, a zero-dependency React component that frames a live app inside a Steam Deck illustration. I built AI Docs Digest and DocMagic to combine documentation into Markdown for use with AI tools."

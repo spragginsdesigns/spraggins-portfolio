@@ -83,7 +83,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 // Engineering record (bundled, dated; see docs/ask-agent.md before editing)
 // ---------------------------------------------------------------------------
 
-interface RecordStory { id: string; title: string; area: string; themes: string[]; when: string; situation: string; action: string; result: string; lesson: string; attribution: string; }
+interface RecordStory { keywords?: string; id: string; title: string; area: string; themes: string[]; when: string; situation: string; action: string; result: string; lesson: string; attribution: string; }
 interface RecordDecision { id: string; title: string; when: string; decision: string; why: string; outcome: string; attribution: string; }
 interface RecordLesson { id: string; lesson: string; from: string; }
 interface RecordMilestone { date: string; event: string; area: string; }
@@ -94,12 +94,15 @@ interface EngineeringRecord { asOf: string; note: string; stories: RecordStory[]
 const RECORD: EngineeringRecord = recordJson;
 
 const ATTRIBUTION: Record<string, string> = {
+	fleet: "Austin built the engineering fleet. The fleet implemented this fix. Individual authorship by Austin is not established.",
+	"jay-and-fleet": "Jay reported the problem. The engineering fleet Austin built implemented the fix.",
 	austin: "Austin's own work.",
 	"austin-and-jay": "Shared work with his co-founder Jay.",
 	"austin-directing-agents": "Austin directed this work. AI coding agents wrote much of the code under his direction."
 };
 
 const AREA_SOURCES: Record<string, PortfolioSource> = {
+	dashboard: { label: "Job search dashboard", href: "/work/independent#dashboard" },
 	"agent-fleet": { label: "C2 and the engineering fleet", href: "/work/linecrush#c2" },
 	c2: { label: "C2 and the engineering fleet", href: "/work/linecrush#c2" },
 	"native-apps": { label: "LineCrush: iOS and Android", href: "/work/linecrush#native-apps" },
@@ -124,6 +127,10 @@ function storyText(story: RecordStory): string {
 
 function storySource(story: RecordStory): PortfolioSource {
 	const id = story.id;
+	if (id === "client-work-tty7") return { label: places.opensource.label, href: places.opensource.href };
+	if (id === "portfolio-cache") return { label: "GitHub showcase", href: "/#github" };
+	if (id === "portfolio-touch") return { label: "Writing", href: "/#blog" };
+	if (["games-interrupted-save", "games-pcm", "games-recording"].includes(id)) return areaSource("games");
 	const section = id.startsWith("sureword-") ? (/scripture|vector/.test(id) ? "grounding" : "delivery")
 		: id.startsWith("gunmetal-") || id.startsWith("games-") ? "games"
 		: id === "savealife-cpr-registration-rewrite" ? "clients"
@@ -137,8 +144,13 @@ function storySource(story: RecordStory): PortfolioSource {
 	return { label, href };
 }
 
+function storyAttribution(story: RecordStory) {
+	return ATTRIBUTION[story.attribution] ?? "Individual authorship is unknown.";
+}
+
 function presentStory(story: RecordStory) {
 	return {
+		project: storyProject(story),
 		title: story.title,
 		when: story.when || undefined,
 		themes: story.themes,
@@ -146,24 +158,50 @@ function presentStory(story: RecordStory) {
 		whatHeDid: story.action,
 		result: story.result,
 		lesson: story.lesson || undefined,
-		whoDidIt: ATTRIBUTION[story.attribution] ?? ATTRIBUTION.austin,
+		whoDidIt: storyAttribution(story),
 		href: storySource(story).href
 	};
 }
 
 const STORY_THEMES = ["any", ...Array.from(new Set(RECORD.stories.flatMap((story) => story.themes))).sort()];
 
+function storyProject(story: RecordStory): string {
+	switch (story.area) {
+		case "dashboard": return "Job search dashboard";
+		case "c2": return "LineCrush C2";
+		case "agent-fleet": return "LineCrush agent fleet";
+		case "native-apps": return "LineCrush native apps";
+		case "release": return "LineCrush releases";
+		case "linecrush-platform": return "LineCrush";
+		case "sureword": return "SureWord";
+		case "games": return "Game development";
+		case "client-work": return "Client work and public tools";
+		default: return story.area;
+	}
+}
+
 function findStories(args: Args): ToolOutcome {
 	const topic = text(args, "topic", 200);
 	const theme = text(args, "theme", 40);
 	if (!STORY_THEMES.includes(theme)) throw new ToolInputError(`"theme" must be one of: ${STORY_THEMES.join(", ")}.`);
-	const pool = theme === "any" ? RECORD.stories : RECORD.stories.filter((story) => story.themes.includes(theme));
-	const ranked = rankByQuery(pool, (story) => ({ title: `${story.title} ${story.area}`, text: storyText(story) }), topic, 4);
-	// A theme with no wording match still has stories worth telling.
-	const stories = ranked.length || theme === "any" ? ranked : pool.slice(0, 4);
+	const page = Number(args.page ?? 1);
+	const query = topic
+		.replace(/\b(?:bugs?|problems?|issues?)\b/gi, "debugging")
+		.replace(/\b(?:less|reduce|reducing) ai\b/gi, "second model review")
+		.replace(/\bjob[ -]?(?:finder|hunter(?: ai)?|search)\b/gi, "dashboard")
+		.replace(/\bsure word\b/gi, "SureWord");
+	const words = tokens(query);
+	const products = words.filter(word => ["dashboard", "c2", "sureword"].includes(word));
+	if (!products.length && words.includes("linecrush")) products.push("linecrush");
+	const pool = RECORD.stories.filter(story => !products.length || products.some(p => tokens(storyProject(story)).includes(p)));
+	const themed = theme === "any" ? pool : pool.filter(story => story.themes.includes(theme));
+	const ranked = rankByQuery(themed,
+		story => ({ title: `${story.title} ${storyProject(story)} ${story.keywords ?? ""}`, text: `${story.id} ${storyText(story)}` }), query, page * 4 + 1);
+	const matches = ranked.length || theme === "any" ? ranked : themed;
+	const stories = matches.slice((page - 1) * 4, page * 4);
 	return {
 		data: stories.length
-			? { recordAsOf: RECORD.asOf, stories: stories.map(presentStory) }
+			? { recordAsOf: RECORD.asOf, nextPage: matches.length > page * 4 ? page + 1 : null, stories: stories.map(presentStory) }
 			: { stories: [], note: "No recorded story matches. Try another wording or theme, or say the record has none.", themes: STORY_THEMES },
 		summary: stories.length ? `${stories.length} stor${stories.length === 1 ? "y" : "ies"}` : "No match",
 		sources: uniqueSources(stories.map(storySource))
@@ -365,7 +403,7 @@ function passages(): Passage[] {
 	});
 
 	for (const story of RECORD.stories) {
-		list.push({ id: `story:${story.id}`, title: `Engineering story: ${story.title}`, text: storyText(story), source: storySource(story) });
+		list.push({ id: `story:${story.id}`, title: `${storyProject(story)}: ${story.title}`, text: `${storyText(story)} ${storyAttribution(story)}`, source: storySource(story) });
 	}
 
 	passageCache = list;
@@ -803,8 +841,17 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "find_engineering_stories",
 		label: "Looked up engineering stories",
-		description: `Dated stories from Austin's engineering record, each with the situation, what he did, the measured result and who did the work: hard bugs, migrations, performance work, release engineering, store review, incidents, his own mistakes, working with AI agents, and product decisions across LineCrush, the agent fleet and C2, the native apps, SureWord, the games and client work. Use it for "tell me about a time", "hardest bug", "a mistake he made", "how does he handle X" and similar questions. Themes: ${STORY_THEMES.join(", ")}.`,
-		parameters: { type: "object", properties: { topic: { type: "string", description: "What the story should be about, in plain words. Include product names when the question does." }, theme: { type: "string", enum: STORY_THEMES, description: "Narrow to one theme, or any." } }, required: ["topic", "theme"], additionalProperties: false },
+		description: "Find dated engineering examples with problem, action, result and authorship across LineCrush, C2, SureWord, the job search dashboard, games and client work. Use for hard bugs, tradeoffs and follow-ups.",
+		parameters: {
+			type: "object",
+			properties: {
+				topic: { type: "string", description: "Product plus specific symptom or technology." },
+				theme: { type: "string", enum: STORY_THEMES, description: "Use any unless a specific theme is requested." },
+				page: { type: "integer", minimum: 1, maximum: 25, description: "Defaults to 1. For more use nextPage with the same topic and theme." }
+			},
+			required: ["topic", "theme"],
+			additionalProperties: false
+		},
 		execute: async (args) => findStories(args)
 	},
 	{

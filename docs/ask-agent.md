@@ -44,14 +44,16 @@ To add a tool, add an entry to `PORTFOLIO_TOOLS` (name, label, description, stri
 
 ## Engineering record
 
-`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 46 stories, 23 decisions, 22 lessons, 46 milestones, 65 skills with evidence and 52 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
+`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 94 stories as of December 12, 2026, 23 decisions, 22 lessons, 46 milestones, 65 skills with evidence and 52 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
+
+Story lookups return at most four entries. Repeat the same topic and theme with the returned nextPage for more. The public dashboard examples describe software behavior only. Keep all application records, employers, messages and financial information out. Project links give context and do not necessarily document the specific fix. The tool schemas and prompt carry no story bodies.
 
 It was cut from Austin's private evidence notes, and this repository is public, so every entry was screened before it went in. The same screen applies to anything added later:
 
 - Each number and date must exist in the source evidence. Give the date it was measured. When two sources disagree, leave the figure out.
 - LineCrush follows "show results, hide methods" from `CLAUDE.md`: no data sources, no pick, odds or grading logic, no guardrail, routing, prompt or security specifics, no server layout. Stories say what went wrong and what the result was. SureWord, the games and client sites can be explicit.
 - No revenue, user, customer, sales or cost figures. No internal issue IDs, commit hashes, file paths or private repository names.
-- Keep attribution honest. The `attribution` field is `austin`, `austin-and-jay` or `austin-directing-agents`, and the tools pass it to the model as a sentence. LineCrush is shared work with Jay. The fleet and C2 are Austin's design and build.
+- Keep attribution honest. The `attribution` field is `austin`, `austin-and-jay`, `austin-directing-agents`, `fleet` or `jay-and-fleet`, and the tools pass it to the model as a sentence. LineCrush is shared work with Jay. The fleet and C2 are Austin's design and build.
 - Company outages and anything personal beyond what the site already says stay out.
 
 LineCrush repository scale (commits, API handlers, tables) is deliberately not in the record. `src/lib/stats.ts` stays the single source for those.
