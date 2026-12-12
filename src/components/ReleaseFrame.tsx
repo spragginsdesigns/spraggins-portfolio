@@ -1,10 +1,12 @@
 import Image from "next/image";
 import styles from "./Portfolio.module.css";
 
+import { projects } from "@/lib/projects";
+
 export const lineCrushRelease = {
 	category: "Sports research",
 	platform: "Native iPad app",
-	image: "/images/work/editorial-linecrush.webp",
+	image: projects.linecrush.image,
 	width: 825,
 	height: 1100,
 	alt: "The shipped LineCrush native iPad app, with a historical player-statistics chart and research navigation",
