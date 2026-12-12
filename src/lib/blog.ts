@@ -10,8 +10,30 @@ interface ArticleDesign {
 	figures?: { caption: string; items: { value: string; label: string }[] };
 }
 
+interface Scripture {
+	reference: string;
+	text: string;
+	url: string;
+}
+
+// SureWord's public KJV pages use chapter URLs and a verse fragment.
+function readScripture(value: Pick<Scripture, "reference" | "text"> | undefined, slug: string): Scripture {
+	const match = value?.reference?.match(/^((?:[1-3] )?[A-Za-z]+(?: [A-Za-z]+)*) ([1-9]\d*):([1-9]\d*)$/);
+	if (!match || !value?.text?.trim()) {
+		throw new Error(`Missing or invalid KJV scripture for ${slug}. Include a reference like "Psalm 4:8" and its text.`);
+	}
+	const [, book, chapter, verse] = match;
+	const bookSlug = book === "Psalm" ? "psalms" : book.toLowerCase().replaceAll(" ", "-");
+	return {
+		reference: value.reference,
+		text: value.text,
+		url: `https://sureword.app/kjv/${bookSlug}/${chapter}#v${verse}`
+	};
+}
+
 export interface BlogPost {
 	feature?: ArticleDesign;
+	scripture: Scripture;
 	slug: string;
 	title: string;
 	description: string;
@@ -92,6 +114,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		cover: typeof data.cover === "string" ? data.cover : undefined,
 		featured: data.featured || false,
 		feature: data.feature,
+		scripture: readScripture(data.scripture, slug),
 		content
 	};
 }
