@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { portraitImage } from "@/lib/social-images";
 import Link from "next/link";
 import { ArrowLeft, Download, Mail } from "lucide-react";
 import Header from "@/components/Header";
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
 		description,
 		url: pageUrl,
 		type: "profile",
-		images: [{ url: "/images/work/austin-social.jpg", width: 1200, height: 630, alt: title }]
+		images: [portraitImage]
 	},
 	twitter: {
 		card: "summary_large_image",
 		title,
 		description,
-		images: ["/images/work/austin-social.jpg"]
+		images: [portraitImage]
 	}
 };
 

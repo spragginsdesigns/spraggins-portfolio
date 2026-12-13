@@ -1,3 +1,4 @@
+import { portraitImage } from "@/lib/social-images";
 import Guide from "@/components/ask/Guide";
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
@@ -15,12 +16,6 @@ const poppins = Poppins({
 
 const siteTitle = "Austin Spraggins | Senior Software Engineer & LineCrush Co-Founder";
 const siteDescription = "Austin Spraggins started LineCrush's native apps and leads their releases. Explore his work in applied AI, full-stack engineering, and native mobile.";
-const socialImage = {
-	url: "/images/work/austin-social.jpg",
-	width: 1200,
-	height: 630,
-	alt: "Austin Spraggins, senior software engineer and LineCrush co-founder"
-};
 
 export const metadata: Metadata = {
 	title: siteTitle,
@@ -38,7 +33,7 @@ export const metadata: Metadata = {
 		description: siteDescription,
 		url: "https://www.spragginsdesigns.xyz/",
 		siteName: "Austin Spraggins",
-		images: [socialImage],
+		images: [portraitImage],
 		locale: "en_US",
 		type: "website"
 	},
@@ -46,7 +41,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: siteTitle,
 		description: siteDescription,
-		images: [socialImage],
+		images: [portraitImage],
 		creator: "@spragginsdesign",
 		site: "@spragginsdesign"
 	},

@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { sierraImage } from "@/lib/social-images";
 import Link from "next/link";
 import { ArrowLeft, Rss } from "lucide-react";
 import ArticleGallery from "@/components/blog/ArticleGallery";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 		types: { "application/rss+xml": `${SITE_URL}/feed.xml` }
 	},
 	openGraph: {
+		images: [sierraImage],
 		title: "Dev Blog | Austin Spraggins",
 		description:
 			"Engineering notes on autonomous AI agent fleets, full-stack development, game dev, and startup life at LineCrush.",
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
 		type: "website"
 	},
 	twitter: {
+		images: [sierraImage],
 		card: "summary_large_image",
 		title: "Dev Blog | Austin Spraggins",
 		description:

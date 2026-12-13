@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -61,6 +62,14 @@ export default function About() {
 							products of my own. I&apos;m still learning every day.
 						</p>
 					</header>
+					<Image
+						src="/images/work/sierra.webp"
+						alt=""
+						width={2172}
+						height={724}
+						sizes="(max-width: 1422px) 90vw, 1280px"
+						className={styles.panorama}
+					/>
 					<div className={styles.storyGrid}>
 						<aside className={styles.context} aria-label="What matters to me">
 							<div className={styles.personal}>
