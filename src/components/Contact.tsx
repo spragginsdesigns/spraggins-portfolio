@@ -1,5 +1,7 @@
 "use client";
 
+import { portfolioContext } from "@/components/PortfolioAnalytics";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -43,7 +45,7 @@ const Contact: React.FC = () => {
 				headers: {
 					"Content-Type": "application/json"
 				},
-				body: JSON.stringify({ name, email, message, website })
+				body: JSON.stringify({ name, email, message, website, engagement: portfolioContext() })
 			});
 
 			if (!response.ok) {

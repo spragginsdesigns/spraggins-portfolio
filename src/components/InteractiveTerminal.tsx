@@ -1,5 +1,7 @@
 "use client";
 
+import { trackPortfolioEvent } from "@/components/PortfolioAnalytics";
+
 import { currentArticle, readingPosition } from "./ask/reading";
 
 import dynamic from "next/dynamic";
@@ -213,6 +215,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 	const ask = async (rawQuestion: string, retry?: Answer) => {
 		const nextQuestion = rawQuestion.trim();
 		if (!nextQuestion || controllerRef.current) return;
+		trackPortfolioEvent("ask");
 		const controller = new AbortController();
 		const requestId = ++requestIdRef.current;
 		const answer: Answer = {

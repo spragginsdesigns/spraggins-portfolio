@@ -2,7 +2,8 @@ import { portraitImage } from "@/lib/social-images";
 import Guide from "@/components/ask/Guide";
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { Suspense } from "react";
+import PortfolioAnalytics from "@/components/PortfolioAnalytics";
 import MotionProvider from "@/components/MotionProvider";
 import { PROFILE_SAME_AS } from "@/lib/profiles";
 import "./globals.css";
@@ -165,7 +166,7 @@ export default function RootLayout({
 			</head>
 			<body className="font-sans bg-background text-foreground">
 				<MotionProvider>{children}<Guide /></MotionProvider>
-				<Analytics />
+				<Suspense fallback={null}><PortfolioAnalytics /></Suspense>
 			</body>
 		</html>
 	);

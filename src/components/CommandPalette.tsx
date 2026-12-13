@@ -1,5 +1,7 @@
 "use client";
 
+import { trackPortfolioEvent } from "@/components/PortfolioAnalytics";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -221,6 +223,7 @@ export const CommandPalette: React.FC = () => {
 			if (item.id === "ask" || item.id === "terminal") {
 				openGuide({ shell: item.id === "terminal" });
 			} else if (item.external) {
+				if (item.id === "github" || item.id === "linkedin") trackPortfolioEvent(item.id);
 				window.open(item.href, "_blank", "noopener,noreferrer");
 			} else {
 				router.push(item.href);

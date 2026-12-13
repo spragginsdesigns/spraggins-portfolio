@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 		<LegalPage
 			eyebrow="Legal"
 			title="Privacy Policy"
-			updated="December 11, 2026"
+			updated="December 13, 2026"
 			intro={
 				<p>
 					SpragginsDesigns is a sole proprietorship operated by Austin Spraggins. This policy covers this website and
@@ -32,6 +32,12 @@ export default function PrivacyPage() {
 							This website does not require an account and does not sell or rent personal information. Echo only
 							processes the phone number and message content of its owner, who opted in by texting the assistant.
 						</p>
+					)
+				},
+				{
+					heading: "Portfolio analytics",
+					body: (
+						<p>We use Vercel Analytics and measure visits, résumé views and download clicks, case studies, social links, guide use and successful contact submissions. Some links have a code that lets Austin associate activity with an application he sent. Anyone with that link can use it. We use a random browser ID for up to 90 days and tab storage for a session that expires after 30 minutes of inactivity. Our private engagement report keeps events for up to 90 days and excludes messages and contact details. A daily network address hash limits abuse. Do Not Track and Global Privacy Control disable this engagement tracking.</p>
 					)
 				},
 				{
