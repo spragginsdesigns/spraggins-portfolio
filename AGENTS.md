@@ -145,7 +145,7 @@ The homepage leads with the engineering introduction, selected work, and Austin'
 
 ### API Routes
 
-- `/api/ask-ai` - Portfolio agent: OpenAI Responses API (`gpt-6.2-sol`, medium reasoning) with read-only tools over the portfolio, the live work ledger, public GitHub and Steam. Read `docs/ask-agent.md` before changing it; its privacy rules mirror the Content and Blog Post Guidelines below.
+- `/api/ask-ai` - Portfolio agent: OpenAI Responses API (`gpt-6.2-sol`, medium reasoning) with read-only tools over the portfolio, the live work ledger, SureWord's public release journal, public GitHub and Steam. Read `docs/ask-agent.md` before changing it; its privacy rules mirror the Content and Blog Post Guidelines below.
 - `/api/portfolio-tools` - The same tools over plain HTTP for WebMCP browser agents (no model runs)
 - `/api/send-email` - Contact form submission using Nodemailer (Gmail SMTP)
 - `/api/youtube-stats` - Fetches YouTube channel statistics

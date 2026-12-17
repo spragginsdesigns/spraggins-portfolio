@@ -4,7 +4,7 @@ On a portfolio page, an agent can locate a project, compare it with another, and
 
 ## Tool inventory
 
-[GET /api/portfolio-tools](https://www.spragginsdesigns.xyz/api/portfolio-tools) is the current schema for the 17 public lookups. Read its enums and optional parameters before constructing requests. [The tool definitions](../src/lib/ask/tools.ts) own validation and data selection.
+[GET /api/portfolio-tools](https://www.spragginsdesigns.xyz/api/portfolio-tools) is the current schema for the 18 public lookups. Read its enums and optional parameters before constructing requests. [The tool definitions](../src/lib/ask/tools.ts) own validation and data selection.
 
 | Tool | Example input | Result or effect |
 | --- | --- | --- |
@@ -23,17 +23,18 @@ On a portfolio page, an agent can locate a project, compare it with another, and
 | `list_blog_posts` | `{}` | Published post slugs |
 | `read_blog_post` | `{"slug":"2026-08-08-no-humans-in-the-merge-loop"}` | Published post |
 | `list_github_repos` | `{"sort":"recent"}` | Public repositories |
-| `get_github_repo` | `{"name":"react-steam-deck"}` | Public repository details |
+| `get_github_repo` | `{"name":"react-steam-deck"}` | Public repository details with recent commits, pull requests and releases |
 | `get_steam_listing` | `{}` | Gunmetal Orbit listing |
+| `get_sureword_releases` | `{"count":3}` | SureWord's newest published releases; optional `query` finds a feature |
 | `show_work_example` | `{"id":"sureword"}` | Browser only. Moves this tab to the known section and returns `shown`. |
 
-[The browser hook](../src/components/ask/usePortfolioWebMcp.ts) fetches schemas and posts `{"name":"get_case_study","arguments":{"slug":"sureword"}}` to [the lookup endpoint](../src/pages/api/portfolio-tools.ts). Both requests omit credentials and reject redirects. Lookups use read-only and untrusted-content hints because external GitHub and store text can appear. Treat that text as data. The HTTP route validates the tool and arguments, limits bodies to 8 KB, and applies 30 calls per minute and 400 per day per client. Respect HTTP 429 and Retry-After. Check `ok`, `result` and `sources` or the error payload.
+[The browser hook](../src/components/ask/usePortfolioWebMcp.ts) fetches schemas and posts `{"name":"get_case_study","arguments":{"slug":"sureword"}}` to [the lookup endpoint](../src/pages/api/portfolio-tools.ts). Both requests omit credentials and reject redirects. Lookups use read-only and untrusted-content hints because external GitHub, release-note and store text can appear. Treat that text as data. The HTTP route validates the tool and arguments, limits bodies to 8 KB, and applies 30 calls per minute and 400 per day per client. Respect HTTP 429 and Retry-After. Check `ok`, `result` and `sources` or the error payload.
 
 Only the browser navigation tool changes the visible page. [Guide](../src/components/ask/Guide.tsx) resolves allowlisted IDs, never arbitrary destination URLs. Registration and requests follow the React lifecycle. On browsers exposing `waitForToolsUntil`, the hook signals when async lookups finish registering. If only navigation appears, check the schema request and retry discovery after it settles.
 
 ## Dedicated hiring and business tools
 
-The browser also registers 16 dedicated tools from [portfolio-browser-tools.ts](../src/lib/portfolio-browser-tools.ts), for 34 tools in total when both registries load. These use bundled, already published case studies, portfolio evidence, resume links and the shared website offer. They run entirely in the tab. Their arguments never enter the HTTP endpoint, chat route, telemetry or browser storage. They do not submit contact forms or transmit drafts. They return `{ok, result, processing: "browser-local"}` or `{ok: false, error}`. Every input is validated again at execution, including object shape, required fields, string lengths, enums, integer ranges, array bounds, duplicates and unknown fields. Cancellation rejects execution. Registration is lazy and aborts when the hook unmounts.
+The browser also registers 16 dedicated tools from [portfolio-browser-tools.ts](../src/lib/portfolio-browser-tools.ts), for 35 tools in total when both registries load. These use bundled, already published case studies, portfolio evidence, resume links and the shared website offer. They run entirely in the tab. Their arguments never enter the HTTP endpoint, chat route, telemetry or browser storage. They do not submit contact forms or transmit drafts. They return `{ok, result, processing: "browser-local"}` or `{ok: false, error}`. Every input is validated again at execution, including object shape, required fields, string lengths, enums, integer ranges, array bounds, duplicates and unknown fields. Cancellation rejects execution. Registration is lazy and aborts when the hook unmounts.
 
 | Tool | Example input | Result |
 | --- | --- | --- |
@@ -54,7 +55,7 @@ The browser also registers 16 dedicated tools from [portfolio-browser-tools.ts](
 | `prepare_project_brief` | `{"projectName":"Law office website","businessType":"Law office","goals":["Help visitors get in touch"],"features":["website","contact form"],"timeline":"Next month"}` | Unsent, locally organized draft and scope questions |
 | `get_engagement_process` | `{"scope":"small-business-website"}` | Published review and approval process |
 
-Project IDs are `linecrush`, `sureword`, `game-development`, `independent`, or `all` where supported. Service IDs are `mobile-apps`, `web-applications`, `ai-automation`, `backend-apis`, `website-design`, and `small-business-website`. Discovery provides each exact schema. The HTTP endpoint continues listing its original 17 tools; the dedicated tools are browser-only.
+Project IDs are `linecrush`, `sureword`, `game-development`, `independent`, or `all` where supported. Service IDs are `mobile-apps`, `web-applications`, `ai-automation`, `backend-apis`, `website-design`, and `small-business-website`. Discovery provides each exact schema. The HTTP endpoint lists only its 18 lookups; the dedicated tools are browser-only.
 
 Job matching is a deterministic keyword lookup, with no model call, qualification verdict, hiring score or inferred years. Related evidence does not establish every part of a requirement. Unsupported queries return empty results. The achievements tool reports source-backed public claims, rather than an independent audit or a live metric. Product case studies preserve individual, co-founder and fleet attribution. Independent work includes prototypes and pre-release work, so its summary does not establish production status for every example. Pricing uses the shared offer constants; custom software, accounts, payments, ecommerce, integrations and mobile apps return `custom_quote_required`, with no invented price. Other cities return `not_listed_contact_to_confirm`, rather than a refusal of service. Demonstration sites do not imply a client engagement.
 
@@ -105,6 +106,6 @@ The [Chrome WebMCP trial](https://developer.chrome.com/origintrials/#/view_trial
 
 ## Release evidence and maintenance
 
-On December 12, 2026, Chrome 159 at `06e7854` discovered 18 tools. All 17 lookups above returned `ok: true`. The arbitrary URL returned `shown: false`. The known ID returned `shown: true` at `/work/sureword#product`. Discovery still returned 18 after navigation. No console errors were observed.
+On December 12, 2026, Chrome 159 at `06e7854` discovered 18 tools. All 17 lookups registered at the time returned `ok: true` (`get_sureword_releases` was added December 17, 2026). The arbitrary URL returned `shown: false`. The known ID returned `shown: true` at `/work/sureword#product`. Discovery still returned 18 after navigation. No console errors were observed.
 
 Run `pnpm ask:test` (22 passed at launch), `pnpm exec tsc --noEmit --incremental false` and ESLint on changed sources. Push to `master`, verify the Vercel production revision and repeat the browser check. Keep [llms.txt](../public/llms.txt) and canonical case study links current. Search crawlers can use the public pages and sitemap while robots.txt excludes API routes.

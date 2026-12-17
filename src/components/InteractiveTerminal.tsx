@@ -61,6 +61,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
 	list_github_repos: FolderGit2,
 	get_github_repo: FolderGit2,
 	get_steam_listing: Gamepad2,
+	get_sureword_releases: Newspaper,
 	find_engineering_stories: BookOpen,
 	get_decisions_and_lessons: FileText,
 	get_career_timeline: Activity,

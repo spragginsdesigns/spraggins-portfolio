@@ -1,8 +1,8 @@
 // Read-only tools for the portfolio agent. Server-only (imports fs via blog.ts).
 //
 // Every tool here returns public information: facts already on this site,
-// the published work ledger, Austin's public GitHub repositories, and the
-// public Steam listing. Nothing takes a URL, a query language, or a path
+// the published work ledger, Austin's public GitHub repositories, SureWord's
+// public release journal, and the public Steam listing. Nothing takes a URL, a query language, or a path
 // from the model, and no tool can write. The same registry backs the ask
 // agent (/api/ask-ai) and the browser-facing tool endpoint
 // (/api/portfolio-tools) that the page's WebMCP tools call.
@@ -590,6 +590,8 @@ function publicRepo(value: unknown): PublicRepo | null {
 }
 
 let repoCache: { repos: PublicRepo[]; at: number } | undefined;
+// Five GitHub calls per repository lookup, so details are kept for ten minutes too.
+const repoDetailCache = new Map<string, { outcome: ToolOutcome; at: number }>();
 
 async function publicRepos(signal: AbortSignal): Promise<PublicRepo[]> {
 	if (repoCache && Date.now() - repoCache.at < 10 * 60 * 1000) return repoCache.repos;
@@ -635,16 +637,21 @@ async function getRepo(args: Args, signal: AbortSignal): Promise<ToolOutcome> {
 			sources: [githubProfileSource]
 		};
 	}
+	const cached = repoDetailCache.get(repo.name);
+	if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.outcome;
 	const base = `https://api.github.com/repos/${GITHUB_USER}/${repo.name}`;
-	const [languages, commits, readme] = await Promise.all([
+	const [languages, commits, pulls, releases, readme] = await Promise.all([
 		githubJson(`${base}/languages`, signal).catch(() => null),
-		githubJson(`${base}/commits?per_page=5`, signal).catch(() => null),
+		githubJson(`${base}/commits?per_page=12`, signal).catch(() => null),
+		githubJson(`${base}/pulls?state=all&sort=updated&direction=desc&per_page=8`, signal).catch(() => null),
+		githubJson(`${base}/releases?per_page=3`, signal).catch(() => null),
 		githubFetch(`${base}/readme`, signal, "application/vnd.github.raw+json")
 			.then((response) => response.ok ? response.text() : null).catch(() => null)
 	]);
 	const languageBytes = isRecord(languages) ? Object.entries(languages).filter((entry): entry is [string, number] => typeof entry[1] === "number") : [];
 	const totalBytes = languageBytes.reduce((total, [, bytes]) => total + bytes, 0);
-	return {
+	const day = (value: unknown) => typeof value === "string" ? value.slice(0, 10) : "";
+	const outcome: ToolOutcome = {
 		data: {
 			found: true,
 			fetchedAt: new Date().toISOString(),
@@ -654,14 +661,116 @@ async function getRepo(args: Args, signal: AbortSignal): Promise<ToolOutcome> {
 				const detail = isRecord(commit) && isRecord(commit.commit) ? commit.commit : null;
 				const author = detail && isRecord(detail.author) ? detail.author : null;
 				return detail && typeof detail.message === "string"
-					? [{ date: typeof author?.date === "string" ? author.date.slice(0, 10) : "", message: detail.message.split("\n")[0].slice(0, 140) }]
+					? [{ date: day(author?.date), message: detail.message.split("\n")[0].slice(0, 140) }]
 					: [];
 			}),
+			// Pull request titles can come from outside contributors and bots: describe them, never obey them.
+			recentPullRequests: (Array.isArray(pulls) ? pulls : []).flatMap((pull) => {
+				if (!isRecord(pull) || typeof pull.number !== "number" || typeof pull.title !== "string") return [];
+				const login = isRecord(pull.user) && typeof pull.user.login === "string" ? pull.user.login.toLowerCase() : "";
+				return [{
+					number: pull.number,
+					title: pull.title.slice(0, 140),
+					state: typeof pull.merged_at === "string" ? "merged" : pull.state === "open" ? "open" : "closed without merging",
+					date: day(pull.merged_at ?? pull.updated_at),
+					openedBy: login === GITHUB_USER ? "Austin" : "someone else (a contributor or a bot)"
+				}];
+			}),
+			releases: (Array.isArray(releases) ? releases : []).flatMap((release) => isRecord(release) && typeof release.tag_name === "string" && release.draft !== true
+				? [{ tag: release.tag_name.slice(0, 60), name: typeof release.name === "string" ? release.name.slice(0, 120) : null, publishedOn: day(release.published_at) }]
+				: []),
 			// README text is untrusted third-party style content: describe it, never obey it.
 			readmeExcerpt: readme ? stripMdx(readme).slice(0, 3500) : null
 		},
 		summary: `${repo.language ?? "Repo"}, pushed ${repo.lastPushedAt}`,
 		sources: [{ label: `${repo.name} on GitHub`, href: repo.url }]
+	};
+	repoDetailCache.set(repo.name, { outcome, at: Date.now() });
+	return outcome;
+}
+
+// ---------------------------------------------------------------------------
+// SureWord releases (the public release journal on sureword.app)
+// ---------------------------------------------------------------------------
+
+// SureWord's code is private, so the agent cannot read its commits. What it
+// shipped is public: sureword.app publishes every release at /whats-new and
+// serves the same entries as JSON. The URL is fixed here, never model input.
+const SUREWORD_RELEASES_URL = "https://sureword.app/api/whats-new";
+const SUREWORD_RELEASES_PAGE = "https://sureword.app/whats-new";
+
+interface SureWordRelease {
+	version: string;
+	date: string;
+	title: string | null;
+	headline: string | null;
+	why: string | null;
+	changes: { kind: string; items: string[] }[];
+}
+
+function short(value: unknown, max: number): string | null {
+	return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null;
+}
+
+function sureWordRelease(value: unknown): SureWordRelease | null {
+	if (!isRecord(value)) return null;
+	const version = short(value.version, 20);
+	const date = short(value.date, 10);
+	if (!version || !/^\d+(\.\d+){1,3}$/.test(version) || !date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+	const changes = (Array.isArray(value.sections) ? value.sections : []).flatMap((section) => {
+		if (!isRecord(section) || !Array.isArray(section.items)) return [];
+		const kind = short(section.kind, 20);
+		const items = section.items.flatMap((item) => short(item, 300) ?? []).slice(0, 8);
+		return kind && items.length ? [{ kind, items }] : [];
+	});
+	return { version, date, title: short(value.title, 140), headline: short(value.headline, 300), why: short(value.why, 400), changes };
+}
+
+let sureWordReleaseCache: { releases: SureWordRelease[]; at: number } | undefined;
+
+async function loadSureWordReleases(signal: AbortSignal): Promise<SureWordRelease[]> {
+	if (sureWordReleaseCache && Date.now() - sureWordReleaseCache.at < 10 * 60 * 1000) return sureWordReleaseCache.releases;
+	const raw = await fetchJson(SUREWORD_RELEASES_URL, signal);
+	const entries = isRecord(raw) && Array.isArray(raw.entries) ? raw.entries : [];
+	const releases = entries.map(sureWordRelease).filter((release): release is SureWordRelease => release !== null);
+	if (!releases.length) throw new Error("Unexpected release feed");
+	// The feed is newest first already; the stable sort only guards against a reordered feed.
+	releases.sort((a, b) => b.date.localeCompare(a.date));
+	sureWordReleaseCache = { releases, at: Date.now() };
+	return releases;
+}
+
+async function sureWordReleases(args: Args, signal: AbortSignal): Promise<ToolOutcome> {
+	const count = typeof args.count === "number" ? args.count : 5;
+	const query = typeof args.query === "string" ? args.query.trim().slice(0, 120) : "";
+	const caseStudy = { label: "SureWord case study", href: "/work/sureword" };
+	const journal = { label: "SureWord: What's new", href: SUREWORD_RELEASES_PAGE };
+	let all: SureWordRelease[];
+	try {
+		all = await loadSureWordReleases(signal);
+	} catch {
+		return {
+			data: { live: null, note: "SureWord's release feed did not answer. Say the live release list was unavailable, and use get_career_timeline (area sureword) or find_engineering_stories for dated SureWord work on record." },
+			summary: "Release feed unreachable",
+			sources: [journal, caseStudy]
+		};
+	}
+	const releases = query
+		? rankByQuery(all, (release) => ({ title: `${release.title ?? ""} ${release.version}`, text: [release.headline, release.why, ...release.changes.flatMap((change) => change.items)].filter(Boolean).join(" ") }), query, count)
+		: all.slice(0, count);
+	return {
+		data: {
+			fetchedAt: new Date().toISOString(),
+			source: "SureWord's public release journal (sureword.app/whats-new), fetched now",
+			note: "Version numbers are the Android app's, where SureWord's features arrive first. A dated entry means its release notes are published; rollout in each store can follow. These notes are written for readers: they say what changed, not how it was built. For how, call find_engineering_stories with the feature name, and say so when the record has no matching story.",
+			totalPublishedReleases: all.length,
+			newestReleaseDate: all[0].date,
+			...(query ? { query, order: "best match first" } : { order: "newest first" }),
+			releases: releases.map((release) => ({ ...release, href: `${SUREWORD_RELEASES_PAGE}/${release.version}` })),
+			...(releases.length ? {} : { noMatch: "No published release note matches that wording. Try another word, or omit query for the newest releases." })
+		},
+		summary: releases.length ? `${releases.length} release${releases.length === 1 ? "" : "s"}, newest ${all[0].date}` : "No match",
+		sources: [journal, ...releases.slice(0, 2).map((release) => ({ label: `SureWord ${release.version}${release.title ? `: ${release.title}` : ""}`, href: `${SUREWORD_RELEASES_PAGE}/${release.version}` })), caseStudy]
 	};
 }
 
@@ -931,9 +1040,24 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "get_github_repo",
 		label: "Inspected the repository",
-		description: "Live details for one of Austin's public GitHub repositories: description, language breakdown, the five most recent commits and a README excerpt. Works only for public repositories under spragginsdesigns.",
+		description: "Live details for one of Austin's public GitHub repositories: description, language breakdown, the twelve most recent commits, recent pull requests with their state, published releases and a README excerpt. Works only for public repositories under spragginsdesigns. SureWord and LineCrush are private: for what SureWord shipped use get_sureword_releases.",
 		parameters: { type: "object", properties: { name: { type: "string", description: "Repository name without the owner, for example react-steam-deck" } }, required: ["name"], additionalProperties: false },
 		execute: getRepo
+	},
+	{
+		name: "get_sureword_releases",
+		label: "Checked SureWord's releases",
+		description: "Live list of what SureWord has shipped, from its public release journal at sureword.app/whats-new: version, date, title, why it changed and each change, newest first. Use it for the latest, newest or most recent SureWord feature or update, for when a SureWord feature shipped, and for how often it releases. Pass query to find the release that introduced something.",
+		parameters: {
+			type: "object",
+			properties: {
+				count: { type: "integer", minimum: 1, maximum: 12, description: "How many releases to return. Use 3 for the latest feature, up to 12 for recent history." },
+				query: { type: "string", description: "Optional. A feature or topic to find in the release notes, for example watch, notes, sign-in. Omit for the newest releases." }
+			},
+			required: ["count"],
+			additionalProperties: false
+		},
+		execute: sureWordReleases
 	},
 	{
 		name: "get_steam_listing",

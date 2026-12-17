@@ -57,6 +57,9 @@
       "name": "react-steam-deck"
     },
     "get_steam_listing": {},
+    "get_sureword_releases": {
+      "count": 3
+    },
     "match_job_requirements": {
       "requirements": [
         "SwiftUI iOS app releases",

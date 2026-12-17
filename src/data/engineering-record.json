@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-12",
+	"asOf": "2026-12-17",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
 		{
@@ -938,6 +938,22 @@
 			"attribution": "austin-directing-agents"
 		},
 		{
+			"id": "sureword-watch-companion",
+			"keywords": "latest newest recent feature smartwatch Wear OS Apple Watch watchOS Galaxy Watch dictation",
+			"title": "A watch companion that cannot lose or duplicate a note",
+			"area": "sureword",
+			"themes": [
+				"product-decision",
+				"testing"
+			],
+			"when": "December 17, 2026",
+			"situation": "SureWord's daily devotional, Pick Up Your Cross, lived on the phone. Putting it on a watch, with a way to dictate a thought, meant handling a device that drops its connection, retries a send, and can still hold yesterday's reading or another account's text after a sign-out.",
+			"action": "Austin added a native Kotlin app for Wear OS and a SwiftUI app for Apple Watch that both use the paired phone's account. The phone keeps sign-in, consent, fetching the reading and saving notes. The watch reads synced state (the Wear OS Data Layer on Android, WatchConnectivity on Apple), keeps an encrypted snapshot and outbox, and saves only text the reader has reviewed. Each note carries a stable ID, its verse and its original devotional day, so a retry cannot create a second note, and a sign-out or account change clears the watch.",
+			"result": "The public release notes for Android 1.164.0, dated December 17, 2026, describe reading the verse, application and question on a paired Wear OS watch (Galaxy Watch4 and newer) and saving a dictated note that opens the same devotional on the phone. The Apple Watch app was built in the same change. On that date the whole release, Wear OS included, was still marked pending verification on paired watches, so the notes were public before store rollout was confirmed.",
+			"lesson": "",
+			"attribution": "austin-directing-agents"
+		},
+		{
 			"id": "c2-optimistic",
 			"keywords": "hardest complex concurrency optimistic UI",
 			"title": "A refresh reversed edits that were still saving",
@@ -1839,6 +1855,11 @@
 			"date": "2026-11-15",
 			"event": "Submitted Cut Loose, a solo Unreal Engine 5.8 C++ entry, to the 2026 Epic AI MegaJam.",
 			"area": "games"
+		},
+		{
+			"date": "2026-12-17",
+			"event": "SureWord's watch companions for Wear OS and Apple Watch were built. Android 1.164.0's release notes that day add the daily devotional and dictated notes on a paired Wear OS watch, pending verification on paired watches.",
+			"area": "sureword"
 		}
 	],
 	"skills": [
@@ -2289,6 +2310,14 @@
 			]
 		},
 		{
+			"skill": "Wear OS and Apple Watch companion apps",
+			"category": "mobile",
+			"evidence": "SureWord's watch companions, built 2026-12-17: a native Kotlin Wear OS app with a Tile and complications that syncs through the Data Layer, and a SwiftUI Apple Watch app with widgets that syncs through WatchConnectivity. Both use the paired phone's account and queue reviewed, dictated notes with a stable ID so a retry saves exactly one. Release pending verification on paired watches as of that date.",
+			"where": [
+				"SureWord"
+			]
+		},
+		{
 			"skill": "Expo and React Native",
 			"category": "mobile",
 			"evidence": "SureWord's Android app on Expo SDK 57 and React Native 0.86.3 with three local native modules, from 1.0.0 on 2026-08-09 to 1.125.0 on 2026-11-17.",
@@ -2575,6 +2604,11 @@
 			"subject": "SureWord",
 			"fact": "A read-only check recorded 31,102 verse embeddings in pgvector.",
 			"as_of": "2026-08-28"
+		},
+		{
+			"subject": "SureWord",
+			"fact": "The public release journal at sureword.app/whats-new listed 178 published releases, the newest being Android 1.164.0 with the Wear OS watch companion. The count is a snapshot of a list that grows with each release.",
+			"as_of": "2026-12-17"
 		},
 		{
 			"subject": "Gunmetal Orbit",

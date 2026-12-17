@@ -6,7 +6,7 @@ Personal portfolio website showcasing my work as a **Senior Software Engineer an
 
 ## Live Site
 
-See [WebMCP operations](docs/webmcp.md) for all 34 tools, security boundaries, production checks and trial renewal.
+See [WebMCP operations](docs/webmcp.md) for all 35 tools, security boundaries, production checks and trial renewal.
 
 **[spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/)**
 
