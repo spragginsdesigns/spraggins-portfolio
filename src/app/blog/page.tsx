@@ -47,6 +47,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
 	const posts = getAllPosts();
+	const categories = getActiveCategories(posts);
 
 	const blogJsonLd = {
 		"@context": "https://schema.org",
@@ -92,10 +93,10 @@ export default function BlogPage() {
 			/>
 
 			<BlogListing
-				title={BLOG_CATEGORIES.engineering.title}
-				intro={BLOG_CATEGORIES.engineering.intro}
+				title={categories.length ? "Writing" : BLOG_CATEGORIES.engineering.title}
+				intro={categories.length ? "Engineering notes, interview notes, and code I wrote by hand." : BLOG_CATEGORIES.engineering.intro}
 				posts={posts}
-				categories={getActiveCategories(posts)}
+				categories={categories}
 			/>
 		</main>
 	);

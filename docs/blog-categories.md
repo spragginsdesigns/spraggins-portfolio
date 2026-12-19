@@ -59,6 +59,18 @@ Two more rules:
 - No LineCrush code. Use SureWord, the games, this portfolio, or code written for the post.
 - Fenced code blocks are highlighted by `rehype-pretty-code` (theme `github-dark`); give each block its language.
 
+## Cover art
+
+Austin, 2026-12-19: "use the same style artwork and dont use the api for gpt image, just call codex $imagegen". Each post gets one print in `public/images/blog/prints/`, 1774 x 887 WebP, used as both `cover` and `feature.image`.
+
+Generate it with the Codex CLI's built-in image generator, never the image API. Put the prompt in a file that starts with `$imagegen` and pipe it in, with two existing prints attached as style references:
+
+```bash
+codex exec --skip-git-repo-check -s workspace-write -C <scratch dir> -i <print-1.png> -i <print-2.png> - < prompt.txt
+```
+
+The prompt names the output file, the subject, and the style: a vintage risograph or woodcut screen print with halftone grain, in near-black, acid lime, deep teal, warm cream and a small coral-orange accent, 2:1 landscape, with the left 40 percent left as plain near-black for the headline, and no words, numbers or logos. Passing the prompt as an argument to a backgrounded `codex exec` fails with "No prompt provided via stdin"; the piped form works. Convert the PNG to WebP at quality 86.
+
 ## Voice
 
 Both categories are Austin writing as himself. Use the `my-writing-style` skill, and no em dashes, as on the rest of the site.

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ChevronDown, Terminal } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
+import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { formatDate } from "@/lib/format-date";
 import TableOfContents, { type TocHeading } from "@/components/TableOfContents";
 import styles from "./ArticleFeature.module.css";
@@ -28,7 +29,7 @@ export function ArticleFeature({ post, headings, children }: {
 				)}
 				<nav className={styles.mast} aria-label="Article navigation">
 					<Link href="/" className={styles.author}>Austin Spraggins</Link>
-					<span className={styles.publication}><Terminal aria-hidden="true" /> Engineering notes</span>
+					<span className={styles.publication}><Terminal aria-hidden="true" /> {BLOG_CATEGORIES[post.category].title}</span>
 					<Link href="/blog" className={styles.back}><ArrowLeft size={17} aria-hidden="true" /> All writing</Link>
 				</nav>
 				<div className={styles.titleBlock}>

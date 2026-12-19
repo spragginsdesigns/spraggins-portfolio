@@ -1,0 +1,68 @@
+---
+title: "Writing Code by Hand Again"
+description: "Most of my code since 2025 has been written by AI agents I direct. I started a repo where I write it myself and the AI is only allowed to tutor me."
+cover: "/images/blog/prints/by-hand.webp"
+scripture:
+  reference: "Ecclesiastes 9:10"
+  text: "Whatsoever thy hand findeth to do, do it with thy might; for there is no work, nor device, nor knowledge, nor wisdom, in the grave, whither thou goest."
+feature:
+  image: "/images/blog/prints/by-hand.webp"
+  headline: ["Writing Code", "by Hand", "*Again*"]
+  lead: "I direct AI agents for a living. This month I started writing the code myself again, one small lesson at a time."
+  quote: "They explain, quiz me and review. They don't write the code."
+date: "2026-12-19"
+category: "by-hand"
+tags: ["JavaScript", "Learning", "AI"]
+readTime: "4 min"
+featured: false
+---
+
+Most of my code since 2025 has been written by AI agents I direct. I tell them what to build and I review what comes back. I love working that way and it's what I want to keep doing.
+
+This month I had interviews coming up where AI wasn't allowed. Somebody watches you write the code. And I hadn't practiced writing code by hand in a long time.
+
+So at the start of December I made a repo called Code by Hand. I want to get to where I can build a complete, secure app from an empty folder with no agent at all.
+
+## The AI is the tutor
+
+Claude Code and Codex are both in that repo, and I gave them rules. They explain, quiz me and review. They don't write the code.
+
+A lesson starts when I say `next` and the tutor writes a short brief with what to build, a few example runs and the security point. It asks me a few questions about my plan and then I write the code.
+
+If I get stuck I say `hint`. The first hint is a question. After that I get the concept, then an example on a different problem, then the shape of the answer, then the exact line. Seeing the full answer is the last resort, and it means I have to redo the lesson.
+
+If I can't even start I say `walk me`. Then it goes one line at a time. It tells me the line to write and why, I type it, and it asks me what I think comes next. A lesson I got walked through has to be redone later from a blank file before it counts.
+
+When I'm done I say `review`. The tutor runs my code and checks that it works, then that it's secure, simple and short. Then I get five quiz questions and the lesson gets logged with how many hints I needed.
+
+## Short, simple, secure
+
+Those three words are the rule for every lesson. I write the least code that does the job, nothing more complex than the problem needs, and I treat every input as hostile until I've checked it.
+
+The security one comes from school. I studied for the OSCP for years while I was at Clovis Community College and came close to taking the exam. I've used Hak5 gear and a Flipper Zero on my own equipment for years and written my own payloads for them. Knowing how an attack works is how I know what the secure version of a feature looks like. So every lesson names the attack it invites and the smallest change that stops it.
+
+## The first function
+
+One of the first drills is turning a spreadsheet column label into its number. A is 1, Z is 26 and AA is 27. I started with a single letter.
+
+```js
+function letterValue(letter) {
+  return letter.charCodeAt(0) - 64;
+}
+
+console.log(letterValue("A"), letterValue("B"), letterValue("Z"));
+```
+
+That prints `1 2 26`.
+
+`charCodeAt(0)` gives me the number JavaScript stores for the first character. A capital A is 65 and the rest of the capitals count up from there, so I subtract 64 and A comes out as 1.
+
+It only works for capital letters. A lowercase a comes out as 33, and that's the kind of input I'm supposed to check for before I trust it.
+
+The whole label is next. Right now my `columnToNumber` still returns 0.
+
+## Where this goes
+
+I started with JavaScript drills to get the syntax back. After that each language climbs the same ten rungs, from strings up to a complete app. The last rung of every language is a timed, closed-book build with no AI.
+
+I'll post the lessons on here as I finish them, with the code and why I wrote it the way I did.
