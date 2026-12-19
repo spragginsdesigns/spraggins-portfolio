@@ -1,13 +1,13 @@
 {
-	"updatedAt": "2026-12-08T13:20:28Z",
+	"updatedAt": "2026-12-19T21:43:36Z",
 	"user": {
 		"login": "spragginsdesigns",
 		"name": "Austin Spraggins",
 		"avatar_url": "https://avatars.githubusercontent.com/u/43624199?v=4",
 		"bio": "Senior Software Engineer | Full-Stack Product Engineering & Applied AI | Co-Founder at LineCrush\nI built our coding-agent fleet and C2 from the terminal.",
-		"followers": 40,
-		"following": 72,
-		"public_repos": 95
+		"followers": 39,
+		"following": 74,
+		"public_repos": 96
 	},
 	"repos": [
 		{
@@ -15,7 +15,7 @@
 			"description": "Clear the Chrome tab groups Claude and Codex leave behind. Review saved groups, rename open groups, and delete the whole list on Windows and macOS.",
 			"stargazers_count": 0,
 			"forks_count": 0,
-			"open_issues_count": 0
+			"open_issues_count": 1
 		},
 		{
 			"name": "item-icons-for-1password",
@@ -32,10 +32,10 @@
 			"open_issues_count": 0
 		},
 		{
-			"name": "jury-swarm",
-			"description": "AI judges on their own NEAR accounts rank every hackathon entry, stake on their rankings in a market only they can trade, and are paid by accuracy by a contract nobody can change.",
-			"stargazers_count": 0,
-			"forks_count": 1,
+			"name": "perplexity-mcp-server",
+			"description": "MCP server that gives Claude and other AI assistants web search through the Perplexity API.",
+			"stargazers_count": 3,
+			"forks_count": 2,
 			"open_issues_count": 0
 		},
 		{
