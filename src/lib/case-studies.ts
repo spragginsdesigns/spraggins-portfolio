@@ -5,7 +5,7 @@ export const caseStudySlugs = ["linecrush", "sureword", "game-development", "ind
 export type CaseStudySlug = (typeof caseStudySlugs)[number];
 
 type StudyLink = { label: string; href: string; badgeProduct?: string };
-type StudyImage = { src: string; alt: string; caption: string; shape: "portrait" | "landscape" | "storeScreenshot" };
+type StudyImage = { src: string; alt: string; caption: string; shape: "portrait" | "landscape" | "storeScreenshot" | "phone"; label?: string };
 type StudyMetric = { label: string; value: string };
 
 type CaseStudySection = {
@@ -14,6 +14,7 @@ type CaseStudySection = {
 	title: string;
 	paragraphs: string[];
 	media?: StudyImage[];
+	featured?: string;
 	steps?: string[];
 	metrics?: StudyMetric[];
 	metricNote?: string;
@@ -311,29 +312,65 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	},
 	independent: {
 		name: "Client work & public tools",
-		title: "Build for the workflow people already have.",
-		intro: "Outside the flagship products, I built customer sites, booking automation, developer tools and prototypes. The projects range from live business workflows to public experiments with a repo or demo you can inspect.",
-		description: "Austin Spraggins’s client sites, booking automation and open-source tools, including Tab Sweep, a free Chrome extension that cleans up saved tab groups.",
-		role: "Full-stack engineer & contributor",
-		result: "Live client work, published tooling and prototypes",
+		title: "The tools I use and the sites I’ve shipped",
+		intro: "I got tired of deleting the tab groups my coding agents left behind, so I made a Chrome extension. I also built an Android file manager, a parts catalog for a fabrication shop and a way to get CPR students onto the right class roster.",
+		description: "Austin Spraggins’s Tab Sweep Chrome extension, FileSteward AI for Android, client sites, course registration automation and merged contributions to tty7.",
+		role: "Developer and open-source contributor",
+		result: "Chrome extension, Android early access, client sites and npm package",
 		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
 		updated: "2026-12-19",
 		cover: "/images/work/independent-sunburst-26.webp",
-		stack: ["Next.js", "AWS Lambda", "Cloudflare", "React", "Kotlin", "TypeScript", "Rust", "MCP"],
-		links: [twoCities, github, { label: "React Steam Deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
+		stack: ["Chrome Extensions", "Kotlin", "Python", "AWS Lambda", "Next.js", "TypeScript", "Rust", "MCP"],
+		links: [twoCities, github, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
 		timeline: [
-			{ date: "2023 to 2024", event: "Built and maintained web work for Gelateria Del Centro in Fresno." },
-			{ date: "2025", event: "Built client sites and booking automation alongside tutor, team-management and MCP projects." },
-			{ date: "2026", event: "Shipped Two Cities Off Road, published a React package, contributed to tty7 and built hackathon demos." },
-			{ date: "December 2026", event: "Released Tab Sweep 2.0 on the Chrome Web Store with automatic cleanup by group name." }
+			{ date: "December 2026", event: "Released Tab Sweep 2.0 with automatic cleanup, shipped FileSteward 0.19.3 and had two more fixes merged into tty7." },
+			{ date: "July to October 2026", event: "Published react-steam-deck on npm, launched Two Cities Off Road and had my first three tty7 contributions merged." },
+			{ date: "2025", event: "Rebuilt SaveALife CPR’s course registration integration after the Canadian Red Cross changed its portal." },
+			{ date: "2023 to 2024", event: "Worked on Gelateria Del Centro’s Fresno site and built a community site for Woodward Bluffs." }
 		],
 		sections: [
 			{
-				id: "client-delivery", label: "Client engineering", title: "Work that had to fit a real business",
+				id: "tab-sweep", label: "Tab Sweep", title: "Tab Sweep for Chrome", featured: "Version 2.0 · Free and open source",
 				paragraphs: [
-					"I built the catalog, fabrication gallery and inquiry flow for Two Cities Off Road. I also built an editor the owner can use to update products, photos and the homepage. Saving changes and publishing are separate steps, and the editor checks the deployed content version so the owner can tell when the site is actually updated.",
-					"For SaveALife CPR, I rebuilt the booking-to-registration workflow when a portal change broke the previous version. The AWS Lambda integration verifies bookings, finds the right course, updates registration and reports the result. I verified the production login and read-only course lookup, and checked that invalid bookings were rejected.",
+					"Claude and Codex would open a bunch of tabs to test something. I’d close the windows and still have a bookmarks bar full of saved groups. I built Tab Sweep so I could rename the ones I wanted to keep and delete the rest in one click.",
+					"In 2.0 you can give it a rule like “delete groups with Codex in the name when they close.” Chrome only lets an extension delete an open group, so Tab Sweep uses Recently closed to bring the group back for a moment and remove it.",
+					"Once you enable closed group cleanup, Tab Sweep remembers groups on your device. It works in desktop Chrome on Windows, macOS, Linux and ChromeOS. For older groups missing from Recently closed, reopen them from the Tab groups menu or use the optional Mac or Windows helper.",
+					"Tab Sweep is free and open source. There’s no account or tracking. If you sync tab groups in Chrome, deletions carry over to your other devices."
+				],
+				media: [
+					{ label: "Review", src: "/images/work/tab-sweep-review.jpg", shape: "storeScreenshot", alt: "Two recently closed groups are checked for deletion. The two open groups are unchecked.", caption: "Pick which groups to remove. You can keep the tabs open when you delete a group." },
+					{ label: "Rename", src: "/images/work/tab-sweep-rename.jpg", shape: "storeScreenshot", alt: "A Claude Code group is being renamed to Checkout · Release checklist.", caption: "Give an open group a name you’ll recognize when you come back." },
+					{ label: "Auto cleanup", src: "/images/work/tab-sweep-automatic.jpg", shape: "storeScreenshot", alt: "An automatic cleanup rule matches groups named Claude, Codex or OpenCode.", caption: "Only groups matching the names in this rule get deleted when they close." }
+				],
+				proof: [
+					{ label: "Add to Chrome", href: projects.tabs.storeUrl },
+					{ label: "Source and install guide", href: projects.tabs.sourceUrl },
+					{ label: "Release notes and downloads", href: projects.tabs.sourceUrl + "/releases/latest" },
+					{ label: "Optional Mac and Windows helper", href: projects.tabs.sourceUrl + "#desktop-helper-for-an-old-backlog" },
+					{ label: "Tab Sweep privacy", href: "/privacy/tab-sweep" }
+				]
+			},
+			{
+				id: "filesteward", label: "FileSteward AI", title: "FileSteward AI for Android", featured: "Early access · Android 13 and up",
+				paragraphs: [
+					"I built FileSteward in Kotlin so I could ask it to organize a folder of receipts, look over the names and destinations it suggested, and apply just the changes I agreed with. It runs on Android 13 and up. You bring your own AI provider key.",
+					"What happens if you leave the review open and another app changes a file? I check the whole batch before the first change and each file again right before I write to it. If the third file changes after the first two have moved, you can see what finished and what got skipped.",
+					"In 0.19.3, Recheck can find a file that moved or got renamed after the suggestion. If the app can verify it’s the same file, you can approve the change at its new location. Otherwise you can search for the file yourself."
+				],
+				media: [{ src: "/images/work/filesteward-review.webp", shape: "phone", alt: "FileSteward review showing clearer names for a receipt photo and a utility bill.", caption: "Example rename review in FileSteward AI." }],
+				proof: [
+					{ label: "Get the Android early access build", href: "https://filesteward-ai.vercel.app/" },
+					{ label: "Run the file review tests", href: `${publicEngineering}/filesteward-file-review` },
+					{ label: "0.19.3 release notes and checksum", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.19.3" }
+				]
+			},
+			{
+				id: "client-delivery", label: "Client work", title: "Two Cities Off Road and SaveALife CPR",
+				paragraphs: [
+					"I built the fabrication gallery, parts catalog and inquiry form for Two Cities Off Road. The owner can edit products and photos, save a draft and publish it later. The editor checks the version on the public site so he knows when customers can actually see the change.",
+					"At SaveALife CPR, a student books a class through Bookeo and the instructor needs that student on the right Canadian Red Cross roster. Two locations can run the same class on the same Saturday. My Python worker on AWS Lambda checks the course, date and location before registering anyone.",
+					"I rebuilt that integration when the Red Cross changed its portal. I verified the production login and course lookup without changing a roster, and checked that invalid bookings were rejected.",
 					"I worked on Gelateria Del Centro's Fresno web application and built the Constrong contractor site with Jay. Constrong paired a responsive project gallery with a contact flow and local search metadata. For H.O.E INK, I built a studio landing page with service information and a booking inquiry that prepares an email."
 				],
 				media: [{ src: "/images/work/two-cities-live.webp", alt: "Two Cities Off Road homepage showing an off-road buggy and a link to browse fabrication builds", caption: "Two Cities Off Road · Live client site", shape: "landscape" }],
@@ -342,57 +379,21 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					twoCities,
 					{ label: "Live content version", href: "https://twocitiesoffroad.com/build.json" },
 					{ label: "Gelateria Del Centro source", href: "https://github.com/spragginsdesigns/Gelateria-Del-Centro-WebApp" },
+					{ label: "Constrong site", href: "https://constrong.vercel.app/" },
 					{ label: "Constrong source", href: "https://github.com/spragginsdesigns/constrong" },
 					{ label: "H.O.E INK site", href: "https://hoeink.vercel.app/" }
 				]
 			},
 			{
-				id: "dashboard", label: "Personal software", title: "Keeping a job search dashboard in sync",
+				id: "tty7", label: "tty7 contributions", title: "Five changes merged into tty7",
 				paragraphs: [
-					"The dashboard brings interviews, assignments and reminders onto one board. An open reminder can mean work is underway or waiting on a reply. The board keeps that distinction when it syncs, even after someone reopens a completed task.",
-					"The Mac and PC can each discover listings the other machine hasn’t seen. A partial import used to make missing listings disappear. Now a listing needs an explicit reason to drop off the board. A background refresh also preserves the version an edit started from, so an older draft can’t silently overwrite a newer change."
-				]
-			},
-			{
-				id: "developer-tools", label: "Developer tooling", title: "Publish small tools that someone else can use",
-				paragraphs: [
-					"I open-sourced MCP servers for Perplexity search and Neon Postgres. I also published react-steam-deck on npm, a zero-dependency React component that frames a live app inside a Steam Deck illustration. I built AI Docs Digest and DocMagic to combine documentation into Markdown for use with AI tools."
+					"I use tty7, a Rust terminal for coding agents, on Windows and Mac. My MacBook could check for updates while the PC on the same network kept getting a 403. Both machines were sharing GitHub’s anonymous request limit. I changed the updater to use the same GitHub sign-in tty7 already had.",
+					"I also fixed a link that went nowhere when an agent printed a path relative to a different folder. The search now runs off the UI thread. My earlier changes added Kimi Code support, fixed input leaking into the next terminal prompt and added a shortcut to jump to the agent that’s been waiting longest.",
+					"As of December 19, 2026, five more pull requests are open, including one draft."
 				],
 				proof: [
-					{ label: "Perplexity MCP source", href: "https://github.com/spragginsdesigns/perplexity-mcp-server" },
-					{ label: "Neon Postgres MCP source", href: "https://github.com/spragginsdesigns/neon-pg-mcp-server" },
-					{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" },
-					{ label: "AI Docs Digest source", href: "https://github.com/spragginsdesigns/ai-docs-digest" },
-					{ label: "DocMagic source", href: "https://github.com/spragginsdesigns/doc-magic" }
-				]
-			},
-			{
-				id: "tab-sweep", label: "Tab Sweep", title: "How I clear saved tab groups in Chrome",
-				paragraphs: [
-					"Claude and Codex would open a bunch of tab groups while testing my work. I’d close the windows and the groups would still be in my bookmarks bar. I built Tab Sweep so I could rename the ones I wanted to keep and delete the rest in one click.",
-					"Chrome only lets an extension delete a group while it’s open. When you turn on closed group cleanup, Tab Sweep remembers groups you close on that device. It uses Chrome’s Recently closed list to briefly reopen a group and delete it. In version 2.0 you can set a rule to do that automatically for any group with “Codex” in its name.",
-					"That works directly in desktop Chrome on Windows, macOS, Linux and ChromeOS. For groups that closed before you enabled cleanup or fell off the Recently closed list, you can reopen them yourself or use the optional Mac or Windows helper to clear them in bulk."
-				],
-				media: [{
-					src: "/images/work/tab-sweep-review.jpg", shape: "storeScreenshot",
-					alt: "Tab Sweep shows two open groups and two recently closed groups selected for deletion.",
-					caption: "Tab Sweep 2.0 · The two checked groups will be deleted. The open groups stay put."
-				}],
-				proof: [
-					{ label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl },
-					{ label: "Source and install guide", href: projects.tabs.sourceUrl },
-					{ label: "Release notes and downloads", href: projects.tabs.sourceUrl + "/releases/latest" },
-					{ label: "Optional Mac and Windows helper", href: projects.tabs.sourceUrl + "#desktop-helper-for-an-old-backlog" },
-					{ label: "Tab Sweep privacy", href: "/privacy/tab-sweep" }
-				]
-			},
-			{
-				id: "tty7", label: "Open source", title: "My tty7 pull requests",
-				paragraphs: [
-					"I have three PRs merged into tty7. I added Kimi Code detection and session resume without wiping existing settings, fixed input still being sent after a terminal session exited, and built a shortcut that jumps to the agent that's been waiting longest.",
-					"As of November 19, 2026, I have five more PRs open. Four cover themes, agent settings, pane titles, and replying to an agent from mobile. The fifth is a draft for launching agents from a mobile Projects screen."
-				],
-				proof: [
+					{ label: "Merged #1371 · Update checks", href: "https://github.com/l0ng-ai/tty7/pull/1371" },
+					{ label: "Merged #1361 · Relative file links", href: "https://github.com/l0ng-ai/tty7/pull/1361" },
 					{ label: "Merged #694 · Kimi Code support", href: "https://github.com/l0ng-ai/tty7/pull/694" },
 					{ label: "Merged #877 · Terminal session-exit fix", href: "https://github.com/l0ng-ai/tty7/pull/877" },
 					{ label: "Merged #1164 · Jump to the agent waiting longest", href: "https://github.com/l0ng-ai/tty7/pull/1164" },
@@ -404,15 +405,30 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "filesteward", label: "Android pre-release", title: "Resume the work without repeating a file change",
+				id: "developer-tools", label: "Developer tools", title: "A React component, two MCP servers and documentation tools",
 				paragraphs: [
-					"I built FileSteward AI in Kotlin so an assistant can organize files on Android with the person's approval. I saved tool progress and pending proposals so a restart can pick up where the assistant left off.",
-					"If Android closed the app halfway through moving a file, I couldn't assume the move had failed. I made the app check the file before retrying and flag uncertain changes for review. The source for the public v0.15.0 pre-release includes tests for both cases."
+					"I published react-steam-deck so you can put a running React app inside a Steam Deck illustration. The package has no runtime dependencies and includes a standalone SVG.",
+					"I also open-sourced MCP servers for Perplexity search and Neon Postgres. AI Docs Digest lets you put documentation sections in order, preview the combined Markdown and copy or download it. DocMagic is another documentation project I built."
 				],
-				proof: [{ label: "Run the file review and rename tests", href: `${publicEngineering}/filesteward-file-review` }, { label: "FileSteward v0.19.0 Android prerelease", href: "https://github.com/spragginsdesigns/filesteward-ai-releases/releases/tag/v0.19.0" }]
+				proof: [
+					{ label: "react-steam-deck source", href: "https://github.com/spragginsdesigns/react-steam-deck" },
+					{ label: "Try AI Docs Digest", href: "https://ai-docs-digest.vercel.app/" },
+					{ label: "Perplexity MCP source", href: "https://github.com/spragginsdesigns/perplexity-mcp-server" },
+					{ label: "Neon Postgres MCP source", href: "https://github.com/spragginsdesigns/neon-pg-mcp-server" },
+					{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" },
+					{ label: "AI Docs Digest source", href: "https://github.com/spragginsdesigns/ai-docs-digest" },
+					{ label: "DocMagic source", href: "https://github.com/spragginsdesigns/doc-magic" }
+				]
 			},
 			{
-				id: "experiments", label: "Evaluation & prototypes", title: "Make the result inspectable",
+				id: "dashboard", label: "Personal software", title: "Keeping a job search dashboard in sync",
+				paragraphs: [
+					"The dashboard brings interviews, assignments and reminders onto one board. An open reminder can mean work is underway or waiting on a reply. The board keeps that distinction when it syncs, even after someone reopens a completed task.",
+					"The Mac and PC can each discover listings the other machine hasn’t seen. A partial import used to make missing listings disappear. Now a listing needs an explicit reason to drop off the board. A background refresh also preserves the version an edit started from, so an older draft can’t silently overwrite a newer change."
+				]
+			},
+			{
+				id: "experiments", label: "Evaluation & prototypes", title: "FormUp, hackathon demos and historical replays",
 				paragraphs: [
 					"I built Ghostcount as a retrospective ledger-backing replay with a Rust attestation component and a public dashboard. The committed replay shows a gap almost 40 hours before the identification timestamp in the incident record. That timing comes from a historical replay.",
 					"For Jury Swarm, I built a testnet demo that compares AI reviewers and records how they rank hackathon entries. The public demo includes a replay of recorded outputs. I also directed an agent-assisted PayPal sandbox prototype for team treasurers, with recorded receipts and a read-only assistant.",
@@ -430,12 +446,14 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "earlier-builds", label: "Earlier builds", title: "Small projects from 2024",
+				id: "earlier-builds", label: "Earlier builds", title: "Community sites, desktop tools and browser experiments",
 				paragraphs: [
-					"I built the Woodward Bluffs community site for residents and the activities committee. I also published TreeMapMD, a Rust desktop tool that exports directory trees as Markdown, and a Windows log viewer that searches large text files with PowerShell.",
+					"I built BluffStuff for the Woodward Bluffs activities committee. Residents can check the calendar, RSVP to an event and suggest something for the next get-together. I also published TreeMapMD, a Rust desktop tool that exports directory trees as Markdown, and a Windows log viewer that searches large text files with PowerShell.",
 					"I experimented with AI as a practical interface in a few smaller apps: SmartShell for Windows command suggestions, Prompt Perfector for prompt editing, and AI Favicon Creator for generating site icons."
 				],
 				proof: [
+					{ label: "Visit BluffStuff", href: "https://bluffstuff.vercel.app/" },
+					{ label: "Try Prompt Perfector", href: "https://spragginsdesigns.github.io/AI-Prompt-Perfector/" },
 					{ label: "Woodward Bluffs source", href: "https://github.com/spragginsdesigns/bluffstuff" },
 					{ label: "TreeMapMD source", href: "https://github.com/spragginsdesigns/treemap_md" },
 					{ label: "Windows Log Search source", href: "https://github.com/spragginsdesigns/Log-Search-Tool-Windows" },

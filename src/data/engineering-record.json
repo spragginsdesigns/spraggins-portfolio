@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-18",
+	"asOf": "2026-12-19",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
 		{
@@ -2337,7 +2337,7 @@
 		{
 			"skill": "Kotlin and Jetpack Compose",
 			"category": "mobile",
-			"evidence": "FileSteward AI, an Android file manager with Room, on-device ML Kit OCR and a tool-calling agent that only proposes changes for the user to approve (338 .kt files, in development); scaffolded the LineCrush Android app on 2026-06-24.",
+			"evidence": "Built FileSteward AI, an Android file manager with Room, on-device ML Kit OCR and a review step for suggested file changes. Also scaffolded the LineCrush Android app on 2026-06-24.",
 			"where": [
 				"FileSteward AI",
 				"LineCrush Android app"
@@ -2380,7 +2380,7 @@
 		{
 			"skill": "Rust open-source contribution",
 			"category": "tooling",
-			"evidence": "Three pull requests merged into the l0ng-ai/tty7 Rust terminal: Kimi Code CLI support (2026-08-20), a session-exit input fix (2026-09-14) and a key that jumps to the longest-waiting agent (2026-10-20).",
+			"evidence": "Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
 			"where": [
 				"tty7"
 			]
@@ -2652,8 +2652,8 @@
 		},
 		{
 			"subject": "tty7 (open source)",
-			"fact": "Three pull requests merged upstream into l0ng-ai/tty7: #694 (2026-08-20), #877 (2026-09-14) and #1164 (2026-10-20).",
-			"as_of": "2026-11-17"
+			"fact": "Five pull requests merged upstream into l0ng-ai/tty7: #694 (2026-08-20), #877 (2026-09-14), #1164 (2026-10-20), #1361 (2026-12-11) and #1371 (2026-12-15).",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "react-steam-deck",
@@ -2662,8 +2662,8 @@
 		},
 		{
 			"subject": "FileSteward AI",
-			"fact": "Native Android file manager in Kotlin, built from 2026-09-17 to 2026-11-13. A signed pre-release APK, 0.15.0, was published 2026-10-23. It is not on Google Play.",
-			"as_of": "2026-11-17"
+			"fact": "Android file manager in Kotlin. Signed early-access APK 0.19.3 was published on 2026-12-16 for Android 13 and up. Recheck can locate a moved file before the user applies a suggested change.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "Two Cities Off Road",

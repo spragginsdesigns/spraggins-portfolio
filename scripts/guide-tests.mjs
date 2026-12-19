@@ -299,9 +299,31 @@ test("Tab Sweep links the published extension, case study and optional helper", 
 	assert.equal(profiles.tabs.links[0][1], tabs.storeUrl);
 	assert.ok(section.proof.some(link => link.href === "/privacy/tab-sweep"));
 	assert.ok(section.proof.some(link => link.href === tabs.sourceUrl + "#desktop-helper-for-an-old-backlog"));
+	assert.deepEqual(section.media.map(item => item.label), ["Review", "Rename", "Auto cleanup"]);
 	for (const image of [tabs.banner, ...section.media.map(item => item.src)]) assert.ok(readFileSync("public" + image).length);
 	assert.match(fallbackSources("What does the Chrome extension do?", "").text, /Tab Sweep/);
 	assert.match(fallbackSources(profiles.tabs.question, "").text, /optional desktop helper/i);
+});
+
+test("independent work keeps published anchors and matches the guide's release evidence", () => {
+	const sections = caseStudies.independent.sections;
+	const ids = sections.map(section => section.id);
+	assert.equal(new Set(ids).size, ids.length);
+	for (const id of ["client-delivery", "dashboard", "developer-tools", "tab-sweep", "tty7", "filesteward", "experiments", "earlier-builds"]) {
+		assert.ok(ids.includes(id), id);
+	}
+	const record = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
+	const tty = sections.find(section => section.id === "tty7");
+	const merged = tty.proof.filter(link => link.label.startsWith("Merged"));
+	const fact = record.facts.find(item => item.subject === "tty7 (open source)").fact;
+	assert.deepEqual(merged.map(link => "#" + link.href.split("/").pop()).sort(), fact.match(/#\d+/g).sort());
+	const files = sections.find(section => section.id === "filesteward");
+	const version = record.facts.find(item => item.subject === "FileSteward AI").fact.match(/\d+\.\d+\.\d+/)[0];
+	assert.ok(files.proof.some(link => link.href.endsWith("/releases/tag/v" + version)));
+	assert.ok(files.proof.some(link => link.href === "https://filesteward-ai.vercel.app/"));
+	for (const section of sections) {
+		for (const item of section.media ?? []) assert.ok(readFileSync("public" + item.src).length);
+	}
 });
 
 test("all project previews, images, comparisons and follow-ups resolve offline", () => {

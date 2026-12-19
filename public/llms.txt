@@ -98,6 +98,7 @@ Shipped software anyone can open, install or buy.
 - [Tab Sweep on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk): Free extension that clears saved tab groups in bulk or automatically by name when they close
 - [How Tab Sweep works](https://www.spragginsdesigns.xyz/work/independent#tab-sweep): Open and recently closed groups, automatic cleanup and optional desktop helpers
 - [Tab Sweep privacy](https://www.spragginsdesigns.xyz/privacy/tab-sweep): Permissions, local storage and controls
+- [FileSteward AI for Android](https://filesteward-ai.vercel.app/): Early-access file manager for Android 13 and up. Review suggested file names and destinations before applying changes.
 - [Two Cities Off Road](https://twocitiesoffroad.com/): Client site with a catalog, fabrication gallery and an owner-editable content editor
 
 ## Writing
@@ -125,7 +126,7 @@ Public repositories and packages Austin wrote or contributed to.
 - [react-steam-deck](https://www.npmjs.com/package/react-steam-deck): Zero-dependency React component that frames a live app inside a Steam Deck illustration
 - [Neon Postgres MCP server](https://github.com/spragginsdesigns/neon-pg-mcp-server): Model Context Protocol server for Neon Postgres
 - [Perplexity MCP server](https://github.com/spragginsdesigns/perplexity-mcp-server): Model Context Protocol server for Perplexity search
-- [tty7 pull requests](https://github.com/l0ng-ai/tty7/pulls?q=is%3Apr+author%3Aspragginsdesigns): Contributions to tty7, a Rust terminal built for coding agents, including merged #694, #877, #1164 and #1361
+- [tty7 pull requests](https://github.com/l0ng-ai/tty7/pulls?q=is%3Apr+author%3Aspragginsdesigns): Contributions to tty7, a Rust terminal built for coding agents, including merged #694, #877, #1164, #1361 and #1371
 
 ## Profiles
 
