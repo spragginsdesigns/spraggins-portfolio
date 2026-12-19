@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { BLOG_CATEGORIES, DEFAULT_BLOG_CATEGORY, isBlogCategory, type BlogCategory } from "./blog-categories";
 
 interface ArticleDesign {
 	image?: string;
@@ -31,6 +32,14 @@ function readScripture(value: Pick<Scripture, "reference" | "text"> | undefined,
 	};
 }
 
+function readCategory(value: unknown, slug: string): BlogCategory {
+	if (value === undefined) return DEFAULT_BLOG_CATEGORY;
+	if (!isBlogCategory(value)) {
+		throw new Error(`Unknown blog category "${String(value)}" in ${slug}. Use one of: ${Object.keys(BLOG_CATEGORIES).join(", ")}.`);
+	}
+	return value;
+}
+
 export interface BlogPost {
 	feature?: ArticleDesign;
 	scripture: Scripture;
@@ -39,6 +48,7 @@ export interface BlogPost {
 	description: string;
 	date: string;
 	updated?: string;
+	category: BlogCategory;
 	tags: string[];
 	readTime: string;
 	cover?: string;
@@ -52,6 +62,7 @@ export interface BlogPostMeta {
 	description: string;
 	date: string;
 	updated?: string;
+	category: BlogCategory;
 	tags: string[];
 	readTime: string;
 	cover?: string;
@@ -82,6 +93,7 @@ export function getAllPosts(): BlogPostMeta[] {
 				description: data.description || "",
 				date: data.date || new Date().toISOString().split("T")[0],
 				...(data.updated && { updated: String(data.updated) }),
+				category: readCategory(data.category, slug),
 				tags: data.tags || [],
 				readTime: data.readTime || "5 min",
 				cover: typeof cover === "string" ? cover : undefined,
@@ -109,6 +121,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		description: data.description || "",
 		date: data.date || new Date().toISOString().split("T")[0],
 		...(data.updated && { updated: String(data.updated) }),
+		category: readCategory(data.category, slug),
 		tags: data.tags || [],
 		readTime: data.readTime || "5 min",
 		cover: typeof data.cover === "string" ? data.cover : undefined,
@@ -117,6 +130,13 @@ export function getPostBySlug(slug: string): BlogPost | null {
 		scripture: readScripture(data.scripture, slug),
 		content
 	};
+}
+
+// Categories that get their own page and a filter link. Empty until a second category has a post,
+// so /blog never links to a page that only repeats it.
+export function getActiveCategories(posts: BlogPostMeta[] = getAllPosts()): BlogCategory[] {
+	const active = (Object.keys(BLOG_CATEGORIES) as BlogCategory[]).filter((category) => posts.some((post) => post.category === category));
+	return active.length > 1 ? active : [];
 }
 
 export { formatDate } from "./format-date";

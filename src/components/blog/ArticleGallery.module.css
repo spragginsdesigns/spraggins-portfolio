@@ -4,6 +4,10 @@
 .top h1, .top h2 { font-size: clamp(2.25rem,4.4vw,4.25rem); font-weight: 670; letter-spacing: -.065em; line-height: 1.05; }
 .top p { max-width: 58ch; margin-top: .9rem; color: #b3b4ae; line-height: 1.6; }
 .action { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .72rem 1.2rem; min-height: 44px; border-radius: 50px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 650; font-size: .84rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(24px,2.8vw,40px); }
+.filters a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid #393b33; border-radius: 50px; color: #c9cbbd; font-size: .84rem; font-weight: 650; }
+.filters a:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
+.filters a[aria-current="page"] { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: clamp(32px,4vw,64px) clamp(18px,2.1vw,34px); }
 .card, .link { height: 100%; }
 .link { display: flex; flex-direction: column; color: hsl(var(--foreground)); border-radius: 12px; }

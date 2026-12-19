@@ -74,7 +74,7 @@ src/
 │   ├── games/page.tsx  # LineCrush Games studio page (Gunmetal Orbit + VideoGame JSON-LD)
 │   ├── faith/page.tsx  # Austin's testimony (Faith.tsx); the landing page for SureWord's creator link
 │   ├── local-websites/page.tsx # Spraggins Designs offer page for Fresno businesses (ProfessionalService + FAQPage JSON-LD)
-│   ├── blog/           # Blog index + [slug] MDX post pages
+│   ├── blog/           # Blog index, [slug] MDX post pages, category/[category] listings
 │   ├── feed.xml/       # RSS feed route
 │   ├── globals.css     # Global styles + CSS variables + reduced-motion
 │   ├── sitemap.ts      # Auto-generated sitemap.xml (incl. /games + blog posts)
@@ -107,7 +107,7 @@ src/
 │   ├── stats.ts        # SINGLE SOURCE OF TRUTH for all LineCrush/game stats
 │   ├── local-websites.ts # SINGLE SOURCE OF TRUTH for the Spraggins Designs offer (price, phone, copy, FAQ, GBP link)
 │   ├── format-date.ts  # UTC-safe date formatting (client-safe)
-│   ├── blog.ts         # Blog post loading (server-only, imports fs)
+│   ├── blog.ts         # Blog post loading (server-only, imports fs); categories in blog-categories.ts
 │   └── utils.ts        # cn() utility for Tailwind merging
 └── pages/api/          # API routes (Pages Router)
     ├── ask-ai.ts       # Portfolio agent endpoint (gpt-6.2-sol + tool calls, NDJSON stream)
@@ -116,6 +116,7 @@ src/
     └── youtube-stats.ts # YouTube API integration
 docs/
 ├── ask-agent.md        # Portfolio agent: tools, safety rules, system prompt, WebMCP, limits, how to verify
+├── blog-categories.md  # Blog categories (engineering, interviews, by-hand): frontmatter, what interview posts must leave out
 ├── google-business-profile.md # Spraggins Designs GBP: fields, rules, how to edit, current restrictions
 └── work-ledger.md      # Daily Work Log: what is measured, privacy rules, how the hourly collector runs
 scripts/
@@ -223,6 +224,8 @@ When writing blog posts about LineCrush work, NEVER reveal:
 3. Can a competitor reverse-engineer our methodology from this?
 
 If yes to any → rewrite to remove the exposure.
+
+**Interview and by-hand posts (Austin, 2026-12-19):** posts take a `category` of `engineering` (default), `interviews` or `by-hand`. An interview post never names or identifies the company or anyone in the process, and never gives pay, offer terms, exact dates, or the company's questions and materials word for word. A by-hand post only shows code Austin typed himself. Read `docs/blog-categories.md` before writing either.
 
 **Goal:** Build Austin's personal brand while protecting LineCrush's competitive advantage.
 

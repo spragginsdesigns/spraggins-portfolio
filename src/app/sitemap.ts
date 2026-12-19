@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getActiveCategories, getAllPosts } from "@/lib/blog";
 import { caseStudySlugs } from "@/lib/case-studies";
 import { engineeringPages } from "@/lib/engineering-pages";
 
@@ -51,6 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: "weekly",
 			priority: 0.8
 		},
+		...getActiveCategories(posts).map((category) => ({
+			url: `${baseUrl}/blog/category/${category}`,
+			changeFrequency: "weekly" as const,
+			priority: 0.6
+		})),
 		...postEntries
 	];
 }

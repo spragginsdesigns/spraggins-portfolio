@@ -1,11 +1,8 @@
-import { getAllPosts } from "@/lib/blog";
+import { getActiveCategories, getAllPosts } from "@/lib/blog";
+import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { sierraImage } from "@/lib/social-images";
-import Link from "next/link";
-import { ArrowLeft, Rss } from "lucide-react";
-import ArticleGallery from "@/components/blog/ArticleGallery";
-import styles from "@/components/blog/ArticleGallery.module.css";
+import BlogListing from "@/components/blog/BlogListing";
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
 
 const SITE_URL = "https://www.spragginsdesigns.xyz";
 
@@ -94,22 +91,12 @@ export default function BlogPage() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
 			/>
 
-			<nav className={styles.nav} aria-label="Blog navigation">
-				<Link href="/">Austin Spraggins</Link>
-				<Link href="/"><ArrowLeft size={15} aria-hidden="true" /> Portfolio</Link>
-			</nav>
-			<section className={styles.wrap} aria-labelledby="writing-title">
-				<header className={styles.top}>
-					<div>
-						<h1 id="writing-title">Engineering notes</h1>
-						<p>Notes from building LineCrush, directing AI agents, and shipping software.</p>
-					</div>
-					<a href="/feed.xml" className={styles.action}><Rss size={16} aria-hidden="true" /> RSS feed</a>
-				</header>
-				{posts.length ? <ArticleGallery posts={posts} /> : <p>No posts yet. Check back soon.</p>}
-				<div className="mt-16 border-t border-border pt-6"><Link href="/#contact" className="text-sm text-primary hover:underline">Work with me ↗</Link></div>
-			</section>
-			<Footer />
+			<BlogListing
+				title={BLOG_CATEGORIES.engineering.title}
+				intro={BLOG_CATEGORIES.engineering.intro}
+				posts={posts}
+				categories={getActiveCategories(posts)}
+			/>
 		</main>
 	);
 }
