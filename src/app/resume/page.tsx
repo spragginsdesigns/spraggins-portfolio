@@ -104,6 +104,7 @@ export default function ResumePage() {
 				</div>
 
 				<nav aria-label="Selected work" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work">Browse all projects</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/linecrush"><BrandIcon href="/work/linecrush" size={18} /> LineCrush case study</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/sureword"><BrandIcon href="/work/sureword" size={18} /> SureWord case study</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/game-development">Game development</Link>

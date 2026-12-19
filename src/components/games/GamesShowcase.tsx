@@ -386,7 +386,7 @@ const GamesShowcase: React.FC = () => {
 							<div className="flex flex-wrap items-center justify-center gap-4">
 								<GameStores />
 								<Link
-									href="/#projects"
+									href="/work"
 									className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-border/60 bg-card/60 px-7 py-3 text-base font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50"
 								>
 									See the rest of my work

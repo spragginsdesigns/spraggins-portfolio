@@ -69,11 +69,11 @@ const PALETTE_ITEMS: PaletteItem[] = [
 	},
 	{
 		id: "projects",
-		label: "Selected work",
-		hint: "LineCrush, SureWord, and games",
+		label: "All projects",
+		hint: "Browse by skill or type of work",
 		icon: <Briefcase className="h-4 w-4" />,
-		keywords: "projects work linecrush games portfolio space miner",
-		href: "/#projects",
+		keywords: "projects work index directory catalog portfolio case studies demos public code",
+		href: "/work",
 	},
 	{
 		id: "games",
@@ -232,10 +232,21 @@ export const CommandPalette: React.FC = () => {
 	const results = useMemo(() => {
 		const q = query.trim().toLowerCase();
 		if (!q) return PALETTE_ITEMS;
-		return PALETTE_ITEMS.filter(
+		const matches = PALETTE_ITEMS.filter(
 			(item) =>
 				item.label.toLowerCase().includes(q) || item.keywords.includes(q)
 		);
+		if (!matches.some(item => item.id === "projects")) {
+			matches.push({
+				id: "search-projects",
+				label: "Search all projects",
+				hint: q.slice(0, 40),
+				keywords: "",
+				icon: <Search className="h-4 w-4" />,
+				href: "/work?" + new URLSearchParams({ q: q.slice(0, 80) }).toString(),
+			});
+		}
+		return matches;
 	}, [query]);
 
 	const close = useCallback(() => {
@@ -349,7 +360,8 @@ export const CommandPalette: React.FC = () => {
 									setActiveIndex(0);
 								}}
 								onKeyDown={onInputKeyDown}
-								placeholder="Jump to a section or link..."
+								aria-label="Search projects and pages"
+								placeholder="Search projects and pages..."
 								className="w-full bg-transparent py-3.5 text-sm outline-none placeholder:text-muted-foreground/60"
 								spellCheck={false}
 								autoComplete="off"
@@ -387,7 +399,7 @@ export const CommandPalette: React.FC = () => {
 											{item.icon}
 										</span>
 										<span className="flex-1 font-medium">{item.label}</span>
-										<span className="text-xs text-muted-foreground">
+										<span className="max-w-[48%] truncate text-xs text-muted-foreground">
 											{item.hint}
 										</span>
 									</button>

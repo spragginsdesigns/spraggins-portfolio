@@ -39,7 +39,7 @@ export const profiles: Record<Project, Profile> = {
 		question: "What broke on Steam Deck in Gunmetal Orbit?"
 	},
 	tabs: {
-		stop: "tools", preview: "preview-tools", match: /\b(?:tab[ -]?sweep|chrome extension|tab groups?)\b/i,
+		stop: "tools", preview: "preview-tools", match: /\b(?:tab[ -]?sweep|tab groups?)\b/i,
 		stack: "Chrome extension APIs, optional Mac and Windows helpers",
 		work: "Austin built Tab Sweep, a free Chrome extension that lets you rename open groups, delete several at once or automatically remove groups by name when they close.",
 		links: [["Chrome Web Store", projects.tabs.storeUrl], ["Source", projects.tabs.sourceUrl], ["Privacy", "/privacy/tab-sweep"]],

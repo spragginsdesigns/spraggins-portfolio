@@ -8,6 +8,8 @@ export interface Destination {
 
 export const places = {
 	work: { label: "Selected work", href: "/#projects", note: "Start with LineCrush, the sports research product Austin founded with Jay. Scroll down for his independent projects." },
+	catalog: { label: "All projects", href: "/work", note: "Browse apps, games, open-source tools and client work. Search by project or technology to find a release, a demo or the source code." },
+	files: { label: "FileSteward AI", href: "/work/independent#filesteward", note: "See how FileSteward reviews proposed file changes and rechecks a moved file on Android." },
 	story: { label: "Austin’s story", href: "/#about", note: "Austin drove trucks, went back to school and taught web development before starting LineCrush with Jay." },
 	linecrush: { label: "LineCrush", href: "/work/linecrush#ownership", note: "Austin started the codebase. He and Jay grew it from an athlete search into a paid sports research platform." },
 	c2: { label: "AI fleet & C2", href: "/work/linecrush#c2", note: "Austin built the agent fleet and the tracker that replaced Linear. He and Jay run it together. Follow one change all the way to the App Store." },
@@ -67,6 +69,13 @@ const topics: [RegExp, Place][] = [
 ];
 
 export function destinations(text: string): Place[] {
+	if (/\bfile\s?steward\b/i.test(text)) {
+		const rest = text.replace(/\bfile\s?steward(?: ai)?\b/gi, "");
+		return ["files", ...topics.filter(([re]) => re.test(rest)).map(([, id]) => id)];
+	}
+	if (/\b(?:all (?:his |your |austin['’]s )?projects|project (?:index|catalog|directory))\b/i.test(text)) {
+		return ["catalog", ...topics.filter(([re, id]) => id !== "work" && re.test(text)).map(([, id]) => id)];
+	}
 	return topics.filter(([re]) => re.test(text)).map(([, id]) => id);
 }
 

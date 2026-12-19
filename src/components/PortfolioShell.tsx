@@ -197,7 +197,7 @@ ${box("FEATURED PROJECTS", m)}
   Educational AI assistant for students
   Tech: Next.js, OpenAI, Tailwind
 
-  Type 'socials' to view GitHub for more projects →
+  Type '/open catalog' for all projects or 'socials' for GitHub.
 `,
 
 	agents: (m = false) => `

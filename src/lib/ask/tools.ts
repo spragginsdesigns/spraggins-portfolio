@@ -13,6 +13,7 @@ import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
+import { namedWork, workIndex } from "@/lib/work-index";
 import { ENGINEERING_SERVICES, FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
 import { portfolioEvidence, selectPortfolioEvidence, type PortfolioSource } from "@/lib/portfolio-answers";
 import { FMT, GUNMETAL_ORBIT, STATS, STUDIO } from "@/lib/stats";
@@ -354,6 +355,15 @@ function passages(): Passage[] {
 	if (passageCache) return passageCache;
 	const list: Passage[] = [];
 
+	for (const project of workIndex) {
+		list.push({
+			id: "project:" + project.id,
+			title: project.name,
+			text: `${project.kind}. ${project.summary} ${project.technology}`,
+			source: { label: project.name, href: "/work#" + project.id }
+		});
+	}
+
 	for (const slug of caseStudySlugs) {
 		const study = caseStudies[slug];
 		const href = `/work/${slug}`;
@@ -441,16 +451,24 @@ function rankByQuery<T>(items: readonly T[], describe: (item: T) => { title: str
 }
 
 function searchPortfolio(query: string): ToolOutcome {
-	const curated = selectPortfolioEvidence(query);
-	const ranked = rankByQuery(passages(), (passage) => passage, query, 4).map((passage) => ({ passage }));
+	// A project name can be an ordinary word too, e.g. "proof" in Proof Market.
+	const project = namedWork(query);
+	const projectId = project && "project:" + project.id;
+	const curated = project ? [] : selectPortfolioEvidence(query);
+	const ranked = rankByQuery(passages(), passage => passage, query, 4)
+		.filter(passage => passage.id !== projectId).slice(0, project ? 3 : 4);
 
 	const results = [
+		...(project ? [{
+			id: projectId, title: project.name, text: `${project.kind}. ${project.summary} ${project.technology}`,
+			sources: [{ label: project.name, href: "/work#" + project.id }, ...project.links.slice(0, 2)]
+		}] : []),
 		...curated.map((item) => ({ id: `fact:${item.id}`, title: "Curated portfolio fact", text: item.answer, sources: item.sources })),
-		...ranked.map(({ passage }) => ({ id: passage.id, title: passage.title, text: passage.text, sources: [passage.source] }))
+		...ranked.map(passage => ({ id: passage.id, title: passage.title, text: passage.text, sources: [passage.source] }))
 	];
-	const sources = [
-		...curated.flatMap((item) => item.sources.slice(0, 2)),
-		...ranked.slice(0, 2).map(({ passage }) => passage.source)
+	const sources = project ? results[0].sources.slice(0, 3) : [
+		...curated.flatMap(item => item.sources.slice(0, 2)),
+		...ranked.slice(0, 2).map(passage => passage.source)
 	];
 	return {
 		data: results.length

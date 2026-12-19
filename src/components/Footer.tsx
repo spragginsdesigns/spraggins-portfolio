@@ -37,6 +37,9 @@ const Footer: React.FC = () => {
 						>
 							Selected work
 						</Link>
+						<Link href="/work" className="hover:text-primary transition-colors">
+							All projects
+						</Link>
 						<Link href="/resume" className="hover:text-primary transition-colors">
 							Résumé
 						</Link>

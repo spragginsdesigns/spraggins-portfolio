@@ -44,6 +44,8 @@ LineCrush is stable and [doesn't need me full time anymore](https://www.spraggin
 
 ## Features
 
+- **[Project index](https://www.spragginsdesigns.xyz/work)** with searchable releases, client work, public code and demos. The entries live in `src/lib/work-index.ts`. Each links to a public example and identifies team work, prototypes and early access.
+- **[SureWord membership replay](https://www.spragginsdesigns.xyz/work/sureword#membership)** with four synthetic event sequences. It runs locally in the page and never contacts a billing service.
 - **Selected work:** LineCrush, SureWord and its Apple Watch and Wear OS companions, C2, Gunmetal Orbit, Tab Sweep, FileSteward AI, client work and open-source contributions.
 - **Engineering case studies:** [LineCrush](https://www.spragginsdesigns.xyz/work/linecrush), [SureWord](https://www.spragginsdesigns.xyz/work/sureword), [game development](https://www.spragginsdesigns.xyz/work/game-development), and [client work and public tools](https://www.spragginsdesigns.xyz/work/independent).
 - **Journey:** Career milestones from trucking through teaching and co-founding LineCrush, with a sourced work log.

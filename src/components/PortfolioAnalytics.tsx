@@ -146,6 +146,7 @@ export default function PortfolioAnalytics() {
 		if (!permitted()) return null;
 		const url = new URL(event.url, location.origin);
 		url.searchParams.delete("ref");
+		if (url.pathname === "/work") url.searchParams.delete("q");
 		return { ...event, url: url.toString() };
 	}} /> : null;
 }

@@ -68,6 +68,14 @@ test("job evidence never promotes an unsupported requirement to a qualification"
 	assert.equal((await call("match_job_requirements", { requirements: Array.from({ length: 13 }, (_, n) => `Need ${n}`) })).ok, false);
 	assert.equal((await call("find_relevant_projects", { query: "a".repeat(501) })).ok, false);
 });
+test("the project lookup covers individual tools alongside the flagship case studies", async () => {
+	const find = async query => (await call("find_relevant_projects", { query })).result.projects;
+	assert.ok((await find("LineCrush")).some(row => row.id === "linecrush" && row.role && row.period));
+	assert.ok((await find("FileSteward")).some(row => row.sources.some(link => link.href.endsWith("/work#filesteward"))));
+	assert.ok((await find("Spotify playlists")).some(row => row.id === "spotlistmd"));
+	const billing = await call("get_architecture_examples", { topic: "refund reversal" });
+	assert.ok(billing.result.examples.some(row => row.id === "membership"));
+});
 test("published price arithmetic and custom quote boundaries", async () => {
 	const { result } = await call("estimate_website_cost", samples.estimate_website_cost);
 	assert.equal(result.buildUsd, 299);

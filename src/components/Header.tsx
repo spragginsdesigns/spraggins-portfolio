@@ -8,7 +8,7 @@ import { Menu, Search, X } from "lucide-react";
 import CommandPalette from "@/components/CommandPalette";
 
 const navLinks = [
-	{ label: "Selected work", href: "/#projects" },
+	{ label: "Projects", href: "/work" },
 	{ label: "My story", href: "/#about" },
 	{ label: "Ask AI", href: "/#terminal" },
 	{ label: "Résumé", href: "/resume" },

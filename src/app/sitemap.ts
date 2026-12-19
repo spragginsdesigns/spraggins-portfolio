@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: "yearly",
 			priority: 0.5
 		},
+		{ url: `${baseUrl}/work`, changeFrequency: "weekly", priority: 0.9 },
 		...caseStudySlugs.map((slug) => ({ url: `${baseUrl}/work/${slug}`, lastModified: new Date(caseStudies[slug].updated ?? caseStudies[slug].published) })),
 		...engineeringPages.map(page => ({ url: `${baseUrl}${page.path}`, lastModified: new Date(page.updated ?? "2026-12-12"), changeFrequency: "monthly" as const, priority: page.kind === "service" ? 0.8 : 0.7 })),
 		{

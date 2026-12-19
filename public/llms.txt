@@ -55,6 +55,7 @@ WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp
 The main pages for anyone evaluating Austin for a job or a project.
 
 - [Portfolio home](https://www.spragginsdesigns.xyz/): Introduction, selected work, career timeline, daily work log, writing and contact form
+- [Project index](https://www.spragginsdesigns.xyz/work): Search by name or technology, or filter to mobile, games, web, client work, developer tools, automation, public code or demos
 - [Engineering résumé](https://www.spragginsdesigns.xyz/resume): Role summary, capabilities and the résumé download
 - [Résumé PDF](https://www.spragginsdesigns.xyz/resume/Austin_Spraggins_Resume_2026.pdf): The current published résumé
 - [Why he is looking](https://www.spragginsdesigns.xyz/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore): His own account of stepping back from LineCrush full time, published November 19, 2026

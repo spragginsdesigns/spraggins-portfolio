@@ -5,6 +5,7 @@ import { ENGINEERING_SERVICES, FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, SAMPLE_SITE
 import { portfolioEvidence } from "./portfolio-answers";
 import { PROFILES } from "./profiles";
 import { RESUME_URL } from "./resume";
+import { workIndex } from "./work-index";
 
 const ORIGIN = "https://www.spragginsdesigns.xyz";
 const canonical = (href: string) => href.startsWith("/") ? ORIGIN + href : href;
@@ -85,6 +86,14 @@ function projectRows(project = "all") {
 		return { id: slug, name: study.name, summary: study.description, role: study.role, outcome: study.result, period: study.period, published: study.published, stack: study.stack, sources: [source(study.name, `/work/${slug}`)], attribution: slug === "linecrush" ? "Shared product with Jay. Austin designed the fleet and C2, wrote the native foundations, and owns releases. The fleet writes most later mobile feature code." : "See the case study for work and authorship attribution." };
 	});
 }
+const caseRows = projectRows();
+const indexedProjects = [
+	...caseRows,
+	...workIndex.filter(entry => !caseRows.some(row => row.id === entry.id)).map(entry => ({
+		id: entry.id, name: entry.name, summary: entry.summary, stack: entry.technology.split(" · "),
+		attribution: entry.kind, sources: [source(entry.name, "/work#" + entry.id), ...entry.links.map(link => source(link.label, link.href))]
+	}))
+];
 const sections = caseStudySlugs.flatMap(slug => caseStudies[slug].sections.map(section => ({ project: slug, id: section.id, title: section.title, paragraphs: section.paragraphs, published: caseStudies[slug].published, sources: [source(section.title, `/work/${slug}#${section.id}`)] })));
 const serviceIds = ["mobile-apps", "web-applications", "ai-automation", "backend-apis", "website-design"] as const;
 const servicePatterns = [/\b(ios|iphone|android|mobile|app store|swift|kotlin)\b/i, /\b(accounts?|registration|catalog|dashboard|web app|customer portal)\b/i, /\b(ai|automation|automate|search|q&a|chatbot|repetitive)\b/i, /\b(api|backend|database|integrat\w*|connect\w*)\b/i, /\b(website|site|pages?|contact|business listing|local business)\b/i];
@@ -105,9 +114,9 @@ function estimate(args: Args) {
 
 export const PORTFOLIO_BROWSER_TOOLS: readonly BrowserTool[] = [
 	tool("match_job_requirements", "Compare up to twelve job requirements with cited public work, separating related evidence from requirements the record does not establish. Computed in this tab.", { requirements: list("Individual job requirements to compare.") }, ["requirements"], args => ({ matches: requirementMatches(args.requirements as string[]), method: "Deterministic keyword lookup over published evidence. No hiring score or inferred years of experience." }), true),
-	tool("find_relevant_projects", "Find published projects relevant to a role or technical problem, with ownership and case study citations.", { query: str("Role, technology or problem.", 500), limit: integer("Maximum projects.", 1, 4) }, ["query"], args => ({ projects: rank(projectRows(), args.query as string, item => `${item.name} ${item.summary} ${item.stack.join(" ")}`, (args.limit as number | undefined) ?? 4), method: "Keyword relevance over published project summaries and stacks." })),
+	tool("find_relevant_projects", "Find relevant projects in the public index with links to releases, source code and case studies.", { query: str("Role, technology or problem.", 500), limit: integer("Maximum projects.", 1, 4) }, ["query"], args => ({ projects: rank(indexedProjects, args.query as string, item => `${item.name} ${item.summary} ${item.stack.join(" ")}`, (args.limit as number | undefined) ?? 4), method: "Keyword relevance over published project summaries and stacks." })),
 	tool("get_verified_achievements", "Read published project outcomes and dated evidence. Verification means the portfolio has a source, rather than an independent audit or live metric.", { project: choice("Published project, or all.", projectChoices) }, [], args => ({ achievements: projectRows(args.project as string | undefined), verification: "Source-backed public claims. Publication dates are not live measurement dates. No private user or revenue figures are exposed." })),
-	tool("get_architecture_examples", "Read cited public architecture decisions for backend, native, retrieval and delivery systems.", { topic: str("Architecture topic to match.", 200) }, ["topic"], args => ({ examples: rank(sections.filter(item => ["platform", "c2", "grounding", "memory", "delivery", "trading-infrastructure", "native-apps"].includes(item.id)), args.topic as string, item => `${item.title} ${item.paragraphs.join(" ")}`, 3) })),
+	tool("get_architecture_examples", "Read cited public architecture decisions for backend, native, retrieval and delivery systems.", { topic: str("Architecture topic to match.", 200) }, ["topic"], args => ({ examples: rank(sections.filter(item => ["platform", "c2", "grounding", "memory", "delivery", "trading-infrastructure", "native-apps", "membership", "export-testing", "account-linking", "notes-accessibility"].includes(item.id)), args.topic as string, item => `${item.title} ${item.paragraphs.join(" ")}`, 3) })),
 	tool("get_production_experience", "Read released product experience, ownership and cited production operations examples for a named project.", { project: choice("Published project, or all.", projectChoices) }, [], args => ({ projects: projectRows(args.project as string | undefined), examples: sections.filter(item => ((args.project ?? "all") === "all" || item.project === args.project) && ["production", "native-apps", "delivery", "gunmetal-orbit", "client-delivery"].includes(item.id)).slice(0, 5), caveat: "The independent case study includes prototypes and pre-release work. A project summary does not establish that every example is in production." })),
 	tool("get_public_resume", "Return the canonical public resume page and PDF link without opening or downloading it.", {}, [], () => ({ name: "Austin Spraggins", page: canonical("/resume"), pdf: canonical(RESUME_URL), sources: [resumeSource] })),
 	tool("build_candidate_summary", "Assemble a cited candidate evidence packet for a role, including related requirements and explicit public-record gaps. Computed in this tab.", { role: str("Role title.", 120), requirements: list("Individual qualifications to review.") }, ["role", "requirements"], args => ({ role: args.role, summary: "Austin Spraggins is a Fresno-based software engineer and LineCrush co-founder with shipped web, mobile, applied AI and game work.", projects: rank(projectRows(), `${args.role} ${(args.requirements as string[]).join(" ")}`, item => `${item.summary} ${item.stack.join(" ")}`, 3), requirements: requirementMatches(args.requirements as string[]), resume: canonical("/resume"), caveat: "An evidence packet for a human reviewer, not a hiring decision. Related keyword matches do not establish all listed qualifications.", sources: [resumeSource] }), true),

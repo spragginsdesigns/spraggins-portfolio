@@ -7,10 +7,11 @@ import { resolve } from "node:path";
 import { engineeringPages, engineeringJsonLd, SITE_URL } from "../src/lib/engineering-pages.ts";
 
 registerHooks({ resolve(specifier, context, next) {
-	if (context.parentURL?.endsWith("/src/lib/case-studies.ts") && ["./stats", "./projects"].includes(specifier)) specifier += ".ts";
+	if (context.parentURL?.includes("/src/lib/") && ["./stats", "./projects"].includes(specifier)) specifier += ".ts";
 	return next(specifier, context);
 } });
 const { caseStudies } = await import("../src/lib/case-studies.ts");
+const { workIndex } = await import("../src/lib/work-index.ts");
 const expectedPaths = ["/services/ai-agent-development", "/services/mobile-app-development", "/services/custom-software", "/services/web-development", "/services/api-integration", "/fresno-web-design", "/engineering/ai-agents", "/engineering/mobile", "/engineering/infrastructure"];
 
 test("all requested pages have distinct content and stable routes", () => {
@@ -71,6 +72,45 @@ test("all pages are discoverable in llms and share the sitemap and visible foote
 });
 
 if (process.env.SEO_BASE_URL) {
+	test("rendered project directory and shareable searches work without client scripts", async () => {
+		const get = async path => {
+			const response = await fetch(new URL(path, process.env.SEO_BASE_URL));
+			assert.equal(response.status, 200, path);
+			return response.text();
+		};
+		const index = await get("/work");
+		const visibleIds = html => [...html.matchAll(/<article\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+		assert.deepEqual(visibleIds(index), workIndex.map(entry => entry.id));
+		assert.ok(index.includes(`href="${SITE_URL}/work"`));
+		const scripts = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+		const list = scripts.find(script => script["@type"] === "ItemList");
+		assert.deepEqual(list.itemListElement.map(item => item.url), workIndex.map(entry => `${SITE_URL}/work#${entry.id}`));
+		assert.ok((await get("/sitemap.xml")).includes(`<loc>${SITE_URL}/work</loc>`));
+		const mobile = await get("/work?area=mobile&q=File+Steward");
+		assert.deepEqual(visibleIds(mobile), ["filesteward"]);
+		assert.ok(mobile.includes("noindex"));
+		assert.deepEqual(visibleIds(await get("/work?area=games&q=C%2B%2B")), ["cut-loose"]);
+		const empty = await get("/work?area=client&q=Steamworks");
+		assert.deepEqual(visibleIds(empty), []);
+		assert.ok(empty.includes("No projects match those filters"));
+	});
+
+	test("store links, release evidence and the membership example reach rendered pages", async () => {
+		for (const [path, snippets] of [
+			["/", ['href="/work"', 'href="https://apps.apple.com/app/id6835639113"']],
+			["/games", ['id="glovr"', "Desktop preview with simulated hands", "https://apps.apple.com/app/id6835639113"]],
+			["/work/game-development", ['id="export-testing"', "November 30, 2026"]],
+			["/work/linecrush", ['id="account-linking"', "Scout for Firefox"]],
+			["/work/sureword", ['id="membership"', 'id="billing-example"', "Last arrival wins", "With the fix"]],
+			["/engineering/ai-agents", ['id="webmcp"', "https://games.linecrush.com/webmcp-examples.json"]]
+		]) {
+			const response = await fetch(new URL(path, process.env.SEO_BASE_URL));
+			assert.equal(response.status, 200, path);
+			const html = await response.text();
+			for (const snippet of snippets) assert.ok(html.includes(snippet), `${path} missing ${snippet}`);
+		}
+	});
+
 	for (const page of engineeringPages) test(`rendered SEO and visible evidence: ${page.path}`, async () => {
 		const response = await fetch(new URL(page.path, process.env.SEO_BASE_URL));
 		assert.equal(response.status, 200);

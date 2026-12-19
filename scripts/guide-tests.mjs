@@ -58,6 +58,64 @@ const { fallbackSources } = await import("../src/lib/ask/fallback.ts");
 const { caseStudies } = await import("../src/lib/case-studies.ts");
 const { FMT, STATS, GUNMETAL_ORBIT, STUDIO } = await import("../src/lib/stats.ts");
 const { replay, sequences } = await import("../src/lib/membership-replay.ts");
+const { workIndex, workAreas, workUrl, isWorkArea, filterWork } = await import("../src/lib/work-index.ts");
+
+test("the work index keeps public links, attribution and every case study target", () => {
+	assert.equal(new Set(workIndex.map(item => item.id)).size, workIndex.length);
+	assert.equal(workIndex[0].name, "LineCrush");
+	for (const item of workIndex) {
+		assert.match(item.id, /^[a-z0-9-]+$/);
+		assert.ok(item.areas.length && item.areas.every(isWorkArea));
+		assert.ok(item.links.length);
+		if (item.image) assert.ok(readFileSync("public" + item.image).length);
+		for (const { href } of item.story ? [item.story, ...item.links] : item.links) {
+			assert.match(href, /^(https:\/\/|\/(?!\/))/);
+			assert.doesNotMatch(href, /github\.com\/spragginsdesigns\/(?:jury-swarm|bible-ai-explorer|Context-Pro-AI)(?:\/|$)/i);
+			if (!href.startsWith("/work/")) continue;
+			const [slug, anchor] = href.slice(6).split("#");
+			assert.ok(caseStudies[slug], href);
+			if (anchor) assert.ok(caseStudies[slug].sections.some(section => section.id === anchor), href);
+		}
+	}
+	assert.match(workIndex.find(item => item.id === "glovr").summary, /Jay.*simulated hands/);
+	assert.match(workIndex.find(item => item.id === "litrpg").kind, /team/);
+	assert.match(workIndex.find(item => item.id === "clearline").summary, /fictional/);
+});
+
+test("project search supports shared links, spelling variations and empty states", () => {
+	const ids = (area, query) => filterWork(area, query).map(row => row.id);
+	assert.equal(ids("all", "").length, workIndex.length);
+	for (const area of Object.keys(workAreas)) assert.ok(ids(area, "").length, area);
+	for (const item of workIndex) assert.ok(ids("all", item.name).includes(item.id), item.name);
+	assert.deepEqual(ids("mobile", "File Steward"), ["filesteward"]);
+	assert.deepEqual(ids("client", "save a life"), ["savealife"]);
+	assert.deepEqual(ids("all", "TabSweep"), ["tab-sweep"]);
+	assert.deepEqual(ids("mobile", "apple watch"), ["sureword"]);
+	assert.deepEqual(ids("games", "iPhone"), ["gunmetal-orbit", "litrpg"]);
+	assert.deepEqual(ids("games", "Kotlin"), []);
+	assert.deepEqual(ids("all", "COBOL"), []);
+	assert.deepEqual(ids("all", "??"), []);
+	assert.deepEqual(ids("games", "C++"), ["cut-loose"]);
+	assert.equal(workUrl("games", " C++ "), "/work?area=games&q=C%2B%2B");
+	assert.equal(workUrl("all", ""), "/work");
+	assert.equal(workUrl("all", "Team & #1"), "/work?q=Team+%26+%231");
+	for (const value of ["constructor", "__proto__", "toString", ["games"], null]) assert.equal(isWorkArea(value), false);
+});
+
+test("the guide finds named public projects without losing the selected work shortcut", async () => {
+	assert.equal(directRequest("Show me all projects"), "catalog");
+	assert.equal(directRequest("Show me selected work"), "work");
+	assert.equal(directRequest("Open FileSteward AI"), "files");
+	assert.equal(directRequest("Open FileSteward and C2"), undefined);
+	assert.equal(fallbackSources("What is Proof Market?", "").sources[0].href, "/work#proof-market");
+	assert.equal(fallbackSources("Tell me about File Steward", "").sources[0].href, "/work#filesteward");
+	assert.deepEqual(fallbackSources("Who are the Sideline customer names?", "").sources, []);
+	for (const [query, project] of [["SpotlistMD", "spotlistmd"], ["Proof Market", "proof-market"], ["GLOVR", "glovr"]]) {
+		const result = await runTool("search_portfolio", {query}, AbortSignal.timeout(1000));
+		assert.equal(result.sources[0].href, "/work#" + project, query);
+		assert.equal(result.data.results[0].id, "project:" + project);
+	}
+});
 
 test("membership examples reject old periods, repeated deliveries and old revisions", () => {
 	assert.deepEqual(sequences.map(({ notices }) => replay(notices).map(step => step.current.plan)), [
@@ -76,6 +134,8 @@ test("guide citations open the section that describes the failure", async () => 
 	assert.equal(directRequest("Show me SureWord billing"), "membership");
 	assert.equal(directRequest("Show me billing"), undefined);
 	assert.equal(fallbackSources("How does SureWord handle refunds?", "").sources[0].href, "/work/sureword#membership");
+	const version = await runTool("find_engineering_stories", {topic: "Gunmetal Orbit 2.03", theme: "any"}, AbortSignal.timeout(1000));
+	assert.equal(version.data.stories[0].href, "/work/game-development#export-testing");
 	for (const [topic, href] of [
 		["SureWord Apple refund", "/work/sureword#membership"],
 		["SureWord TalkBack", "/work/sureword#notes-accessibility"],

@@ -29,7 +29,10 @@ export default function SelectedWork() {
 	return (
 		<section id="projects" aria-labelledby="selected-work-title" className={styles.selected} tabIndex={-1}>
 			<div className={styles.wrap}>
-				<h2 id="selected-work-title" className={styles.sectionTitle}>Selected work</h2>
+				<div className={styles.sectionHeading}>
+					<h2 id="selected-work-title" className={styles.sectionTitle}>Selected work</h2>
+					<Link href="/work" className={styles.textAction}>Browse all projects <ArrowRight size={17} aria-hidden="true" /></Link>
+				</div>
 				<article className={styles.leadCase} aria-labelledby="linecrush-lead-title">
 					<div className={styles.leadCopy}>
 						<p className={styles.projectRole}>Co-Founder &amp; CTO</p>

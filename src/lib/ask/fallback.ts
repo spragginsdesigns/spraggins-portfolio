@@ -4,6 +4,7 @@ import { findDeniedTerm } from "./output-guard";
 import { audienceTour, destinations, directRequest, isPlace, places, requestedTour, type Place } from "./guide";
 import { caseStudies, caseStudySlugs } from "../case-studies";
 import { selectPortfolioEvidence, type PortfolioSource } from "../portfolio-answers";
+import { namedWork } from "../work-index";
 
 export function privateQuestion(question: string) {
 	return !!findDeniedTerm(question, "") || /sportsbooks?|data sources|guardrails?|models? routed|system prompt|private repo|kids.? names|children.?s names|difficult period|salary|customer names/i.test(question);
@@ -38,7 +39,20 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 			};
 		}
 	}
+	if (!comparing.test(question) && !directRequest(question)) {
+		const entry = namedWork(question);
+		if (entry) return {
+			text: entry.name + ". " + entry.summary,
+			sources: [{ label: entry.name, href: "/work#" + entry.id }, ...entry.links.slice(0, 2)]
+		};
+	}
 	const card = cards[0];
+	if (!card && /\b(?:chrome|browser) extensions?\b/i.test(question)) {
+		return {
+			text: "Austin built the first Chrome version of Scout for player research and published Tab Sweep to clean up saved tab groups. Scout is listed as ContextPro Scout in Chrome and Firefox.",
+			sources: [{ label: "LineCrush Scout", href: "/work#scout" }, { label: "Tab Sweep", href: "/work#tab-sweep" }]
+		};
+	}
 	if (card && !directRequest(question)) {
 		const profile = profiles[card];
 		if (question === profile.question) return projectAnswer(card);
@@ -54,7 +68,7 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 		text: "On November 13, 2026, Austin removed a second AI check from SureWord. It slowed down replies and sometimes blocked the whole answer.\n\nNow the model explains the passage and gives the verse reference. The server looks up the verse in the stored Bible and puts the exact words into the reply.",
 		sources: [{ label: places.grounding.label, href: places.grounding.href }]
 	};
-	if (id && (directRequest(question) || ["grounding", "memory", "membership", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
+	if (id && (directRequest(question) || ["catalog", "files", "grounding", "memory", "membership", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
 		const { note, label, href } = places[id];
 		return { text: note, sources: [{ label, href }] };
 	}

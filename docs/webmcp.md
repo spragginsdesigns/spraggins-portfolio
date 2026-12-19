@@ -39,7 +39,7 @@ The browser also registers 16 dedicated tools from [portfolio-browser-tools.ts](
 | Tool | Example input | Result |
 | --- | --- | --- |
 | `match_job_requirements` | `{"requirements":["SwiftUI iOS app releases","Kubernetes certification"]}` | Related cited evidence and explicit public-record gaps |
-| `find_relevant_projects` | `{"query":"SwiftUI Kotlin mobile","limit":2}` | Keyword-ranked projects and ownership |
+| `find_relevant_projects` | `{"query":"SwiftUI Kotlin mobile","limit":2}` | Keyword-ranked case studies and individual entries from the project index with public links |
 | `get_verified_achievements` | `{"project":"linecrush"}` | Published outcomes with publication dates and citations |
 | `get_architecture_examples` | `{"topic":"PostgreSQL backend"}` | Cited public architecture sections |
 | `get_production_experience` | `{"project":"sureword"}` | Product scope and production examples |

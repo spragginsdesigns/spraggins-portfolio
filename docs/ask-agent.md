@@ -19,7 +19,7 @@ All tools are in `src/lib/ask/tools.ts`. Every one is read-only and returns publ
 |---|---|---|
 | `find_destination`, `create_tour` | Approved public destinations and guided routes | No |
 | `compare_projects` | Public case studies side by side | No |
-| `search_portfolio` | Curated facts, case studies, blog posts, games page, Fresno website offer | No (bundled) |
+| `search_portfolio` | Curated facts, project index, case studies, blog posts, games page, Fresno website offer | No (bundled) |
 | `get_case_study` | `src/lib/case-studies.ts` | No |
 | `get_engineering_stats` | `src/lib/stats.ts` with measurement dates and caveats | No |
 | `find_engineering_stories` | Engineering record: dated stories (situation, action, result, who did it) | No (bundled) |

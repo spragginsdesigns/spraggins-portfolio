@@ -125,8 +125,8 @@ export default function CaseStudyPage({ params }: PageProps) {
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
 				/>
 				<div className={styles.container}>
-					<Link href="/#projects" className={styles.backLink}>
-						<ArrowLeft size={15} aria-hidden="true" /> All selected work
+					<Link href="/work" className={styles.backLink}>
+						<ArrowLeft size={15} aria-hidden="true" /> All projects
 					</Link>
 					<article>
 						<header className={styles.hero}>
