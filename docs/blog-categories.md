@@ -53,6 +53,10 @@ Two more rules:
 
 ## By hand: what makes it honest
 
+Austin, 2026-12-19, about the first version of the By hand post: "That new blog post sucks... You should go over each new thing that I wrote: why, how, what's interesting about it." A By hand post walks through each program he wrote, one section each: what it does, the code, how it works, and the part that is interesting (the trick, the bug it avoids, the tradeoff). Show real output from running it. Do not pad it with how the repo or the tutoring works.
+
+Who wrote the code is Austin's call. On 2026-12-19 the `code-by-hand` READMEs called his ten builds "reference code, not hand-written", the post repeated that, and he corrected it: "those aren't written by a tutor. Those are written by me." Ask him when a file's notes and his account could disagree; never publish an authorship claim from a repo note alone.
+
 - "By hand" means Austin typed the code himself. If an agent wrote any of it, the post says which part, or the post belongs in Engineering.
 - The explanation is his reasoning, from the conversation. Do not invent a thought process for him.
 - Run every snippet before publishing. A post that explains code which does not run is worse than no post.
