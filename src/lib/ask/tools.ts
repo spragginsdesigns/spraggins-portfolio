@@ -127,6 +127,9 @@ function storyText(story: RecordStory): string {
 
 function storySource(story: RecordStory): PortfolioSource {
 	const id = story.id;
+	if (id === "proven-fix-that-never-ran") return { label: "Discord account linking", href: "/work/linecrush#account-linking" };
+	if (id === "sureword-store-billing-edge-cases") return { label: places.membership.label, href: places.membership.href };
+	if (id === "sureword-talkback" || id === "sureword-speech-timeout") return { label: "SureWord accessibility", href: "/work/sureword#notes-accessibility" };
 	if (id === "gunmetal-orbit-v203-parse-errors" || id === "gunmetal-orbit-headless-gameplay-proof") return { label: "Testing the exported game", href: "/work/game-development#export-testing" };
 	if (id === "client-work-tty7") return { label: places.opensource.label, href: places.opensource.href };
 	if (id === "portfolio-cache") return { label: "GitHub showcase", href: "/#github" };

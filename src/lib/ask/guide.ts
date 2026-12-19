@@ -17,6 +17,7 @@ export const places = {
 	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built SureWord to personalize daily Bible study around your questions, reading and walk with God." },
 	grounding: { label: "Exact Scripture quotations", href: "/work/sureword#grounding", note: "A second model used to review quotations. Austin replaced that step with a lookup. The model explains the passage and the server supplies the exact text." },
 	memory: { label: "Reader-controlled memory", href: "/work/sureword#memory", note: "Readers can choose what SureWord remembers and what it uses to personalize future study." },
+	membership: { label: "SureWord membership", href: "/work/sureword#membership", note: "Austin fixed a case where a refund reversal left a paying reader on Free. The replay shows why a late decision for an older purchase has to leave this month’s plan alone." },
 	delivery: { label: "SureWord across devices", href: "/work/sureword#delivery", note: "Austin shipped SureWord on the web, Android, iPhone, iPad and Mac, with Apple Watch and Wear OS companions." },
 	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin built Gunmetal Orbit for Steam Deck first, then brought it to iPhone and iPad. See how he adapted flight and combat to touch." },
 	clients: { label: "Client projects", href: "/work/independent#client-delivery", note: "See how Austin adapted software to real client workflows, including a changing registration portal." },
@@ -56,6 +57,7 @@ const topics: [RegExp, Place][] = [
 	[/résumé|resume|\bcv\b/i, "resume"], [/contact|email|reach (him|austin)/i, "contact"],
 	[/gievs/i, "gievs"], [/\btab[ -]?sweep\b/i, "tools"], [/open source|tty7/i, "opensource"], [/blog|writing/i, "blog"],
 	[/work log|ledger|recent work/i, "log"], [/services|local website/i, "services"],
+	[/\bsure\s?word\b.*\b(?:refunds?|membership|billing)\b|\b(?:refunds?|membership|billing)\b.*\bsure\s?word\b|refund replay/i, "membership"],
 	[/memory|personaliz/i, "memory"], [/ground|scripture|hallucinat|quotation|less ai/i, "grounding"],
 	[/sure\s?word/i, "sureword"], [/\bios\b|android|swift|kotlin|mobile|native app/i, "mobile"],
 	[/fleet|agents?|\bc2\b|\bai\b/i, "c2"], [/reliability|backup|production/i, "operations"],
@@ -72,6 +74,7 @@ export function directRequest(text: string): Place | undefined {
 	if (!/^(?:(?:can|could|would) you |please )?(?:take me to|show me|jump to|open|navigate to|go to|scroll to|preview|switch to)\s/i.test(text)
 		|| /[\n:/]|\b(tour|compare|and|or|how|why|when|what|which|who|whether|examples?|explain|more|details?|evidence|about)\b/i.test(text)) return;
 	const matches = destinations(text);
+	if (matches[0] === "membership" && matches.length === 2 && matches[1] === "sureword") return "membership";
 	if (matches.length > 1 && ["mobile", "grounding", "memory", "c2", "backend", "operations"].includes(matches[0]) &&
 		matches.slice(1).every(id => ["linecrush", "sureword", "work"].includes(id))) return matches[0];
 	if (matches.length !== 1) return;

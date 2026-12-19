@@ -79,8 +79,9 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "c2", label: "AI fleet & C2", title: "How the fleet keeps shipping",
 				paragraphs: [
 					"I built the fleet in June 2026 around the process we already used to take an issue from investigation through release. I designed it to sustain and improve itself, so routine work rarely needs a person to step in. Jay and I oversee it together.",
-					"I built C2 to replace Linear and keep the issue, the work, and the evidence together. I led the move and brought over roughly 19,000 historical issues while active work kept moving.",
-					"One trail ends in LineCrush iOS 2.9.0. The team and fleet delivered first-quarter passing, rushing and receiving leaders in Signals. You can see where that work landed in the App Store release notes."
+					"I wanted to be able to look at my phone and answer a simple question. Did the change actually reach the person who asked for it? I built C2 to keep the request, the run, the code change and the release together.",
+					"We had about 19,000 issues in Linear and agents were still picking up work. I gave the workers a common way to claim issues and report results before switching the tracker over. That let us move the history without changing issue numbers or stopping active work. We made the switch in 12 days.",
+					"On November 9 a subscriber asked for first-quarter NFL stats. The team and fleet updated the API and the web, iOS and Android apps. Look for version 2.9.0 in the release history. That’s where you’ll see the passing, rushing and receiving leaders show up in Signals."
 				],
 				steps: ["Investigate", "Implement", "Verify the product", "Review", "Ship", "Check the release"],
 				media: [
@@ -151,6 +152,14 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"Early on, I wired billing updates into the cached account views so a plan change would show up across the site. Later I fixed a case where overlapping jobs could regenerate the same research at the same time. I made replacement atomic, kept the previous history, and bounded how often a failed item could retry.",
 					"One of my hardest infrastructure changes was moving a live product from Auth0 to Clerk. I kept existing account identifiers stable so saved data and subscriptions could still resolve to their owners. I built a compatibility layer for existing endpoints, rehearsed the import, checked the results, and updated the native clients to work with the new sessions.",
 					"I added health monitoring for scheduled jobs and automated backend deploys. When Picks felt sluggish, I profiled it in DevTools and found hundreds of elements paying for the same blur effect. I cut GPU compositing layers from 360 to 80, got an example player headshot from about 238 KB down to 3 KB, and moved code people only needed after interacting off the initial load. On March 16, 2026, Vercel recorded a desktop production Real Experience Score of 100."
+				]
+			},
+			{
+				id: "account-linking", label: "Debugging", title: "My SQL worked. The app never got to it.",
+				paragraphs: [
+					"I changed the SQL that carried information over when two accounts merged. I ran it by hand, checked the result and shipped it. People still couldn’t link their Discord accounts.",
+					"The sign-in handler was trying to put the same Discord ID on two accounts at once. PostgreSQL rejected that write before it got to the part I’d fixed.",
+					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That was the test I should’ve run the first time."
 				]
 			},
 			{
@@ -240,21 +249,32 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "notes-accessibility", label: "Notes & accessibility", title: "Keep the work a reader already did",
 				paragraphs: [
 					"I wanted people to be able to write their own notes while the AI was working. I changed the editor so a late AI response couldn't overwrite a newer edit, and made line breaks and formatting survive across editors. The Android release check recovered a saved AI edit after the note was closed and reopened right away.",
-					"I also built text scaling across web and native clients. The release checks covered a 320-pixel-wide web layout with doubled text and Android at twice the system text size. They checked draft text and keyboard focus on web, and selection and formatting in the Apple editors."
+					"I also built text scaling across web and native clients. The release checks covered a 320-pixel-wide web layout with doubled text and Android at twice the system text size. They checked draft text and keyboard focus on web, and selection and formatting in the Apple editors.",
+					"One Android widget looked right after sign-out. It said to sign in. TalkBack was still reading the previous account’s verse out loud. Android had reused the widget and the spoken description was still there. I directed the fix so each update replaces both the visible text and what the screen reader announces.",
+					"Voice input had a different problem. A long timeout could pick up room noise after someone stopped trying to ask a question. A short one could cut somebody off halfway through. We limited the wait for speech to start, then let the person finish talking."
 				],
-				proof: [sureWordApple, sureWordPlay]
+				proof: [{ label: "Voice and accessibility guide", href: "https://sureword.app/features/bible-app-for-the-blind" }, sureWordApple, sureWordPlay]
+			},
+			{
+				id: "membership", label: "Subscription billing", title: "What if Apple reverses a refund?",
+				paragraphs: [
+					"A reader paid for Pro, got a refund and then had that refund reversed. SureWord could leave them on Free until their next renewal. Just turning Pro back on for every reversal would create the opposite bug. A reversal from last month could undo a valid refund this month.",
+					"I made the update depend on which purchase it belonged to and whether there was a newer decision for that purchase. Stripe, Apple and Google Play all feed one membership. The example below starts after verification and shows just the ordering problem."
+				],
+				proof: [{ label: "Run the membership tests", href: `${publicEngineering}/sureword-membership` }]
 			},
 			{
 				id: "delivery", label: "Release & reliability", title: "From a watch note to the rest of your study",
 				paragraphs: [
 					"I built the web app and backend in Next.js, the Android app in Expo and React Native, and the iPhone, iPad, and Mac apps in SwiftUI. I took the mobile and Mac apps through store review and release. They share the backend for Scripture, chat, notes, and study context, with navigation and reader controls built for each device.",
 					"I traced incomplete chat responses through the stream, persisted answer and tool side effects, then checked combinations of account tiers and study modes. I also changed answer-ready notifications to generic notices so a private study question would stay inside the app.",
-					"I built the subscription flow around one application entitlement across Stripe, Apple and Google Play. When Apple reversed a refund, I made SureWord restore access for the latest transaction. An older transaction could arrive late and the current plan still had to stand. On Google Play I made the plan and usage allowance read from the same membership snapshot so they agreed after a renewal.",
+					"On Google Play I made the plan and usage allowance read from the same membership snapshot so they agreed after a renewal.",
 					"On Android the same build can move through test tracks into production. On Apple I maintained separate build and signing paths for iPhone, iPad and Mac. I kept release notes with the code so we could check what changed against the actual build.",
-					"I wanted someone reading Pick Up Your Cross on a watch to be able to save a thought without losing the verse. On Apple Watch you can dictate a note, check it and send it to your iPhone. On Wear OS, trying to sync in the background could leave the phone stuck on the opening screen. I turned off background sync on Android in 1.164.2. The note syncs when you open SureWord on your phone.",
+					"I wanted someone reading Pick Up Your Cross on a watch to be able to save a thought without losing the verse. Each note keeps its original verse, date and ID. If the watch loses its connection and sends the note twice, the phone can tell it’s the same note. Signing out clears the saved reading and pending notes from the watch.",
+					"On Apple Watch you can dictate a note, check it and send it to your iPhone. On Wear OS, trying to sync in the background could leave the phone stuck on the opening screen. I turned off background sync on Android in 1.164.2. The note syncs when you open SureWord on your phone.",
 					"SureWord has a free plan and optional paid Pro."
 				],
-				proof: [{ label: "SureWord release journal", href: "https://sureword.app/whats-new" }, { label: "Run the refund and membership tests", href: `${publicEngineering}/sureword-membership` }, sureWordWeb, sureWordApple, sureWordPlay]
+				proof: [{ label: "SureWord release journal", href: "https://sureword.app/whats-new" }, { label: "Watch sync fix", href: "https://sureword.app/whats-new/1.164.2" }, sureWordWeb, sureWordApple, sureWordPlay]
 			}
 		]
 	},

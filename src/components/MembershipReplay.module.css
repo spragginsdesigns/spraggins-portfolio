@@ -1,0 +1,46 @@
+.replay {
+	margin-top: 1.5rem;
+	padding: clamp(1rem, 3vw, 1.75rem);
+	border-radius: .875rem;
+	border: 1px solid var(--line);
+	background: #151612;
+}
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+.controls label { font-size: 1.05rem; font-weight: 650; }
+.controls select {
+	max-width: 100%;
+	min-height: 44px;
+	border: 1px solid #606158;
+	border-radius: .5rem;
+	padding: .5rem;
+	color: #f9faf6;
+	background: #1c1d19;
+}
+.body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.25rem; margin: 1.25rem 0 1rem; }
+.body li + li { margin-top: .25rem; }
+.body button {
+	display: flex;
+	gap: .8rem;
+	align-items: center;
+	padding: .6rem .75rem;
+	text-align: left;
+	min-height: 44px;
+	width: 100%;
+	color: #d5d6ce;
+	font-size: .875rem;
+	border-radius: .45rem;
+}
+.body button span { font-variant-numeric: tabular-nums; font-size: .78rem; }
+.body button:hover { background: #292a23; }
+.body button[aria-pressed="true"] { color: #151612; background: var(--study-accent); font-weight: 650; }
+.replay :is(select, button):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.outcome { padding: 1rem; background: #0c0d0a; border-radius: .6rem; }
+.outcome p { color: #d3d4cc; font-size: .875rem; line-height: 1.55; }
+.outcome dl { display: flex; gap: 1.5rem; margin: .875rem 0; }
+.outcome dt, .note { font-size: .78rem; line-height: 1.55; color: #bfc0b9; }
+.outcome dd { font-size: 1.8rem; font-weight: 650; }
+.outcome div:last-child dd { color: var(--study-accent); }
+@media (max-width: 1000px) {
+	.body { grid-template-columns: 1fr; gap: .6rem; }
+	.outcome dl { flex-wrap: wrap; gap: .5rem 1.5rem; }
+}

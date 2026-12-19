@@ -158,6 +158,9 @@
 }
 
 .rail { position: sticky; top: 105px; align-self: start; }
+@media (min-width: 801px) and (max-height: 780px) {
+	.rail { position: static; }
+}
 .rail ul { margin-top: 14px; }
 .rail li { border-bottom: 1px solid var(--line); }
 

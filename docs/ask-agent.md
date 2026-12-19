@@ -46,7 +46,7 @@ To add a tool, add an entry to `PORTFOLIO_TOOLS` (name, label, description, stri
 
 ## Engineering record
 
-`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 95 stories as of December 17, 2026, 23 decisions, 22 lessons, 47 milestones, 66 skills with evidence and 53 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
+`src/data/engineering-record.json` is a curated, dated snapshot (first cut 2026-11-17): 95 stories as of December 19, 2026, 23 decisions, 22 lessons, 48 milestones, 66 skills with evidence and 53 measured facts. Five tools read it, and its stories are also indexed by `search_portfolio`.
 
 Story lookups return at most four entries. Repeat the same topic and theme with the returned nextPage for more. The public dashboard examples describe software behavior only. Keep all application records, employers, messages and financial information out. Project links give context and do not necessarily document the specific fix. The tool schemas and prompt carry no story bodies.
 

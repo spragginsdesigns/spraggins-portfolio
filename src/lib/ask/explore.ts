@@ -77,7 +77,7 @@ export function relatedProjects(question: string, current?: Place): Project[] {
 	if (!topic) return [];
 	const exact = projectIds.find(id => profiles[id].preview === topic || profiles[id].stop === topic);
 	if (exact) return [exact];
-	if (["grounding", "memory", "delivery"].includes(topic)) return ["sureword"];
+	if (["grounding", "memory", "delivery", "membership"].includes(topic)) return ["sureword"];
 	if (["c2", "mobile", "backend", "operations"].includes(topic)) return ["linecrush"];
 	return [];
 }

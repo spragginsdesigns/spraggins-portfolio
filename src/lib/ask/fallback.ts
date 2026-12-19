@@ -42,19 +42,19 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 	if (card && !directRequest(question)) {
 		const profile = profiles[card];
 		if (question === profile.question) return projectAnswer(card);
-		if (["cities", "tabs", "gievs"].includes(card) || (!matches.length && current)) {
+		if (id !== "membership" && (["cities", "tabs", "gievs"].includes(card) || (!matches.length && current))) {
 			return { text: profile.work, sources: [{ label: deck[card].name, href: places[profile.stop].href }] };
 		}
 	}
 	if (/mistake|own bug/i.test(question)) return {
 		text: "Austin tested a database fix by running the SQL himself. It worked, so he shipped it. People still couldn't link their Discord accounts.\n\nOn May 20, 2026, he found out why. The sign-in code tried to save the same ID on two accounts, so the database rejected the change before it ever reached his fix. He changed the order of the merge and went through the whole sign-in process to check it. Now a database fix has to pass through the code that actually runs it.",
-		sources: [{ label: "LineCrush engineering", href: "/work/linecrush" }]
+		sources: [{ label: "Discord account linking", href: "/work/linecrush#account-linking" }]
 	};
 	if (id === "grounding" && /when|less ai/i.test(question)) return {
 		text: "On November 13, 2026, Austin removed a second AI check from SureWord. It slowed down replies and sometimes blocked the whole answer.\n\nNow the model explains the passage and gives the verse reference. The server looks up the verse in the stored Bible and puts the exact words into the reply.",
 		sources: [{ label: places.grounding.label, href: places.grounding.href }]
 	};
-	if (id && (directRequest(question) || ["grounding", "memory", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
+	if (id && (directRequest(question) || ["grounding", "memory", "membership", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
 		const { note, label, href } = places[id];
 		return { text: note, sources: [{ label, href }] };
 	}

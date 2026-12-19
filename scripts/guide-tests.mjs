@@ -57,6 +57,35 @@ const { runTool } = await import("../src/lib/ask/tools.ts");
 const { fallbackSources } = await import("../src/lib/ask/fallback.ts");
 const { caseStudies } = await import("../src/lib/case-studies.ts");
 const { FMT, STATS, GUNMETAL_ORBIT, STUDIO } = await import("../src/lib/stats.ts");
+const { replay, sequences } = await import("../src/lib/membership-replay.ts");
+
+test("membership examples reject old periods, repeated deliveries and old revisions", () => {
+	assert.deepEqual(sequences.map(({ notices }) => replay(notices).map(step => step.current.plan)), [
+		["Pro", "Free", "Pro", "Pro"],
+		["Pro", "Free", "Free"],
+		["Pro", "Free", "Pro", "Pro", "Pro"],
+		["Pro", "Free", "Pro"]
+	]);
+	const retries = replay(sequences[2].notices);
+	assert.equal(retries[2].current, retries[3].current);
+	assert.equal(retries[2].current, retries[4].current);
+	assert.equal(replay(sequences[3].notices).at(-1).current.period, 3);
+});
+
+test("guide citations open the section that describes the failure", async () => {
+	assert.equal(directRequest("Show me SureWord billing"), "membership");
+	assert.equal(directRequest("Show me billing"), undefined);
+	assert.equal(fallbackSources("How does SureWord handle refunds?", "").sources[0].href, "/work/sureword#membership");
+	for (const [topic, href] of [
+		["SureWord Apple refund", "/work/sureword#membership"],
+		["SureWord TalkBack", "/work/sureword#notes-accessibility"],
+		["Discord account merge", "/work/linecrush#account-linking"],
+		["Gunmetal Orbit 2.03 parse errors", "/work/game-development#export-testing"]
+	]) {
+		const result = await runTool("find_engineering_stories", {topic, theme: "any"}, AbortSignal.timeout(1000));
+		assert.ok(result.sources.some(source => source.href === href), topic);
+	}
+});
 
 test("the guide and public snapshots agree with the dated platform totals", async () => {
 	const { data } = await runTool("get_engineering_stats", {}, AbortSignal.timeout(1000));

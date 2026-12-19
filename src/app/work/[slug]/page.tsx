@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MembershipReplay from "@/components/MembershipReplay";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
 import { getEngineeringPage } from "@/lib/engineering-pages";
@@ -190,6 +191,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 										<div className={styles.prose}>
 											{section.paragraphs.slice(0, section.featured ? 1 : undefined).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 										</div>
+										{slug === "sureword" && section.id === "membership" && <MembershipReplay />}
 										{section.media?.[0]?.shape === "storeScreenshot" ? (
 											<fieldset className={styles.gallery}>
 												<legend className="sr-only">{section.label} screenshots</legend>
