@@ -95,8 +95,8 @@ const Expertise: React.FC = () => {
 			icon: <Brain className="w-5 h-5" />,
 			title: "Agentic AI Engineering",
 			description:
-				"Built autonomous delivery agents and multi-model product systems with durable sessions, provider routing, custom MCP tooling, evidence gates, streaming, vision, and NLP pipelines.",
-			skills: ["Codex", "Claude", "OpenAI", "Gemini", "Perplexity", "MCP", "Agent Skills"]
+				"I built the fleet Jay and I run at LineCrush. On this site, a browser agent can find my SwiftUI work and open the example you want to see.",
+			skills: ["Codex", "Claude", "OpenAI", "Gemini", "Perplexity", "MCP", "WebMCP"]
 		},
 		{
 			icon: <Layers className="w-5 h-5" />,
@@ -273,7 +273,7 @@ const Expertise: React.FC = () => {
 								</div>
 								<h4 className="font-semibold mb-2">AI/ML</h4>
 								<p className="text-sm text-muted-foreground">
-									OpenAI, Anthropic, Gemini, Perplexity, MCP
+									OpenAI, Anthropic, Gemini, Perplexity, MCP, WebMCP
 								</p>
 							</div>
 							<div className="text-center">

@@ -1,5 +1,5 @@
 import { FMT, GUNMETAL_ORBIT, STATS } from "./stats";
-import { projects } from "./projects";
+import { projects, scout } from "./projects";
 
 export const caseStudySlugs = ["linecrush", "sureword", "game-development", "independent"] as const;
 export type CaseStudySlug = (typeof caseStudySlugs)[number];
@@ -173,12 +173,18 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "integrations", label: "Integrations", title: "Put research where people already work",
 				paragraphs: [
-					"I built a Chrome extension and worked on betslip image analysis, research chat and voice, and notifications outside the site. The common product problem was preserving useful context when users moved between a research session, a browser and a phone.",
+					"I built the first version of Scout for Chrome. If you’re reading an article and want to look up a player, you can highlight the name and pull up the research right there. We added Firefox support too. Both stores still list it under our old name, ContextPro Scout.",
 					"I moved long-running Discord bot requests to background workers so the bot could keep accepting messages. After rollout I found a difference in how replies were delivered. I fixed it, and the follow-up passed all 39 database assertions across seven scenarios.",
 					"In October 2026 I built the hosted ChatGPT MCP integration. It exposes a bounded set of read-only public research tools that return structured results with source context. I also built WebMCP tools for the browser. With Jay and the fleet, we delivered a real-time sports news API for a business customer.",
 					"Jay wanted to take our narrated adventures out of the browser. Our team used the fleet to build LitRPG: Choice Adventure. On iPhone you can listen to the narrator and say the letter of your choice to decide what happens next."
 				],
-				proof: [{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" }, { label: "LitRPG for iPhone", href: "https://apps.apple.com/app/id6822390514" }]
+				proof: [
+					{ label: "How Scout works", href: scout.site },
+					{ label: "Scout for Chrome", href: scout.chrome },
+					{ label: "Scout for Firefox", href: scout.firefox },
+					{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" },
+					{ label: "LitRPG for iPhone", href: "https://apps.apple.com/app/id6822390514" }
+				]
 			},
 			{
 				id: "founder-operations", label: "Founder operations", title: "Build tools the business can make decisions with",
@@ -339,9 +345,9 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				proof: [cutLoose]
 			},
 			{
-				id: "seven-days", label: "Mixed reality", title: "Design a garden you can tend with your hands",
+				id: "seven-days", label: "Virtual reality", title: "Design a garden you can tend with your hands",
 				paragraphs: [
-					"I designed and led the Godot mixed-reality build for Seven Days. The experience pairs tracked-hand interactions with a guided creation garden, sound, and saved progression.",
+					"I designed Seven Days as a seated VR experience for Meta Quest 3 and 3S. You use your hands to shape creatures and tend a garden that’s still there when you come back. I wanted someone to be able to replay a creation day without losing the world they’d already made.",
 					"I exercised the interaction flow in the XR simulator, checked replay and export, and uploaded a signed build to the private Quest Competition channel."
 				]
 			}

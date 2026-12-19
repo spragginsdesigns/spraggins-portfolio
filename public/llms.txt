@@ -64,13 +64,18 @@ The main pages for anyone evaluating Austin for a job or a project.
 Dated, first-person write-ups with timelines, screenshots and links to the shipped work.
 
 - [LineCrush](https://www.spragginsdesigns.xyz/work/linecrush): The AI fleet and C2, both native apps, the founding story, platform engineering, production operations and integrations
-- [SureWord](https://www.spragginsdesigns.xyz/work/sureword): Bible study experience, Scripture retrieval, personalization, notes and accessibility, and releases across five platforms
-- [Game development](https://www.spragginsdesigns.xyz/work/game-development): Gunmetal Orbit from first playable to Steam, the LineCrush Games studio site, Cut Loose and the Seven Days mixed-reality build
+- [SureWord](https://www.spragginsdesigns.xyz/work/sureword): Bible study, Scripture retrieval, personalization, accessibility, billing and watch companions
+- [Game development](https://www.spragginsdesigns.xyz/work/game-development): Gunmetal Orbit on Steam and the App Store, release testing, Cut Loose and the Seven Days VR build
 - [Client work and public tools](https://www.spragginsdesigns.xyz/work/independent): Client sites, booking automation, Tab Sweep, tty7 pull requests, MCP servers, FileSteward AI and prototypes
 
 ## Development services and engineering examples
 
 These pages describe distinct project scopes and engineering decisions with links to published evidence. Custom work is quoted separately from the fixed small business website package.
+
+- [WebMCP examples across four sites](https://www.spragginsdesigns.xyz/engineering/ai-agents#webmcp): Project lookup, Bible study, game support and public schedules
+- [Discord account linking](https://www.spragginsdesigns.xyz/work/linecrush#account-linking): Why a working SQL statement never ran in the sign-in flow
+- [SureWord membership replay](https://www.spragginsdesigns.xyz/work/sureword#membership): Four synthetic examples of refund reversals, late events and retries
+- [Gunmetal Orbit export testing](https://www.spragginsdesigns.xyz/work/game-development#export-testing): A same-day fix after a successful export hid 27 script errors
 
 - [AI agent development](https://www.spragginsdesigns.xyz/services/ai-agent-development): Bounded workflows, source-grounded answers, MCP tools and delivery verification
 - [Mobile app development](https://www.spragginsdesigns.xyz/services/mobile-app-development): SwiftUI, Kotlin, React Native, shared backends and store release work
@@ -92,6 +97,8 @@ Shipped software anyone can open, install or buy.
 - [SureWord](https://sureword.app): AI Bible study web app
 - [SureWord on the App Store](https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211): iPhone, iPad and Mac app
 - [SureWord on Google Play](https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword): Android app
+- [LineCrush Scout](https://www.linecrush.com/scout): Highlight a player’s name for research. Chrome and Firefox list the extension as ContextPro Scout.
+- [LitRPG: Choice Adventure](https://apps.apple.com/app/id6822390514): A narrated iPhone adventure from the LineCrush team
 - [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430): Space-mining arena roguelite for Windows, macOS, Linux and Steam Deck
 - [Gunmetal Orbit on the App Store](https://apps.apple.com/app/id6835639113): iPhone and iPad with touch controls and gamepad support
 - [GLOVR preview](https://games.linecrush.com/glovr): Jay’s Quest competition entry for LineCrush Games, shown on desktop with simulated hands

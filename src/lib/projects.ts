@@ -1,3 +1,9 @@
+export const scout = {
+	site: "https://www.linecrush.com/scout",
+	chrome: "https://chromewebstore.google.com/detail/contextpro-scout/banhmnalhanmbhpkdnlfgmndohngbiek",
+	firefox: "https://addons.mozilla.org/en-US/firefox/addon/contextpro-scout/"
+};
+
 export const projects = {
 	linecrush: {
 		name: "LineCrush", category: "Sports research", role: "Co-founder & CTO",

@@ -125,7 +125,7 @@ export const engineeringPages: EngineeringPage[] = [
 		related: ["/services/web-development", "/services/custom-software", "/services/api-integration"]
 	},
 	{
-		path: "/engineering/ai-agents", kind: "engineering", label: "AI engineering",
+		path: "/engineering/ai-agents", updated: "2026-12-19", kind: "engineering", label: "AI engineering",
 		title: "From an agent run to evidence of a shipped result.",
 		description: "Austin Spraggins's AI engineering examples: the LineCrush fleet and C2, source-grounded Scripture responses in SureWord, and public MCP server code.",
 		intro: "I use AI in two places: inside the products people use and inside the engineering process that ships them. In both cases, I want to follow an output back to something I can check. These examples link to shipped work and public code.",
@@ -134,7 +134,28 @@ export const engineeringPages: EngineeringPage[] = [
 		sections: [
 			{ id: "fleet", title: "LineCrush: follow an issue into a release", paragraphs: ["I built the self-sustaining, self-improving Claude Code and Codex fleet used at LineCrush. I also built C2 and moved roughly 19,000 historical issues from Linear while active work continued. Jay and I oversee the fleet together.", "The public engineering walkthrough follows agent work into LineCrush iOS 2.9.0. Its purpose is to connect an issue to the change and the released behavior. It demonstrates the delivery pattern while keeping the production system's internal implementation private."], links: [{ label: "Public fleet walkthrough", href: `${walkthroughs}/linecrush-agent-fleet` }, { label: "Fleet and C2 case study", href: "/work/linecrush#c2" }, { label: "Published delivery essay", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }] },
 			{ id: "scripture", title: "SureWord: separate explanation from exact quotation", paragraphs: ["SureWord is an AI Bible study companion built around a reader's daily walk with God. It uses reading, questions and saved context for continuity. An explanation can be personal while the quoted Scripture still needs to be exact.", "I replaced a separate model review with reference lookup inside the streamed answer. The model emits a reference; the server inserts the stored verse. Search combines semantic and keyword matches, and the keyword path can still return passages when vector search fails."], links: [{ label: "Scripture retrieval case study", href: "/work/sureword#grounding" }, { label: "SureWord study app", href: "https://sureword.app" }] },
-			{ id: "mcp", title: "Public MCP code you can inspect", paragraphs: ["I published MCP servers for Neon Postgres and Perplexity search. Those repositories provide public code alongside the private product work. I also built a hosted ChatGPT integration and WebMCP tools for LineCrush.", "A useful tool interface makes its inputs and output understandable to the caller. When evaluating a tool-connected feature, I would check missing input, unavailable services and empty results alongside the successful response. Those are proposed checks for a new integration, rather than a claim that every tool solves every failure."], links: [{ label: "Neon Postgres MCP source", href: "https://github.com/spragginsdesigns/neon-pg-mcp-server" }, { label: "Perplexity MCP source", href: "https://github.com/spragginsdesigns/perplexity-mcp-server" }] }
+			{
+				id: "mcp", title: "Public MCP code you can inspect",
+				paragraphs: [
+					"I wanted to ask about a database without pasting table definitions into every conversation. I published an MCP server for Neon Postgres that gives an assistant a way to list tables, inspect columns and run a query.",
+					"The Perplexity server is a smaller example. It gives the assistant a way to search the web. At LineCrush I also built the hosted ChatGPT integration for public sports research."
+				],
+				links: [{ label: "Neon Postgres MCP source", href: "https://github.com/spragginsdesigns/neon-pg-mcp-server" }, { label: "Perplexity MCP source", href: "https://github.com/spragginsdesigns/perplexity-mcp-server" }, { label: "LineCrush integrations", href: "/work/linecrush#integrations" }]
+			},
+			{
+				id: "webmcp", title: "What a browser agent can do on this page",
+				paragraphs: [
+					"Suppose you want to know whether I’ve shipped anything in SwiftUI. A browser agent can ask this page for the related projects, then open the SureWord case study. The first call returns links. The second moves the page to the example you asked for.",
+					"This site publishes 35 WebMCP examples for compatible browsers. My favorite part is what can stay in the tab. You can compare a role’s requirements with my public work without sending the job description to my server.",
+					"The same idea fits very different products. SureWord can look up a verse in context without opening anyone’s private notes. The games site can find patch notes about controller support. LineCrush can return a public schedule."
+				],
+				links: [
+					{ label: "Portfolio examples", href: "https://www.spragginsdesigns.xyz/webmcp-examples.json" },
+					{ label: "SureWord examples", href: "https://sureword.app/webmcp-examples.json" },
+					{ label: "Game examples", href: "https://games.linecrush.com/webmcp-examples.json" },
+					{ label: "LineCrush examples", href: "https://www.linecrush.com/webmcp-examples.json" }
+				]
+			}
 		],
 		checkTitle: "Questions to ask of an AI engineering demo",
 		checks: ["Can you trace the claimed outcome to a release, stored result or source?", "Which text is generated, which facts are retrieved and how can the reader tell?", "Can the same examples reveal a regression after the system changes?"],
@@ -151,7 +172,7 @@ export const engineeringPages: EngineeringPage[] = [
 		sections: [
 			{ id: "ownership", title: "Two products, different ownership stories", paragraphs: ["I started LineCrush's SwiftUI iOS app and Kotlin and Jetpack Compose Android app from scratch in June 2026. I wrote their first month and took them through store release. The fleet I designed has written most feature code since then; I own the releases and store review.", "SureWord's apps are my own build. Its Android client uses Expo and React Native, while the iPhone, iPad and Mac clients use SwiftUI. They share the Next.js backend for study, notes and account state. The watch companions let readers dictate a thought and keep it attached to the verse they were reading."], links: [{ label: "LineCrush native work", href: "/work/linecrush#native-apps" }, { label: "SureWord cross-platform delivery", href: "/work/sureword#delivery" }] },
 			{ id: "state", title: "Protect the reader's work while requests finish", paragraphs: ["In SureWord, a late AI response could overwrite a newer note edit. I changed the editor so the reader could keep writing while the response was in progress. I also made line breaks and formatting survive across editors.", "The published release checks include recovery of a saved AI edit after closing and reopening a note, a narrow web layout with doubled text and Android at twice the system text size. Those are bounded checks. They describe the cases exercised rather than claiming accessibility has no remaining edge cases."], links: [{ label: "Notes and accessibility case study", href: "/work/sureword#notes-accessibility" }, { label: "SureWord on the App Store", href: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211" }] },
-			{ id: "membership", title: "A renewal must leave every screen on the same plan", paragraphs: ["I built SureWord's shared entitlement behavior across Stripe, Apple and Google Play. An Apple refund reversal restores access for the latest transaction; an older transaction arriving late must not replace the current plan.", "On Google Play I made the plan and usage allowance read the same membership snapshot after renewal. The public walkthrough includes runnable refund and membership examples. It gives reviewers something more concrete than a list of payment providers."], links: [{ label: "Runnable SureWord membership examples", href: `${walkthroughs}/sureword-membership` }, { label: "SureWord on Google Play", href: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword" }] }
+			{ id: "membership", title: "A renewal must leave every screen on the same plan", paragraphs: ["I built SureWord's shared entitlement behavior across Stripe, Apple and Google Play. An Apple refund reversal restores access for the latest transaction; an older transaction arriving late must not replace the current plan.", "On Google Play I made the plan and usage allowance read the same membership snapshot after renewal. The public walkthrough includes runnable refund and membership examples. It gives reviewers something more concrete than a list of payment providers."], links: [{ label: "Try the refund replay", href: "/work/sureword#membership" }, { label: "Runnable SureWord membership examples", href: `${walkthroughs}/sureword-membership` }, { label: "SureWord on Google Play", href: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword" }] }
 		],
 		checkTitle: "A release review beyond the main screen",
 		checks: ["Open the app as a new user with no saved data.", "Edit content while an earlier request is still finishing.", "Check account access after an out-of-order billing event."],
