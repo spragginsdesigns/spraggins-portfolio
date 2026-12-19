@@ -25,8 +25,8 @@ export const profiles: Record<Project, Profile> = {
 	sureword: {
 		stop: "sureword", preview: "preview-sureword", match: /sure\s?word/i,
 		stack: "SwiftUI, React Native, Next.js, pgvector",
-		work: "Austin built a daily devotional around each reader’s questions, Bible reading and notes. There’s a free plan and optional Pro.",
-		links: [["Web", "https://sureword.app"], ["App Store", "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211"], ["Google Play", "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword"]],
+		work: "Austin built a daily devotional around each reader’s questions, Bible reading and notes. Readers can also dictate a verse note on Apple Watch or Wear OS.",
+		links: [["Web", "https://sureword.app"], ["Release journal", "https://sureword.app/whats-new"], ["App Store", "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211"], ["Google Play", "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword"]],
 		steps: ["A second AI review slowed replies and sometimes blocked an answer.", "Austin changed the model’s job to explaining a passage and identifying the reference.", "The server inserts the exact verse from the stored Bible."],
 		question: "How does SureWord quote Scripture accurately?"
 	},

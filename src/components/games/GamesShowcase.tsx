@@ -170,7 +170,7 @@ const GamesShowcase: React.FC = () => {
 											variant="outline"
 											className="border-primary/40 text-primary"
 										>
-											{GUNMETAL_ORBIT.price}
+											{GUNMETAL_ORBIT.steamAchievements} Steam achievements
 										</Badge>
 									</div>
 									<h2 className="mb-3  font-heading text-4xl font-bold text-primary md:text-5xl">
@@ -182,7 +182,7 @@ const GamesShowcase: React.FC = () => {
 									<p className="mb-5 text-base leading-relaxed text-muted-foreground md:text-lg">
 										Pilot an exosuit with {GUNMETAL_ORBIT.weaponSlots} auto-firing
 										weapon mounts drawn from a {GUNMETAL_ORBIT.weapons}-weapon
-										arsenal. Mine ore between enemy waves, bank it at the dock,
+										arsenal. Mine ore while you fight, bank it at the dock,
 										and use it to improve your station and loadout. Choose from{" "}
 										{GUNMETAL_ORBIT.playablePilots} pilots and take on a boss every five waves.
 									</p>
@@ -379,7 +379,7 @@ const GamesShowcase: React.FC = () => {
 								</span>
 							</h2>
 							<p className="mx-auto mb-8 max-w-xl text-muted-foreground md:text-lg">
-								Available now on Steam for {GUNMETAL_ORBIT.price}. Mine, fight, and build your next run on PC or Steam Deck.
+								Play on Steam Deck, Windows, Linux or an Apple silicon Mac. Check Steam for current pricing in your region.
 							</p>
 							<div className="flex flex-wrap items-center justify-center gap-4">
 								<SteamButton />

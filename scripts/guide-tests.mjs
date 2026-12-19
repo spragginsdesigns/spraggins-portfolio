@@ -56,6 +56,26 @@ const { runPortfolioAgent } = await import("../src/lib/ask/agent.ts");
 const { runTool } = await import("../src/lib/ask/tools.ts");
 const { fallbackSources } = await import("../src/lib/ask/fallback.ts");
 const { caseStudies } = await import("../src/lib/case-studies.ts");
+const { FMT, STATS } = await import("../src/lib/stats.ts");
+
+test("the guide and public snapshots agree with the dated platform totals", async () => {
+	const { data } = await runTool("get_engineering_stats", {}, AbortSignal.timeout(1000));
+	const fleet = data.engineeringFleet;
+	assert.equal(fleet.completedJobs.toLocaleString("en-US"), FMT.fleetCompletedJobs);
+	assert.equal(fleet.completedJobsWithCommitLink.toLocaleString("en-US"), FMT.fleetJobsWithCommitLinks);
+	assert.equal(data.lineCrushMonorepo.agentSkills, STATS.agentSkills);
+	assert.equal(data.lineCrushMonorepo.commits.toLocaleString("en-US"), FMT.commitsExact);
+	const study = caseStudies.linecrush.sections.find(section => section.id === "c2");
+	assert.ok(study.metricNote.includes(FMT.fleetDate));
+	const records = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
+	const total = records.facts.find(row => row.subject === "LineCrush agent fleet" && row.fact.includes("commit URL"));
+	assert.equal(total.as_of, fleet.measuredOn);
+	for (const text of [total.fact, readFileSync("public/llms.txt", "utf8"), readFileSync("README.md", "utf8")]) {
+		assert.ok(text.includes(FMT.fleetCompletedJobs) && text.includes(FMT.fleetJobsWithCommitLinks));
+	}
+	const skills = await runTool("get_skill_evidence", {skill: "SwiftUI"}, AbortSignal.timeout(1000));
+	assert.ok(skills.sources.some(source => source.href === "/#projects"));
+});
 
 test("registered destinations, commands and tours", () => {
 	for (const { href } of Object.values(places)) {

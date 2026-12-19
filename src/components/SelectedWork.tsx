@@ -70,7 +70,7 @@ export default function SelectedWork() {
 						<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
 						<p className={styles.projectText}>
 							I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
-							questions and notes to prepare a devotional for you each day. I shipped it on the web, iPhone, iPad, Mac and Android.
+							questions and notes to prepare a devotional for you each day. You can read it on the web, iPhone, iPad, Mac and Android, or dictate a verse note on Apple Watch or a paired Wear OS watch.
 						</p>
 						<p className={styles.projectStack}>Next.js · AI SDK · React Native · SwiftUI</p>
 						<Link className={styles.textAction} href="/work/sureword">
@@ -98,7 +98,7 @@ export default function SelectedWork() {
 					<div className={styles.fleetFact}>
 						<strong>{FMT.fleetJobsWithCommitLinks}</strong>
 						<span>completed fleet jobs with a recorded commit link</span>
-						<time dateTime={STATS.verifiedDate}>Through November 17, 2026</time>
+						<time dateTime={STATS.verifiedDate}>As of {FMT.fleetDate}</time>
 					</div>
 				</section>
 

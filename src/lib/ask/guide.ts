@@ -17,7 +17,7 @@ export const places = {
 	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built SureWord to personalize daily Bible study around your questions, reading and walk with God." },
 	grounding: { label: "Exact Scripture quotations", href: "/work/sureword#grounding", note: "A second model used to review quotations. Austin replaced that step with a lookup. The model explains the passage and the server supplies the exact text." },
 	memory: { label: "Reader-controlled memory", href: "/work/sureword#memory", note: "Readers can choose what SureWord remembers and what it uses to personalize future study." },
-	delivery: { label: "One backend, four clients", href: "/work/sureword#delivery", note: "Austin shipped SureWord across web, Android, iPhone and Mac with a shared backend." },
+	delivery: { label: "SureWord across devices", href: "/work/sureword#delivery", note: "Austin shipped SureWord on the web, Android, iPhone, iPad and Mac, with Apple Watch and Wear OS companions." },
 	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin released a commercial Godot game on Steam. Look at how the mining mechanic changes what players do under pressure." },
 	clients: { label: "Client projects", href: "/work/independent#client-delivery", note: "See how Austin adapted software to real client workflows, including a changing registration portal." },
 	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Austin built a free Chrome extension that can automatically delete saved groups when their names match a rule." },

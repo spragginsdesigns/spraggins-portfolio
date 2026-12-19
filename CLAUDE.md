@@ -17,7 +17,7 @@ Personal portfolio website for **Austin Spraggins** - Co-Founder, CTO & Senior S
 - **Experience:** The current record is the public resume at `public/resume/Austin_Spraggins_Resume_2026.pdf`. In short:
   - Web: Next.js 15, React, TypeScript, Tailwind CSS
   - Backend: Python data services running about 700 scheduled jobs, Node.js
-  - Database: Neon Postgres (477 tables), Redis
+  - Database: Neon Postgres (500+ table names in migrations), Redis
   - Native: SwiftUI iOS app and Kotlin/Compose Android app, both in the stores
   - AI: the Claude Code and Codex agent fleet and C2, the tracker that replaced Linear
   - Own products: SureWord (web, Google Play, App Store) and Gunmetal Orbit (Steam)
@@ -43,7 +43,7 @@ Personal portfolio website for **Austin Spraggins** - Co-Founder, CTO & Senior S
 
 ### Personal Projects
 
-- **SureWord** (formerly Bible AI Explorer): Austin's biggest personal project - an AI Bible study companion at [sureword.app](https://sureword.app) on the web, Google Play (Android via Expo) and the App Store (iPhone, iPad and Mac) sharing one Next.js + AI SDK backend. Vector RAG over the KJV, offline Bible reader, notes, and a memory system. The AI is instructed to act as a believer in Christ. Has its own flagship spotlight card in the Projects section.
+- **SureWord** (formerly Bible AI Explorer): Austin's biggest personal project - an AI Bible study companion at [sureword.app](https://sureword.app) on the web, Google Play (Android via Expo) and the App Store (iPhone, iPad and Mac), with Apple Watch and Wear OS companions, sharing one Next.js + AI SDK backend. Vector RAG over the KJV, offline Bible reader, notes, and a memory system. The AI is instructed to act as a believer in Christ. Has its own flagship spotlight card in the Projects section.
 
 ## Social Links
 
@@ -84,7 +84,7 @@ src/
 │   ├── games/GamesShowcase.tsx # /games page sections
 │   ├── local-websites/ # CredibilityStrip, CallTextButtons, IntakeForm, LocalWebsitesShowcase (/local-websites body)
 │   ├── Hero.tsx        # Product engineering introduction, real product screenshots, and sourced metrics
-│   ├── InteractiveTerminal.tsx # "Ask about my work" agent console (tool-call rows, streamed Markdown) + the collapsible fake shell
+│   ├── PortfolioShell.tsx # Simulated terminal opened by the guide in ask/Guide.tsx
 │   ├── ask/            # AnswerMarkdown (safe Markdown renderer), usePortfolioWebMcp (WebMCP tool registration)
 │   ├── SelectedWork.tsx # LineCrush, SureWord, C2, Gunmetal Orbit, client work, and open source
 │   ├── Expertise.tsx   # Bento grid skills + stats + WakaTime
@@ -101,7 +101,7 @@ src/
 ├── data/work-ledger.json # Bundled snapshot of the work ledger (generated, never hand-edit)
 ├── data/engineering-record.json # Curated, dated stories, decisions, lessons, timeline, skills and facts for the portfolio agent (screening rules in docs/ask-agent.md)
 ├── lib/
-│   ├── ask/            # Portfolio agent: agent.ts (model + tool loop), tools.ts (read-only tools), prompt.ts (system prompt), rate-limit.ts (per-minute bursts), budget.ts (daily answer budget in Runtime Cache), output-guard.ts (deny-list check on every streamed answer)
+│   ├── ask/            # Portfolio agent: agent.ts (model + tool loop), tools.ts (read-only tools), prompt.ts (system prompt), rate-limit.ts (per-minute bursts), budget.ts (distributed daily answer budget), output-guard.ts (deny-list check on every streamed answer)
 │   ├── portfolio-answers.ts # Curated public facts: the agent's search corpus and its no-model fallback
 │   ├── work-ledger.ts  # Work ledger types, type guard, summary helpers
 │   ├── stats.ts        # SINGLE SOURCE OF TRUTH for all LineCrush/game stats
@@ -110,7 +110,7 @@ src/
 │   ├── blog.ts         # Blog post loading (server-only, imports fs); categories in blog-categories.ts
 │   └── utils.ts        # cn() utility for Tailwind merging
 └── pages/api/          # API routes (Pages Router)
-    ├── ask-ai.ts       # Portfolio agent endpoint (gpt-6.2-sol + tool calls, NDJSON stream)
+    ├── ask-ai.ts       # Portfolio agent endpoint (GLM 5.4 + tool calls, NDJSON stream)
     ├── portfolio-tools.ts # Public read-only tool endpoint behind the page's WebMCP tools
     ├── send-email.ts   # Contact form handler (also the local-websites intake; accepts phone in place of email)
     └── youtube-stats.ts # YouTube API integration
@@ -146,7 +146,7 @@ The homepage leads with the engineering introduction, selected work, and Austin'
 
 ### API Routes
 
-- `/api/ask-ai` - Portfolio agent: OpenAI Responses API (`gpt-6.2-sol`, medium reasoning) with read-only tools over the portfolio, the live work ledger, SureWord's public release journal, public GitHub and Steam. Read `docs/ask-agent.md` before changing it; its privacy rules mirror the Content and Blog Post Guidelines below.
+- `/api/ask-ai` - Portfolio agent: OpenRouter Chat Completions (`z-ai/glm-5.4`, low reasoning) with read-only tools over the portfolio, the live work ledger, SureWord's public release journal, public GitHub and Steam. Read `docs/ask-agent.md` before changing it; its privacy rules mirror the Content and Blog Post Guidelines below.
 - `/api/portfolio-tools` - The same tools over plain HTTP for WebMCP browser agents (no model runs)
 - `/api/send-email` - Contact form submission using Nodemailer (Gmail SMTP)
 - `/api/youtube-stats` - Fetches YouTube channel statistics
@@ -157,9 +157,9 @@ Required in `.env.local`:
 ```
 GMAIL_APP_PASSWORD=     # Gmail app password for contact form
 YOUTUBE_API_KEY=        # YouTube Data API key
-OPENAI_API_KEY=         # Portfolio agent (needs gpt-6.2-sol access); without it answers fall back to curated facts
+OPENROUTER_API_KEY=     # Portfolio guide. See docs/ask-agent.md for the counter and key requirements.
 GITHUB_TOKEN=           # Optional, raises the GitHub rate limit for the agent's public-repo tools
-ASK_DAILY_ANSWER_CEILING= # Optional, site-wide model answers per day before the agent serves curated facts (default 300)
+ASK_DAILY_ANSWER_CEILING= # Optional, site-wide model answers per day before the agent serves curated facts (default and maximum 20)
 ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may never write (added to the built-in list)
 ```
 
@@ -172,7 +172,7 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 
 ### SEO
 
-- **Title:** "Austin Spraggins | Co-Founder & CTO | Senior Software Engineer"
+- **Title:** "Austin Spraggins | Senior Software Engineer & LineCrush Co-Founder"
 - **Sitemap:** Auto-generated at `/sitemap.xml`
 - **Robots:** Auto-generated at `/robots.txt`
 - **llms.txt:** `public/llms.txt` follows the llmstxt.org v2.1 format (H1, summary blockquote, `Base URL:` line, detail blocks, then descriptive H2 link sections; no `## Optional`). The root layout links it with `<link rel="describedby">`. It leaves out the phone number; contact is email, the contact form and LinkedIn.
@@ -187,7 +187,7 @@ When updating portfolio content:
 - **Where he will work (Austin, 2026-11-20):** based in Fresno, open to remote, hybrid or in-office work, and would relocate for the right job. Never describe him as remote-only. Which city or company stays private.
 - **Why he is looking, one wording everywhere (checked 2026-11-20):** "LineCrush no longer needs me full time, so I'm looking for my next full-time, hands-on engineering job." The longer form adds only these points: LineCrush is stable with live products and paying customers; the platform and the agent fleet he built run day to day without needing him full time; he and Jay worked well together and he remains a co-founder; he wants to keep building and learning full time on a team. He is stepping back from the day-to-day, not leaving the company, so never write "left", "leaving LineCrush" or "former CTO". Give no other reason. Source: the 2026-11-19 blog post. It appears in the home contact section, the résumé page, `public/llms.txt`, the README and the Ask agent (`src/lib/ask/prompt.ts`, `src/lib/portfolio-answers.ts`); change them together.
 - **LineCrush native apps wording:** Austin started both apps from scratch and wrote their first month himself; since then the fleet he designed has written most of their feature code, and he owns releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
-- **Stats single source of truth: `src/lib/stats.ts`** (fleet ledger on 2026-11-17: 14,111 completed fleet jobs, 91% of admitted, ~124 admissions a day over the trailing 30 days, 10,745 completed jobs with a recorded commit link; repository counts measured 2026-11-18 on the monorepo's main branch). Canonical set: 43,649 monorepo commits (43,000+ in prose; 26,369 in 2026), 725 API handlers, 70 agent skills, ~2,300 TSX modules, 4 product clients, 450+ database tables (tables created by migrations, a floor), 5 LLM providers, 14+ sports, 2+ years production. These are platform numbers that include Jay's and the fleet's work, never Austin's personal output. Older published figures (August 8, 2026 blog post): Fleet ledger since June 23, 2026: 4,426 Linear issues worked, 95% completed, ~90/day, 2,730 jobs shipped commits. Update stats.ts first; llms.txt, README.md, CLAUDE.md, and AGENTS.md must be kept in sync manually.
+- **Stats single source of truth: `src/lib/stats.ts`**. Update it first, then sync llms.txt, README.md, CLAUDE.md and AGENTS.md. Include Jay and the fleet in platform totals, never attribute them to Austin alone. December 19, 2026 snapshot: 45,873 commits (28,618 in 2026), 739 App Router API handlers, 2,493 TSX modules, 70 skills, 500+ migration table names, 4 product clients, 5 LLM providers, 14+ sports, 2+ years in production. Since June 23, 15,348 jobs completed (92%), 11,791 with commit links, about 37 admissions/day over the last 30 days. Before comparing earlier snapshots, read `docs/rules/portfolio-history.md`.
 - **Gunmetal Orbit** is the flagship game: space-mining arena roguelite, Steam release September 10, 2026 at $4.99, store URL https://store.steampowered.com/app/4975430, studio site games.linecrush.com
 - **SureWord** is the personal flagship (spotlight card alongside LineCrush and Gunmetal Orbit): sureword.app, Android on Google Play (com.spragginsdesigns.sureword), Apple apps on the App Store (id6820260211); the GitHub repo is private, so never link it (spragginsdesigns/bible-ai-explorer)
 - **Spraggins Designs local-business offer** ($299 build + $19/mo hosting, live in a day, call or text 559-818-0467): single source of truth is `src/lib/local-websites.ts`, rendered on the homepage section and `/local-websites`. The matching Google Business Profile is documented in `docs/google-business-profile.md`. Read that file before touching the profile: posting is currently disabled after a policy strike, and the rules there (no phone numbers or prices in posts, no category churn, one edit at a time) are not optional.
@@ -232,7 +232,7 @@ If yes to any → rewrite to remove the exposure.
 ## Dependencies
 
 Key packages:
-- `next` 14.2.5 - React framework
+- `next` 14.2.35 - React framework
 - `react` 18 - UI library
 - `motion` - Framer Motion animations
 - `tailwindcss` - Utility CSS

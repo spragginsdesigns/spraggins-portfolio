@@ -4,7 +4,7 @@
 
 Base URL: https://www.spragginsdesigns.xyz/
 
-This file summarizes Austin's public portfolio for AI agents. Facts below come from the site and were checked on December 12, 2026. Every claim links to a page with more detail.
+This file summarizes Austin's public portfolio for AI agents. Facts below come from the site and were checked on December 19, 2026. Every claim links to a page with more detail.
 
 ### Quick answers
 
@@ -21,7 +21,7 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 - **LineCrush AI engineering fleet and C2 (2026):** In June 2026 he built a Claude Code and Codex agent fleet that takes work from investigation through implementation, product proof, review and release. He built C2, the tracker that replaced Linear, and moved about 19,000 historical issues into it while active work kept moving.
 - **LineCrush native apps (2026):** He started the SwiftUI iOS app and the Kotlin and Jetpack Compose Android app from scratch in June 2026 and wrote their first month himself. Android reached Google Play in August 2026 and iOS reached the App Store in September. The fleet he designed has written most of their feature code since; he owns releases and store review for both.
 - **LineCrush platform (2024 to present):** He started the Next.js, TypeScript and Python codebase, built account access, Stripe subscriptions, scheduled reports, real-time updates, Sonar search and alerts, and LineCrushBot. He moved the live product from Auth0 to Clerk without breaking existing accounts and built the hosted ChatGPT MCP integration in October 2026.
-- **SureWord (July 2024 to present):** His own AI Bible study companion. He built the Next.js web app and backend, the Expo and React Native Android app, and the SwiftUI iPhone, iPad and Mac apps. The apps share one backend for exact Scripture quotations, an offline KJV reader, notes, reading plans, word study, audio, user-controlled memory and a personal daily devotional called Pick Up Your Cross. It has a free plan and optional Pro, with subscriptions through Stripe, the App Store and Google Play.
+- **SureWord (July 2024 to present):** His own AI Bible study companion. He built the Next.js web app and backend, the Expo and React Native Android app, and the SwiftUI iPhone, iPad and Mac apps. Apple Watch and Wear OS companions let readers dictate notes tied to a verse. Android 1.164.2 syncs watch notes when the phone app opens. The apps share one backend for exact Scripture quotations, an offline KJV reader, notes, reading plans, word study, audio, user-controlled memory and a personal daily devotional called Pick Up Your Cross. It has a free plan and optional Pro, with subscriptions through Stripe, the App Store and Google Play.
 - **Gunmetal Orbit (2026):** A space-mining arena roguelite he designed and developed in Godot 4.7, Steam Deck first. He took it from the first playable build to a paid Steam release in 67 days. It launched September 10, 2026 at $4.99 for Windows and Linux, added a signed macOS build in October, and has 34 Steam achievements and Steam Cloud. Steam lists him as developer and LineCrush Games as publisher.
 - **Other public work:** Cut Loose, a solo Unreal C++ entry for the Epic AI MegaJam built in four days; Tab Sweep, a free Chrome extension; the react-steam-deck npm package; open-source MCP servers for Neon Postgres and Perplexity; merged pull requests to tty7; and client sites such as Two Cities Off Road.
 
@@ -34,12 +34,12 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 
 ### LineCrush platform numbers
 
-These measure the whole LineCrush platform, including work by Jay and the agent fleet. They are not Austin's personal output. Repository counts were measured November 18, 2026 on the monorepo's main branch; fleet counts come from the fleet job ledger on November 17, 2026.
+These measure the whole LineCrush platform, including work by Jay and the agent fleet. They are not Austin's personal output. Repository counts come from the main branch and job counts from the fleet ledger, both measured December 19, 2026.
 
-- 43,649 commits in the production monorepo (26,369 of them in 2026)
-- 725 Next.js API handlers, about 2,300 TSX modules and 70 agent skill definitions
-- 450+ database tables created by migrations, and four product clients
-- 14,111 completed fleet jobs since June 23, 2026 (91% of admitted jobs), 10,745 of them with a recorded commit link
+- 45,873 commits in the production monorepo (28,618 of them in 2026, Pacific time)
+- 739 Next.js App Router API handlers, 2,493 TSX modules and 70 agent skill definitions
+- 500+ distinct table names in database migrations, and four product clients
+- 15,348 completed fleet jobs since June 23, 2026 (92% of admitted jobs), 11,791 of them with a recorded commit link. The fleet averaged 37 admissions a day over the trailing 30 days
 
 WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp-examples.json
 

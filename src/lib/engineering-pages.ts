@@ -4,6 +4,7 @@ export type EngineeringPage = {
 	path: string;
 	kind: "service" | "engineering";
 	label: string;
+	updated?: string;
 	title: string;
 	description: string;
 	intro: string;
@@ -39,10 +40,10 @@ export const engineeringPages: EngineeringPage[] = [
 		related: ["/engineering/ai-agents", "/services/api-integration", "/services/custom-software"]
 	},
 	{
-		path: "/services/mobile-app-development", kind: "service", label: "Mobile app development",
+		path: "/services/mobile-app-development", updated: "2026-12-19", kind: "service", label: "Mobile app development",
 		title: "Mobile apps, from the first screen to store release.",
 		description: "iOS and Android app development in Fresno by Austin Spraggins. SwiftUI, Kotlin, React Native, shared backends, subscriptions and App Store and Google Play releases.",
-		intro: "I build mobile experiences and the backend they depend on. My work includes native SwiftUI and Kotlin apps at LineCrush, and my own SureWord apps across Android, iPhone, iPad and Mac. A release has to work for someone opening it for the first time.",
+		intro: "I build mobile experiences and the backend they depend on. My work includes native SwiftUI and Kotlin apps at LineCrush, and my own SureWord apps across Android, iPhone, iPad and Mac, with Apple Watch and Wear OS companions. A release has to work for someone opening it for the first time.",
 		image: "/images/work/linecrush-research.webp", imageAlt: "LineCrush research interface in its released iPhone app",
 		scope: ["SwiftUI iPhone, iPad and Mac apps", "Kotlin and Jetpack Compose Android apps", "Expo and React Native development", "Account, billing and store release integration"],
 		sections: [
@@ -141,14 +142,14 @@ export const engineeringPages: EngineeringPage[] = [
 		related: ["/services/ai-agent-development", "/engineering/infrastructure", "/engineering/mobile"]
 	},
 	{
-		path: "/engineering/mobile", kind: "engineering", label: "Mobile engineering",
+		path: "/engineering/mobile", updated: "2026-12-19", kind: "engineering", label: "Mobile engineering",
 		title: "Mobile engineering includes what happens after launch.",
 		description: "Mobile engineering examples from LineCrush and SureWord: SwiftUI, Kotlin, React Native, fresh-account failures, accessible notes and subscription event ordering.",
 		intro: "The shipped app is the place to judge the work. These examples cover the client, the shared backend and the release process, with store links and a runnable membership walkthrough where the code can be public.",
 		image: "/images/work/sureword-reader.webp", imageAlt: "SureWord Bible reader in its iPhone app",
 		scope: ["Native and cross-platform clients", "Fresh-account behavior", "State across devices", "Store delivery and billing"],
 		sections: [
-			{ id: "ownership", title: "Two products, different ownership stories", paragraphs: ["I started LineCrush's SwiftUI iOS app and Kotlin and Jetpack Compose Android app from scratch in June 2026. I wrote their first month and took them through store release. The fleet I designed has written most feature code since then; I own the releases and store review.", "SureWord's apps are my own build. Its Android client uses Expo and React Native, while the iPhone, iPad and Mac clients use SwiftUI. They share the Next.js backend for study, notes and account state, with reader controls and navigation suited to each device."], links: [{ label: "LineCrush native work", href: "/work/linecrush#native-apps" }, { label: "SureWord cross-platform delivery", href: "/work/sureword#delivery" }] },
+			{ id: "ownership", title: "Two products, different ownership stories", paragraphs: ["I started LineCrush's SwiftUI iOS app and Kotlin and Jetpack Compose Android app from scratch in June 2026. I wrote their first month and took them through store release. The fleet I designed has written most feature code since then; I own the releases and store review.", "SureWord's apps are my own build. Its Android client uses Expo and React Native, while the iPhone, iPad and Mac clients use SwiftUI. They share the Next.js backend for study, notes and account state. The watch companions let readers dictate a thought and keep it attached to the verse they were reading."], links: [{ label: "LineCrush native work", href: "/work/linecrush#native-apps" }, { label: "SureWord cross-platform delivery", href: "/work/sureword#delivery" }] },
 			{ id: "state", title: "Protect the reader's work while requests finish", paragraphs: ["In SureWord, a late AI response could overwrite a newer note edit. I changed the editor so the reader could keep writing while the response was in progress. I also made line breaks and formatting survive across editors.", "The published release checks include recovery of a saved AI edit after closing and reopening a note, a narrow web layout with doubled text and Android at twice the system text size. Those are bounded checks. They describe the cases exercised rather than claiming accessibility has no remaining edge cases."], links: [{ label: "Notes and accessibility case study", href: "/work/sureword#notes-accessibility" }, { label: "SureWord on the App Store", href: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211" }] },
 			{ id: "membership", title: "A renewal must leave every screen on the same plan", paragraphs: ["I built SureWord's shared entitlement behavior across Stripe, Apple and Google Play. An Apple refund reversal restores access for the latest transaction; an older transaction arriving late must not replace the current plan.", "On Google Play I made the plan and usage allowance read the same membership snapshot after renewal. The public walkthrough includes runnable refund and membership examples. It gives reviewers something more concrete than a list of payment providers."], links: [{ label: "Runnable SureWord membership examples", href: `${walkthroughs}/sureword-membership` }, { label: "SureWord on Google Play", href: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword" }] }
 		],
@@ -190,7 +191,7 @@ export function engineeringJsonLd(page: EngineeringPage) {
 				"@type": page.kind === "service" ? "WebPage" : "Article",
 				"@id": `${url}#page`, url, name: page.title, headline: page.title,
 				description: page.description, image: SITE_URL + page.image, author,
-				inLanguage: "en-US", datePublished: "2026-12-12", dateModified: "2026-12-12",
+				inLanguage: "en-US", datePublished: "2026-12-12", dateModified: page.updated ?? "2026-12-12",
 				...(page.kind === "service" ? { mainEntity: { "@id": `${url}#service` } } : { mainEntityOfPage: url }),
 				citation: Array.from(new Set(page.sections.flatMap(section => section.links.map(link => link.href.startsWith("/") ? SITE_URL + link.href : link.href))))
 			},

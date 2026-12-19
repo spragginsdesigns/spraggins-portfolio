@@ -8,7 +8,7 @@ const BASE_URL = "https://www.spragginsdesigns.xyz";
 
 export const metadata: Metadata = {
 	title: `LineCrush Games | ${GUNMETAL_ORBIT.name} - Buy on Steam`,
-	description: `${STUDIO.motto} ${GUNMETAL_ORBIT.name} is a ${GUNMETAL_ORBIT.genre.toLowerCase()} built on Steam Deck first - available on Steam since ${GUNMETAL_ORBIT.releaseDateDisplay} at ${GUNMETAL_ORBIT.price}. Available now.`,
+	description: `${STUDIO.motto} ${GUNMETAL_ORBIT.name} is a ${GUNMETAL_ORBIT.genre.toLowerCase()} built on Steam Deck first, available on Steam for Windows, Linux and Apple silicon Macs.`,
 	alternates: {
 		canonical: `${BASE_URL}/games`
 	},
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: `${GUNMETAL_ORBIT.name} - ${STUDIO.name}`,
-		description: `${GUNMETAL_ORBIT.genre}. Steam release ${GUNMETAL_ORBIT.releaseDateDisplay} at ${GUNMETAL_ORBIT.price}. Available now.`,
+		description: `${GUNMETAL_ORBIT.genre}. Play on Steam Deck, Windows, Linux or Apple silicon Mac.`,
 		images: [
 			{
 				url: "/images/games/gunmetal-orbit/capsule-release.jpg",
@@ -45,11 +45,11 @@ const videoGameJsonLd = {
 	"@context": "https://schema.org",
 	"@type": "VideoGame",
 	name: GUNMETAL_ORBIT.name,
-	description: `${GUNMETAL_ORBIT.genre}: pilot exosuits with ${GUNMETAL_ORBIT.weaponSlots} auto-firing weapon slots from a ${GUNMETAL_ORBIT.weapons}-weapon arsenal. Mine ore between enemy waves, bank it at the dock, and snowball your build. ${GUNMETAL_ORBIT.tagline}`,
+	description: `${GUNMETAL_ORBIT.genre}: pilot exosuits with ${GUNMETAL_ORBIT.weaponSlots} auto-firing weapon slots from a ${GUNMETAL_ORBIT.weapons}-weapon arsenal. Mine ore while you fight, bank it at the dock, and snowball your build. ${GUNMETAL_ORBIT.tagline}`,
 	url: `${BASE_URL}/games`,
 	image: `${BASE_URL}/images/games/gunmetal-orbit/capsule-release.jpg`,
 	genre: ["Action Roguelike", "Arena Shooter", "Twin Stick Shooter"],
-	gamePlatform: ["Steam Deck", "PC (Windows)", "Linux (SteamOS)"],
+	gamePlatform: ["Steam Deck", "PC (Windows)", "Linux (SteamOS)", "macOS (Apple silicon)"],
 	playMode: "https://schema.org/SinglePlayer",
 	applicationCategory: "Game",
 	datePublished: GUNMETAL_ORBIT.releaseDate,
@@ -65,8 +65,6 @@ const videoGameJsonLd = {
 	},
 	offers: {
 		"@type": "Offer",
-		price: "4.99",
-		priceCurrency: "USD",
 		availability: "https://schema.org/InStock",
 		url: GUNMETAL_ORBIT.steamUrl
 	}

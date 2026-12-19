@@ -265,7 +265,7 @@ function skillEvidence(args: Args): ToolOutcome {
 			}
 			: { skills: [], note: "The record has no evidence for that skill. Say so plainly; do not infer experience from related skills.", skillsOnRecord: RECORD.skills.map((entry) => entry.skill) },
 		summary: skills.length ? `${skills.length} skill${skills.length === 1 ? "" : "s"} with evidence` : facts.length ? `${facts.length} related facts` : "No evidence on record",
-		sources: skills.length || facts.length ? [{ label: "Résumé", href: "/resume" }, { label: "Selected work", href: "/#work" }] : []
+		sources: skills.length || facts.length ? [{ label: "Résumé", href: "/resume" }, { label: places.work.label, href: places.work.href }] : []
 	};
 }
 
@@ -921,6 +921,9 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 					commits: STATS.monorepoCommitsExact,
 					commitsIn2026: STATS.monorepoCommits2026,
 					apiHandlers: STATS.apiHandlers,
+					apiScope: "Next.js App Router API route files",
+					agentSkills: STATS.agentSkills,
+					tableScope: "Distinct table names in migration files, a lower bound on names created over time.",
 					tsxModules: FMT.tsxModules,
 					databaseTables: FMT.postgresTables,
 					productClients: STATS.productClients,

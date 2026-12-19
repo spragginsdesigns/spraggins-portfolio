@@ -61,6 +61,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Operating subscription business · Web, iOS and Android",
 		period: "April 2024 to present",
 		published: "2026-11-17",
+		updated: "2026-12-19",
 		cover: "/images/work/linecrush-sunburst-26.webp",
 		stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis", "SwiftUI", "Kotlin", "Claude Code", "Codex"],
 		links: [{ ...lineCrushWeb, label: "Web app" }, { ...lineCrushApple, badgeProduct: "LineCrush" }, { ...lineCrushPlay, badgeProduct: "LineCrush" }],
@@ -69,7 +70,8 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{ date: "Fall 2024", event: "Launched the research product after building account access, subscriptions and scheduled reports." },
 			{ date: "2025", event: "Built out reports, live research and integrations with Jay. We adopted the LineCrush name in October." },
 			{ date: "June 2026", event: "Started the SwiftUI and Kotlin apps and the engineering agent fleet." },
-			{ date: "Fall 2026", event: "Shipped both apps, published a ChatGPT integration and moved engineering work into C2." }
+			{ date: "Fall 2026", event: "Shipped both apps, published a ChatGPT integration and moved engineering work into C2." },
+			{ date: "December 2026", event: "The team and fleet continued shipping both apps, including local game times on Android and more ways to compare available lines on iOS." }
 		],
 		sections: [
 			{
@@ -88,8 +90,8 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "Completed jobs with a recorded commit URL", value: FMT.fleetJobsWithCommitLinks },
 					{ label: "Admitted jobs completed", value: FMT.fleetCompletion }
 				],
-				metricNote: "Fleet ledger snapshot, November 17, 2026. Jobs include implementation, investigation and documentation. The commit-URL count measures job records with a link.",
-				proof: [{ label: "Trace an agent fix into a release", href: `${publicEngineering}/linecrush-agent-fleet` }, { ...lineCrushApple, label: "iOS 2.9.0 release notes" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
+				metricNote: `Fleet ledger as of ${FMT.fleetDate}. The fleet averaged ${STATS.fleet.issuesPerDay} new jobs a day over the previous 30 days. A job can be an investigation, a documentation change or an implementation. Multiple jobs can link to the same commit.`,
+				proof: [{ label: "Trace an agent fix into a release", href: `${publicEngineering}/linecrush-agent-fleet` }, { ...lineCrushChangelog, label: "LineCrush mobile release history" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
 			},
 			{
 				id: "trading-infrastructure", label: "Trading infrastructure", title: "From paper trading to live execution",
@@ -190,16 +192,18 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		intro: "I built SureWord to help you apply God’s Word to what you’re facing today. I designed the AI to answer as a saved believer in Jesus Christ. Your Bible reading, questions and notes shape a daily devotional called Pick Up Your Cross. It gives you a passage, explains why it connects to your life and leaves you with a question to carry into the day.",
 		description: "Austin Spraggins built SureWord, an AI Bible study companion that turns your reading, questions and notes into a personal devotional for your daily walk with God.",
 		role: "Creator & product engineer",
-		result: "Web, Android, iPhone, iPad and Mac · Free plan and optional Pro",
+		result: "Web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions",
 		period: "July 2024 to present",
 		published: "2026-11-17",
+		updated: "2026-12-19",
 		cover: "/images/work/sureword-sunburst-26.webp",
 		stack: ["Next.js", "AI SDK", "PostgreSQL", "pgvector", "Expo", "React Native", "SwiftUI"],
 		links: [{ ...sureWordWeb, label: "Web app" }, { ...sureWordApple, badgeProduct: "SureWord" }, { ...sureWordPlay, badgeProduct: "SureWord" }],
 		timeline: [
 			{ date: "2024 to 2025", event: "Started the web app and prototyped Bible study on mobile." },
 			{ date: "August 2026", event: "Built the Expo Android client and began the SwiftUI client." },
-			{ date: "October to November 2026", event: "Took the iPhone, iPad, and Mac apps through App Store release and shipped Android on Google Play." }
+			{ date: "October to November 2026", event: "Took the iPhone, iPad, and Mac apps through App Store release and shipped Android on Google Play." },
+			{ date: "December 2026", event: "Added Pick Up Your Cross and dictated verse notes to Apple Watch and Wear OS." }
 		],
 		sections: [
 			{
@@ -239,15 +243,16 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				proof: [sureWordApple, sureWordPlay]
 			},
 			{
-				id: "delivery", label: "Release & reliability", title: "One study backend across four experiences",
+				id: "delivery", label: "Release & reliability", title: "From a watch note to the rest of your study",
 				paragraphs: [
 					"I built the web app and backend in Next.js, the Android app in Expo and React Native, and the iPhone, iPad, and Mac apps in SwiftUI. I took the mobile and Mac apps through store review and release. They share the backend for Scripture, chat, notes, and study context, with navigation and reader controls built for each device.",
 					"I traced incomplete chat responses through the stream, persisted answer and tool side effects, then checked combinations of account tiers and study modes. I also changed answer-ready notifications to generic notices so a private study question would stay inside the app.",
 					"I built the subscription flow around one application entitlement across Stripe, Apple and Google Play. When Apple reversed a refund, I made SureWord restore access for the latest transaction. An older transaction could arrive late and the current plan still had to stand. On Google Play I made the plan and usage allowance read from the same membership snapshot so they agreed after a renewal.",
 					"On Android the same build can move through test tracks into production. On Apple I maintained separate build and signing paths for iPhone, iPad and Mac. I kept release notes with the code so we could check what changed against the actual build.",
-					"SureWord has a free plan and optional paid Pro. More new accounts started using SureWord in the first 18 days of November 2026 than in the same period in October."
+					"I wanted someone reading Pick Up Your Cross on a watch to be able to save a thought without losing the verse. On Apple Watch you can dictate a note, check it and send it to your iPhone. On Wear OS, trying to sync in the background could leave the phone stuck on the opening screen. I turned off background sync on Android in 1.164.2. The note syncs when you open SureWord on your phone.",
+					"SureWord has a free plan and optional paid Pro."
 				],
-				proof: [{ label: "Run the refund and membership tests", href: `${publicEngineering}/sureword-membership` }, sureWordWeb, sureWordApple, sureWordPlay]
+				proof: [{ label: "SureWord release journal", href: "https://sureword.app/whats-new" }, { label: "Run the refund and membership tests", href: `${publicEngineering}/sureword-membership` }, sureWordWeb, sureWordApple, sureWordPlay]
 			}
 		]
 	},
@@ -260,6 +265,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Steam release, Windows jam build and Quest competition build",
 		period: "July to November 2026",
 		published: "2026-11-18",
+		updated: "2026-12-19",
 		cover: "/images/work/games-sunburst-26.webp",
 		stack: ["Godot", "GDScript", "Steamworks", "Unreal Engine", "C++", "OpenXR"],
 		links: [{ ...steam, badgeProduct: "Gunmetal Orbit" }, { ...cutLoose, badgeProduct: "Cut Loose" }, { label: "LineCrush Games", href: "/games" }],
@@ -277,7 +283,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I owned gameplay direction, the Godot project, playtesting and the Steam release, using AI tools during development. I took the game through Valve's store and build reviews and launched it on September 10, 2026. Steam credits me as developer and LineCrush Games as publisher.",
 					"After launch I found a shop bug on my Steam Deck that made two slots unreachable with a controller. I fixed the focus navigation and added a regression test that drives the shop with controller input. I built release checks that run the exported game through mining, combat, banking ore and starting the next round.",
 					`I set up Steam Cloud and ${GUNMETAL_ORBIT.steamAchievements} achievements, and built a release pipeline that stages and checks builds before they go live. The changelog records over 100 post-launch Steam-channel version entries.`,
-					"Steamworks records paid Steam sales."
+					"The Windows and Linux builds shipped first. I added a signed and notarized build for Apple silicon Macs in October."
 				],
 				media: [{ src: "/images/games/gunmetal-orbit/screenshot-v2-1.jpg", alt: "Gunmetal Orbit boss fight next to the mining station", caption: "Gunmetal Orbit · Released gameplay", shape: "landscape" }],
 				proof: [steam, { label: "Public changelog", href: "https://games.linecrush.com/gunmetal-orbit/changelog" }, { label: "Gameplay and screenshots", href: "/games" }]

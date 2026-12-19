@@ -21,6 +21,7 @@ import { openGuide } from "./ask/Guide";
 import { useRouter } from "next/navigation";
 import { BrandIcon } from "@/components/BrandIcon";
 import { PROFILES } from "@/lib/profiles";
+import { projects } from "@/lib/projects";
 
 interface PaletteItem {
 	id: string;
@@ -117,9 +118,9 @@ const PALETTE_ITEMS: PaletteItem[] = [
 	{
 		id: "blog",
 		label: "Blog",
-		hint: "Writing on AI and startups",
+		hint: "Engineering, interviews and code by hand",
 		icon: <BookOpen className="h-4 w-4" />,
-		keywords: "blog posts writing articles",
+		keywords: "blog posts writing articles interviews by hand engineering",
 		href: "/blog",
 	},
 	{
@@ -188,9 +189,25 @@ const PALETTE_ITEMS: PaletteItem[] = [
 		label: "SureWord",
 		hint: "Bible study app",
 		icon: <BrandIcon href="https://sureword.app" size={18} />,
-		keywords: "sureword scripture bible study app",
+		keywords: "sureword scripture bible study app wear os apple watch",
 		href: "https://sureword.app",
 		external: true,
+	},
+	{
+		id: "tab-sweep",
+		label: projects.tabs.name,
+		hint: "Free Chrome extension",
+		icon: <BrandIcon href={projects.tabs.storeUrl} size={18} />,
+		keywords: "tab sweep chrome extension saved groups cleanup codex claude",
+		href: projects.tabs.href,
+	},
+	{
+		id: "filesteward",
+		label: "FileSteward AI",
+		hint: "Android file manager",
+		icon: <FileDown className="h-4 w-4" />,
+		keywords: "file steward android organize rename early access",
+		href: "/work/independent#filesteward",
 	},
 ];
 
