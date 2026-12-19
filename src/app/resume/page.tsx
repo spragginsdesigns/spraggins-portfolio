@@ -42,7 +42,7 @@ const capabilities = [
 	},
 	{
 		title: "Cross-platform delivery",
-		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Created and shipped SureWord on web, Android, iPhone, iPad, and Mac with a free plan and optional Pro. Shipped Gunmetal Orbit on Steam."
+		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam."
 	}
 ];
 
@@ -65,7 +65,7 @@ export default function ResumePage() {
 						Senior Software Engineer
 					</p>
 					<p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
-						Full-Stack Product Engineering · Applied AI · Co-Founder at LineCrush
+						Full-Stack Product Engineering · Applied AI · Co-Founder &amp; CTO at LineCrush
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
 						<a
@@ -106,16 +106,18 @@ export default function ResumePage() {
 				<nav aria-label="Selected work" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/linecrush"><BrandIcon href="/work/linecrush" size={18} /> LineCrush case study</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/sureword"><BrandIcon href="/work/sureword" size={18} /> SureWord case study</Link>
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/game-development">Game development</Link>
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/independent">Client work and public tools</Link>
 				</nav>
 
-				<div className="mt-12 overflow-hidden rounded-2xl border border-border/60 bg-white">
+				<div className="mt-12 overflow-hidden rounded-2xl border border-border/60 bg-background">
 					<object
 						data={RESUME_URL}
 						type="application/pdf"
 						aria-label="Austin Spraggins engineering resume PDF preview"
 						className="h-[70vh] min-h-[520px] w-full md:h-[900px]"
 					>
-						<p className="p-6 text-slate-900">
+						<p className="p-6 text-foreground">
 							<a href={RESUME_URL} className="underline">Open the résumé PDF</a>
 						</p>
 					</object>
