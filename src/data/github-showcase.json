@@ -12,7 +12,7 @@
 	"repos": [
 		{
 			"name": "tab-sweep",
-			"description": "Clear the Chrome tab groups Claude and Codex leave behind. Review saved groups, rename open groups, and delete the whole list on macOS.",
+			"description": "Clear the Chrome tab groups Claude and Codex leave behind. Review saved groups, rename open groups, and delete the whole list on Windows and macOS.",
 			"stargazers_count": 0,
 			"forks_count": 0,
 			"open_issues_count": 0

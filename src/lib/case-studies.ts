@@ -1,10 +1,11 @@
 import { FMT, GUNMETAL_ORBIT, STATS } from "./stats";
+import { projects } from "./projects";
 
 export const caseStudySlugs = ["linecrush", "sureword", "game-development", "independent"] as const;
 export type CaseStudySlug = (typeof caseStudySlugs)[number];
 
 type StudyLink = { label: string; href: string; badgeProduct?: string };
-type StudyImage = { src: string; alt: string; caption: string; shape: "portrait" | "landscape" };
+type StudyImage = { src: string; alt: string; caption: string; shape: "portrait" | "landscape" | "storeScreenshot" };
 type StudyMetric = { label: string; value: string };
 
 type CaseStudySection = {
@@ -28,6 +29,7 @@ type CaseStudy = {
 	result: string;
 	period: string;
 	published: string;
+	updated?: string;
 	cover: string;
 	stack: string[];
 	links: StudyLink[];
@@ -311,18 +313,20 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		name: "Client work & public tools",
 		title: "Build for the workflow people already have.",
 		intro: "Outside the flagship products, I built customer sites, booking automation, developer tools and prototypes. The projects range from live business workflows to public experiments with a repo or demo you can inspect.",
-		description: "Austin Spraggins's client engineering, public code, applied AI prototypes and open-source projects from 2023 to 2026.",
+		description: "Austin Spraggins’s client sites, booking automation and open-source tools, including Tab Sweep, a free Chrome extension that cleans up saved tab groups.",
 		role: "Full-stack engineer & contributor",
 		result: "Live client work, published tooling and prototypes",
 		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
+		updated: "2026-12-19",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Next.js", "AWS Lambda", "Cloudflare", "React", "Kotlin", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "React Steam Deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
 		timeline: [
 			{ date: "2023 to 2024", event: "Built and maintained web work for Gelateria Del Centro in Fresno." },
 			{ date: "2025", event: "Built client sites and booking automation alongside tutor, team-management and MCP projects." },
-			{ date: "2026", event: "Shipped Two Cities Off Road, published a React package, contributed to tty7 and built hackathon demos." }
+			{ date: "2026", event: "Shipped Two Cities Off Road, published a React package, contributed to tty7 and built hackathon demos." },
+			{ date: "December 2026", event: "Released Tab Sweep 2.0 on the Chrome Web Store with automatic cleanup by group name." }
 		],
 		sections: [
 			{
@@ -363,14 +367,23 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "tab-sweep", label: "Chrome extension for Mac and Windows", title: "Clear the groups Claude and Codex leave behind",
+				id: "tab-sweep", label: "Tab Sweep", title: "How I clear saved tab groups in Chrome",
 				paragraphs: [
-					"Closing the last tab in a group still left its name in my bookmarks bar. I made Tab Sweep to list those saved groups and delete them together. Its Mac and Windows helpers use Chrome’s own menu to reach groups in closed windows. For renaming, the extension uses Chrome’s tab groups API."
+					"Claude and Codex would open a bunch of tab groups while testing my work. I’d close the windows and the groups would still be in my bookmarks bar. I built Tab Sweep so I could rename the ones I wanted to keep and delete the rest in one click.",
+					"Chrome only lets an extension delete a group while it’s open. When you turn on closed group cleanup, Tab Sweep remembers groups you close on that device. It uses Chrome’s Recently closed list to briefly reopen a group and delete it. In version 2.0 you can set a rule to do that automatically for any group with “Codex” in its name.",
+					"That works directly in desktop Chrome on Windows, macOS, Linux and ChromeOS. For groups that closed before you enabled cleanup or fell off the Recently closed list, you can reopen them yourself or use the optional Mac or Windows helper to clear them in bulk."
 				],
+				media: [{
+					src: "/images/work/tab-sweep-review.jpg", shape: "storeScreenshot",
+					alt: "Tab Sweep shows two open groups and two recently closed groups selected for deletion.",
+					caption: "Tab Sweep 2.0 · The two checked groups will be deleted. The open groups stay put."
+				}],
 				proof: [
-					{ label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },
-					{ label: "Tab Sweep source and install guide", href: "https://github.com/spragginsdesigns/tab-sweep" },
-					{ label: "Download the Mac or Windows helper", href: "https://github.com/spragginsdesigns/tab-sweep/releases/latest" }
+					{ label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl },
+					{ label: "Source and install guide", href: projects.tabs.sourceUrl },
+					{ label: "Release notes and downloads", href: projects.tabs.sourceUrl + "/releases/latest" },
+					{ label: "Optional Mac and Windows helper", href: projects.tabs.sourceUrl + "#desktop-helper-for-an-old-backlog" },
+					{ label: "Tab Sweep privacy", href: "/privacy/tab-sweep" }
 				]
 			},
 			{

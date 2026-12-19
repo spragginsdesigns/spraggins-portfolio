@@ -348,6 +348,13 @@
 	object-fit: cover;
 }
 
+.sweepArt {
+	display: grid;
+	align-self: stretch;
+	align-items: center;
+	background: #090909;
+}
+
 .sweepArt img {
 	display: block;
 	width: 100%;

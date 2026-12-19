@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { engineeringPages, engineeringJsonLd, SITE_URL } from "../src/lib/engineering-pages.ts";
 
 registerHooks({ resolve(specifier, context, next) {
-	if (context.parentURL?.endsWith("/src/lib/case-studies.ts") && specifier === "./stats") specifier = "./stats.ts";
+	if (context.parentURL?.endsWith("/src/lib/case-studies.ts") && ["./stats", "./projects"].includes(specifier)) specifier += ".ts";
 	return next(specifier, context);
 } });
 const { caseStudies } = await import("../src/lib/case-studies.ts");

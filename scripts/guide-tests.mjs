@@ -289,6 +289,21 @@ const { relatedProjects, profiles, projectIds } = await import("../src/lib/ask/e
 const { projects } = await import("../src/lib/projects.ts");
 const { audienceTour } = await import("../src/lib/ask/guide.ts");
 
+test("Tab Sweep links the published extension, case study and optional helper", () => {
+	const tabs = projects.tabs;
+	const section = caseStudies.independent.sections.find(section => section.id === "tab-sweep");
+	assert.equal(places.tools.href, tabs.href);
+	assert.equal(directRequest("Show me Tab-Sweep"), "tools");
+	assert.equal(tabs.storeUrl, "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk");
+	assert.equal(section.proof[0].href, tabs.storeUrl);
+	assert.equal(profiles.tabs.links[0][1], tabs.storeUrl);
+	assert.ok(section.proof.some(link => link.href === "/privacy/tab-sweep"));
+	assert.ok(section.proof.some(link => link.href === tabs.sourceUrl + "#desktop-helper-for-an-old-backlog"));
+	for (const image of [tabs.banner, ...section.media.map(item => item.src)]) assert.ok(readFileSync("public" + image).length);
+	assert.match(fallbackSources("What does the Chrome extension do?", "").text, /Tab Sweep/);
+	assert.match(fallbackSources(profiles.tabs.question, "").text, /optional desktop helper/i);
+});
+
 test("all project previews, images, comparisons and follow-ups resolve offline", () => {
 	assert.equal(projectIds.length, 6);
 	for (const id of projectIds) {

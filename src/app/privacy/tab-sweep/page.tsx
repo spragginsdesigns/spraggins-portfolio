@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
 	title: "Tab Sweep Privacy | Spraggins Designs",
@@ -12,7 +13,7 @@ export default function TabSweepPrivacy() {
 		<LegalPage
 			eyebrow="Spraggins Designs"
 			title="Tab Sweep privacy"
-			updated="December 16, 2026"
+			updated="December 19, 2026"
 			intro={<p>Austin Spraggins makes Tab Sweep. The Chrome extension keeps what it knows about your tab groups on your computer. It sends nothing to Spraggins Designs or to an analytics service, and it has no account.</p>}
 			sections={[
 				{
@@ -29,11 +30,11 @@ export default function TabSweepPrivacy() {
 				},
 				{
 					heading: "The optional desktop helper",
-					body: <p>The helper is only for clearing groups that closed before Tab Sweep was watching. When you open its page and choose to delete, it uses Windows UI Automation or macOS Accessibility to operate Chrome’s Tab groups menu. Group names pass between the extension and the helper on your computer and go nowhere else.</p>
+					body: <p>The <a className="underline" href={projects.tabs.sourceUrl + "#desktop-helper-for-an-old-backlog"}>optional helper</a> can clear older groups, including ones that closed before you enabled cleanup or dropped off Chrome’s Recently closed list. When you open its page and choose to delete, it uses Windows UI Automation or macOS Accessibility to operate Chrome’s Tab groups menu. Group names pass between the extension and the helper on your computer and go nowhere else.</p>
 				},
 				{
 					heading: "Your controls",
-					body: <p>You can switch the automatic rule off in Tab Sweep at any time, and you can remove the extension in Chrome. On Windows, uninstall Tab Sweep Helper in Settings → Apps. On Mac, turn off its access in privacy settings. The <a className="underline" href="https://github.com/spragginsdesigns/tab-sweep#uninstall">uninstall guide</a> covers both platforms. For privacy questions, <a className="underline" href="/#contact">contact Austin</a>.</p>
+					body: <p>You can switch the automatic rule off in Tab Sweep at any time, and you can remove the extension in Chrome. On Windows, uninstall Tab Sweep Helper in Settings → Apps. On Mac, turn off its access in privacy settings. The <a className="underline" href={projects.tabs.sourceUrl + "#uninstall"}>uninstall guide</a> covers both platforms. For privacy questions, <a className="underline" href="/#contact">contact Austin</a>.</p>
 				}
 			]}
 		/>

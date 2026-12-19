@@ -95,7 +95,9 @@ Shipped software anyone can open, install or buy.
 - [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430): Space-mining arena roguelite for Windows, macOS, Linux and Steam Deck
 - [LineCrush Games](https://games.linecrush.com): Studio site with the Gunmetal Orbit manual and public changelog
 - [Cut Loose on itch.io](https://spragginsdesigns.itch.io/cut-loose): Epic AI MegaJam entry for Windows
-- [Tab Sweep on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk): Free extension that clears the saved tab groups coding agents leave behind
+- [Tab Sweep on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk): Free extension that clears saved tab groups in bulk or automatically by name when they close
+- [How Tab Sweep works](https://www.spragginsdesigns.xyz/work/independent#tab-sweep): Open and recently closed groups, automatic cleanup and optional desktop helpers
+- [Tab Sweep privacy](https://www.spragginsdesigns.xyz/privacy/tab-sweep): Permissions, local storage and controls
 - [Two Cities Off Road](https://twocitiesoffroad.com/): Client site with a catalog, fabrication gallery and an owner-editable content editor
 
 ## Writing
@@ -119,7 +121,7 @@ Public repositories and packages Austin wrote or contributed to.
 
 - [GitHub profile](https://github.com/spragginsdesigns): All public repositories
 - [Public engineering walkthroughs](https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering): Runnable examples behind claims in the case studies
-- [Tab Sweep source](https://github.com/spragginsdesigns/tab-sweep): MIT-licensed Chrome extension with Mac and Windows helpers
+- [Tab Sweep source](https://github.com/spragginsdesigns/tab-sweep): MIT-licensed Chrome extension with optional Mac and Windows helpers for older groups
 - [react-steam-deck](https://www.npmjs.com/package/react-steam-deck): Zero-dependency React component that frames a live app inside a Steam Deck illustration
 - [Neon Postgres MCP server](https://github.com/spragginsdesigns/neon-pg-mcp-server): Model Context Protocol server for Neon Postgres
 - [Perplexity MCP server](https://github.com/spragginsdesigns/perplexity-mcp-server): Model Context Protocol server for Perplexity search

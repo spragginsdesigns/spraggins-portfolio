@@ -191,6 +191,7 @@
 .portrait { width: min(100%, 250px); aspect-ratio: 9 / 19.5; background: transparent; }
 .portrait img { object-fit: contain; }
 .landscape { width: 100%; aspect-ratio: 16 / 9; }
+.storeScreenshot { width: 100%; aspect-ratio: 8 / 5; }
 
 .steps {
 	display: flex;

@@ -41,6 +41,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
 			siteName: "Austin Spraggins",
 			type: "article",
 			publishedTime: study.published,
+			modifiedTime: study.updated,
 			locale: "en_US",
 			images
 		},
@@ -77,7 +78,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 				"@id": `${url}#article`,
 				headline: `${study.name} | ${study.title}`,
 				datePublished: study.published,
-				dateModified: "2026-11-18",
+				dateModified: study.updated ?? "2026-11-18",
 				description: study.description,
 				url,
 				mainEntityOfPage: url,

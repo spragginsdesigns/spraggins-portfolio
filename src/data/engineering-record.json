@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-17",
+	"asOf": "2026-12-18",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
 		{
@@ -8,9 +8,9 @@
 			"area": "client-work",
 			"themes": ["developer-tools", "release"],
 			"when": "December 2026",
-			"situation": "Closing the last tab still left the saved group in Chrome.",
-			"action": "Austin built Tab Sweep and Mac and Windows helpers that use Chrome's menu to reach groups in closed windows. The extension uses Chrome's tab groups API for renaming.",
-			"result": "Tab Sweep is available on the Chrome Web Store with a public source and installation guide.",
+			"situation": "Closing a window still left saved tab groups in Chrome.",
+			"action": "Austin built Tab Sweep to rename open groups and delete groups in bulk. With closed group cleanup enabled, the extension uses Chrome’s Recently closed list to reopen and remove groups. Mac and Windows helpers are optional for older groups.",
+			"result": "Tab Sweep 2.0.0 is available on the Chrome Web Store as of December 18, 2026. It can automatically delete groups by name when they close.",
 			"lesson": "Closing tabs and removing saved groups are separate operations.",
 			"attribution": "austin"
 		},

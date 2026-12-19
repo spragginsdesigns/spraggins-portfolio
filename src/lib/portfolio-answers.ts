@@ -1,3 +1,4 @@
+import { projects } from "./projects";
 import { FMT, GUNMETAL_ORBIT, STATS } from "./stats";
 
 export type PortfolioSource = { label: string; href: string };
@@ -135,8 +136,8 @@ const entries: readonly Entry[] = [
 	{
 		id: "public-code", topic: "opensource",
 		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm|tab[ -]?sweep|chrome extension|tab groups?)\b/],
-		answer: "Austin has three PRs merged into tty7: #694 for Kimi Code support, #877 for the terminal session-exit fix, and #1164 for jumping to the longest-waiting agent. As of November 19, 2026, #1163, #1165, #1166, and #1167 are open and #1174 is an open draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that lists the saved tab groups Claude and Codex leave behind and deletes them together, with helpers for Mac and Windows.",
-		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
+		answer: "Austin has three PRs merged into tty7: #694 for Kimi Code support, #877 for the terminal session-exit fix, and #1164 for jumping to the longest-waiting agent. As of November 19, 2026, #1163, #1165, #1166, and #1167 are open and #1174 is an open draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
+		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
 	},
 	{
 		id: "why-looking", topic: "contact",

@@ -20,7 +20,7 @@ export const places = {
 	delivery: { label: "One backend, four clients", href: "/work/sureword#delivery", note: "Austin shipped SureWord across web, Android, iPhone and Mac with a shared backend." },
 	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin released a commercial Godot game on Steam. Look at how the mining mechanic changes what players do under pressure." },
 	clients: { label: "Client projects", href: "/work/independent#client-delivery", note: "See how Austin adapted software to real client workflows, including a changing registration portal." },
-	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Closing tabs left saved groups behind. Austin built a Chrome extension and desktop helpers to clean them up." },
+	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Austin built a free Chrome extension that can automatically delete saved groups when their names match a rule." },
 	opensource: { label: "Open source", href: "/work/independent#tty7", note: "Review Austin’s contributions to tty7, including a fix for keyboard input reaching a session that had exited." },
 	log: { label: "Daily work log", href: "/#work-log", note: "Explore the measured activity by day. These are recorded signals, not a timesheet." },
 	blog: { label: "Writing", href: "/blog", note: "Read Austin’s own accounts of shipping products, directing agents and working through mistakes." },
@@ -54,7 +54,7 @@ export function validTour(stops: unknown): stops is Place[] {
 // Direct navigation is authorized by a visitor's own command. Model proposals always need a click.
 const topics: [RegExp, Place][] = [
 	[/résumé|resume|\bcv\b/i, "resume"], [/contact|email|reach (him|austin)/i, "contact"],
-	[/gievs/i, "gievs"], [/tab sweep/i, "tools"], [/open source|tty7/i, "opensource"], [/blog|writing/i, "blog"],
+	[/gievs/i, "gievs"], [/\btab[ -]?sweep\b/i, "tools"], [/open source|tty7/i, "opensource"], [/blog|writing/i, "blog"],
 	[/work log|ledger|recent work/i, "log"], [/services|local website/i, "services"],
 	[/memory|personaliz/i, "memory"], [/ground|scripture|hallucinat|quotation|less ai/i, "grounding"],
 	[/sure\s?word/i, "sureword"], [/\bios\b|android|swift|kotlin|mobile|native app/i, "mobile"],

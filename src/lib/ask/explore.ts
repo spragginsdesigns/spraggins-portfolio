@@ -39,11 +39,11 @@ export const profiles: Record<Project, Profile> = {
 		question: "What broke on Steam Deck in Gunmetal Orbit?"
 	},
 	tabs: {
-		stop: "tools", preview: "preview-tools", match: /tab sweep/i,
-		stack: "Chrome extension, Mac and Windows helpers",
-		work: "Austin built an extension to manage saved tab groups, even after closing their windows.",
-		links: [["Chrome Web Store", "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk"]],
-		steps: ["Closing the last tab left a saved group behind.", "Austin used Chrome’s tab groups API for renaming and desktop helpers to reach closed groups.", "People can review saved groups and remove several at once."],
+		stop: "tools", preview: "preview-tools", match: /\b(?:tab[ -]?sweep|chrome extension|tab groups?)\b/i,
+		stack: "Chrome extension APIs, optional Mac and Windows helpers",
+		work: "Austin built Tab Sweep, a free Chrome extension that lets you rename open groups, delete several at once or automatically remove groups by name when they close.",
+		links: [["Chrome Web Store", projects.tabs.storeUrl], ["Source", projects.tabs.sourceUrl], ["Privacy", "/privacy/tab-sweep"]],
+		steps: ["Chrome keeps saved groups after their windows close.", "With closed group cleanup enabled, Tab Sweep uses Chrome’s Recently closed list to briefly reopen and delete a group.", "It can do this automatically for matching names. An optional desktop helper can clear older groups in bulk."],
 		question: "How does Tab Sweep handle closed groups?"
 	},
 	cities: {
