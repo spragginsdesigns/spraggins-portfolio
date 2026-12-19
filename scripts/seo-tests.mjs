@@ -80,7 +80,9 @@ if (process.env.SEO_BASE_URL) {
 		};
 		const index = await get("/work");
 		const visibleIds = html => [...html.matchAll(/<article\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+		const iconIds = html => [...html.matchAll(/<span\b[^>]*data-project-icon="([^"]+)"[^>]*aria-hidden="true"[^>]*><(?:img|svg)\b/g)].map(match => match[1]);
 		assert.deepEqual(visibleIds(index), workIndex.map(entry => entry.id));
+		assert.deepEqual(iconIds(index), visibleIds(index));
 		assert.ok(index.includes(`href="${SITE_URL}/work"`));
 		const scripts = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 		const list = scripts.find(script => script["@type"] === "ItemList");
@@ -88,6 +90,9 @@ if (process.env.SEO_BASE_URL) {
 		assert.ok((await get("/sitemap.xml")).includes(`<loc>${SITE_URL}/work</loc>`));
 		const mobile = await get("/work?area=mobile&q=File+Steward");
 		assert.deepEqual(visibleIds(mobile), ["filesteward"]);
+		assert.deepEqual(iconIds(mobile), visibleIds(mobile));
+		const mcp = await get("/work?q=perplexity+mcp");
+		assert.deepEqual(iconIds(mcp), ["perplexity-mcp"]);
 		assert.ok(mobile.includes("noindex"));
 		assert.deepEqual(visibleIds(await get("/work?area=games&q=C%2B%2B")), ["cut-loose"]);
 		const empty = await get("/work?area=client&q=Steamworks");

@@ -67,6 +67,12 @@ test("the work index keeps public links, attribution and every case study target
 		assert.match(item.id, /^[a-z0-9-]+$/);
 		assert.ok(item.areas.length && item.areas.every(isWorkArea));
 		assert.ok(item.links.length);
+		if (typeof item.icon === "string") {
+			assert.match(item.icon, /^\/(?:favicon\.svg|images\/brands\/[a-z0-9-]+\.(?:webp|svg|png))$/);
+			assert.ok(readFileSync("public" + item.icon).length, item.name);
+		} else {
+			assert.ok(item.icon?.brand, item.name);
+		}
 		if (item.image) assert.ok(readFileSync("public" + item.image).length);
 		for (const { href } of item.story ? [item.story, ...item.links] : item.links) {
 			assert.match(href, /^(https:\/\/|\/(?!\/))/);

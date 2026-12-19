@@ -4,8 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
+import { Si1Password, SiMeta, SiPerplexity, SiSteamdeck } from "react-icons/si";
 import { filterWork, searchLimit, workAreas, workUrl, type WorkArea, type WorkEntry } from "@/lib/work-index";
 import styles from "./index.module.css";
+
+const brandIcons = {
+	"1password": Si1Password,
+	meta: SiMeta,
+	perplexity: SiPerplexity,
+	steamdeck: SiSteamdeck
+};
+
+function ProjectIcon({ icon }: Pick<WorkEntry, "icon">) {
+	if (typeof icon === "string") {
+		return <Image src={icon} width={44} height={44} unoptimized alt="" />;
+	}
+	const Mark = brandIcons[icon.brand];
+	return <Mark size={26} focusable="false" />;
+}
 
 function ProjectLinks({ entry }: { entry: WorkEntry }) {
 	return (
@@ -35,8 +51,13 @@ function Project({ entry }: { entry: WorkEntry }) {
 				</div>
 			)}
 			<div className={styles.identity}>
-				<p>{entry.kind}</p>
-				<h2 id={entry.id + "-title"}>{entry.name}</h2>
+				<span className={styles.icon} data-project-icon={entry.id} aria-hidden="true">
+					<ProjectIcon icon={entry.icon} />
+				</span>
+				<div>
+					<p>{entry.kind}</p>
+					<h2 id={entry.id + "-title"}>{entry.name}</h2>
+				</div>
 			</div>
 			<div className={styles.description}>
 				<p>{entry.summary}</p>
