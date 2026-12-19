@@ -1,95 +1,119 @@
 ---
 title: "LineCrush Doesn't Need Me Full Time Anymore"
-description: "Jay and I built a sports research company together. Here's how I went from writing the first player cards to building a fleet that can fix its own workers, and the tracker we trusted to take over from Linear."
-cover: "/images/blog/stepping-back/dusk-workstation.webp"
+description: "Jay and I got our first paying customer in 2024. Two and a half years into building LineCrush, I'm looking for my next engineering job."
+cover: "/images/blog/prints/stepping-back.webp"
+scripture:
+  reference: "Proverbs 16:9"
+  text: "A man’s heart deviseth his way: but the LORD directeth his steps."
 feature:
-  headline: ["LineCrush Doesn’t", "Need Me *Full Time*", "Anymore"]
-  lead: "Jay and I built a sports research company together."
-  quote: "The point of the fleet was that I didn’t have to watch every change."
+  image: "/images/blog/prints/stepping-back.webp"
+  headline: ["LineCrush Doesn't", "Need Me *Full Time*", "Anymore"]
+  lead: "I'm still a co-founder and CTO. I'm looking for my next hands-on engineering job."
+  quote: "Jay and I still run the company together."
+  figures:
+    caption: "Two and a half years building LineCrush with Jay"
+    items:
+      - {"value": "May ’24", "label": "Started the codebase"}
+      - {"value": "Nov ’24", "label": "First paying customer"}
+      - {"value": "Nov ’26", "label": "Moved to C2"}
 date: "2026-11-19"
 tags: ["Career", "AI", "Agents", "Startups", "Engineering"]
-readTime: "11 min"
-updated: "2026-11-30"
+readTime: "10 min"
+updated: "2026-12-12"
 featured: true
 ---
 
-Jay can ask for a change to LineCrush, go back to working on the product, and later see which version of the iPhone app has it. There used to be a person he had to ask about every step in between. That was me.
+LineCrush no longer needs me full time, so I'm looking for my next full-time, hands-on engineering job.
 
-I built the fleet that does that work and C2, the tracker Jay and I use to run it. I built both from a terminal with Claude Code and Codex. I planned how the pieces would fit, wrote the skills and custom commands the agents use, reviewed the code, and steered them when they went the wrong way. Some days that meant reading a diff. Other days it meant figuring out how a perfectly good test had managed to prove the wrong thing.
+It's kind of funny writing that considering how much time I spent trying to get us to this point. Jay can ask for something in the iPhone app, go back to working on LineCrush and come back later and see what version of the app it's in. He used to have to ask me about everything in between.
 
-I'm an expert at directing AI agents. I know how to brief them properly, how to review their work, and when to stop one that's headed the wrong way. The point of the fleet was that I didn't have to watch every change. The checks I built into it do most of that, and the agents run around the clock whether I'm at the keyboard or not.
+Jay Raynor and I met through a full-stack job I took at Gelateria Del Centro after I got done teaching web development at Bitwise. In May of 2024 I started writing what eventually became [LineCrush](https://www.linecrush.com). It's a sports research platform. You can use it for free and we have paid plans as well.
 
-I'm still a co-founder and CTO. We have paying customers, the apps are live, and the company no longer needs me there full time. I'm looking for my next hands-on engineering job. I'm proud that Jay and I got here together, especially considering what the first version looked like.
+I wrote most of that first version by hand in Next.js and Python. I remember trying to get a player's name out of a transcript with all the accents in the right places and then making sure you could even find him when you searched for him. We got our first paying customer that November.
 
-I met Jay Raynor through a full-stack job I took at Gelateria Del Centro after teaching web development at Bitwise. In May 2024 I started the codebase that became LineCrush. I wrote most of that first version by hand in Next.js and Python. Some of my early work was getting a player's name out of a transcript with the accents intact, and making it possible to actually find that player in search. We got our first paying customer in November. Jay and I kept building it together.
+Jay and I still run the company together. The apps are live, we have paying customers and the platform is stable. I built a fleet of AI agents that rarely needs human intervention anymore, and I built C2, the tracker we both use to run it. I'm still a co-founder and CTO and I'm really proud of what we were able to do together.
 
 <Figure src="/images/work/linecrush-web-live.webp" alt="LineCrush on the web, with a tutorial card between the matchup and player research cards" caption="The LineCrush web app, with matchup and player research cards." />
 
-## The reviewer who had never used our app
+## Apple was right about the iPad
 
-Jay and I wanted native apps, so I started over in SwiftUI on iOS and Kotlin with Compose on Android. I wrote the first month of each. The fleet I built later wrote most of the subsequent feature code. Getting those builds through review was still my job.
+I started both native apps from scratch and wrote the first month of each one myself. SwiftUI on iOS and Kotlin with Compose on Android. The fleet I built has written most of the feature code since then. I still handle releases and getting the apps through review.
 
-One of Apple's rejections said the Vibes page didn't load any content. The demo account had reports. Guest mode worked too. The useful detail was in the backend requests from the reviewer's iPad. They'd made a brand-new free account with Sign in with Apple. They opened the tab before they had a report.
+Apple rejected one of my builds because the Vibes page didn't load anything. So I opened the demo account and there were reports in it. I tried it as a guest and that worked too. I'm thinking, how are they even getting to an empty page?
 
-On the web that was a normal thing to do. On iOS my code turned an empty list into an error and offered a Retry button. You could tap Retry all day. What you actually needed was a way to make your first report. I reproduced it on an iPad simulator, had the tab show “No report yet,” and gave it a button that took you straight to the place you could generate one. I checked that tap on iPad and iPhone and resubmitted the same day. Apple approved that build on September 5, and the app went public on September 19. [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
+I went through the requests from the reviewer's iPad. They'd used Sign in with Apple, made a brand new free account and gone straight to Vibes. They hadn't made a report yet.
 
-That case is a good example of what I ask an agent for now. A screenshot from the paid account would have looked great. I wanted to see somebody with an empty account get to their first report.
+On the web that was fine. On iOS I was treating an empty list like an error and giving them a Retry button. You could've sat there and hit Retry all day. What were you going to get back if you'd never made a report?
 
-## How I built the fleet a few agents at a time
+I reproduced it in the iPad simulator and changed the page to say "No report yet" with a button that took you right where you could make one. I went through it on iPad and iPhone and resubmitted it that day. Apple approved it September 5 and [the iOS app went live September 19](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606).
 
-Before there was a fleet, it was me with a few terminal sessions open. I could give Claude Code an issue to investigate, work through the plan, read what changed and send it back when the evidence didn't add up. I wrote custom commands like `/investigate`, `/prove-it` and `/ship-it`, and skills for Codex to do that work too.
+That's why I'm so particular about what I ask an agent to show me. I could've sent Apple a really nice screenshot of all the reports on my demo account.
 
-One reason I got particular about `/prove-it` was a fix for linking a Discord account. The SQL worked when run by hand. In the app, the account-link handler tripped a uniqueness check *before it ever reached that SQL*. We had to change the order of the account merge inside the transaction, then actually link an account through the app. On the day I put the first Claude Code worker behind a Linear webhook, June 22, I also updated the skills and commands to ask for that kind of proof. I wanted the judgment I'd picked up reviewing these changes to carry over when I wasn't at the keyboard.
+## How I got from a few terminals to a fleet
 
-That first worker had a database table for jobs and took one issue at a time. I built it out with a few agents at a time until Jay and I could give work to Claude Code and Codex around the clock.
+I started out with a few terminal sessions open. I'd have Claude Code look into an issue, go over the plan with it and read through what it changed. I wrote commands like `/investigate`, `/prove-it` and `/ship-it` and put together skills for Codex too.
 
-### How do you update the worker that's still doing the work?
+I remember one fix for linking a Discord account. You could run the SQL by hand and it'd work just fine. If you went through the app you'd hit a uniqueness check before you ever got to that SQL. We had to change the order we merged the accounts inside the transaction. Then I wanted to see somebody actually link their account.
 
-Early on we waited for the queue to go quiet so we could load new worker code. On a busy day the queue never went quiet. On July 3 the logs showed three stretches of 29, 43 and 34 minutes when the fleet took no new jobs. Work was sitting right there.
+On June 22 I hooked the first Claude Code worker up to Linear. It had a table for jobs and worked on one issue at a time. That same day I was working on how to get it to check things like that Discord fix. I kept adding a few agents at a time until Jay and I could give Claude Code and Codex work around the clock.
 
-We changed the handoff. The old worker could keep its running jobs while a successor started on the new code and took new ones. Since the two could briefly be alive together, a job had to have one owner even during that overlap. The test I care about started with six jobs in flight, handed over to a second worker, then did it *again* before the first handoff had finished. In that isolated run nothing got killed or claimed twice. We also tried starting a broken successor. The old worker stayed in charge. A deploy used to stop pickup for half an hour or more. After the change the gap was however long the new worker took to start, about eight seconds.
+I built the fleet and C2 from a terminal with those same two tools. A lot of my time went into figuring out how everything would work together, reviewing what the agents wrote and stopping them when they were going the wrong direction. And then there were days I'd spend trying to figure out how a perfectly good test managed to prove the wrong thing.
+
+### I couldn't get everybody to stop working
+
+I needed to update the worker. Originally we'd wait until it finished what it was doing and there was nothing left to pick up. Well, we got to where there was always something else to pick up. On July 3 I found three gaps in the logs, 29 minutes, 43 minutes and 34 minutes, where we had work sitting there and nobody starting it.
+
+We let the old worker finish its jobs and started another one with the new code. My favorite test for that had six jobs running when we switched over. Before the first handoff was even done we did it again. In that isolated run nothing got killed and nobody picked up the same job twice. We also tried starting a broken replacement and the original kept going. The gap was down to about eight seconds, however long the new worker took to start.
 
 <WorkerHandoff />
 
-### Then they all wanted to ship at once
+### What if Jay ships right after I do?
 
-Each agent had its own Git clone, but I'd put a single lock around shipping. I checked the lock's own log. It was held for a little over four minutes on average. The average wait was nearly twenty. The log showed 430 timeout requeues. A worker could finish a fix and spend more time trying to get its turn than the next worker spent shipping.
+Each agent had its own copy of the repo. I'd still made them take turns shipping. When I went through the log, the actual shipping took a little over four minutes on average. The wait was almost 20. I counted 430 timeouts that sent work back to try again.
 
-Git already knows how to reject a push when someone else has moved the branch. I let the workers push from their own clones, rebase on a rejected push and retry a bounded number of times. That exposed a mistake in how we checked a deploy. Say my fix lands, then Jay's lands a second later. His commit is at the tip now. Comparing the tip to my SHA would report that mine was missing even though *both* fixes were there. This is the Git check that answered the question I actually had. With the two variables set to the commits in question, a zero exit status means the deployed history includes mine.
+Git already tells you when somebody else pushed ahead of you. We took the lock out and let each worker rebase and retry a limited number of times. And then we found out we were checking the wrong thing after a deploy.
+
+Say I push my fix and Jay pushes his a second later. If I check whether my commit is the latest one, I fail. But open the app and both changes are there. What I wanted to know was whether the deployed commit included mine.
 
 ```sh title="Git · Check the deployed history"
 git merge-base --is-ancestor "$my_commit" "$deployed_commit"
 ```
 
-The next day we audited the first 21 hours without the lock. 121 jobs had finished with no shipping failures, and there had been 124 clean deploys.
+An exit code of zero means it does. We went back through the first 21 hours the next day. We had 121 finished jobs, zero shipping failures and 124 clean deploys.
 
-### One worker remembered a commit that no longer existed
+### Claude remembered a fix that was gone
 
-In September a Claude run hit a usage limit after committing a fix locally. The same worker picked the job up 22 seconds later. It resumed the conversation just fine. Meanwhile cleanup had deleted its clone, so it came back to a fresh copy of the remote branch. The transcript still described the fix. The unpushed commit and the log from testing it were gone.
+In September a Claude run hit a usage limit after it made a local commit. It picked the job back up 22 seconds later and remembered exactly what it had done. In the meantime we'd cleaned up its copy of the repo. It came back to a fresh clone. The commit it hadn't pushed yet was gone along with the log from testing it.
 
-I'd already built recovery for Codex that kept the session and its checkout together. A change through the fleet extended that to Claude too. The regression test makes a real Git commit, leaves a file uncommitted, pauses the work and checks what the resumed worker can actually read. I put a small version on GitHub that runs the pause both ways, before the fix and after it. That's one of my favorite things the fleet has shipped. It fixed a bug in how it resumes its own work. [Run the Git example](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py)
+I'd already worked this out for Codex by keeping the session and its checkout together. The fleet shipped the change to do the same thing for Claude. I think that's one of the coolest things it's fixed, a bug in how it picks its own work back up.
+
+The test makes a real commit, leaves another file uncommitted and checks what's still there after the pause. I put a [small version on GitHub](https://github.com/spragginsdesigns/spragginsdesigns/blob/Spraggins-Designs/engineering/linecrush-agent-fleet/replay_resume.py) so you can run it both ways.
 
 <ResumeReplay />
 
-## Moving off Linear while the fleet depended on it
+## Why I built C2
 
-By October I could direct agents from my desktop, laptop or phone. When I picked up my phone I usually had a few questions. Who's working on this? What did they actually try? Does Jay need to make a decision, or can the job carry on? Linear had our issues, but the worker, its checkout and the evidence of what shipped lived elsewhere. I built C2 to put those things together.
+By October I could work with the agents from my desktop, my laptop or my phone. If I'm on my phone looking at an issue, I'd like to see who's working on it and what they've tried so far. Are they waiting on Jay for something? Did it already go out? Which build do I need to open?
 
-I started by writing down every place we depended on Linear. A change of status could start a job. A comment could resume one. Old issue numbers appeared in commits and linked to other issues. Moving the tickets and forgetting any one of those behaviors would have given us a nice-looking tracker and a broken fleet.
+Linear had the issue. I had to go other places for most of the answers. So I built C2.
 
-On October 22 I wrote down what had to happen if two workers opened the same issue at the same time. Reading “unclaimed” and then writing your name is enough for both to think they won. In C2, claiming the issue is one conditional database update. The first run gets it. A second run gets a conflict and leaves the owner alone. I put decisions like that in a shared contract before there was a schema or a tool to call. I could then work with one session on the tracker client and another on storage, review what each produced, and catch disagreements at the interface.
+I started listing out everything we'd break if we moved our tickets. A status change could start work. A comment could pick it back up. We had old issue numbers in commits and links between issues going back years.
 
-I put an interface in front of the existing tracker calls first. The workers could keep talking to Linear through it while I built the C2 side. Then I brought over the issues, comments, attachments and relationships. Edits had to keep making it back to Linear for as long as it was the live tracker.
+On October 22 I was writing out what should happen if two workers tried to take the same issue. If they both read that it's available before either one puts their name on it, they both think they got it. I wanted one conditional update in the database. One gets the job and the other gets a conflict. Having that written down ahead of time let me work on storage in one session and the client in another and compare what they built.
 
-An earlier full comparison found zero mismatches across 18,931 issues. Jay and I chose to switch on November 3. We paused new claims, drained the outstanding work and cut over 12 days after that first contract. C2 adopted 14,025 existing job records. We'd originally planned to observe both systems for a week. We took the same-day option and recorded the shorter check we actually made. Those are two different levels of confidence, and I wanted the history to tell the next person which one we had.
+I put an interface in front of the calls we were making to Linear so we could keep using it while I worked on C2. I brought over the issues and their comments, attachments and relationships. Edits still had to make it back to Linear while we were using it.
 
-## The job that would have waited forever
+We did a full comparison across 18,931 issues and found zero mismatches. Jay and I decided to switch November 3, 12 days after I wrote that first contract. We paused new work, let the running jobs finish and C2 took over 14,025 existing job records. We'd talked about watching both systems for a week. We went with the same-day option and I made sure we recorded how long we'd actually watched it.
 
-One of the trickiest C2 bugs fit on two tickets. Job B depended on job A. C2 saw a request to start B, noticed A was still open and marked the request handled. Later A finished. That update belonged to A. Nobody ever asked about B again.
+### How do you lose a job with just two tickets?
 
-I changed C2 to keep B's request pending. But keeping every blocked request at the front of the line introduced another problem. Our test had 55 blocked issues, one newer issue ready to go, and a worker looking at 50 at a time. It could spend all day rediscovering the same 50 things it couldn't do. So runnable work gets considered first. On an isolated Postgres database we also delivered two requests for the same blocked issue, let two polls go by, then finished its dependency. On the next poll we got exactly one job, without sending another request for B.
+B has to wait for A. Somebody asks C2 to start B. C2 sees that A is open and marks the request handled. Later A finishes. Well, that's an update to A. Who's going to ask about B again?
 
-There's a second failure hiding in that last step. If you mark a request handled and crash before you create the job, the work disappears. If you create the job and crash before acknowledging the request, the next worker sees it again. C2 already recorded the job and consumed its requests in one transaction. Both fixes had to keep that true.
+I changed it to keep that request around. Then we tried it with 55 blocked issues and one newer one ready to go. If you look at 50 at a time you can spend all day looking at the same 50 issues. We had to consider work that could actually start first.
+
+On an isolated Postgres database we sent two requests for B, waited through two polls and finished A. On the next poll we got one job for B without asking again.
+
+There's another way you can lose it. Say you clear the request and crash before you create the job. Or you create the job and crash before you clear the request. Now somebody else sees it again. C2 already did both writes in one transaction and I needed to keep it that way.
 
 I put a smaller SQLite version on GitHub. It runs each failure the old way first, so you can watch the work go missing, then runs the fix. Here are the two writes from the example, inside the same transaction. Several requests can point to the same issue. The job table has one row per issue.
 
@@ -102,14 +126,26 @@ One of the tests forces the second write to fail. It checks that the first write
 
 By November 17 the fleet had completed 14,111 jobs since June, including 10,745 with a recorded commit link. That includes investigations and maintenance. If you want to see what one of those changes meant to a customer, look at version 2.9.0 on iOS. It added first-quarter passing, rushing and receiving leaders to Signals. Jay and I can follow work like that from the issue, through the run and its evidence, to the version people actually got. That's what I wanted from C2. [How we tracked that release](/work/linecrush#c2) · [LineCrush on the App Store](https://apps.apple.com/us/app/linecrush-sports-research/id6774968606)
 
-## What I want to keep doing
+## What I'd like to work on next
 
-I still like sitting down with a problem myself. On SureWord, the Bible study app I built, I'd added a second model to check what the first one wrote. By November 6 a chat answer took a median of 63 seconds. In one day's logs a reviewer asked for more Scripture, the model rewrote its answer, and another review could send it around again. Meanwhile I already had the verse text. I changed the model's job to choosing the passage. When it streams a marker like `[[SCRIPTURE:John 3:16-18]]`, my server looks up that passage in the reader's selected translation and puts the actual words in the answer. That let me take the whole post-answer review out. Every quote is exact now because it comes straight from the translation, the answer takes one model pass, and none get held back. Under the old review, more than 20% had been. [Try SureWord](https://sureword.app)
+I really enjoy getting into a problem myself. I built [SureWord](https://sureword.app) to help people study the Bible and grow in their relationship with God. If we've already talked about something going on in your life, I want you to be able to pick that conversation back up as you're reading. And I want you to actually get an answer while you're still sitting there with your Bible open.
 
-And I finally made the game I'd wanted to make since I was a kid. I took Gunmetal Orbit from its first mining run in Godot to Steam in 67 days. After launch I sat down with my own Steam Deck and found I couldn't reach the third or fourth shop bay with the D-pad. Buying an upgrade rebuilt the shop and moved the cursor, too. I gave each bay its own column of controls and kept track of the bay across a purchase. The regression test sends controller input into the same Outfitter screen I play on. So yes, there's a test in my space game for going shopping. SureWord and Gunmetal Orbit both have real users and earn revenue too. [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430)
+By November 6 the median wait for a chat answer was 63 seconds. I'd added a second model to review the first one's answer. In one day's logs I could see it asking for more Scripture, getting a rewrite and sometimes sending that through another review. Over 20% of answers were getting held back.
+
+I already had the Bible text. Why am I asking a model to write out the verse? Now it picks the passage and streams a marker like `[[SCRIPTURE:John 3:16-18]]`. The server puts the actual text from the translation you picked right there in the answer. I took the whole second review out. One model pass and nothing gets held up by that review anymore.
+
+And I finally made a game, something I've wanted to do since I was a kid. It took 67 days to get [Gunmetal Orbit](https://store.steampowered.com/app/4975430) from the first mining run in Godot to Steam. After it came out I sat down with my Steam Deck and couldn't get to the third or fourth shop bay with the D-pad. Then when I bought something it'd rebuild the shop and move the cursor on me.
+
+I gave each bay its own column of controls and kept track of which one you were in when you bought something. So yes, there's a test in my space game for going shopping. It sends controller input into the same Outfitter screen I play on.
 
 <Figure src="/images/games/gunmetal-orbit/screenshot-v2-1.jpg" alt="A boss fight beside the mining station in Gunmetal Orbit" caption="A run back at the mining station in Gunmetal Orbit." />
 
-Jay and I built a company together that has paying customers and can keep shipping while I do something else. I'm grateful to him for the last two and a half years. I want to spend the next ones on a team where I can bring what I've learned and sit next to somebody who knows how to do things I haven't tried yet.
+I'm really thankful for the last two and a half years working with Jay. We work well together and I'm staying on as a co-founder. As much as I enjoy building things myself, I want to sit down next to somebody who knows how to do something I haven't done yet and learn from them too.
 
-I'm in Fresno, California, working Pacific hours. I'm open to remote work, a team in the Fresno area, or moving to Texas for the right job. If you're building developer tools, an AI product, or something else you think I'd enjoy getting my hands into, I'd love to hear what you're working on. You can reach me at [spragginsdesigns@gmail.com](mailto:spragginsdesigns@gmail.com). [GitHub](https://github.com/spragginsdesigns) · [Résumé](/resume)
+I'm in Fresno, California, working Pacific hours. I'm open to remote, hybrid or in-office work and I'd relocate for the right job. If you're building developer tools, working on an AI product or just think I'd enjoy what you're working on, [email me](mailto:spragginsdesigns@gmail.com). Here's my [GitHub](https://github.com/spragginsdesigns) and my [résumé](/resume).
+
+<aside aria-label="December follow-up">
+
+December 12. I've had a lot of interviews since I wrote this. I also ended up [building an app to keep track of them](/blog/2026-12-12-building-job-finder).
+
+</aside>

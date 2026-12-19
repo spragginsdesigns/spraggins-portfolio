@@ -1,0 +1,544 @@
+---
+title: "Ten Small Programs I Wrote by Hand"
+description: "Ten languages, one clever trick each: a task pool, a reactive system, a typed emitter, a retry, a cache, a result type, a streak query, a live search, a rate limiter and a Rails API."
+cover: "/images/blog/prints/by-hand.webp"
+scripture:
+  reference: "Ecclesiastes 9:10"
+  text: "Whatsoever thy hand findeth to do, do it with thy might; for there is no work, nor device, nor knowledge, nor wisdom, in the grave, whither thou goest."
+feature:
+  image: "/images/blog/prints/by-hand.webp"
+  headline: ["Ten Small Programs", "I Wrote", "*by Hand*"]
+  lead: "Ten languages, one clever trick each. Here's what each one does, how it works and the part I think is interesting."
+  quote: "A bug is not retried."
+date: "2026-12-19"
+updated: "2026-12-19"
+category: "by-hand"
+tags: ["JavaScript", "TypeScript", "Python", "Kotlin", "SQL", "Vue", "Redis", "Ruby on Rails"]
+readTime: "16 min"
+featured: false
+---
+
+Most of my code since 2025 has been written by AI agents I direct. I love working that way. But this month I had interviews where somebody watches you write the code and no AI is allowed, so at the start of December I started a repo called Code by Hand. Claude Code and Codex are in there as tutors. They explain, quiz me and review my work. They don't write the code.
+
+Today I wrote ten small programs in it, one per language. I picked each one for a single trick I wanted to really understand, and then I made each one harder by adding one more real problem to it. Every one of them runs. I'm going to go through all ten: what it does, how it works and the part I think is interesting.
+
+The rule for everything in that repo is short, simple and secure. The least code that does the job, nothing more complex than the problem needs, and every input is hostile until I've checked it.
+
+## 1. A task pool with deadlines (JavaScript)
+
+Say you have a hundred network calls to make. Firing all of them at once can get you rate limited. Doing them one at a time is slow. A pool runs a few at a time.
+
+Mine runs `limit` tasks at once, gives every task a deadline, and lets the caller cancel the whole thing.
+
+```js
+async function pool(tasks, limit, timeoutMs, signal) {
+  const results = [];
+  let next = 0;
+
+  const timedOut = (index) =>
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`task ${index} timed out`)), timeoutMs),
+    );
+
+  async function worker() {
+    while (next < tasks.length) {
+      if (signal?.aborted) throw signal.reason;
+      const index = next++;
+      results[index] = await Promise.race([tasks[index](), timedOut(index)]);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, worker));
+  return results;
+}
+```
+
+There's no queue in here. I start `limit` workers and each one loops, grabbing the next task until there aren't any left.
+
+All the workers share `next`, and that looks like a race condition. It isn't one, because JavaScript runs on one thread and `next++` happens before the `await`. No other worker can run in between reading `next` and adding one to it.
+
+The results come back in the order the tasks went in, even though they finish in a different order. Each worker writes to `results[index]` instead of pushing onto the end.
+
+The deadline is a `Promise.race` between the task and a timer that rejects. One thing I want to be able to say out loud about it: the race stops *waiting* for the slow task, but it doesn't stop the task. If that task was a network call, the call keeps going in the background. Actually stopping it means passing a signal into the task itself.
+
+```text
+in order: ok [ 'a', 'b', 'c', 'd' ]
+timed out: failed: task 1 timed out
+cancelled: failed: cancelled by the caller
+```
+
+## 2. A reactive system with a computed value (JavaScript)
+
+This is the idea behind Vue 3. You change a value and anything that used it runs again on its own.
+
+```js
+let active = null;
+
+export function effect(fn) {
+  active = fn;
+  fn();
+  active = null;
+}
+
+export function reactive(obj) {
+  const subscribers = new Map();
+
+  return new Proxy(obj, {
+    get(target, key) {
+      if (active) {
+        if (!subscribers.has(key)) subscribers.set(key, new Set());
+        subscribers.get(key).add(active);
+      }
+      return target[key];
+    },
+    set(target, key, value) {
+      if (target[key] === value) return true;
+      target[key] = value;
+      for (const fn of subscribers.get(key) ?? []) fn();
+      return true;
+    },
+  });
+}
+```
+
+The trick is that reading *is* subscribing. `effect` puts the function in `active` and runs it once. Every property that function reads goes through the Proxy's `get`, and `get` writes down that the active function depends on that key. Later, `set` runs everything that's written down for that key. Nobody has to declare what they depend on.
+
+`set` also returns early when the value didn't change, so setting `count` to 5 twice only runs things once.
+
+The harder part was `computed`:
+
+```js
+export function computed(getter) {
+  const subscribers = new Set();
+  let value;
+  let dirty = true;
+
+  // One function for the life of the computed, so the sets it joins
+  // stay small and it can be removed again later.
+  function markDirty() {
+    dirty = true;
+    for (const fn of subscribers) fn();
+  }
+
+  return new Proxy({}, {
+    get(_, key) {
+      if (key !== "value") return undefined;
+      if (active) subscribers.add(active);
+      if (dirty) {
+        const previous = active;
+        active = markDirty;
+        value = getter();
+        active = previous;
+        dirty = false;
+      }
+      return value;
+    },
+  });
+}
+```
+
+A computed value is lazy and cached. It doesn't run when you create it. It runs the first time somebody reads `.value`, and after that it hands back the saved value until something it read changes.
+
+To find out what it read, it uses the same trick as `effect`. While the getter runs, `markDirty` is the active function, so every reactive value the getter touches subscribes `markDirty`. When one of those changes, `markDirty` flips the dirty flag and tells whoever read the computed. It saves the previous `active` and puts it back, so a computed read inside an effect doesn't break the effect's own tracking.
+
+```js
+state.count = 5; // recomputes, prints 10
+state.name = "jay"; // nothing depends on name, no print
+state.count = 5; // same value, no print
+```
+
+```text
+double is 2
+double is 10
+evaluations: 2
+```
+
+The getter ran twice for three changes. Vue does the same thing, plus cleanup and batching.
+
+## 3. A typed event emitter (TypeScript)
+
+An event emitter is simple. The interesting part is making TypeScript catch the mistakes.
+
+```ts
+type Events = {
+  login: { userId: string };
+  logout: undefined;
+};
+```
+
+You describe every event and its payload once. After that, the event name you pass in decides what payload type is allowed, because every method is generic over `K extends keyof E` and takes an `E[K]`.
+
+```ts
+// These are compile errors, which is the point:
+// bus.emit("signin", { userId: "42" });
+// bus.emit("login", { userId: 42 });
+// bus.off("logout", notify);
+```
+
+Turn those lines back on and the compiler rejects all three. There's no `signin` event, `userId` has to be a string, and `notify` was written for `login`, so it can't be removed from `logout`.
+
+The bug I had to design around was `once` together with `off`. `once` can't register your function directly, because it has to remove itself after the first call. So it registers a wrapper. But then if you call `off` with your original function, the emitter can't find it, because what's actually in the set is the wrapper.
+
+```ts
+once<K extends keyof E>(event: K, fn: Handler<E[K]>) {
+  const wrapper: Handler<E[K]> = (payload) => {
+    list(event).delete(wrapper);
+    wrappers.delete(fn as Handler<unknown>);
+    return fn(payload);
+  };
+  wrappers.set(fn as Handler<unknown>, wrapper as Handler<unknown>);
+  list(event).add(wrapper);
+},
+
+off<K extends keyof E>(event: K, fn: Handler<E[K]>) {
+  const wrapper = wrappers.get(fn as Handler<unknown>);
+  list(event).delete((wrapper ?? fn) as Handler<E[K]>);
+},
+```
+
+So I keep a map from each original function to its wrapper, and `off` looks there first.
+
+`emit` waits for every handler with `Promise.all`. A slow async handler, like writing an audit log, has finished by the time `emit` returns:
+
+```text
+welcome 42
+audit: login 42
+first emit settled
+audit: login 43
+audit: logout
+```
+
+"welcome" only shows up on the first login because it was registered with `once`. "notify" never shows up because it was registered and then removed. Node 24 runs the `.ts` file directly, so there's no build step.
+
+## 4. A retry that doesn't retry bugs (Python)
+
+```py
+def retry(times=3, on=(TimeoutError, ConnectionError), base=0.5, jitter=0.5):
+    if times < 1:
+        raise ValueError("times must be at least 1")
+
+    def decorate(fn):
+        @functools.wraps(fn)
+        def inner(*args, **kwargs):
+            errors = []
+            for attempt in range(times):
+                try:
+                    return fn(*args, **kwargs)
+                except on as error:
+                    errors.append(error)
+                    if attempt == times - 1:
+                        break
+                    # Jitter keeps a thousand clients that failed together
+                    # from retrying together too.
+                    sleep_for = base * 2**attempt * random.uniform(1 - jitter, 1 + jitter)
+                    print(f"attempt {attempt + 1} failed, retrying in {sleep_for:.2f}s")
+                    time.sleep(sleep_for)
+            raise ExceptionGroup(f"{fn.__name__} failed {times} times", errors)
+
+        return inner
+
+    return decorate
+```
+
+A lot of retry code catches every exception. That means a typo like a missing dictionary key gets retried three times with sleeps in between, and you wait a few seconds just to get the same bug. Mine only catches the errors you name in `on`, and by default those are timeouts and dropped connections, the kind of errors that can go away if you wait. A `KeyError` goes straight through on the first try.
+
+The wait doubles every attempt, and then I multiply it by a random number between 0.5 and 1.5. That's the jitter. Say a database goes down and a thousand clients all fail at the same moment. Without jitter they all retry at the same moment too, and they knock it right back over.
+
+It doesn't sleep after the last attempt, because there's nothing left to wait for.
+
+When it gives up, it raises an `ExceptionGroup` (Python 3.11 and up) with every attempt's error in it instead of only the last one:
+
+```text
+attempt 1 failed, retrying in 0.05s
+attempt 2 failed, retrying in 0.24s
+row for austin after 3 calls
+not retried: KeyError('missing')
+attempt 1 failed, retrying in 0.14s
+attempt 2 failed, retrying in 0.26s
+gave up with 3 attempts: ['connection refused', 'connection refused', 'connection refused']
+```
+
+## 5. A cache that's LRU and time-limited (Python)
+
+This cache has two reasons to drop an entry. When it's full, the least recently used entry goes. And any entry that's older than the time limit is gone, whether anybody's been using it or not. Both have to stay O(1).
+
+```py
+def get(self, key: Hashable) -> Any | None:
+    entry = self.entries.get(key)
+    if entry is None:
+        self.misses += 1
+        return None
+    saved_at, value = entry
+    if self.clock() - saved_at > self.ttl:
+        del self.entries[key]
+        self.expired += 1
+        self.misses += 1
+        return None
+    self.entries.move_to_end(key)
+    self.hits += 1
+    return value
+
+def put(self, key: Hashable, value: Any) -> None:
+    self.entries[key] = (self.clock(), value)
+    self.entries.move_to_end(key)
+    if len(self.entries) > self.size:
+        self.entries.popitem(last=False)
+        self.evicted += 1
+```
+
+`OrderedDict` does the LRU part for me. It's a dictionary that remembers order, so lookups are O(1). `move_to_end` makes an entry the most recently used, and `popitem(last=False)` throws away whatever's at the front, which is the least recently used. That's O(1) too.
+
+Each entry is saved with the time it went in. The age check happens when somebody reads the entry, and an entry that's too old gets deleted right then.
+
+My favorite part is the `clock` parameter. It defaults to `time.monotonic`, but you can pass in your own. So the example doesn't sleep for a minute to prove expiry works. It moves the clock:
+
+```py
+now = 0.0
+cache = Cache(size=2, ttl=60, clock=lambda: now)
+cache.put("a", 1)
+...
+now = 61.0  # "a" was saved at 0, so it is too old now
+print(cache.get("a"))  # None
+```
+
+It's `monotonic` and not the wall clock for a reason too. The wall clock can jump backwards when the computer syncs its time, and then everything in the cache would suddenly look brand new.
+
+## 6. A result type with map and flatMap (Kotlin)
+
+```kotlin
+sealed interface Outcome<out T> {
+    data class Ok<T>(val value: T) : Outcome<T>
+    data class Err(val reason: String) : Outcome<Nothing>
+
+    fun <R> map(transform: (T) -> R): Outcome<R> = when (this) {
+        is Ok -> Ok(transform(value))
+        is Err -> this
+    }
+
+    fun <R> flatMap(transform: (T) -> Outcome<R>): Outcome<R> = when (this) {
+        is Ok -> transform(value)
+        is Err -> this
+    }
+}
+```
+
+A step that can fail returns an `Outcome`, either `Ok` with a value or `Err` with a reason. Then a chain of those steps reads top to bottom instead of being nested in try blocks:
+
+```kotlin
+val shares = parseInt(input)
+    .flatMap { divide(1000, it) }
+    .map { "$it shares each" }
+```
+
+`map` is for a step that can't fail and `flatMap` is for a step that can. The first `Err` skips everything after it.
+
+Two Kotlin things make this work. Because the interface is `sealed`, the compiler knows `Ok` and `Err` are the only two cases, so the `when` doesn't need an `else`. And if I ever add a third case, every `when` that forgets about it stops compiling.
+
+The other one is `Err` being an `Outcome<Nothing>`. `Nothing` is the type with no values, and because `T` is declared `out`, an `Outcome<Nothing>` counts as an `Outcome` of anything. That's why `is Err -> this` compiles in `map` when it's supposed to return an `Outcome<R>`. An error doesn't carry a value, so it fits any type.
+
+```text
+8 -> got 125 shares each
+0 -> failed: cannot divide by zero
+eight -> failed: 'eight' is not a whole number
+recovered with 1
+```
+
+## 7. Each user's longest login streak (SQL)
+
+I have one row per user per day they logged in. I want each user's longest run of days in a row.
+
+```sql
+WITH streaks AS (
+  SELECT
+    user_id,
+    day - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY day)::integer AS streak_start
+  FROM logins
+)
+
+SELECT user_id, MAX(length) AS longest_streak
+FROM (
+  SELECT user_id, streak_start, COUNT(*) AS length
+  FROM streaks
+  GROUP BY user_id, streak_start
+) AS one_row_per_streak
+GROUP BY user_id
+ORDER BY longest_streak DESC, user_id;
+```
+
+The whole trick is that one subtraction. Number each user's days 1, 2, 3 in order and subtract that number from the date. Inside a streak, the date goes up by one every row and so does the row number, so the difference stays the same. When there's a gap, the date jumps but the row number doesn't, so the difference changes.
+
+User 1 logged in December 1, 2, 3, 5, 6 and 10:
+
+```text
+day      row   day minus row
+Dec 1     1    Nov 30
+Dec 2     2    Nov 30
+Dec 3     3    Nov 30
+Dec 5     4    Dec 1
+Dec 6     5    Dec 1
+Dec 10    6    Dec 4
+```
+
+Every streak gets its own value. Group by it and count, and you have three streaks of 3, 2 and 1 days. Then take the biggest one per user.
+
+The table's primary key is `(user_id, day)`, and that matters here. If somebody logged in twice on the same day and both rows were kept, the row number would go up while the date stayed the same, and the streak would break in the wrong place.
+
+```text
+ user_id | longest_streak
+---------+----------------
+       2 |              5
+       1 |              3
+       3 |              1
+```
+
+## 8. Live search without v-html (Vue)
+
+A search box that filters a list as you type, waits for you to stop typing, highlights the match and works with the arrow keys and Enter.
+
+The waiting comes from keeping two values. `query` is what's in the box right now. `term` is what we're actually searching for, and it only catches up 300 milliseconds after the last keystroke:
+
+```js
+let timer
+watch(query, (value) => {
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    term.value = value
+  }, props.wait)
+})
+```
+
+Every keystroke cancels the last timer and starts a new one, so only the pause gets through. If the list came from a server, that would be one request per pause instead of one per letter. And `matches` is a `computed` on `term`, so the filtering only runs again when `term` changes.
+
+The highlighting is the security part. The quick way is to build a string like `Ru<mark>by</mark>` and render it with `v-html`. But then what somebody typed in the search box ends up getting parsed as HTML. So I split the text into pieces instead:
+
+```js
+export function splitOnTerm(text, term) {
+  if (!term) return [{ text, hit: false }]
+
+  const haystack = text.toLowerCase()
+  const needle = term.toLowerCase()
+  const parts = []
+  let from = 0
+
+  while (from < text.length) {
+    const at = haystack.indexOf(needle, from)
+    if (at === -1) {
+      parts.push({ text: text.slice(from), hit: false })
+      break
+    }
+    if (at > from) parts.push({ text: text.slice(from, at), hit: false })
+    parts.push({ text: text.slice(at, at + term.length), hit: true })
+    from = at + term.length
+  }
+
+  return parts
+}
+```
+
+The template puts the pieces marked `hit` inside a `<mark>` and prints everything with normal text interpolation, so Vue escapes it. Searching "r" in "Ruby on Rails" gives me R, "uby on ", R, "ails". Searching for `<script>` finds nothing and runs nothing.
+
+It searches the lowercase copy but slices the original text, so the highlight keeps the capital letters. When the list changes, the cursor goes back to the first row, so Enter never picks a row that isn't there anymore.
+
+## 9. A sliding-window rate limiter (Redis and Lua)
+
+```lua
+local key = KEYS[1]
+local window = tonumber(ARGV[1])
+local limit = tonumber(ARGV[2])
+
+local t = redis.call('TIME')
+local now = t[1] * 1000 + math.floor(t[2] / 1000)
+
+redis.call('ZADD', key, now, now .. '-' .. ARGV[3])
+redis.call('ZREMRANGEBYSCORE', key, '-inf', now - window)
+local count = redis.call('ZCARD', key)
+redis.call('PEXPIRE', key, window)
+
+if count <= limit then
+  return {1, limit - count}
+end
+
+local oldest = redis.call('ZRANGE', key, 0, 0, 'WITHSCORES')
+return {0, window - (now - tonumber(oldest[2]))}
+```
+
+This answers one question: can this client make one more request? It returns yes and how many requests are left, or no and how many milliseconds to wait.
+
+The simple version is a counter per minute. You `INCR` it and set it to expire. The problem is the edge between two minutes. A client can make the full limit at 11:59:59 and the full limit again at 12:00:00, which is twice the limit in two seconds.
+
+A sliding window fixes that. Every request goes into a sorted set, scored by its time in milliseconds. To count, I delete everything older than the window and count what's left, so each request drops out exactly when it's old enough.
+
+Three details I want to be able to explain without looking:
+
+1. **It's a Lua script** because Redis runs a script as one step. Nothing can slip in between the add, the trim and the count. The simple version has a gap of its own: if the app dies between `INCR` and `EXPIRE`, the key never expires and that client is locked out for good.
+2. **The time comes from Redis** (`TIME`), not from the app. If I had five app servers with clocks a little off from each other, they'd all agree on what time Redis thinks it is.
+3. **Every request needs a unique member**, which is the `ARGV[3]` part. A sorted set can't hold the same member twice, so two requests in the same millisecond would count as one.
+
+With a 10 second window and a limit of 3:
+
+```text
+1 2
+1 1
+1 0
+0 9974
+```
+
+Three allowed, then the fourth is told to wait about 10 seconds. A refused request still gets stored, so a client that keeps hammering keeps itself locked out.
+
+## 10. Scopes, an N+1 fix and a safe sort (Ruby on Rails)
+
+A small Rails API with one endpoint, `GET /posts`. It lists published posts with each one's author and comment count. You can filter by author and sort by a column.
+
+```ruby
+class Post < ApplicationRecord
+  belongs_to :author
+  has_many :comments
+
+  scope :published, -> { where.not(published_at: nil) }
+  scope :by_author, ->(name) { name.present? ? joins(:author).where(authors: { name: name }) : all }
+  scope :recent, ->(count = 10) { order(published_at: :desc).limit(count) }
+
+  # Placeholders can stand in for values, never for column names, so the
+  # only safe way to sort on a parameter is to pick from this list.
+  SORTABLE_COLUMNS = {
+    "title" => "posts.title",
+    "published" => "posts.published_at",
+  }
+
+  def self.sorted(column, direction)
+    sql_column = SORTABLE_COLUMNS.fetch(column) { raise ArgumentError, "cannot sort by #{column.inspect}" }
+    raise ArgumentError, "direction must be asc or desc" unless direction.in?(%w[asc desc])
+
+    order(sql_column => direction)
+  end
+end
+```
+
+```ruby
+posts = Post.published
+  .by_author(params[:author])
+  .sorted(params[:sort] || "published", params[:order] || "desc")
+  .includes(:author, :comments)
+  .recent
+```
+
+There are three things in here.
+
+**Scopes are lazy.** Each one returns a query that hasn't run yet, so they chain together into one SQL statement that only runs when the JSON gets built. `by_author` returns `all` when there's no name, so the chain doesn't need an `if`.
+
+**The N+1 fix.** The response shows each post's author and comment count. Without `includes`, that's one query for the posts, then one for each post's author and one for each post's comments. Ten posts is 1 + 10 + 10 = 21 queries. With `includes(:author, :comments)` it's 3: the posts, all the authors at once and all the comments at once. I didn't want to just say that, so two of the tests count the actual SQL statements, one with `includes` and one without.
+
+**The sort allowlist.** A placeholder like `where("title = ?", value)` protects a *value*. There's no placeholder for a *column name*, so putting `params[:sort]` straight into `order` would put raw user input into the SQL. So the parameter is only ever used to look something up in `SORTABLE_COLUMNS`. Anything that isn't on the list raises before a query gets built, and the controller turns that into a 400:
+
+```text
+GET /posts?sort=title;DROP TABLE posts;--
+-> 400  {"error":"cannot sort by \"title;DROP TABLE posts;--\""}
+```
+
+```text
+5 runs, 10 assertions, 0 failures, 0 errors, 0 skips
+```
+
+## What's next
+
+The security drills are next. The first one is SQL injection. I write a page that has the flaw on purpose, attack it on my own machine against a local database and write down the exact SQL the database received for every attack. Then I fix it. I'll write about that one too.

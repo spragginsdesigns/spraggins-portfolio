@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-12",
+	"asOf": "2026-12-19",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
 		{
@@ -8,9 +8,9 @@
 			"area": "client-work",
 			"themes": ["developer-tools", "release"],
 			"when": "December 2026",
-			"situation": "Closing the last tab still left the saved group in Chrome.",
-			"action": "Austin built Tab Sweep and Mac and Windows helpers that use Chrome's menu to reach groups in closed windows. The extension uses Chrome's tab groups API for renaming.",
-			"result": "Tab Sweep is available on the Chrome Web Store with a public source and installation guide.",
+			"situation": "Closing a window still left saved tab groups in Chrome.",
+			"action": "Austin built Tab Sweep to rename open groups and delete groups in bulk. With closed group cleanup enabled, the extension uses Chrome’s Recently closed list to reopen and remove groups. Mac and Windows helpers are optional for older groups.",
+			"result": "Tab Sweep 2.0.0 is available on the Chrome Web Store as of December 18, 2026. It can automatically delete groups by name when they close.",
 			"lesson": "Closing tabs and removing saved groups are separate operations.",
 			"attribution": "austin"
 		},
@@ -938,6 +938,22 @@
 			"attribution": "austin-directing-agents"
 		},
 		{
+			"id": "sureword-watch-companion",
+			"keywords": "latest newest recent feature smartwatch Wear OS Apple Watch watchOS Galaxy Watch dictation",
+			"title": "A watch companion that cannot lose or duplicate a note",
+			"area": "sureword",
+			"themes": [
+				"product-decision",
+				"testing"
+			],
+			"when": "December 17, 2026",
+			"situation": "SureWord's daily devotional, Pick Up Your Cross, lived on the phone. Putting it on a watch, with a way to dictate a thought, meant handling a device that drops its connection, retries a send, and can still hold yesterday's reading or another account's text after a sign-out.",
+			"action": "Austin added a native Kotlin app for Wear OS and a SwiftUI app for Apple Watch that both use the paired phone's account. The phone keeps sign-in, consent, fetching the reading and saving notes. The watch reads synced state (the Wear OS Data Layer on Android, WatchConnectivity on Apple), keeps an encrypted snapshot and outbox, and saves only text the reader has reviewed. Each note carries a stable ID, its verse and its original devotional day, so a retry cannot create a second note, and a sign-out or account change clears the watch.",
+			"result": "The public release notes for Android 1.164.0, dated December 17, 2026, describe reading the verse, application and question on a paired Wear OS watch (Galaxy Watch4 and newer) and saving a dictated note that opens the same devotional on the phone. The Apple Watch app was built in the same change. On that date the whole release, Wear OS included, was still marked pending verification on paired watches, so the notes were public before store rollout was confirmed.",
+			"lesson": "",
+			"attribution": "austin-directing-agents"
+		},
+		{
 			"id": "c2-optimistic",
 			"keywords": "hardest complex concurrency optimistic UI",
 			"title": "A refresh reversed edits that were still saving",
@@ -1295,7 +1311,7 @@
 			"when": "2026-06-22",
 			"decision": "Build a fleet of Claude Code agents (later also Codex) that takes tracker issues through investigation, implementation, proof on the real product, review and production deploy.",
 			"why": "A self-maintaining system was a design goal from the start: a fleet that keeps itself running in routine operation and improves through the engineering work it does on its own tooling.",
-			"outcome": "The first commit landed 2026-06-22. By 2026-11-17 the fleet had admitted 15,477 issues and closed 14,111, 10,745 of them with a shipped commit URL.",
+			"outcome": "The first commit landed 2026-06-22. By 2026-12-19 the fleet had admitted 16,712 issues and closed 15,348, 11,791 of them with a recorded commit URL.",
 			"attribution": "austin"
 		},
 		{
@@ -1839,13 +1855,18 @@
 			"date": "2026-11-15",
 			"event": "Submitted Cut Loose, a solo Unreal Engine 5.8 C++ entry, to the 2026 Epic AI MegaJam.",
 			"area": "games"
+		},
+		{
+			"date": "2026-12-18",
+			"event": "SureWord 1.67.1 added Apple Watch devotionals and dictated verse notes. Android 1.164.2 fixed startup with a watch paired and syncs Wear OS notes when the phone app opens.",
+			"area": "sureword"
 		}
 	],
 	"skills": [
 		{
 			"skill": "Agent system design and operations (Claude Code, Codex)",
 			"category": "ai",
-			"evidence": "Designed and built the fleet that takes tracker issues to production, from its first commit on 2026-06-22. By 2026-11-17 it had admitted 15,477 issues and closed 14,111, 10,745 with a shipped commit URL.",
+			"evidence": "Designed and built the fleet that takes tracker issues to production, from its first commit on 2026-06-22. By 2026-12-19 it had admitted 16,712 issues and closed 15,348, 11,791 with a recorded commit URL.",
 			"where": [
 				"LineCrush agent fleet"
 			]
@@ -1853,7 +1874,7 @@
 		{
 			"skill": "Durable job execution and crash recovery",
 			"category": "backend",
-			"evidence": "An interrupted run continues in the same session and working tree with unpushed commits intact. 37 of 15,477 admitted issues (0.24%) ended in a terminal failure, measured 2026-11-17.",
+			"evidence": "An interrupted run continues in the same session and working tree with unpushed commits intact. 37 of 16,712 admitted issues (0.22%) had failed status, measured 2026-12-19.",
 			"where": [
 				"LineCrush agent fleet"
 			]
@@ -2028,7 +2049,7 @@
 		{
 			"skill": "SwiftUI",
 			"category": "mobile",
-			"evidence": "Scaffolded the native iOS app on 2026-06-09 and on day one built swipeable research cards, reverse card faces, search, rewind, filters, empty states and a chart; the app had 667 Swift source files on 2026-11-17.",
+			"evidence": "Scaffolded the native iOS app on 2026-06-09 and on day one built swipeable research cards, reverse card faces, search, rewind, filters, empty states and a chart; the app had 674 Swift source files on 2026-12-19.",
 			"where": [
 				"LineCrush iOS app"
 			]
@@ -2289,9 +2310,17 @@
 			]
 		},
 		{
+			"skill": "Wear OS and Apple Watch companion apps",
+			"category": "mobile",
+			"evidence": "SureWord's watch companions, built 2026-12-17: a native Kotlin Wear OS app with a Tile and complications that syncs through the Data Layer, and a SwiftUI Apple Watch app with widgets that syncs through WatchConnectivity. Both use the paired phone's account and queue reviewed, dictated notes with a stable ID so a retry saves exactly one. Store notes on December 18 describe both companions. Wear OS notes sync when the phone app opens.",
+			"where": [
+				"SureWord"
+			]
+		},
+		{
 			"skill": "Expo and React Native",
 			"category": "mobile",
-			"evidence": "SureWord's Android app on Expo SDK 57 and React Native 0.86.3 with three local native modules, from 1.0.0 on 2026-08-09 to 1.125.0 on 2026-11-17.",
+			"evidence": "SureWord's Android app on Expo SDK 57 and React Native 0.86.3 with three local native modules, from 1.0.0 on 2026-08-09 to 1.164.2 on 2026-12-18.",
 			"where": [
 				"SureWord"
 			]
@@ -2308,7 +2337,7 @@
 		{
 			"skill": "Kotlin and Jetpack Compose",
 			"category": "mobile",
-			"evidence": "FileSteward AI, an Android file manager with Room, on-device ML Kit OCR and a tool-calling agent that only proposes changes for the user to approve (338 .kt files, in development); scaffolded the LineCrush Android app on 2026-06-24.",
+			"evidence": "Built FileSteward AI, an Android file manager with Room, on-device ML Kit OCR and a review step for suggested file changes. Also scaffolded the LineCrush Android app on 2026-06-24.",
 			"where": [
 				"FileSteward AI",
 				"LineCrush Android app"
@@ -2351,7 +2380,7 @@
 		{
 			"skill": "Rust open-source contribution",
 			"category": "tooling",
-			"evidence": "Three pull requests merged into the l0ng-ai/tty7 Rust terminal: Kimi Code CLI support (2026-08-20), a session-exit input fix (2026-09-14) and a key that jumps to the longest-waiting agent (2026-10-20).",
+			"evidence": "Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
 			"where": [
 				"tty7"
 			]
@@ -2388,33 +2417,33 @@
 	"facts": [
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "15,477 issues admitted since 2026-06-23; 14,111 done (91.2%); 10,745 done with a shipped commit URL.",
-			"as_of": "2026-11-17"
+			"fact": "16,712 jobs admitted since 2026-06-23. 15,348 completed (91.8%), including 11,791 with a recorded commit URL.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "37 admitted issues (0.24%) ended in a terminal failure.",
-			"as_of": "2026-11-17"
+			"fact": "37 of 16,712 admitted jobs (0.22%) had failed status at the snapshot.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "71.3% of done issues (10,068 of 14,111) finished on their first attempt.",
-			"as_of": "2026-11-17"
+			"fact": "71.5% of completed jobs (10,970 of 15,348) finished on their first attempt.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "Median time from admission to done was 71.5 minutes (90th percentile 540 minutes, 9.0 hours); this includes time parked on a person and any later rerun.",
-			"as_of": "2026-11-17"
+			"fact": "Median time from admission to completion was 71.0 minutes. The 90th percentile was 586.2 minutes including time waiting for a person and any reruns.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "Median time from the last run start to completion was 38.9 minutes; agent-reported run duration had a median of 36.0 minutes and a median of 88 turns.",
-			"as_of": "2026-11-17"
+			"fact": "Median time from the last start to completion was 38.8 minutes for completed jobs.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
-			"fact": "3,729 admissions in the trailing 30 days, about 124 a day.",
-			"as_of": "2026-11-17"
+			"fact": "1,123 admissions in the trailing 30 days, about 37 a day.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush agent fleet",
@@ -2438,18 +2467,18 @@
 		},
 		{
 			"subject": "C2",
-			"fact": "C2 holds 42,515 comments, 38,370 attachment records, 15,825 issue relations (2,537 blocking links) and 898 approval records.",
-			"as_of": "2026-11-17"
+			"fact": "C2 holds 45,381 comments, 42,562 attachment records, 16,429 issue relations (2,692 blocking links) and 1,162 approval records.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "C2",
-			"fact": "Work-product records: 24,980 commits, 4,257 proof screenshots, 2,291 documents and 991 pull requests.",
-			"as_of": "2026-11-17"
+			"fact": "C2 records include 29,174 commit links, 7,188 proof screenshots, 3,365 documents and 1,255 pull requests.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "C2",
-			"fact": "9,082 recorded runs since 2026-10-23: 8,477 succeeded, 398 halted, 182 failed, 14 timed out, 10 canceled.",
-			"as_of": "2026-11-17"
+			"fact": "18,852 recorded runs since 2026-10-23. 17,875 succeeded, 702 halted, 242 failed, 19 timed out, 12 were canceled and 2 were running.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "C2",
@@ -2478,13 +2507,13 @@
 		},
 		{
 			"subject": "LineCrush CI",
-			"fact": "20 GitHub Actions workflows: 7 web and backend guards and 13 for native build, release and store automation.",
-			"as_of": "2026-11-17"
+			"fact": "24 GitHub Actions workflow files in the shared LineCrush repository.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush iOS app",
-			"fact": "667 Swift source files (325,178 lines) in the app and 3,241 test functions across the unit and UI test trees.",
-			"as_of": "2026-11-17"
+			"fact": "674 Swift files in the iOS app directory, 348 Swift files in the unit test tree and 15 in the UI test tree.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush iOS app",
@@ -2503,8 +2532,8 @@
 		},
 		{
 			"subject": "LineCrush Android app",
-			"fact": "557 Kotlin source files (276,310 lines), with 4,894 JVM tests and 131 instrumented tests.",
-			"as_of": "2026-11-17"
+			"fact": "563 Kotlin files in the Android app source tree, 600 local test files and 48 instrumented test files.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "LineCrush Android app",
@@ -2553,8 +2582,8 @@
 		},
 		{
 			"subject": "SureWord",
-			"fact": "121 API routes, 68 Prisma models and 80 migrations behind one backend serving four clients.",
-			"as_of": "2026-11-17"
+			"fact": "149 API route files, 81 Prisma models and 93 migrations in the SureWord codebase.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "SureWord",
@@ -2568,13 +2597,18 @@
 		},
 		{
 			"subject": "SureWord",
-			"fact": "Available on the web at sureword.app, Google Play, and the App Store for iPhone, iPad and Mac; App Store version 1.38.0 released 2026-11-16.",
-			"as_of": "2026-11-17"
+			"fact": "SureWord is available on web, Android, iPhone, iPad and Mac. Apple released 1.67.1 on December 18, 2026 with the Apple Watch companion.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "SureWord",
 			"fact": "A read-only check recorded 31,102 verse embeddings in pgvector.",
 			"as_of": "2026-08-28"
+		},
+		{
+			"subject": "SureWord",
+			"fact": "SureWord’s public journal listed 180 entries. Android 1.164.2 corrected startup with a watch paired. Wear OS notes sync when the phone app opens.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "Gunmetal Orbit",
@@ -2583,8 +2617,8 @@
 		},
 		{
 			"subject": "Gunmetal Orbit",
-			"fact": "Steam lists Austin Spraggins as developer and LineCrush Games as publisher, released Sep 10 2026 on Windows, macOS and Linux with 34 achievements, full controller support and Steam Cloud.",
-			"as_of": "2026-11-17"
+			"fact": "Steam lists Austin Spraggins as developer and LineCrush Games as publisher. Gunmetal Orbit launched September 10, 2026 on Windows and Linux. Apple silicon Mac support followed in October. The game has 34 Steam achievements and Steam Cloud.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "Gunmetal Orbit",
@@ -2618,8 +2652,8 @@
 		},
 		{
 			"subject": "tty7 (open source)",
-			"fact": "Three pull requests merged upstream into l0ng-ai/tty7: #694 (2026-08-20), #877 (2026-09-14) and #1164 (2026-10-20).",
-			"as_of": "2026-11-17"
+			"fact": "Five pull requests merged upstream into l0ng-ai/tty7: #694 (2026-08-20), #877 (2026-09-14), #1164 (2026-10-20), #1361 (2026-12-11) and #1371 (2026-12-15).",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "react-steam-deck",
@@ -2628,8 +2662,8 @@
 		},
 		{
 			"subject": "FileSteward AI",
-			"fact": "Native Android file manager in Kotlin, built from 2026-09-17 to 2026-11-13. A signed pre-release APK, 0.15.0, was published 2026-10-23. It is not on Google Play.",
-			"as_of": "2026-11-17"
+			"fact": "Android file manager in Kotlin. Signed early-access APK 0.19.3 was published on 2026-12-16 for Android 13 and up. Recheck can locate a moved file before the user applies a suggested change.",
+			"as_of": "2026-12-19"
 		},
 		{
 			"subject": "Two Cities Off Road",

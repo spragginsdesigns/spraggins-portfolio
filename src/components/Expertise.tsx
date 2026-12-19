@@ -102,14 +102,14 @@ const Expertise: React.FC = () => {
 			icon: <Layers className="w-5 h-5" />,
 			title: "Full-Stack Architecture",
 			description:
-				`Owns a production platform spanning ${FMT.tsxModules} TSX modules, ${FMT.apiHandlers} API handlers, Python data services, native iOS and Android clients, and browser extensions.`,
+				`I started the LineCrush codebase and grew it with Jay and the fleet. Our web app includes ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} App Router API handlers.`,
 			skills: ["Next.js 15", "React", "TypeScript", "Python", "SwiftUI", "Kotlin", "PostgreSQL"]
 		},
 		{
 			icon: <Cpu className="w-5 h-5" />,
 			title: "System Design",
 			description:
-				`Architected real-time data pipelines, distributed cron jobs, multi-tier Redis caching, and ${FMT.postgresTables} PostgreSQL tables with complex relationships.`,
+				`I built real-time updates and scheduled Python jobs backed by PostgreSQL and Redis. Our migrations span ${FMT.postgresTables} table names.`,
 			skills: ["Redis", "PostgreSQL", "Real-time Systems", "Caching", "Data Pipelines"]
 		},
 		{
@@ -138,7 +138,7 @@ const Expertise: React.FC = () => {
 	const stats = [
 		{ value: FMT.commitsCompact, label: "Monorepo Commits" },
 		{ value: FMT.agentSkills, label: "Agent Skills" },
-		{ value: FMT.apiHandlers, label: "API Handlers" },
+		{ value: FMT.apiHandlers, label: "App Router Handlers" },
 		{ value: FMT.productClients, label: "Product Clients" },
 		{ value: FMT.gameBuilds, label: "Shipped Game Builds" },
 		{ value: FMT.yearsInProduction, label: "Years in Production" }
@@ -158,7 +158,7 @@ const Expertise: React.FC = () => {
 						Expertise & Impact
 					</h2>
 					<p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-						Architecture, product intelligence, autonomous delivery, and the infrastructure to run it all.
+						LineCrush totals include work by Jay, the engineering fleet and me. Repository snapshot as of {FMT.repoDate}.
 					</p>
 				</motion.div>
 

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { engineeringPages } from "@/lib/engineering-pages";
 
 const Footer: React.FC = () => {
 	const currentYear = new Date().getFullYear();
@@ -7,6 +8,9 @@ const Footer: React.FC = () => {
 	return (
 		<footer className="bg-card/50 border-t border-border/50 text-foreground py-8">
 			<div className="container mx-auto px-4">
+				<nav aria-label="Services and engineering" className="mb-8 grid gap-6 border-b border-border/50 pb-8 sm:grid-cols-2">
+					{(["service", "engineering"] as const).map(kind => <div key={kind}><p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">{kind === "service" ? "Development services" : "Engineering examples"}</p><ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground">{engineeringPages.filter(page => page.kind === kind).map(page => <li key={page.path}><Link href={page.path} className="inline-flex min-h-11 items-center hover:text-primary">{page.label}</Link></li>)}</ul></div>)}
+				</nav>
 				<div className="flex flex-col md:flex-row justify-between items-center">
 					<div className="mb-4 md:mb-0">
 						<p>&copy; {currentYear} Austin Spraggins. All rights reserved.</p>

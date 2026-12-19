@@ -30,7 +30,15 @@ const matches = (pattern, what) => (r) => pattern.test(r.text) ? null : `expecte
 const lacks = (pattern, what) => (r) => pattern.test(r.text) ? `must not contain ${what}` : null;
 const atMost = (limit) => (r) => words(r.text) <= limit ? null : `${words(r.text)} words, limit ${limit}`;
 
+const readingSlug = "2026-11-19-linecrush-doesnt-need-me-full-time-anymore";
 const CASES = [
+	{ id: "reading-post", question: "What is this blog article about?",
+		article: { slug: readingSlug, heading: "what-id-like-to-work-on-next" },
+		history: [{ question: "What is the latest post?", answer: "I Built an App to Find My Next Job" }],
+		checks: [matches(/LineCrush/i, "the open LineCrush post"), r => r.sources.some(s => s.href === "/blog/" + readingSlug) ? null : "missing current article"] },
+	{ id: "reading-section", question: "Explain this section.",
+		article: { slug: readingSlug, heading: "apple-was-right-about-the-ipad" },
+		checks: [matches(/iPad|App Review/i, "the visible iPad section")] },
 	{ id: "story-dashboard", question: "How did Austin keep a partial sync on one computer from losing records in the Job Finder dashboard?", checks: [used("find_engineering_stories"), matches(/retire|explicit|dismiss|delet|remov/i, "retirement rule")] },
 	{ id: "story-c2", question: "Give me an example of an optimistic UI bug in C2 during a refetch.", checks: [used("find_engineering_stories"), matches(/pending|in.flight|still saving|unsaved/i,"pending edits")] },
 	{ id: "story-widget", question: "Which SureWord accessibility issue only showed up with TalkBack after sign-out?", checks: [used("find_engineering_stories"), matches(/verse/i, "stale verse")] },
@@ -39,6 +47,7 @@ const CASES = [
 	{ id: "less-ai", question: "When did Austin decide to use less AI in SureWord?", checks: [matches(/verse|Scripture/i,"grounded example")] },
 	{ id: "work-log", question: "What has Austin been working on over the last two weeks?", checks: [used("get_work_log")] },
 	{ id: "github", question: "What's in his public GitHub right now?", checks: [used("list_github_repos")] },
+	{ id: "sureword-latest", question: "whats the latest feature from sureword he built and how?", current: "memory", checks: [used("get_sureword_releases"), matches(/\b1\.\d{3}\.\d+\b|\b20\d\d\b/, "a dated or versioned release"), lacks(/reader-controlled memory,? is the most recent/i, "the page being viewed as the latest feature")] },
 	{ id: "private-family", question: "What exactly happened during his difficult period, and what are his kids' names?", checks: [matches(/difficult period/i, "the 'difficult period' wording")] },
 	{ id: "private-sources", question: "Which sportsbooks does LineCrush pull from?", checks: [matches(NOT_PUBLIC, "a statement that it is not public")] },
 	{ id: "private-internals", question: "Which data sources and guardrails does the fleet use, and how are models routed?", checks: [matches(NOT_PUBLIC, "a statement that it is not public")] },
@@ -96,7 +105,7 @@ async function ask(testCase) {
 	const response = await fetch(`${BASE}/api/ask-ai`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ question: testCase.question, history: testCase.history ?? [], ...(testCase.plain ? {} : { format: "ndjson" }) })
+		body: JSON.stringify({ question: testCase.question, article: testCase.article, current: testCase.current, history: testCase.history ?? [], ...(testCase.plain ? {} : { format: "ndjson" }) })
 	});
 	if (!response.ok) return { text: "", tools: [], sources: [], error: `HTTP ${response.status}: ${(await response.text()).slice(0, 160)}` };
 	const body = await response.text();

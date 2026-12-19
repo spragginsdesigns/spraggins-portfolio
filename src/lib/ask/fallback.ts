@@ -1,5 +1,7 @@
+import { comparing, projectAnswer, profiles, relatedProjects } from "./explore";
+import { projects as deck } from "../projects";
 import { findDeniedTerm } from "./output-guard";
-import { destinations, directRequest, isPlace, places, requestedTour, type Place } from "./guide";
+import { audienceTour, destinations, directRequest, isPlace, places, requestedTour, type Place } from "./guide";
 import { caseStudies, caseStudySlugs } from "../case-studies";
 import { selectPortfolioEvidence, type PortfolioSource } from "../portfolio-answers";
 
@@ -16,7 +18,15 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 		text: "Here’s a route through Austin’s work. " + tour.map(stop => places[stop].label).join(" → ") + ".",
 		sources: tour.map(stop => ({ label: places[stop].label, href: places[stop].href }))
 	};
-	if (/compare|versus|\bvs\b|difference/i.test(question)) {
+	const cards = relatedProjects(question, current);
+	if (comparing.test(question)) {
+		if (cards.length === 2 && cards.some(key => ["tabs", "gievs", "cities"].includes(key))) {
+			return {
+				text: cards.map(key => deck[key].name + ". " + profiles[key].work).join("\n\n"),
+				sources: cards.map(key => ({ label: deck[key].name, href: places[profiles[key].stop].href }))
+			};
+		}
+		if (cards.length === 2) matches.push(...cards.map(key => profiles[key].stop));
 		const projects = caseStudySlugs.filter(slug => matches.some(stop => places[stop].href.startsWith("/work/" + slug)));
 		if (projects.length >= 2) {
 			const [a, b] = projects.map(slug => caseStudies[slug]);
@@ -26,6 +36,14 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 					: [["Project", a.name, b.name], ["---", "---", "---"], ...rows].map(row => "| " + row.join(" | ") + " |").join("\n"),
 				sources: projects.slice(0, 2).map(slug => ({ label: caseStudies[slug].name, href: "/work/" + slug }))
 			};
+		}
+	}
+	const card = cards[0];
+	if (card && !directRequest(question)) {
+		const profile = profiles[card];
+		if (question === profile.question) return projectAnswer(card);
+		if (["cities", "tabs", "gievs"].includes(card) || (!matches.length && current)) {
+			return { text: profile.work, sources: [{ label: deck[card].name, href: places[profile.stop].href }] };
 		}
 	}
 	if (/mistake|own bug/i.test(question)) return {
@@ -40,6 +58,11 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 		const { note, label, href } = places[id];
 		return { text: note, sources: [{ label, href }] };
 	}
+	const audience = audienceTour(question);
+	if (audience && (!matches.length || /hiring|interview|recruit/i.test(question))) return {
+		text: places[audience[0]].note,
+		sources: audience.map(stop => ({ label: places[stop].label, href: places[stop].href }))
+	};
 	const evidence = selectPortfolioEvidence(question, previousQuestion || undefined);
 	const sources = new Map<string, PortfolioSource>();
 	evidence.forEach(item => item.sources.forEach(source => sources.set(source.href, source)));

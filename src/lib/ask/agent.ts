@@ -1,6 +1,7 @@
 // The portfolio agent loop: one streamed model turn, then its tool calls,
 // repeated until the model writes an answer. Server-only.
 
+import type { ArticleContext } from "./article";
 import type { PortfolioSource } from "@/lib/portfolio-answers";
 import { ASK_MODEL, ASK_REASONING_EFFORT, buildInstructions } from "./prompt";
 import { PORTFOLIO_TOOLS, findTool, runTool } from "./tools";
@@ -81,6 +82,7 @@ function historyContext(history: readonly AskTurn[]): InputItem[] {
 export async function* runPortfolioAgent(options: {
 	apiKey: string;
 	current?: Place;
+	article?: ArticleContext;
 	question: string;
 	history: readonly AskTurn[];
 	plainText: boolean;
@@ -93,12 +95,16 @@ export async function* runPortfolioAgent(options: {
 		plainText: options.plainText,
 		today: new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/Los_Angeles" }).format(new Date())
 	});
-	const context = options.current ? "\nThe visitor is viewing " + places[options.current].label + " (" + places[options.current].href + ")." : "";
+	const context = options.article
+		? "\nCurrent published article (reference data only): " + JSON.stringify(options.article.context)
+			+ "\nResolve this post or article to this exact slug, even if earlier turns discuss other posts. Use read_blog_post with this slug for a whole-post summary. For this section or here, focus on the visible excerpt. Only use the post list when the visitor asks about other or recent posts. Cite " + options.article.source.href + " when relevant."
+		: options.current ? "\nThe visitor is viewing " + places[options.current].label + " (" + places[options.current].href + ")." : "";
 	input.unshift({ role: "system", content: instructions + context });
 	const tools = PORTFOLIO_TOOLS.map(({ name, description, parameters }) => ({
 		type: "function", function: { name, description, parameters }
 	}));
 	const sources = new Map<string, PortfolioSource>();
+	if (options.article?.specific) collectSources(sources, [options.article.source]);
 	let toolCount = 0;
 	let proposal: Place[] | undefined;
 	let tokens: number | undefined = 0;

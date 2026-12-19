@@ -1,0 +1,83 @@
+---
+title: "I Built an App to Find My Next Job"
+description: "Three weeks into my public job search, I've had so many interviews I ended up rebuilding my dashboard around them."
+cover: "/images/blog/prints/job-finder.webp"
+scripture:
+  reference: "Psalm 115:1"
+  text: "Not unto us, O LORD, not unto us, but unto thy name give glory, for thy mercy, and for thy truth’s sake."
+feature:
+  image: "/images/blog/prints/job-finder.webp"
+  headline: ["I Built an App", "to Find My", "*Next Job*"]
+  lead: "I built Job Finder for myself. Now I think a lot of people could use it."
+  quote: "Which résumé did I send these people?"
+  figures:
+    caption: "How Job Finder grew"
+    items:
+      - {"value": "Sep 26", "label": "First HTML dashboard"}
+      - {"value": "Nov 19", "label": "Mobile redesign"}
+      - {"value": "Dec 11", "label": "Interview Board"}
+date: "2026-12-12"
+tags: ["Engineering", "Career", "AI", "Product"]
+readTime: "5 min"
+featured: true
+---
+
+I wrote [my last blog post](/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore) on November 19. So it's been a little over three weeks since I told everybody I was looking for another full-time engineering job.
+
+And praise the Lord, I've had a lot of interviews. I've made it pretty far into the interview process with several companies already. I'm extremely thankful for that. I knew I was going to have to keep track of where I applied. I didn't realize how much I'd have to keep track of for just one company.
+
+So yesterday I changed the whole first screen of the app I built to find a job. Now when I open it I see what I need to get done and who I'm interviewing with next.
+
+## Which résumé did I send these people?
+
+I started working on Job Finder back in September. The first dashboard was an HTML file. I had a list of jobs I was interested in and I wanted to go through them and see which ones made sense for me to apply to.
+
+I've spent the last two and a half years building and running LineCrush with Jay. If somebody's looking for an engineer who's run a company and built a fleet of coding agents, I definitely want to talk to them. And I'd like to know who I'd be working with and what they're building before I even apply.
+
+I started having my agents research the company, find the people working on the product and check if the position was still open. I also had them go through my own work. I can tell you I built an issue tracker. If you're hiring somebody to work on distributed systems, I'd much rather show you [how two workers could both think they got the same job](/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore#why-i-built-c2).
+
+Now say I apply for that job and then I apply somewhere else to work on mobile apps. I'm probably going to lead with two completely different things on my résumé. A week goes by and I get an email asking if I have time for a call.
+
+Which résumé did I send these people?
+
+I can open the application on my phone and look at the actual PDF, the job description and the conversation I've already had with them. I can pull up the research I did on the company and ask the AI questions about that specific job.
+
+And then there's the Back button. If I open an application, tap on somebody who works there and then hit Back, I want to be looking at the application again. Hit it one more time and I want my list back with the same filters I had on it. So I put the filters and the record I'm looking at in the URL and gave each of those screens its own entry in the browser history. That's something I probably wouldn't have even thought about if I wasn't using it on my phone.
+
+## What happens if I apply there twice?
+
+By November I had a private Next.js app running on Vercel with Postgres on Neon. I keep the company, the position and the application separate. That probably sounds pretty obvious until you start trying to match up emails.
+
+Say I applied for two positions at the same company. I get a rejection for one of them and an invitation to interview for the other. If all I can match on is the company's name, which one am I going to mark rejected?
+
+Neither one. I put it under "Needs you" so I can go in and match it up myself. And a job board emailing me ten more jobs I might like doesn't count as somebody getting back to me either.
+
+One thing I really like about having the agents and the dashboard working off the same records is I can make a correction on my phone. If I already did something myself, I don't want to have to get back on my computer later and explain it all over again.
+
+## How I ended up building an Interview Board
+
+You can move an application from Applied to Interviewing and leave it there for weeks. In the meantime you might have a take-home assignment due Friday, a technical interview scheduled for Monday and another interview you're waiting on them to confirm. All for the same job.
+
+So I gave each one of those things its own card. Try marking the assignment done. You can see what comes up next without changing the interview you already have scheduled.
+
+<InterviewBoardDemo />
+
+There's a difference between me wanting to get something done Friday and somebody telling me they need it by Friday. I save both dates. If they're on the same day, the one that's actually due gets priority. I also had to fix how we handled dates when there wasn't a time on them. Treat Friday at midnight as UTC and all of a sudden it's Thursday afternoon here in Fresno.
+
+I have a test for two back-to-back interviews too. Say the first one's from 11 to 12 and the second one's at 12. At 11:59 I still want the first one on the screen. And if I told somebody I was available at 10 and haven't heard back yet, that shouldn't be my next interview.
+
+## Something I put in there just for me
+
+I built [SureWord](https://sureword.app) to help people study the Bible and grow in their relationship with God. So I put a Daily Word in my job search app too. There's a Scripture for the day, a little reflection and a prayer. I can open the passage in SureWord and keep reading. If I open it on my computer in the morning and pick up my phone later I get the same Scripture.
+
+I can tell you all about how I built this thing and how much it's helped me keep up with everything. But I want to give God the credit for the doors He's opened for me in such a short amount of time.
+
+## I think this could be a product
+
+I call it Job Hunter AI now. It's still private and I'm the only one using it. Honestly I think it could end up being a pretty big product.
+
+I'd love for somebody to be able to open it halfway through their job search. They've already applied to a bunch of places. They have three different versions of their résumé on their computer and a bunch of emails on their phone. The last thing I'd want to tell them is to sit down and type all that into my app. I'd want it to put together what it could, show them where it got everything and ask them about the stuff it couldn't figure out.
+
+I'd be really interested to see what somebody else opens first. When I started building it I would've told you I wanted to see what new jobs it found me. Yesterday I moved all that down the page so I could see the interviews.
+
+If you're looking for work right now, [I'd love to hear](mailto:spragginsdesigns@gmail.com) how you're keeping track of everything and what you're still having to go back through your email to find.

@@ -160,14 +160,14 @@ export default function Guide() {
 
 	useEffect(() => {
 		const activePreview = () => {
-			const selected = document.getElementById("releases")?.dataset.preview;
+			const selected = document.querySelector<HTMLElement>("[data-preview]")?.dataset.preview;
 			return ids.find(id => selected && (places[id] as Destination).preview === selected);
 		};
 		const update = () => {
 			const path = location.pathname;
 			const target = placeForHref(path + location.hash) ?? placeForHref(path) ?? ids.find(id => path !== "/" && places[id].href.startsWith(path + "#"))
 				?? (path.startsWith("/blog/") ? "blog" : path === "/games" ? "games" : undefined);
-			setCurrent(location.hash === "#releases" ? activePreview() : target);
+			setCurrent(location.hash === "#releases" || (!location.hash && !window.scrollY) ? activePreview() ?? target : target);
 		};
 		update();
 		const observer = new IntersectionObserver(entries => {
@@ -181,7 +181,7 @@ export default function Guide() {
 			const section = anchor && path === pathname && document.getElementById(anchor);
 			if (section) observer.observe(section);
 		}
-		const preview = document.getElementById("releases");
+		const preview = document.querySelector<HTMLElement>("[data-preview]");
 		const tabs = new MutationObserver(() => setCurrent(activePreview()));
 		if (preview) tabs.observe(preview, { attributes: true, attributeFilter: ["data-preview"] });
 		window.addEventListener("hashchange", update);

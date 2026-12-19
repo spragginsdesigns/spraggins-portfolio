@@ -50,6 +50,15 @@
 	line-height: 1.85;
 }
 
+.panorama {
+	display: block;
+	width: 100%;
+	height: clamp(160px, 21vw, 300px);
+	object-fit: cover;
+	object-position: 66% 55%;
+	margin-bottom: clamp(40px, 6vw, 76px);
+}
+
 .storyGrid {
 	display: grid;
 	grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.4fr);

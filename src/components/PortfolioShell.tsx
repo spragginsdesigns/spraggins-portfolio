@@ -1,5 +1,7 @@
 "use client";
 
+import { readingPosition } from "./ask/reading";
+
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { FMT, GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 
@@ -133,9 +135,9 @@ ${box("WORK EXPERIENCE", m)}
   the new features. Jay and I run the fleet together.
   I still work on the apps and handle store review.
 
-  Across the team and fleet as of November 17, 2026
+  Across the team and fleet as of ${FMT.repoDate}
   • ${FMT.commits} commits in the shared repository
-  • ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} API handlers
+  • ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} App Router API handlers
   • ${FMT.agentSkills} shared agent skills
   • ${FMT.fleetCompletedJobs} jobs completed by the fleet (${FMT.fleetCompletion} of admitted work)
 
@@ -163,7 +165,7 @@ ${box("FEATURED PROJECTS", m)}
   ★ GUNMETAL ORBIT (LineCrush Games)
   ${rule(m)}
   ${GUNMETAL_ORBIT.genre} - ${GUNMETAL_ORBIT.tagline}
-  Steam: ${GUNMETAL_ORBIT.releaseDateDisplay} · ${GUNMETAL_ORBIT.price}
+  Steam: ${GUNMETAL_ORBIT.releaseDateDisplay} · Launch price ${GUNMETAL_ORBIT.price}
   Steam store: ${GUNMETAL_ORBIT.steamUrl}
   Type 'games' for the full studio.
 
@@ -173,8 +175,17 @@ ${box("FEATURED PROJECTS", m)}
   your daily devotional. You can use SureWord for free
   or upgrade to SureWord Pro.
   Clients: Web | Android (Expo) | iPhone, iPad, Mac
+  Companions: Apple Watch and Wear OS
   Tech: Next.js, AI SDK, pgvector RAG, Neon, Clerk
   URL: https://sureword.app
+
+  ◆ TAB SWEEP
+  Free Chrome extension to clean up saved tab groups
+  URL: /work/independent#tab-sweep
+
+  ◆ FILESTEWARD AI
+  Android file manager with reviewable AI suggestions
+  URL: https://filesteward-ai.vercel.app/
 
   ◆ SAVEALIFE CPR
   ${rule(m)}
@@ -199,8 +210,8 @@ ${box("AUTONOMOUS DELIVERY SYSTEM", m)}
   original report to the fix. We can open the issue
   and see what changed and how the agent tested it.
 
-  Fleet ledger from ${FMT.fleetSince} through November 17, 2026
-  ${FMT.fleetCompletedJobs} jobs completed · ${FMT.fleetCompletion} of admitted · ${FMT.fleetPerDay} new issues/day
+  Fleet ledger from ${FMT.fleetSince} through ${FMT.fleetDate}
+  ${FMT.fleetCompletedJobs} jobs completed · ${FMT.fleetCompletion} of admitted · ${FMT.fleetPerDay} admissions/day (last 30 days)
 
   ▶ Watch it in action: type 'agent run'
 `,
@@ -215,9 +226,10 @@ ${box("LINECRUSH GAMES", m)}
   ${GUNMETAL_ORBIT.genre}.
   Pilot exosuits with ${GUNMETAL_ORBIT.weaponSlots} auto-firing weapon
   slots from a ${GUNMETAL_ORBIT.weapons}-weapon arsenal. Mine ore
-  between waves, bank it at the dock, snowball your build.
+  while you fight and bank it to power your station.
+  Platforms: Windows, Linux, Steam Deck and Apple silicon Mac.
 
-  Steam:    ${GUNMETAL_ORBIT.releaseDateDisplay} · ${GUNMETAL_ORBIT.price}
+  Steam:    ${GUNMETAL_ORBIT.releaseDateDisplay} · Launch price ${GUNMETAL_ORBIT.price}
   Steam store: ${GUNMETAL_ORBIT.steamUrl}
   "${GUNMETAL_ORBIT.tagline}"
   Engine: ${GUNMETAL_ORBIT.engine} · Lead platform: Steam Deck
@@ -312,8 +324,8 @@ ${box("RESUME", m)}
   KEY METRICS
   ${rule(m)}
   • ${FMT.commitsExact} monorepo commits (${FMT.commits2026} in 2026)
-  • ${FMT.tsxModules} TSX modules · ${FMT.apiHandlers} API handlers
-  • ${FMT.postgresTables} PostgreSQL tables · ${FMT.llmProviders} LLM providers
+  • ${FMT.tsxModules} TSX modules · ${FMT.apiHandlers} App Router API handlers
+  • ${FMT.postgresTables} table names in migrations · ${FMT.llmProviders} LLM providers
   • ${FMT.fleetCompletedJobs} jobs completed by the fleet
   • ${FMT.gameBuilds} shipped game builds incl. Steam
   • Taught web development at Bitwise and Geekwise
@@ -627,7 +639,7 @@ const AGENT_SCENARIOS: AgentScenario[] = [
 				phase: "PROVE",
 				lines: [
 					{ text: "Headless test suite", spinMs: 1600 },
-					{ text: "Native export: Windows + Linux builds", spinMs: 2200 },
+					{ text: "Native export: Windows, Linux and macOS builds", spinMs: 2200 },
 					{ text: "Capture proof: audio locked to drill animation" },
 				],
 			},
@@ -979,7 +991,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				const response = await fetch("/api/ask-ai", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ question, history: turns.current }),
+					body: JSON.stringify({ question, article: readingPosition(), history: turns.current }),
 					signal: abortRef.current.signal,
 				});
 
@@ -1153,7 +1165,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
   ─────────────────────────────────────────────
   Ledger since ${FMT.fleetSince}:
   Completed jobs:    ${FMT.fleetCompletedJobs} (${FMT.fleetCompletion} of admitted)
-  New issues/day:    ${FMT.fleetPerDay}
+  Admitted/day (30d): ${FMT.fleetPerDay}
   Commit links:      ${FMT.fleetJobsWithCommitLinks} completed jobs
 
   All quiet. Type 'agent run' to watch a delivery.`);

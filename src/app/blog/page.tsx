@@ -1,10 +1,8 @@
-import { getAllPosts } from "@/lib/blog";
-import Link from "next/link";
-import { ArrowLeft, Rss } from "lucide-react";
-import ArticleGallery from "@/components/blog/ArticleGallery";
-import styles from "@/components/blog/ArticleGallery.module.css";
+import { getActiveCategories, getAllPosts } from "@/lib/blog";
+import { BLOG_CATEGORIES } from "@/lib/blog-categories";
+import { sierraImage } from "@/lib/social-images";
+import BlogListing from "@/components/blog/BlogListing";
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
 
 const SITE_URL = "https://www.spragginsdesigns.xyz";
 
@@ -27,6 +25,7 @@ export const metadata: Metadata = {
 		types: { "application/rss+xml": `${SITE_URL}/feed.xml` }
 	},
 	openGraph: {
+		images: [sierraImage],
 		title: "Dev Blog | Austin Spraggins",
 		description:
 			"Engineering notes on autonomous AI agent fleets, full-stack development, game dev, and startup life at LineCrush.",
@@ -36,6 +35,7 @@ export const metadata: Metadata = {
 		type: "website"
 	},
 	twitter: {
+		images: [sierraImage],
 		card: "summary_large_image",
 		title: "Dev Blog | Austin Spraggins",
 		description:
@@ -47,6 +47,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
 	const posts = getAllPosts();
+	const categories = getActiveCategories(posts);
 
 	const blogJsonLd = {
 		"@context": "https://schema.org",
@@ -91,22 +92,12 @@ export default function BlogPage() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
 			/>
 
-			<nav className={styles.nav} aria-label="Blog navigation">
-				<Link href="/">Austin Spraggins</Link>
-				<Link href="/"><ArrowLeft size={15} aria-hidden="true" /> Portfolio</Link>
-			</nav>
-			<section className={styles.wrap} aria-labelledby="writing-title">
-				<header className={styles.top}>
-					<div>
-						<h1 id="writing-title">Engineering notes</h1>
-						<p>Notes from building LineCrush, directing AI agents, and shipping software.</p>
-					</div>
-					<a href="/feed.xml" className={styles.action}><Rss size={16} aria-hidden="true" /> RSS feed</a>
-				</header>
-				{posts.length ? <ArticleGallery posts={posts} /> : <p>No posts yet. Check back soon.</p>}
-				<div className="mt-16 border-t border-border pt-6"><Link href="/#contact" className="text-sm text-primary hover:underline">Work with me ↗</Link></div>
-			</section>
-			<Footer />
+			<BlogListing
+				title={categories.length ? "Writing" : BLOG_CATEGORIES.engineering.title}
+				intro={categories.length ? "Engineering notes, interview notes, and code I wrote by hand." : BLOG_CATEGORIES.engineering.intro}
+				posts={posts}
+				categories={categories}
+			/>
 		</main>
 	);
 }

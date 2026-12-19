@@ -1,54 +1,62 @@
 // Canonical LineCrush / portfolio stats - single source of truth.
-// Fleet numbers measured 2026-11-17 against the fleet job ledger. Repository
-// numbers measured 2026-11-18 against the LineCrush monorepo's main branch:
-// commits reachable from main, API route files, shared agent skill
+// Fleet numbers measured 2026-12-19 against the fleet job ledger. Repository
+// numbers measured 2026-12-19 against the LineCrush monorepo's main branch:
+// commits reachable from main (calendar year in Pacific time), App Router route.ts files, shared agent skill
 // definitions, frontend .tsx files, and tables created by the migration
 // files (a floor, not a count of live tables).
 // Update here first; prose files (llms.txt, README.md, CLAUDE.md, AGENTS.md)
 // must be kept in sync manually.
 
 export const STATS = {
-	// Public repository badge on Nov 17, 2026, rounded down to whole hours.
-	lineCrushEditorHours: 2252,
+	// Public repository badge on Dec 19, 2026, rounded down to whole hours.
+	lineCrushEditorHours: 2289,
 	// July 5 Godot project and playable build to the September 10 Steam release.
 	firstGameToSteamDays: 67,
-	verifiedDate: "2026-11-17",
-	repoMeasuredDate: "2026-11-18",
-	monorepoCommitsExact: 43649,
-	monorepoCommits2026: 26369,
-	apiHandlers: 725,
+	verifiedDate: "2026-12-19",
+	repoMeasuredDate: "2026-12-19",
+	monorepoCommitsExact: 45873,
+	monorepoCommits2026: 28618,
+	apiHandlers: 739,
 	agentSkills: 70,
-	tsxModules: 2300,
+	tsxModules: 2493,
 	productClients: 4,
 	sports: 14,
-	postgresTables: 450,
+	postgresTables: 500,
 	llmProviders: 5,
 	fleet: {
 		since: "June 23, 2026",
-		completedJobs: 14111,
-		completionPct: 91,
-		issuesPerDay: 124,
-		jobsWithCommitLinks: 10745
+		completedJobs: 15348,
+		completionPct: 92,
+		issuesPerDay: 37,
+		jobsWithCommitLinks: 11791
 	}
 } as const;
 
 // Pre-formatted strings, safe to interpolate into terminal ASCII art and prose.
+const count = (n: number) => n.toLocaleString("en-US");
+const commitThousands = Math.floor(STATS.monorepoCommitsExact / 1000);
+const snapshotDate = (date: string) => new Date(date).toLocaleDateString("en-US", {
+	month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
+});
+
 export const FMT = {
-	commits: "43,000+",
-	commitsCompact: "43K+",
-	commitsExact: "43,649",
-	commits2026: "26,369",
-	apiHandlers: "725",
-	agentSkills: "70",
-	tsxModules: "~2,300",
-	productClients: "4",
-	sports: "14+",
-	postgresTables: "450+",
-	llmProviders: "5",
+	fleetDate: snapshotDate(STATS.verifiedDate),
+	repoDate: snapshotDate(STATS.repoMeasuredDate),
+	commits: `${count(commitThousands * 1000)}+`,
+	commitsCompact: `${commitThousands}K+`,
+	commitsExact: count(STATS.monorepoCommitsExact),
+	commits2026: count(STATS.monorepoCommits2026),
+	apiHandlers: count(STATS.apiHandlers),
+	agentSkills: count(STATS.agentSkills),
+	tsxModules: count(STATS.tsxModules),
+	productClients: count(STATS.productClients),
+	sports: `${STATS.sports}+`,
+	postgresTables: `${STATS.postgresTables}+`,
+	llmProviders: count(STATS.llmProviders),
 	yearsInProduction: "2+",
 	gameBuilds: "3+",
 	fleetCompletedJobs: STATS.fleet.completedJobs.toLocaleString("en-US"),
-	fleetCompletion: "91%",
+	fleetCompletion: `${STATS.fleet.completionPct}%`,
 	fleetPerDay: `~${STATS.fleet.issuesPerDay}`,
 	fleetJobsWithCommitLinks: STATS.fleet.jobsWithCommitLinks.toLocaleString("en-US"),
 	fleetSince: STATS.fleet.since

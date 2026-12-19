@@ -1,6 +1,29 @@
 import { ArrowRight, GitBranch, Terminal, Workflow } from "lucide-react";
 import styles from "./ArticleFeature.module.css";
 
+export function FleetResults() {
+	const worked = 4426;
+	const measures = [
+		["Issues worked", worked],
+		["Issues completed", 4206],
+		["Runs that shipped commits", 2730]
+	] as const;
+	return (
+		<figure className={styles.evidence}>
+			<figcaption><GitBranch size={17} aria-hidden="true" /> June 23 to August 8, 2026</figcaption>
+			<div className={styles.measures}>
+				{measures.map(([label, count]) => (
+					<div key={label}>
+						<span>{label}</span>
+						<strong>{count.toLocaleString("en-US")}</strong>
+						<meter aria-label={label} min={0} max={worked} value={count} />
+					</div>
+				))}
+			</div>
+		</figure>
+	);
+}
+
 export function WorkerHandoff() {
 	return (
 		<figure className={styles.evidence}>

@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { postSectionLabel } from "@/lib/blog-categories";
 
 const SITE_URL = "https://www.spragginsdesigns.xyz";
 
@@ -22,7 +23,7 @@ export async function GET() {
 			<guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
 			<description>${escapeXml(post.description)}</description>
 			<pubDate>${new Date(post.date).toUTCString()}</pubDate>
-			${post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join("\n			")}
+			${Array.from(new Set([postSectionLabel(post), ...post.tags])).map((tag) => `<category>${escapeXml(tag)}</category>`).join("\n			")}
 		</item>`
 		)
 		.join("\n");

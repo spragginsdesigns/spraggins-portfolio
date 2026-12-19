@@ -1,3 +1,4 @@
+import { projects } from "./projects";
 import { FMT, GUNMETAL_ORBIT, STATS } from "./stats";
 
 export type PortfolioSource = { label: string; href: string };
@@ -34,7 +35,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "personal-ownership", topic: "ownership",
 		patterns: [/\b(personally|himself|hands[ -]on|own hands|actually (build|built|code|coded))\b/, /\bwhat (did|does|has) (austin|he) (build|built|make|made|ship|shipped|own|create|created)\b/, /\b(ownership|individual contribution|his contribution)\b/, /\b(?:only|just) (?:use |using )?(?:ai|agents?)\b/, /\b(?:ai|agents?).{0,30}\b(?:write|wrote|code|coded|coding)\b/],
-		answer: "Austin wrote the first version of LineCrush and the first month of both mobile apps. He built the research cards in SwiftUI on iOS. On Android he wrote the Kotlin API client, sign-in flow and swipeable research deck.\n\nHe also built C2 and the coding agents that now write most new mobile features. He and Jay run the fleet together, and Austin handles store review and releases. He built SureWord himself for the web, Android, iPhone, iPad and Mac.",
+		answer: "Austin wrote the first version of LineCrush and the first month of both mobile apps. He built the research cards in SwiftUI on iOS. On Android he wrote the Kotlin API client, sign-in flow and swipeable research deck.\n\nHe also built C2 and the coding agents that now write most new mobile features. He and Jay run the fleet together, and Austin handles store review and releases. He built SureWord for the web, Android, iPhone, iPad and Mac, plus its Apple Watch and Wear OS companions.",
 		sources: [linecrushSource, surewordSource, c2Source]
 	},
 	{
@@ -69,13 +70,13 @@ const entries: readonly Entry[] = [
 	{
 		id: "c2-delivery", topic: "fleet",
 		patterns: [/\bc2\b/, /\b(fleet|agents?|autonomous|automation|delivery system|issue track(?:er|ing)|ship(?:ping)? process)\b/],
-		answer: `Austin designed C2 and LineCrush's engineering agent fleet, which he and Jay operate together. C2 connects an issue, its run and its delivery evidence, and brought roughly 19,000 historical issue records into the same system as new work. The public delivery pattern is investigate, implement, verify the product, review, ship and check the result. As of November 17, 2026, the fleet ledger recorded ${FMT.fleetCompletedJobs} completed jobs and ${FMT.fleetJobsWithCommitLinks} completed jobs containing a commit URL. Jobs include investigations and documentation, so those figures aren't unique features or Austin's personal commits.`,
+		answer: `Austin designed C2 and LineCrush's engineering agent fleet, which he and Jay operate together. C2 connects an issue, its run and its delivery evidence, and brought roughly 19,000 historical issue records into the same system as new work. The public delivery pattern is investigate, implement, verify the product, review, ship and check the result. As of ${FMT.fleetDate}, the fleet ledger recorded ${FMT.fleetCompletedJobs} completed jobs and ${FMT.fleetJobsWithCommitLinks} completed jobs containing a commit URL. Jobs include investigations and documentation, so those figures aren't unique features or Austin's personal commits.`,
 		sources: [c2Source, { label: "LineCrush release notes", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" }, { label: "Daily Work Log", href: "/#work-log" }]
 	},
 	{
 		id: "sureword-product", topic: "sureword",
 		patterns: [/\bsure\s?word\b/, /\b(bible (study|app)|scripture|study (memory|context)|rag|retrieval|pgvector)\b/],
-		answer: "Austin built SureWord to help people apply Scripture to what they're going through. Its daily devotional, Pick Up Your Cross, draws on what you've been reading in the Bible, the notes you've taken and the questions you've asked. With saved memory turned on, you can pick up a study in a later conversation.\n\nHe built the web app in Next.js, the Android app in Expo and React Native, and the iPhone, iPad and Mac apps in SwiftUI. There's a free plan and an optional paid plan, SureWord Pro.",
+		answer: "Austin built SureWord to help people apply Scripture to what they're going through. Its daily devotional, Pick Up Your Cross, draws on what you've been reading in the Bible, the notes you've taken and the questions you've asked. With saved memory turned on, you can pick up a study in a later conversation.\n\nHe built the web app in Next.js, the Android app in Expo and React Native, and the iPhone, iPad and Mac apps in SwiftUI. Apple Watch and Wear OS companions let you read the devotional and dictate a verse note. On Wear OS, the note syncs when you open SureWord on your phone. There's a free plan and an optional paid plan, SureWord Pro.",
 		sources: [surewordSource, { label: "Try SureWord", href: "https://sureword.app" }, { label: "SureWord on the App Store", href: "https://apps.apple.com/app/id6820260211" }]
 	},
 	{
@@ -93,7 +94,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "gunmetal-orbit", topic: "games",
 		patterns: [/\b(gunmetal|orbit|steam|deck|godot|games?|roguelite|controller)\b/],
-		answer: `Austin built Gunmetal Orbit, a space-mining arena roguelite released on Steam for PC and Steam Deck on ${GUNMETAL_ORBIT.releaseDateDisplay}. His public portfolio records ${STATS.firstGameToSteamDays} days from the first playable build to Steam. After release, he caught a shop navigation bug on his own Steam Deck and wrote a regression test that drives the UI with controller input. It is a commercial release through LineCrush Games, the studio he runs with Jay. The Steam listing is the public artifact people can inspect.`,
+		answer: `Austin built Gunmetal Orbit, a space-mining arena roguelite released on Steam for PC and Steam Deck on ${GUNMETAL_ORBIT.releaseDateDisplay}. He added support for Apple silicon Macs in October. His public portfolio records ${STATS.firstGameToSteamDays} days from the first playable build to Steam. After release, he caught a shop navigation bug on his own Steam Deck and wrote a regression test that drives the UI with controller input. It is a commercial release through LineCrush Games, the studio he runs with Jay. The Steam listing is the public artifact people can inspect.`,
 		sources: [{ label: "Game portfolio", href: "/games" }, { label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "LineCrush Games", href: "https://games.linecrush.com" }]
 	},
 	{
@@ -135,8 +136,8 @@ const entries: readonly Entry[] = [
 	{
 		id: "public-code", topic: "opensource",
 		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm|tab[ -]?sweep|chrome extension|tab groups?)\b/],
-		answer: "Austin has three PRs merged into tty7: #694 for Kimi Code support, #877 for the terminal session-exit fix, and #1164 for jumping to the longest-waiting agent. As of November 19, 2026, #1163, #1165, #1166, and #1167 are open and #1174 is an open draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that lists the saved tab groups Claude and Codex leave behind and deletes them together, with helpers for Mac and Windows.",
-		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: "https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" },{ label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
+		answer: "As of December 19, 2026, Austin has five merged pull requests in tty7. He added Kimi Code support and a shortcut to the longest-waiting agent, and fixed session exit, relative file links and GitHub update checks. Four other pull requests are open for review and one is a draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
+		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
 	},
 	{
 		id: "why-looking", topic: "contact",
@@ -159,7 +160,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "learning-speed", topic: "fit",
 		patterns: [/\b(learn\w*|ramp\w*|onboard\w*|up to speed|pick(?:s|ed|ing)? (?:it |things? |that )?up|adapt\w*|unfamiliar|under pressure|deadlines?)\b/, /\b(?:new|different|another|our|unfamiliar) (?:domain|business|industry|codebase|stack|product|field|team|company)\b/, /\bhow (?:fast|quick\w*|long|soon)\b.{0,60}\b(?:learn\w*|ramp\w*|onboard\w*|productive|contribut\w*|up to speed|understand\w*)\b/],
-		answer: `Austin's record is of learning new ground quickly while shipping on it. He joined the project that became LineCrush as CTO in April 2024, started its codebase on May 2, and its first paying customer came in late November 2024. He writes that he did not know how to build most of the platform's parts then, including native mobile apps, backend servers and infrastructure, and learned each one because the product needed it. Dated first attempts since: LineCrush's Android app went from first commit to Google Play production in 65 days and the iOS app was approved 88 days after its first native commit, his first Steam game went from first playable to release in ${STATS.firstGameToSteamDays} days, LineCrush's ChatGPT plugin was submitted on October 19, 2026 and approved on November 2, and C2 replaced Linear 12 days after its written contract. The limit of this record is that it comes from one company and his own products, so it does not show him joining an existing team in another industry.`,
+		answer: `Austin's record is of learning new ground quickly while shipping on it. He joined the project that became LineCrush as a senior software engineer in April 2024, started its codebase on May 2, and its first paying customer came in late November 2024. He writes that he did not know how to build most of the platform's parts then, including native mobile apps, backend servers and infrastructure, and learned each one because the product needed it. Dated first attempts since: LineCrush's Android app went from first commit to Google Play production in 65 days and the iOS app was approved 88 days after its first native commit, his first Steam game went from first playable to release in ${STATS.firstGameToSteamDays} days, LineCrush's ChatGPT plugin was submitted on October 19, 2026 and approved on November 2, and C2 replaced Linear 12 days after its written contract. The limit of this record is that it comes from one company and his own products, so it does not show him joining an existing team in another industry.`,
 		sources: [{ label: "LineCrush Doesn't Need Me Full Time Anymore", href: "/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore" }, linecrushSource, resumeSource]
 	},
 	{

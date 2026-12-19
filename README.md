@@ -1,20 +1,22 @@
 # Austin Spraggins Portfolio
 
-Personal portfolio website showcasing my work as a **Senior Software Engineer and Co-Founder** at [LineCrush Inc](https://www.linecrush.com).
+Personal portfolio website showcasing my work as a **Senior Software Engineer, Co-Founder and CTO** at [LineCrush Inc](https://www.linecrush.com).
 
 ![Austin Spraggins portfolio](public/images/work/austin-social.jpg)
 
 ## Live Site
 
+See [WebMCP operations](docs/webmcp.md) for all 35 tools, security boundaries, production checks and trial renewal.
+
 **[spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/)**
 
 ## About Me
 
-I build AI agents that ship production software - and the platforms they run. At LineCrush, that includes:
+I build AI agents that ship production software - and the platforms they run. These December 19, 2026 figures cover the shared LineCrush codebase and include work by Jay and the fleet.
 
-- **43,000+ monorepo commits** across product, data, native, agent, and game work (source of truth: `src/lib/stats.ts`)
-- **Autonomous agent fleet:** 14,111 completed fleet jobs since June 23, 2026, including 10,745 completed jobs with a recorded commit link (ledger snapshot November 17, 2026)
-- **~2,300 tracked TSX modules** and **725 API handlers**
+- **45,000+ monorepo commits** across product, data, native, agent, and game work (source of truth: `src/lib/stats.ts`)
+- **Autonomous agent fleet:** 15,348 completed fleet jobs since June 23, 2026, including 11,791 completed jobs with a recorded commit link (ledger snapshot December 19, 2026)
+- **2,493 tracked TSX modules** and **739 App Router API handlers**
 - **70 tracked agent skills** powering autonomous investigation, implementation, proof, review, and release
 - **Multi-model product intelligence** across OpenAI, Gemini, Claude, Perplexity, and vision/OCR workflows
 - **Four client surfaces:** web, native iOS, native Android, and browser extensions
@@ -42,7 +44,7 @@ LineCrush is stable and [doesn't need me full time anymore](https://www.spraggin
 
 ## Features
 
-- **Selected work:** LineCrush, SureWord, C2, Gunmetal Orbit, paid client work, and open-source contributions.
+- **Selected work:** LineCrush, SureWord and its Apple Watch and Wear OS companions, C2, Gunmetal Orbit, Tab Sweep, FileSteward AI, client work and open-source contributions.
 - **Engineering case studies:** [LineCrush](https://www.spragginsdesigns.xyz/work/linecrush), [SureWord](https://www.spragginsdesigns.xyz/work/sureword), [game development](https://www.spragginsdesigns.xyz/work/game-development), and [client work and public tools](https://www.spragginsdesigns.xyz/work/independent).
 - **Journey:** Career milestones from trucking through teaching and co-founding LineCrush, with a sourced work log.
 - **Faith:** Austin's testimony and why he built SureWord, on its own [page](https://www.spragginsdesigns.xyz/faith).

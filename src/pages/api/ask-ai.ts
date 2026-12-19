@@ -6,6 +6,7 @@ import { admit, claimLocalMessage, clientKey, retrySeconds } from "@/lib/ask/bud
 import { OutputGuard, WITHHELD_ANSWER } from "@/lib/ask/output-guard";
 import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { fallbackSources, privateQuestion } from "@/lib/ask/fallback";
+import { resolveArticle } from "@/lib/ask/article";
 import { storyFallback } from "@/lib/ask/story-fallback";
 import { directRequest, requestedTour, isPlace, type Place } from "@/lib/ask/guide";
 import { type PortfolioSource } from "@/lib/portfolio-answers";
@@ -100,6 +101,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(429).json({ error });
 	}
 	const current = isPlace(body.current) ? body.current : undefined;
+	const article = restricted || command ? undefined : resolveArticle(body.article, question);
 	const history = readHistory(body?.history);
 	// The command-line shell sends no format and prints the stream as plain text.
 	const structured = body?.format === "ndjson";
@@ -134,7 +136,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (apiKey && budget.verdict === "ok") {
 			const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(LIMITS.answerTimeoutMs)]);
 			if (!localKey) await verifyKey(apiKey, signal);
-			for await (const event of runPortfolioAgent({ apiKey, question, history, current, plainText: !structured, signal })) {
+			for await (const event of runPortfolioAgent({ apiKey, question, history, current, article, plainText: !structured, signal })) {
 				if (event.type === "delta") {
 					release(guard.push(event.text));
 					// Leaving the loop closes the agent and its upstream request.
@@ -199,11 +201,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!sentAnswer) {
 		// No key or the model failed before writing: answer from the curated facts.
 		outcome = "curated";
-		const story = command || restricted || stops ? undefined : await storyFallback(question, history, event => {
+		const passage = article?.specific && !stops ? { text: article.fallback, sources: [article.source] } : undefined;
+		const story = command || restricted || stops || passage ? undefined : await storyFallback(question, history, event => {
 			if (event.type === "tool_start") toolNames.push(event.name);
 			write(event);
 		});
-		const fallback = story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
+		const fallback = passage ?? story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
 		write({ type: "delta", text: fallback.text });
 		write({ type: "sources", sources: fallback.sources });
 	}

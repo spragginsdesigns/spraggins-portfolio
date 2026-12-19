@@ -1,4 +1,5 @@
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
+import { postSectionLabel } from "@/lib/blog-categories";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,9 +14,10 @@ import { isValidElement } from "react";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { ArticleFeature } from "@/components/blog/ArticleFeature";
-import { WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
+import { FleetResults, WorkerHandoff, ResumeReplay } from "@/components/blog/EngineeringFigures";
+import { InterviewBoardDemo } from "@/components/blog/InterviewBoardDemo";
 import ReadingProgress from "@/components/ReadingProgress";
-import type { TocHeading } from "@/components/TableOfContents";
+import { articleSections, slugifyHeading } from "@/lib/article-headings";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -62,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		},
 		authors: [{ name: "Austin Spraggins", url: SITE_URL }],
 		creator: "Austin Spraggins",
-		category: post.tags[0],
+		category: postSectionLabel(post),
 		openGraph: {
 			title: post.title,
 			description: post.description,
@@ -73,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			siteName: "Austin Spraggins - Senior Software Engineer",
 			locale: "en_US",
 			authors: ["Austin Spraggins"],
-			section: post.tags[0],
+			section: postSectionLabel(post),
 			tags: post.tags
 			// og:image comes from the file-based opengraph-image.tsx next to this
 			// page, which renders a unique card per post.
@@ -101,41 +103,6 @@ const mdxOptions: NonNullable<MDXRemoteProps["options"]>["mdxOptions"] = {
 };
 
 // --- Heading anchors + table of contents -----------------------------------
-
-function slugifyHeading(text: string): string {
-	return text
-		.toLowerCase()
-		.replace(/[^a-z0-9\s-]/g, "")
-		.trim()
-		.replace(/\s+/g, "-");
-}
-
-// Strip inline markdown (links, bold, italics, code) down to plain text so the
-// regex-extracted TOC entries match what the rendered headings display.
-function stripInlineMarkdown(text: string): string {
-	return text
-		.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-		.replace(/[*_`~]/g, "")
-		.trim();
-}
-
-function extractHeadings(content: string): TocHeading[] {
-	const withoutCodeBlocks = content.replace(/```[\s\S]*?```/g, "");
-	const headings: TocHeading[] = [];
-	const headingRegex = /^(#{2,3})\s+(.+)$/gm;
-	let match: RegExpExecArray | null;
-
-	while ((match = headingRegex.exec(withoutCodeBlocks)) !== null) {
-		const text = stripInlineMarkdown(match[2]);
-		headings.push({
-			id: slugifyHeading(text),
-			text,
-			level: match[1].length === 2 ? 2 : 3
-		});
-	}
-
-	return headings;
-}
 
 function nodeToText(node: ReactNode): string {
 	if (typeof node === "string" || typeof node === "number") {
@@ -207,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
 	}
 
 	const url = `${SITE_URL}/blog/${slug}`;
-	const headings = extractHeadings(post.content);
+	const headings = articleSections(post.content).map(section => section.heading);
 	const wordCount = post.content.split(/\s+/).filter(Boolean).length;
 	const readMinutes = parseInt(post.readTime, 10);
 
@@ -227,7 +194,7 @@ export default async function BlogPostPage({ params }: Props) {
 		datePublished: post.date,
 		dateModified: post.updated ?? post.date,
 		keywords: post.tags.join(", "),
-		articleSection: post.tags[0],
+		articleSection: postSectionLabel(post),
 		wordCount,
 		...(Number.isFinite(readMinutes) && {
 			timeRequired: `PT${readMinutes}M`
@@ -284,7 +251,7 @@ export default async function BlogPostPage({ params }: Props) {
 	};
 
 	return (
-		<main className="min-h-screen bg-background relative">
+		<main data-post={post.slug} data-post-title={post.title} className="min-h-screen bg-background relative">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
@@ -298,7 +265,7 @@ export default async function BlogPostPage({ params }: Props) {
 			<ReadingProgress />
 
 			<ArticleFeature post={post} headings={headings}>
-				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay }} options={{ mdxOptions }} />
+				<MDXRemote source={post.content} components={{ ...mdxComponents, WorkerHandoff, ResumeReplay, FleetResults, InterviewBoardDemo }} options={{ mdxOptions }} />
 			</ArticleFeature>
 
 			{/* Divider */}

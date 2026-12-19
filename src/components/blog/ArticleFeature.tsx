@@ -1,8 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Terminal } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
+import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { formatDate } from "@/lib/format-date";
 import TableOfContents, { type TocHeading } from "@/components/TableOfContents";
 import styles from "./ArticleFeature.module.css";
@@ -12,7 +13,7 @@ export function ArticleFeature({ post, headings, children }: {
 	headings: TocHeading[];
 	children: ReactNode;
 }) {
-	const { feature } = post;
+	const { feature, scripture } = post;
 	const image = feature?.image ?? post.cover;
 	const context = feature && post.description.startsWith(feature.lead)
 		? post.description.slice(feature.lead.length).trim()
@@ -28,7 +29,7 @@ export function ArticleFeature({ post, headings, children }: {
 				)}
 				<nav className={styles.mast} aria-label="Article navigation">
 					<Link href="/" className={styles.author}>Austin Spraggins</Link>
-					<span className={styles.publication}><Terminal aria-hidden="true" /> Engineering notes</span>
+					<span className={styles.publication}><Terminal aria-hidden="true" /> {BLOG_CATEGORIES[post.category].title}</span>
 					<Link href="/blog" className={styles.back}><ArrowLeft size={17} aria-hidden="true" /> All writing</Link>
 				</nav>
 				<div className={styles.titleBlock}>
@@ -74,6 +75,18 @@ export function ArticleFeature({ post, headings, children }: {
 							</details>
 						)}
 						<div className={styles.body}>{children}</div>
+						<a
+							className={styles.scripture}
+							href={scripture.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<p className={styles.reference}>{scripture.reference} <span>KJV</span></p>
+							<blockquote cite={scripture.url}>“{scripture.text}”</blockquote>
+							<p>Provided by <strong>SureWord <ArrowUpRight aria-hidden="true" size={15} /></strong>
+								<span className="sr-only"> (opens in a new tab)</span>
+							</p>
+						</a>
 						{post.updated && <p className={styles.mobileDate}>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></p>}
 						<ul className={styles.tags} aria-label="Topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
 					</div>

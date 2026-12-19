@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code2, Store } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
+import { projects } from "@/lib/projects";
 import { FMT, GUNMETAL_ORBIT, STATS } from "@/lib/stats";
 import styles from "./Portfolio.module.css";
 import ReleaseFrame, { lineCrushRelease } from "./ReleaseFrame";
@@ -69,7 +70,7 @@ export default function SelectedWork() {
 						<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
 						<p className={styles.projectText}>
 							I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
-							questions and notes to prepare a devotional for you each day. I shipped it on the web, iPhone, iPad, Mac and Android.
+							questions and notes to prepare a devotional for you each day. You can read it on the web, iPhone, iPad, Mac and Android, or dictate a verse note on Apple Watch or a paired Wear OS watch.
 						</p>
 						<p className={styles.projectStack}>Next.js · AI SDK · React Native · SwiftUI</p>
 						<Link className={styles.textAction} href="/work/sureword">
@@ -97,7 +98,7 @@ export default function SelectedWork() {
 					<div className={styles.fleetFact}>
 						<strong>{FMT.fleetJobsWithCommitLinks}</strong>
 						<span>completed fleet jobs with a recorded commit link</span>
-						<time dateTime={STATS.verifiedDate}>Through November 17, 2026</time>
+						<time dateTime={STATS.verifiedDate}>As of {FMT.fleetDate}</time>
 					</div>
 				</section>
 
@@ -124,22 +125,23 @@ export default function SelectedWork() {
 
 				<article className={styles.game} id="tab-sweep" aria-labelledby="tab-sweep-title">
 					<div className={styles.sweepArt}>
-						<Image src="/images/work/tab-sweep.webp" width={1774} height={887}
-							alt="A lavender street sweeper clearing a pile of colorful browser tabs"
+						<Image src={projects.tabs.banner} width={1400} height={560}
+							alt="A black cat knocking browser tabs off a ledge"
 							sizes="(max-width: 760px) 100vw, 48vw" />
 					</div>
 					<div className={styles.gameCopy}>
-						<p className={styles.projectRole}>Austin Spraggins · Spraggins Designs</p>
+						<p className={styles.projectRole}>Chrome Web Store · Free and open source</p>
 						<h3 id="tab-sweep-title">Tab Sweep</h3>
 						<p className={styles.projectText}>
-							Claude and Codex kept leaving saved tab groups in my bookmarks bar. I built Tab Sweep
-							so I could see them all in one place, even after I’d closed their windows. You can rename
-							an open group or clear the whole list in one go.
+							Claude and Codex kept leaving tab groups in my bookmarks bar even after I closed their
+							windows. I got tired of deleting them one at a time, so I built Tab Sweep. You can
+							rename the groups you want to keep, delete the rest in one click or set a rule to
+							clear groups with “Codex” in the name as they close.
 						</p>
 						<div className={styles.actions}>
-							<a href="https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk" className={styles.textAction}><BrandIcon href="https://chromewebstore.google.com" /> Add to Chrome <ArrowUpRight size={16} aria-hidden="true" /></a>
-							<a href="https://github.com/spragginsdesigns/tab-sweep#install" className={styles.textAction}>Get the Mac or Windows helper <ArrowUpRight size={16} aria-hidden="true" /></a>
-							<a href="https://github.com/spragginsdesigns/tab-sweep" className={styles.textAction}><BrandIcon href="https://github.com" /> View source <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<a href={projects.tabs.storeUrl} className={styles.primaryAction}>Add to Chrome <ArrowUpRight size={16} aria-hidden="true" /></a>
+							<Link href={projects.tabs.href} className={styles.textAction}>How it works <ArrowRight size={16} aria-hidden="true" /></Link>
+							<a href={projects.tabs.sourceUrl} className={styles.textAction}><BrandIcon href={projects.tabs.sourceUrl} /> View source <ArrowUpRight size={16} aria-hidden="true" /></a>
 						</div>
 					</div>
 				</article>
@@ -156,7 +158,7 @@ export default function SelectedWork() {
 					<div>
 						<Code2 size={23} aria-hidden="true" />
 						<h3>Open source</h3>
-						<p>I have three PRs merged into tty7 and five still open, one in draft. I published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity.</p>
+						<p>I’ve had five pull requests merged into tty7, including fixes for opening file links and checking for updates. I published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity.</p>
 						<Link href="/work/independent#developer-tools" className={styles.textAction}>Explore public tools <ArrowRight size={16} aria-hidden="true" /></Link>
 						<Link href="/work/independent#tty7" className={styles.textAction}>See the tty7 pull requests <ArrowRight size={16} aria-hidden="true" /></Link>
 						<a href="https://www.npmjs.com/package/react-steam-deck" className={styles.textAction}><BrandIcon href="https://www.npmjs.com" size={26} /> Find react-steam-deck on npm <ArrowUpRight size={16} aria-hidden="true" /></a>

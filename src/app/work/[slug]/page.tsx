@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,9 +8,17 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
+import { getEngineeringPage } from "@/lib/engineering-pages";
+import { projects } from "@/lib/projects";
 import styles from "./work.module.css";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
+const relatedEngineering = {
+	linecrush: ["/engineering/ai-agents", "/engineering/mobile", "/engineering/infrastructure"],
+	sureword: ["/engineering/mobile", "/services/ai-agent-development", "/services/api-integration"],
+	"game-development": ["/engineering/infrastructure", "/services/custom-software"],
+	independent: ["/services/custom-software", "/services/web-development", "/fresno-web-design"]
+};
 type PageProps = { params: { slug: string } };
 
 export function generateStaticParams() {
@@ -19,7 +28,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
 	if (!isCaseStudySlug(params.slug)) return {};
 	const study = caseStudies[params.slug];
-	const title = `${study.name} case study | Austin Spraggins`;
+	const title = params.slug === "linecrush" ? "LineCrush: AI Engineering Fleet, C2 & Native Apps | Austin Spraggins" : `${study.name} case study | Austin Spraggins`;
 	const url = `${BASE_URL}/work/${params.slug}`;
 	const images = [{ url: study.cover, width: 1536, height: 1024, alt: `${study.name} case study cover` }];
 
@@ -34,6 +43,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
 			siteName: "Austin Spraggins",
 			type: "article",
 			publishedTime: study.published,
+			modifiedTime: study.updated,
 			locale: "en_US",
 			images
 		},
@@ -45,6 +55,23 @@ export function generateMetadata({ params }: PageProps): Metadata {
 			images
 		}
 	};
+}
+
+function IndependentProjects() {
+	return (
+		<nav className={styles.showcase} aria-label="Featured independent projects">
+			{[
+				{ href: "#tab-sweep", src: projects.tabs.image, label: "Tab Sweep" },
+				{ href: "#filesteward", src: "/images/work/filesteward-review.webp", label: "FileSteward AI" },
+				{ href: "#client-delivery", src: projects.cities.image, label: "Two Cities Off Road" }
+			].map(({ href, src, label }) => (
+				<a key={href} href={href}>
+					<span><Image src={src} alt="" fill priority sizes="(max-width: 800px) 54vw, 340px" /></span>
+					{label} <ArrowDown size={15} aria-hidden="true" />
+				</a>
+			))}
+		</nav>
+	);
 }
 
 function StudyLink({ href, label }: { href: string; label: string }) {
@@ -70,7 +97,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 				"@id": `${url}#article`,
 				headline: `${study.name} | ${study.title}`,
 				datePublished: study.published,
-				dateModified: "2026-11-18",
+				dateModified: study.updated ?? "2026-11-18",
 				description: study.description,
 				url,
 				mainEntityOfPage: url,
@@ -117,11 +144,11 @@ export default function CaseStudyPage({ params }: PageProps) {
 									)}
 								</div>
 							</div>
-							<figure className={styles.cover}>
+							{slug === "independent" ? <IndependentProjects /> : <figure className={styles.cover}>
 								<div className={styles.coverFrame}>
 									<Image src={study.cover} alt="" fill priority sizes="(max-width: 800px) calc(100vw - 36px), (max-width: 1250px) 50vw, 620px" />
 								</div>
-							</figure>
+							</figure>}
 						</header>
 						<dl className={styles.facts}>
 							<div><dt>Role</dt><dd>{study.role}</dd></div>
@@ -153,21 +180,47 @@ export default function CaseStudyPage({ params }: PageProps) {
 								</section>
 								{study.sections.map((section) => (
 									<section key={section.id} id={section.id} className={styles.storySection} aria-labelledby={`${section.id}-title`}>
-										<p className={styles.eyebrow}>{section.label}</p>
+										<p className={styles.eyebrow}>{section.featured ?? section.label}</p>
 										<h2 id={`${section.id}-title`}>{section.title}</h2>
+										{section.featured && section.proof && (
+											<div className={styles.featureLinks}>
+												{section.proof.slice(0, 2).map(link => <StudyLink key={link.href} {...link} />)}
+											</div>
+										)}
 										<div className={styles.prose}>
-											{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+											{section.paragraphs.slice(0, section.featured ? 1 : undefined).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 										</div>
-										{section.media && (
+										{section.media?.[0]?.shape === "storeScreenshot" ? (
+											<fieldset className={styles.gallery}>
+												<legend className="sr-only">{section.label} screenshots</legend>
+												{section.media.map(({ src, label, alt, caption }, index) => (
+													<Fragment key={src}>
+														<input className="sr-only" type="radio" name={section.id} id={section.id + index} defaultChecked={index === 0} />
+														<label htmlFor={section.id + index}>{label}</label>
+														<figure className={styles.figure}>
+															<a href={src} aria-label={`View full-size ${label} screenshot`}>
+																<Image src={src} alt={alt} width={1280} height={800} sizes="(max-width: 800px) 92vw, 900px" />
+															</a>
+															<figcaption>{caption}</figcaption>
+														</figure>
+													</Fragment>
+												))}
+											</fieldset>
+										) : section.media && (
 											<div className={section.media.length > 1 ? styles.mediaGrid : styles.mediaSingle}>
 												{section.media.map(({ src, alt, caption, shape }) => (
 													<figure key={src} className={styles.figure}>
 														<div className={`${styles.imageFrame} ${styles[shape]}`}>
-															<Image src={src} alt={alt} fill sizes={shape === "portrait" ? "(max-width: 500px) 42vw, 250px" : "(max-width: 800px) 92vw, 840px"} />
+															<Image src={src} alt={alt} fill sizes={shape === "phone" ? "300px" : shape === "portrait" ? "(max-width: 500px) 42vw, 250px" : "(max-width: 800px) 92vw, 840px"} />
 														</div>
 														<figcaption>{caption}</figcaption>
 													</figure>
 												))}
+											</div>
+										)}
+										{section.featured && (
+											<div className={styles.prose}>
+												{section.paragraphs.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
 											</div>
 										)}
 										{section.steps && (
@@ -187,7 +240,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 										)}
 										{section.proof && (
 											<div className={styles.proofLinks}>
-												{section.proof.map((link) => <StudyLink key={link.href} {...link} />)}
+												{section.proof.slice(section.featured ? 2 : 0).map((link) => <StudyLink key={link.href} {...link} />)}
 											</div>
 										)}
 									</section>
@@ -199,6 +252,10 @@ export default function CaseStudyPage({ params }: PageProps) {
 						</div>
 					</article>
 
+					<section className="mt-12 border-t border-border pt-8" aria-labelledby="engineering-links-title">
+						<h2 id="engineering-links-title" className="font-heading text-2xl font-semibold">Related engineering and services</h2>
+						<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{relatedEngineering[slug].map(path => <li key={path}><Link href={path} className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4">{getEngineeringPage(path)?.label}<ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul>
+					</section>
 					<section className={styles.moreWork} aria-labelledby="more-work-title">
 						<h2 id="more-work-title">More case studies</h2>
 						<ul>

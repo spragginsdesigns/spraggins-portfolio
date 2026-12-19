@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import nodemailer from "nodemailer";
+import { allowed, record } from "@/lib/engagement";
 
 const LIMITS = {
 	MAX_REQUESTS_PER_HOUR: 5,
@@ -192,6 +193,9 @@ export default async function handler(
 			html: htmlTemplate,
 		});
 
+		if (!isLocalInquiry && allowed(req)) {
+			await record(req, true).catch(() => undefined);
+		}
 		return res.status(200).json({ message: "Email sent successfully" });
 	} catch (error) {
 		console.error("Error sending email:", error);
