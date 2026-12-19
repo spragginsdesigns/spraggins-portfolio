@@ -12,8 +12,8 @@ feature:
   quote: "They explain, quiz me and review. They don't write the code."
 date: "2026-12-19"
 category: "by-hand"
-tags: ["JavaScript", "Learning", "AI"]
-readTime: "4 min"
+tags: ["JavaScript", "Redis", "Learning", "AI"]
+readTime: "6 min"
 featured: false
 ---
 
@@ -60,6 +60,68 @@ That prints `1 2 26`.
 It only works for capital letters. A lowercase a comes out as 33, and that's the kind of input I'm supposed to check for before I trust it.
 
 The whole label is next. Right now my `columnToNumber` still returns 0.
+
+## Ten small builds
+
+I also picked ten small programs to learn, one clever trick each, across the languages I want to be able to write. Then I had each one made harder by adding one more real problem to it.
+
+- JavaScript: a pool that runs a few tasks at a time, where each task has a timeout and the whole pool can be cancelled
+- JavaScript: reactivity with a computed value that only re-runs when something it read has changed, which is how Vue 3 works
+- TypeScript: a typed event emitter with `on`, `once` and `off`, where a wrong event name or payload is a compile error
+- Python: a `retry` that only retries the errors you name and adds jitter to the waits
+- Python: a cache that's both LRU and time-limited
+- Kotlin: a sealed `Outcome` type with `map` and `flatMap`
+- SQL: each user's longest streak of login days
+- Vue: a live search box that waits for typing to stop and highlights the match without `v-html`
+- Redis: a sliding-window rate limiter written as a Lua script
+- Ruby on Rails: scopes plus a sort parameter that can't be abused, with a test that proves the query count
+
+I didn't write these ten. My tutors did, as reference code, and every one of them runs. They're kept apart from everything I write by hand. The practice is to read one, close it and rebuild it from a blank file against a timer. A rebuild gets logged like any other lesson. I haven't rebuilt one yet.
+
+## The Redis rate limiter
+
+This is the reference version of the Redis one.
+
+```lua
+-- Sliding-window rate limit for one client.
+--
+-- KEYS[1]  the counter, for example rate:42
+-- ARGV[1]  window in milliseconds
+-- ARGV[2]  limit
+-- ARGV[3]  a unique string for this request, so two requests in the
+--          same millisecond are still two entries
+--
+-- Returns {1, requests left} when allowed, or {0, milliseconds to wait}
+-- when refused. The whole script runs as one step, so no other request
+-- can slip in between the add, the trim and the count.
+
+local key = KEYS[1]
+local window = tonumber(ARGV[1])
+local limit = tonumber(ARGV[2])
+
+local t = redis.call('TIME')
+local now = t[1] * 1000 + math.floor(t[2] / 1000)
+
+redis.call('ZADD', key, now, now .. '-' .. ARGV[3])
+redis.call('ZREMRANGEBYSCORE', key, '-inf', now - window)
+local count = redis.call('ZCARD', key)
+redis.call('PEXPIRE', key, window)
+
+if count <= limit then
+  return {1, limit - count}
+end
+
+local oldest = redis.call('ZRANGE', key, 0, 0, 'WITHSCORES')
+return {0, window - (now - tonumber(oldest[2]))}
+```
+
+It answers one question, which is whether this client can make one more request. Every request goes into a sorted set, scored with its time in milliseconds. Anything older than the window gets trimmed and what's left is the count. If the count is within the limit it returns 1 and how many requests are left. If it's over, it returns 0 and how many milliseconds to wait.
+
+With a 10 second window and a limit of 3, the first three calls come back allowed with 2, 1 and 0 left. The fourth comes back refused with about 10 seconds to wait. A refused request still gets stored, so it counts against the window too.
+
+There are two things in here I want to be able to explain without looking. A simpler limiter counts requests in fixed windows, and that lets up to twice the limit through when a client's requests land on both sides of a window's edge. The sorted set drops each request exactly when it's old enough. And it's a Lua script because Redis runs a script as one step, so no other request can slip in between the add, the trim and the count.
+
+The first security drill is SQL injection. I run the attacks against a local database I set up for it, and then I fix the code.
 
 ## Where this goes
 
