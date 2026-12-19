@@ -40,9 +40,9 @@ ${box("ABOUT AUSTIN SPRAGGINS", m)}
   web development here in Fresno.
 
   Jay and I started LineCrush in 2024. I wrote the first
-  version of the site and later built our iPhone and
-  Android apps. I'm still the CTO and I handle both
-  app store releases.
+  version of the site and the first month of our iPhone
+  and Android apps. The fleet I designed now writes most
+  new features. I own releases and store review.
 
   My faith in Jesus Christ is why I built SureWord.
   I wanted to help people take what they're reading
@@ -167,6 +167,7 @@ ${box("FEATURED PROJECTS", m)}
   ${GUNMETAL_ORBIT.genre} - ${GUNMETAL_ORBIT.tagline}
   Steam: ${GUNMETAL_ORBIT.releaseDateDisplay} · Launch price ${GUNMETAL_ORBIT.price}
   Steam store: ${GUNMETAL_ORBIT.steamUrl}
+  iPhone and iPad: ${GUNMETAL_ORBIT.appStoreUrl}
   Type 'games' for the full studio.
 
   ★ SUREWORD
@@ -227,19 +228,20 @@ ${box("LINECRUSH GAMES", m)}
   Pilot exosuits with ${GUNMETAL_ORBIT.weaponSlots} auto-firing weapon
   slots from a ${GUNMETAL_ORBIT.weapons}-weapon arsenal. Mine ore
   while you fight and bank it to power your station.
-  Platforms: Windows, Linux, Steam Deck and Apple silicon Mac.
+  Steam: Windows, Linux, Steam Deck and Apple silicon Mac.
+  App Store: iPhone and iPad, touch or gamepad.
 
   Steam:    ${GUNMETAL_ORBIT.releaseDateDisplay} · Launch price ${GUNMETAL_ORBIT.price}
   Steam store: ${GUNMETAL_ORBIT.steamUrl}
+  iPhone and iPad: ${GUNMETAL_ORBIT.appStoreUrl}
   "${GUNMETAL_ORBIT.tagline}"
   Engine: ${GUNMETAL_ORBIT.engine} · Lead platform: Steam Deck
 
   ALSO IN THE HANGAR
   ${rule(m)}
-  SPACE MINER   → the predecessor - where it started
-  ROCKHUNTER    → playable mining-action spinoff
-  MERIDIAN      → story-first 3D space adventure
-  LAST CREW     → arcade siege defense
+  GLOVR         → Jay’s Quest preview with simulated hands
+  MERIDIAN      → a story aboard a space station
+  LAST CREW     → Jay’s mining and siege project, formerly RockHunter
 
   Studio pipeline:
   • Agent-controlled Godot scenes, scripts, and playtests

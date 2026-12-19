@@ -127,6 +127,7 @@ function storyText(story: RecordStory): string {
 
 function storySource(story: RecordStory): PortfolioSource {
 	const id = story.id;
+	if (id === "gunmetal-orbit-v203-parse-errors" || id === "gunmetal-orbit-headless-gameplay-proof") return { label: "Testing the exported game", href: "/work/game-development#export-testing" };
 	if (id === "client-work-tty7") return { label: places.opensource.label, href: places.opensource.href };
 	if (id === "portfolio-cache") return { label: "GitHub showcase", href: "/#github" };
 	if (id === "portfolio-touch") return { label: "Writing", href: "/#blog" };
@@ -391,7 +392,7 @@ function passages(): Passage[] {
 	list.push({
 		id: "games:gunmetal-orbit",
 		title: `${GUNMETAL_ORBIT.name}, the flagship game from ${STUDIO.name}`,
-		text: `${GUNMETAL_ORBIT.name} is a ${GUNMETAL_ORBIT.genre.toLowerCase()} Austin designed and developed in ${GUNMETAL_ORBIT.engine} for Steam Deck (${GUNMETAL_ORBIT.deckResolution}). He released it on Steam on ${GUNMETAL_ORBIT.releaseDateDisplay} at ${GUNMETAL_ORBIT.price}. The game has ${GUNMETAL_ORBIT.weapons} weapons, ${GUNMETAL_ORBIT.weaponSlots} auto-firing slots, ${GUNMETAL_ORBIT.campaignWaveRange} waves depending on difficulty, ${GUNMETAL_ORBIT.playablePilots} playable pilots, and ${GUNMETAL_ORBIT.steamAchievements} Steam achievements. It records paid Steam sales. ${STUDIO.name} (${STUDIO.url}) is the studio Austin runs with Jay in ${STUDIO.location}. Other titles in development: ${STUDIO.otherTitles.join(", ")}. Browser party games: ${STUDIO.webPartyGames.join(", ")}.`,
+		text: `${GUNMETAL_ORBIT.name} is a ${GUNMETAL_ORBIT.genre.toLowerCase()} Austin designed and developed in ${GUNMETAL_ORBIT.engine} for Steam Deck (${GUNMETAL_ORBIT.deckResolution}). He released it on Steam on ${GUNMETAL_ORBIT.releaseDateDisplay} at ${GUNMETAL_ORBIT.price}. The iPhone and iPad edition launched on ${GUNMETAL_ORBIT.appStoreRelease} with touch controls and gamepad support. The game has ${GUNMETAL_ORBIT.weapons} weapons, ${GUNMETAL_ORBIT.weaponSlots} auto-firing slots, ${GUNMETAL_ORBIT.campaignWaveRange} waves depending on difficulty, ${GUNMETAL_ORBIT.playablePilots} playable pilots, and ${GUNMETAL_ORBIT.steamAchievements} Steam achievements. It records paid Steam sales. ${STUDIO.name} (${STUDIO.url}) is the studio Austin runs with Jay in ${STUDIO.location}. Other studio projects, including Jay’s GLOVR preview: ${STUDIO.otherTitles.join(", ")}. Browser party games: ${STUDIO.webPartyGames.join(", ")}.`,
 		source: { label: "Game portfolio", href: "/games" }
 	});
 
@@ -780,7 +781,7 @@ async function sureWordReleases(args: Args, signal: AbortSignal): Promise<ToolOu
 
 async function steamListing(_args: Args, signal: AbortSignal): Promise<ToolOutcome> {
 	const appId = String(GUNMETAL_ORBIT.steamAppId);
-	const sources = [{ label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "Game portfolio", href: "/games" }];
+	const sources = [{ label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "iPhone and iPad", href: GUNMETAL_ORBIT.appStoreUrl }, { label: "Game portfolio", href: "/games" }];
 	const published = {
 		name: GUNMETAL_ORBIT.name,
 		genre: GUNMETAL_ORBIT.genre,
@@ -788,6 +789,8 @@ async function steamListing(_args: Args, signal: AbortSignal): Promise<ToolOutco
 		releaseDate: GUNMETAL_ORBIT.releaseDateDisplay,
 		listPrice: GUNMETAL_ORBIT.price,
 		storeUrl: GUNMETAL_ORBIT.steamUrl,
+		appStoreUrl: GUNMETAL_ORBIT.appStoreUrl,
+		appStoreRelease: GUNMETAL_ORBIT.appStoreRelease,
 		studio: STUDIO.name,
 		daysFromFirstPlayableToSteam: STATS.firstGameToSteamDays
 	};

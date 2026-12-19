@@ -68,6 +68,9 @@ export const GUNMETAL_ORBIT = {
 	genre: "Space-mining arena roguelite",
 	steamAppId: 4975430,
 	steamUrl: "https://store.steampowered.com/app/4975430",
+	appStoreUrl: "https://apps.apple.com/app/id6835639113",
+	appStoreRelease: "November 30, 2026",
+	changelog: "https://games.linecrush.com/gunmetal-orbit/changelog",
 	releaseDate: "2026-09-10",
 	releaseDateDisplay: "September 10, 2026",
 	price: "$4.99",
@@ -86,6 +89,11 @@ export const STUDIO = {
 	motto: "Small crew. Massive games.",
 	location: "Fresno, CA",
 	crew: ["Austin", "Jay"],
-	otherTitles: ["Space Miner", "RockHunter", "MERIDIAN", "Last Crew"],
+	glovr: {
+		url: "https://games.linecrush.com/glovr",
+		video: "https://www.youtube.com/watch?v=vCYqhQ7CW_4",
+		image: "/images/games/glovr-preview.webp"
+	},
+	otherTitles: ["Last Crew: Survival", "MERIDIAN", "GLOVR"],
 	webPartyGames: ["Ringer", "PartyPack"]
 } as const;

@@ -29,7 +29,7 @@ export default function Hero() {
 						<p className={styles.intro}>
 							I’m the co-founder and CTO of LineCrush. I started the codebase,
 							built the product with Jay and designed the AI fleet we use to ship it.
-							I also built SureWord and released Gunmetal Orbit on Steam.
+							I also built SureWord and shipped Gunmetal Orbit on Steam and the App Store.
 						</p>
 						<HeroAsk />
 						<div className={styles.actions}>

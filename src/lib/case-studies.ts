@@ -47,6 +47,7 @@ const sureWordWeb = { label: "SureWord web app", href: "https://sureword.app" };
 const sureWordApple = { label: "SureWord on the App Store", href: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211" };
 const sureWordPlay = { label: "SureWord on Google Play", href: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword" };
 const steam = { label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl };
+const orbitApple = { label: "Gunmetal Orbit for iPhone and iPad", href: GUNMETAL_ORBIT.appStoreUrl };
 const cutLoose = { label: "Cut Loose on itch.io", href: "https://spragginsdesigns.itch.io/cut-loose" };
 const twoCities = { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" };
 const github = { label: "Austin's GitHub", href: "https://github.com/spragginsdesigns" };
@@ -165,9 +166,10 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				paragraphs: [
 					"I built a Chrome extension and worked on betslip image analysis, research chat and voice, and notifications outside the site. The common product problem was preserving useful context when users moved between a research session, a browser and a phone.",
 					"I moved long-running Discord bot requests to background workers so the bot could keep accepting messages. After rollout I found a difference in how replies were delivered. I fixed it, and the follow-up passed all 39 database assertions across seven scenarios.",
-					"In October 2026 I built the hosted ChatGPT MCP integration. It exposes a bounded set of read-only public research tools that return structured results with source context. I also built WebMCP tools for the browser. With Jay and the fleet, we delivered a real-time sports news API for a business customer."
+					"In October 2026 I built the hosted ChatGPT MCP integration. It exposes a bounded set of read-only public research tools that return structured results with source context. I also built WebMCP tools for the browser. With Jay and the fleet, we delivered a real-time sports news API for a business customer.",
+					"Jay wanted to take our narrated adventures out of the browser. Our team used the fleet to build LitRPG: Choice Adventure. On iPhone you can listen to the narrator and say the letter of your choice to decide what happens next."
 				],
-				proof: [{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" }]
+				proof: [{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" }, { label: "LitRPG for iPhone", href: "https://apps.apple.com/app/id6822390514" }]
 			},
 			{
 				id: "founder-operations", label: "Founder operations", title: "Build tools the business can make decisions with",
@@ -258,22 +260,23 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	},
 	"game-development": {
 		name: "Game development",
-		title: "From first playable to Steam.",
-		intro: `I designed and developed Gunmetal Orbit in Godot for Steam Deck first. I took it from the first playable build to a paid Steam release in ${STATS.firstGameToSteamDays} days, then added macOS support and kept shipping updates. I used the same build and playtest loop for Cut Loose and Seven Days.`,
-		description: `How Austin Spraggins designed and developed Gunmetal Orbit, took it from first playable to a paid Steam launch in ${STATS.firstGameToSteamDays} days, and built its testing and release pipeline.`,
+		title: "From Steam Deck to iPhone.",
+		intro: `I designed Gunmetal Orbit around the controller on my Steam Deck. It took ${STATS.firstGameToSteamDays} days to go from the first playable build to a paid Steam release. Then I had to figure out how to fly, mine and fight on a touchscreen without covering up the action.`,
+		description: `How Austin Spraggins shipped Gunmetal Orbit on Steam in ${STATS.firstGameToSteamDays} days, brought it to iPhone and iPad and changed how he tests the exported game.`,
 		role: "Game developer & release owner",
-		result: "Steam release, Windows jam build and Quest competition build",
+		result: "Steam and App Store releases, Windows jam build and Quest competition build",
 		period: "July to November 2026",
 		published: "2026-11-18",
 		updated: "2026-12-19",
 		cover: "/images/work/games-sunburst-26.webp",
 		stack: ["Godot", "GDScript", "Steamworks", "Unreal Engine", "C++", "OpenXR"],
-		links: [{ ...steam, badgeProduct: "Gunmetal Orbit" }, { ...cutLoose, badgeProduct: "Cut Loose" }, { label: "LineCrush Games", href: "/games" }],
+		links: [{ ...steam, badgeProduct: "Gunmetal Orbit" }, { ...orbitApple, badgeProduct: "Gunmetal Orbit" }, { ...cutLoose, badgeProduct: "Cut Loose" }, { label: "LineCrush Games", href: "/games" }],
 		timeline: [
 			{ date: "July 2026", event: "Started the Godot project, built the first playable mining loop and launched the studio site." },
 			{ date: GUNMETAL_ORBIT.releaseDateDisplay, event: "Launched Gunmetal Orbit on Steam for Windows and Linux, including Steam Deck." },
 			{ date: "October 2026", event: "Released a signed and notarized macOS build on Steam." },
-			{ date: "November 2026", event: "Uploaded the Seven Days Quest competition build and released Cut Loose on itch.io." }
+			{ date: "November 2026", event: "Uploaded the Seven Days Quest competition build and released Cut Loose on itch.io." },
+			{ date: GUNMETAL_ORBIT.appStoreRelease, event: "Released Gunmetal Orbit 2.17 on the App Store for iPhone and iPad." }
 		],
 		sections: [
 			{
@@ -283,10 +286,18 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I owned gameplay direction, the Godot project, playtesting and the Steam release, using AI tools during development. I took the game through Valve's store and build reviews and launched it on September 10, 2026. Steam credits me as developer and LineCrush Games as publisher.",
 					"After launch I found a shop bug on my Steam Deck that made two slots unreachable with a controller. I fixed the focus navigation and added a regression test that drives the shop with controller input. I built release checks that run the exported game through mining, combat, banking ore and starting the next round.",
 					`I set up Steam Cloud and ${GUNMETAL_ORBIT.steamAchievements} achievements, and built a release pipeline that stages and checks builds before they go live. The changelog records over 100 post-launch Steam-channel version entries.`,
-					"The Windows and Linux builds shipped first. I added a signed and notarized build for Apple silicon Macs in October."
+					"The Windows and Linux builds shipped first. I added a signed and notarized build for Apple silicon Macs in October. On iPhone and iPad, you drag to fly and tap three buttons for Dash, Ultimate and Tether. You can still use a gamepad. If you leave the app in the middle of a wave, the game pauses and saves your run."
 				],
 				media: [{ src: "/images/games/gunmetal-orbit/screenshot-v2-1.jpg", alt: "Gunmetal Orbit boss fight next to the mining station", caption: "Gunmetal Orbit · Released gameplay", shape: "landscape" }],
-				proof: [steam, { label: "Public changelog", href: "https://games.linecrush.com/gunmetal-orbit/changelog" }, { label: "Gameplay and screenshots", href: "/games" }]
+				proof: [steam, orbitApple, { label: "Public changelog", href: GUNMETAL_ORBIT.changelog }, { label: "Gameplay and screenshots", href: "/games" }]
+			},
+			{
+				id: "export-testing", label: "Release testing", title: "The game launched with 27 broken scripts",
+				paragraphs: [
+					"On October 12 I shipped version 2.03. Godot finished the export and the game opened. An export plugin had rewritten the scripts, though, and 27 of them failed to parse. The exit code and the log I checked both missed it.",
+					"I disabled the plugin and shipped 2.04 that day. Now I check the exported build for script errors and have an automated player run the game from its packaged files. It has to launch, mine, fight, sell ore, level up and make it into the next round."
+				],
+				proof: [{ label: "October 12 patch notes", href: GUNMETAL_ORBIT.changelog + "#v2.04" }]
 			},
 			{
 				id: "studio", label: "Studio launch", title: "Give the game a home outside the storefront",

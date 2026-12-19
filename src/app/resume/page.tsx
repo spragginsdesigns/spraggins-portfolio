@@ -42,7 +42,7 @@ const capabilities = [
 	},
 	{
 		title: "Cross-platform delivery",
-		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam."
+		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
 	}
 ];
 

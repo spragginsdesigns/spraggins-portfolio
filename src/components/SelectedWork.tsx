@@ -108,17 +108,18 @@ export default function SelectedWork() {
 							fill sizes="(max-width: 760px) 100vw, 48vw" />
 					</div>
 					<div className={styles.gameCopy}>
-						<p className={styles.projectRole}><BrandIcon href="/games" /> Commercial game · Steam</p>
+						<p className={styles.projectRole}><BrandIcon href="/games" /> Commercial game · Steam and App Store</p>
 						<h3>{GUNMETAL_ORBIT.name}</h3>
 						<p className={styles.projectText}>
 							I designed and developed Gunmetal Orbit in Godot for Steam Deck first and took it from the first
-							playable build to a paid Steam release in {STATS.firstGameToSteamDays} days. I built the release
-							pipeline and kept testing on Deck, where I fixed a shop navigation bug and added a controller regression test.
+							playable build to a paid Steam release in {STATS.firstGameToSteamDays} days. I added support for Apple silicon
+							Macs, then brought the game to iPhone and iPad with touch controls and mid-wave saves.
 						</p>
 						<div className={styles.actions}>
 						<Link href="/work/game-development" className={styles.textAction}>Read the game development case study <ArrowRight size={17} aria-hidden="true" /></Link>
 						<Link href="/games" className={styles.textAction}>Explore the game <ArrowRight size={17} aria-hidden="true" /></Link>
 							<a href={GUNMETAL_ORBIT.steamUrl} className={styles.textAction}><BrandIcon href={GUNMETAL_ORBIT.steamUrl} /> Steam <ArrowUpRight size={17} aria-hidden="true" /></a>
+							<a href={GUNMETAL_ORBIT.appStoreUrl} className={styles.textAction}>iPhone and iPad <ArrowUpRight size={17} aria-hidden="true" /></a>
 						</div>
 					</div>
 				</article>

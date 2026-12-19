@@ -56,7 +56,7 @@ const { runPortfolioAgent } = await import("../src/lib/ask/agent.ts");
 const { runTool } = await import("../src/lib/ask/tools.ts");
 const { fallbackSources } = await import("../src/lib/ask/fallback.ts");
 const { caseStudies } = await import("../src/lib/case-studies.ts");
-const { FMT, STATS } = await import("../src/lib/stats.ts");
+const { FMT, STATS, GUNMETAL_ORBIT, STUDIO } = await import("../src/lib/stats.ts");
 
 test("the guide and public snapshots agree with the dated platform totals", async () => {
 	const { data } = await runTool("get_engineering_stats", {}, AbortSignal.timeout(1000));
@@ -308,6 +308,20 @@ test("offline chat calls the story tool, respects privacy and skips repeated sto
 const { relatedProjects, profiles, projectIds } = await import("../src/lib/ask/explore.ts");
 const { projects } = await import("../src/lib/projects.ts");
 const { audienceTour } = await import("../src/lib/ask/guide.ts");
+
+test("the game is discoverable on both stores, including an iPhone question offline", () => {
+	const game = caseStudies["game-development"];
+	const expected = [GUNMETAL_ORBIT.steamUrl, GUNMETAL_ORBIT.appStoreUrl];
+	for (const url of expected) {
+		assert.ok(game.links.some(item => item.href === url && item.badgeProduct === GUNMETAL_ORBIT.name));
+		assert.ok(profiles.gunmetal.links.some(([, href]) => href === url));
+	}
+	assert.ok(game.timeline.some(entry => entry.date === GUNMETAL_ORBIT.appStoreRelease));
+	assert.ok(readFileSync("public" + STUDIO.glovr.image).length);
+	const result = fallbackSources("Can I play Gunmetal Orbit on iPhone?", "");
+	assert.match(result.text, /iPhone and iPad/);
+	assert.ok(result.sources.some(item => item.href === GUNMETAL_ORBIT.appStoreUrl));
+});
 
 test("Tab Sweep links the published extension, case study and optional helper", () => {
 	const tabs = projects.tabs;

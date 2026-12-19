@@ -18,7 +18,7 @@ export const places = {
 	grounding: { label: "Exact Scripture quotations", href: "/work/sureword#grounding", note: "A second model used to review quotations. Austin replaced that step with a lookup. The model explains the passage and the server supplies the exact text." },
 	memory: { label: "Reader-controlled memory", href: "/work/sureword#memory", note: "Readers can choose what SureWord remembers and what it uses to personalize future study." },
 	delivery: { label: "SureWord across devices", href: "/work/sureword#delivery", note: "Austin shipped SureWord on the web, Android, iPhone, iPad and Mac, with Apple Watch and Wear OS companions." },
-	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin released a commercial Godot game on Steam. Look at how the mining mechanic changes what players do under pressure." },
+	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin built Gunmetal Orbit for Steam Deck first, then brought it to iPhone and iPad. See how he adapted flight and combat to touch." },
 	clients: { label: "Client projects", href: "/work/independent#client-delivery", note: "See how Austin adapted software to real client workflows, including a changing registration portal." },
 	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Austin built a free Chrome extension that can automatically delete saved groups when their names match a rule." },
 	opensource: { label: "Open source", href: "/work/independent#tty7", note: "Review Austin’s contributions to tty7, including a fix for keyboard input reaching a session that had exited." },

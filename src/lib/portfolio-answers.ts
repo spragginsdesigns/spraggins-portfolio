@@ -18,7 +18,7 @@ const workSource = { label: "Selected work", href: "/#projects" };
 
 export const overviewEvidence: PortfolioEvidence = {
 	id: "overview",
-	answer: "Austin Spraggins is a software engineer in Fresno, California. He drove trucks before going back to school for web design and eventually taught web development.\n\nIn 2024 he started the LineCrush codebase and built the sports research business with his co-founder, Jay. As CTO, he started both mobile apps, took them through store review and built C2 to track work across the coding agents he designed. He also built SureWord for Bible study and released Gunmetal Orbit on Steam.",
+	answer: "Austin Spraggins is a software engineer in Fresno, California. He drove trucks before going back to school for web design and eventually taught web development.\n\nIn 2024 he started the LineCrush codebase and built the sports research business with his co-founder, Jay. As CTO, he started both mobile apps, took them through store review and built C2 to track work across the coding agents he designed. He also built SureWord for Bible study and released Gunmetal Orbit on Steam and the App Store.",
 	sources: [resumeSource, workSource, aboutSource]
 };
 
@@ -93,9 +93,9 @@ const entries: readonly Entry[] = [
 	},
 	{
 		id: "gunmetal-orbit", topic: "games",
-		patterns: [/\b(gunmetal|orbit|steam|deck|godot|games?|roguelite|controller)\b/],
-		answer: `Austin built Gunmetal Orbit, a space-mining arena roguelite released on Steam for PC and Steam Deck on ${GUNMETAL_ORBIT.releaseDateDisplay}. He added support for Apple silicon Macs in October. His public portfolio records ${STATS.firstGameToSteamDays} days from the first playable build to Steam. After release, he caught a shop navigation bug on his own Steam Deck and wrote a regression test that drives the UI with controller input. It is a commercial release through LineCrush Games, the studio he runs with Jay. The Steam listing is the public artifact people can inspect.`,
-		sources: [{ label: "Game portfolio", href: "/games" }, { label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "LineCrush Games", href: "https://games.linecrush.com" }]
+		patterns: [/\b(gunmetal|orbit|steam|deck|godot|games?|roguelite|controller)\b/, /\bgunmetal orbit\b/],
+		answer: `Austin built Gunmetal Orbit, a space-mining arena roguelite released on Steam for PC and Steam Deck on ${GUNMETAL_ORBIT.releaseDateDisplay}. He added Apple silicon Mac support in October and released the iPhone and iPad edition on ${GUNMETAL_ORBIT.appStoreRelease} with touch controls and mid-wave saves. His public portfolio records ${STATS.firstGameToSteamDays} days from the first playable build to Steam. After release, he caught a shop navigation bug on his own Steam Deck and wrote a regression test that drives the UI with controller input. It is a commercial release through LineCrush Games, the studio he runs with Jay.`,
+		sources: [{ label: "Game portfolio", href: "/games" }, { label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "Gunmetal Orbit on the App Store", href: GUNMETAL_ORBIT.appStoreUrl }]
 	},
 	{
 		id: "career-background", topic: "background",

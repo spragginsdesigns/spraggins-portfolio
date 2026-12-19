@@ -1,6 +1,6 @@
 # Austin Spraggins
 
-> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped the game Gunmetal Orbit on Steam. He is looking for his next full-time, hands-on engineering job and is open to remote, hybrid or in-office work, to relocating for the right job, and to contracts and consulting. Email: spragginsdesigns@gmail.com.
+> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He is looking for his next full-time, hands-on engineering job and is open to remote, hybrid or in-office work, to relocating for the right job, and to contracts and consulting. Email: spragginsdesigns@gmail.com.
 
 Base URL: https://www.spragginsdesigns.xyz/
 
@@ -22,7 +22,7 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 - **LineCrush native apps (2026):** He started the SwiftUI iOS app and the Kotlin and Jetpack Compose Android app from scratch in June 2026 and wrote their first month himself. Android reached Google Play in August 2026 and iOS reached the App Store in September. The fleet he designed has written most of their feature code since; he owns releases and store review for both.
 - **LineCrush platform (2024 to present):** He started the Next.js, TypeScript and Python codebase, built account access, Stripe subscriptions, scheduled reports, real-time updates, Sonar search and alerts, and LineCrushBot. He moved the live product from Auth0 to Clerk without breaking existing accounts and built the hosted ChatGPT MCP integration in October 2026.
 - **SureWord (July 2024 to present):** His own AI Bible study companion. He built the Next.js web app and backend, the Expo and React Native Android app, and the SwiftUI iPhone, iPad and Mac apps. Apple Watch and Wear OS companions let readers dictate notes tied to a verse. Android 1.164.2 syncs watch notes when the phone app opens. The apps share one backend for exact Scripture quotations, an offline KJV reader, notes, reading plans, word study, audio, user-controlled memory and a personal daily devotional called Pick Up Your Cross. It has a free plan and optional Pro, with subscriptions through Stripe, the App Store and Google Play.
-- **Gunmetal Orbit (2026):** A space-mining arena roguelite he designed and developed in Godot 4.7, Steam Deck first. He took it from the first playable build to a paid Steam release in 67 days. It launched September 10, 2026 at $4.99 for Windows and Linux, added a signed macOS build in October, and has 34 Steam achievements and Steam Cloud. Steam lists him as developer and LineCrush Games as publisher.
+- **Gunmetal Orbit (2026):** A space-mining arena roguelite he designed and developed in Godot 4.7, Steam Deck first. He took it from the first playable build to a paid Steam release in 67 days. It launched September 10, 2026 at $4.99 for Windows and Linux, added a signed macOS build in October and reached the App Store on November 30 for iPhone and iPad. It has 34 Steam achievements and Steam Cloud. Steam lists him as developer and LineCrush Games as publisher.
 - **Other public work:** Cut Loose, a solo Unreal C++ entry for the Epic AI MegaJam built in four days; Tab Sweep, a free Chrome extension; the react-steam-deck npm package; open-source MCP servers for Neon Postgres and Perplexity; merged pull requests to tty7; and client sites such as Two Cities Off Road.
 
 ### Skills
@@ -93,6 +93,8 @@ Shipped software anyone can open, install or buy.
 - [SureWord on the App Store](https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211): iPhone, iPad and Mac app
 - [SureWord on Google Play](https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword): Android app
 - [Gunmetal Orbit on Steam](https://store.steampowered.com/app/4975430): Space-mining arena roguelite for Windows, macOS, Linux and Steam Deck
+- [Gunmetal Orbit on the App Store](https://apps.apple.com/app/id6835639113): iPhone and iPad with touch controls and gamepad support
+- [GLOVR preview](https://games.linecrush.com/glovr): Jay’s Quest competition entry for LineCrush Games, shown on desktop with simulated hands
 - [LineCrush Games](https://games.linecrush.com): Studio site with the Gunmetal Orbit manual and public changelog
 - [Cut Loose on itch.io](https://spragginsdesigns.itch.io/cut-loose): Epic AI MegaJam entry for Windows
 - [Tab Sweep on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-sweep/akmhckjnngnifamllnccppgceofgamlk): Free extension that clears saved tab groups in bulk or automatically by name when they close

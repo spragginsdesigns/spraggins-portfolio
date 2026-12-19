@@ -11,28 +11,21 @@ import {
 	Crosshair,
 	Layers,
 	MonitorCheck,
-	Pickaxe,
 	Rocket,
-	Shield,
 	Users
 } from "lucide-react";
-import { BrandIcon } from "@/components/BrandIcon";
+import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { BackgroundLines } from "@/components/ui/background-lines";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CountUp } from "@/components/ui/count-up";
 import { GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 
-const SteamButton: React.FC<{ className?: string }> = ({ className = "" }) => (
-	<a
-		href={GUNMETAL_ORBIT.steamUrl}
-		target="_blank"
-		rel="noopener noreferrer"
-		className={`inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-7 py-3 text-base font-semibold text-background transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25 ${className}`}
-	>
-		<BrandIcon href={GUNMETAL_ORBIT.steamUrl} size={22} />
-		Buy on Steam
-	</a>
+const GameStores = () => (
+	<>
+		<StoreBadge href={GUNMETAL_ORBIT.steamUrl} product={GUNMETAL_ORBIT.name} />
+		<StoreBadge href={GUNMETAL_ORBIT.appStoreUrl} product={GUNMETAL_ORBIT.name} />
+	</>
 );
 
 const gameNumbers = [
@@ -48,31 +41,20 @@ const staticNumbers = [
 
 const rosterTitles = [
 	{
-		icon: <Pickaxe className="h-5 w-5" />,
-		title: "Space Miner",
-		description:
-			"The predecessor - the Steam Deck-first survival miner where the studio's mining DNA started."
-	},
-	{
 		icon: <Crosshair className="h-5 w-5" />,
-		title: "RockHunter",
-		description: "Playable mining-action spinoff with its own combat rhythm."
+		title: "Last Crew: Survival",
+		description: "Jay’s space mining and siege defense project, originally called RockHunter."
 	},
 	{
 		icon: <Rocket className="h-5 w-5" />,
 		title: "MERIDIAN",
-		description: "Story-first 3D space adventure in active development."
-	},
-	{
-		icon: <Shield className="h-5 w-5" />,
-		title: "Last Crew",
-		description: "Arcade siege defense with painted-art enemy rosters."
+		description: "Jay’s story-driven exploration game aboard a sealed space station."
 	},
 	{
 		icon: <Users className="h-5 w-5" />,
 		title: "Web Party Games",
 		description:
-			"Ringer, PartyPack, and more - browser multiplayer built on the LineCrush platform."
+			"Ringer and PartyPack bring multiplayer games to the browser on LineCrush."
 	}
 ];
 
@@ -123,12 +105,11 @@ const GamesShowcase: React.FC = () => {
 							</span>
 						</h1>
 						<p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-							An AI-native game studio run by two people - Austin (CTO, engineering
-							and art pipelines) and Jay (product and QA). Original Godot titles,
-							built on Steam Deck first, shipped to Steam.
+							Jay and I run LineCrush Games in Fresno. I built Gunmetal Orbit around
+							the controls on my Steam Deck, then brought it to iPhone and iPad.
 						</p>
 						<div className="flex flex-wrap items-center justify-center gap-4">
-							<SteamButton />
+							<GameStores />
 							<a
 								href={STUDIO.url}
 								target="_blank"
@@ -170,7 +151,7 @@ const GamesShowcase: React.FC = () => {
 											variant="outline"
 											className="border-primary/40 text-primary"
 										>
-											{GUNMETAL_ORBIT.steamAchievements} Steam achievements
+											iPhone and iPad
 										</Badge>
 									</div>
 									<h2 className="mb-3  font-heading text-4xl font-bold text-primary md:text-5xl">
@@ -190,7 +171,7 @@ const GamesShowcase: React.FC = () => {
 										&ldquo;{GUNMETAL_ORBIT.tagline}&rdquo;
 									</blockquote>
 									<div className="flex flex-wrap gap-3">
-										<SteamButton />
+										<GameStores />
 									</div>
 								</div>
 
@@ -271,12 +252,12 @@ const GamesShowcase: React.FC = () => {
 						className="mb-10 text-center"
 					>
 						<h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">
-							Built on Deck. <span className="text-primary">Literally.</span>
+							From a controller to <span className="text-primary">a touchscreen</span>
 						</h2>
 						<p className="mx-auto max-w-2xl text-muted-foreground md:text-lg">
 							{GUNMETAL_ORBIT.name} was built in {GUNMETAL_ORBIT.engine} for the Steam Deck&apos;s{" "}
-							{GUNMETAL_ORBIT.deckResolution} screen, with controller-first controls and native builds for
-							Linux, Windows, and Apple silicon Macs.
+							{GUNMETAL_ORBIT.deckResolution} screen. On iPhone and iPad you drag to fly and tap Dash,
+							Ultimate or Tether. Switching apps pauses the wave and saves the run.
 						</p>
 					</motion.div>
 
@@ -313,11 +294,34 @@ const GamesShowcase: React.FC = () => {
 							href="/blog/2026-07-12-from-godot-project-to-steam-deck-in-one-day"
 							className="inline-flex items-center gap-2 text-primary hover:underline"
 						>
-							Read: From Godot Project to Steam Deck in One Day
+							From Godot Project to Steam Deck in One Day
 							<ArrowRight className="h-4 w-4" />
 						</Link>
 					</motion.div>
 				</div>
+			</section>
+
+			<section className="mx-auto max-w-6xl px-4 py-12" id="glovr" aria-labelledby="glovr-title">
+				<article className="grid items-center gap-7 overflow-hidden rounded-2xl border border-border bg-card/30 md:grid-cols-[1.2fr_1fr]">
+					<figure>
+						<Image src={STUDIO.glovr.image} width={1920} height={1080}
+							sizes="(max-width: 768px) 96vw, 590px" className="h-auto w-full"
+							alt="Colored fingertip lights above a festival stage in GLOVR" />
+						<figcaption className="px-5 py-3 text-xs text-muted-foreground">Desktop preview with simulated hands</figcaption>
+					</figure>
+					<div className="px-5 pb-6 md:py-8 md:pl-0 md:pr-8">
+						<p className="text-sm font-semibold text-primary">Studio preview · Meta Quest 3 and 3S</p>
+						<h2 id="glovr-title" className="my-3 font-heading text-4xl font-bold">GLOVR</h2>
+						<p className="leading-relaxed text-muted-foreground">
+							Jay’s VR competition entry puts an LED on each fingertip. Follow the ghost hands
+							in slow motion to learn a trick, then perform it on a festival stage without controllers.
+						</p>
+						<div className="mt-4 flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
+							<a className="inline-flex min-h-11 items-center hover:underline" href={STUDIO.glovr.url}>Explore GLOVR</a>
+							<a className="inline-flex min-h-11 items-center hover:underline" href={STUDIO.glovr.video}>Watch the demo</a>
+						</div>
+					</div>
+				</article>
 			</section>
 
 			{/* Roster */}
@@ -330,7 +334,7 @@ const GamesShowcase: React.FC = () => {
 						viewport={{ once: true }}
 						className="mb-8 text-center font-heading text-3xl font-bold md:text-4xl"
 					>
-						Also in the Hangar
+						Other studio projects
 					</motion.h2>
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{rosterTitles.map((title, index) => (
@@ -373,16 +377,14 @@ const GamesShowcase: React.FC = () => {
 						<div className="absolute -inset-1 rounded-2xl bg-primary/15 blur-xl opacity-60" />
 						<Card className="relative border-primary/20 bg-card/60 p-8 text-center md:p-12">
 							<h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl">
-								{GUNMETAL_ORBIT.name} released{" "}
-								<span className="text-primary">
-									{GUNMETAL_ORBIT.releaseDateDisplay}
-								</span>
+								Play <span className="text-primary">{GUNMETAL_ORBIT.name}</span>
 							</h2>
 							<p className="mx-auto mb-8 max-w-xl text-muted-foreground md:text-lg">
-								Play on Steam Deck, Windows, Linux or an Apple silicon Mac. Check Steam for current pricing in your region.
+								Steam for Windows, Linux, Steam Deck and Apple silicon Macs.
+								The App Store for iPhone and iPad. Each store shows the current price in your region.
 							</p>
 							<div className="flex flex-wrap items-center justify-center gap-4">
-								<SteamButton />
+								<GameStores />
 								<Link
 									href="/#projects"
 									className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-border/60 bg-card/60 px-7 py-3 text-base font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50"

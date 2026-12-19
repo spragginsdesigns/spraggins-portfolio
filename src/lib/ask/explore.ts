@@ -33,8 +33,8 @@ export const profiles: Record<Project, Profile> = {
 	gunmetal: {
 		stop: "games", preview: "preview-games", match: /gunmetal|steam deck/i,
 		stack: "Godot, Steam Deck",
-		work: "Austin took Gunmetal Orbit from playable build to Steam in 67 days.",
-		links: [["Steam", GUNMETAL_ORBIT.steamUrl]],
+		work: "Austin shipped Gunmetal Orbit on Steam in 67 days, then brought it to iPhone and iPad with touch controls.",
+		links: [["Steam", GUNMETAL_ORBIT.steamUrl], ["App Store", GUNMETAL_ORBIT.appStoreUrl]],
 		steps: ["The shop had a controller navigation bug.", "Austin reproduced it on his Steam Deck.", "He fixed navigation and added a test that drives the shop with controller input."],
 		question: "What broke on Steam Deck in Gunmetal Orbit?"
 	},

@@ -1857,6 +1857,11 @@
 			"area": "games"
 		},
 		{
+			"date": "2026-11-30",
+			"event": "Gunmetal Orbit 2.17 reached the App Store for iPhone and iPad, with touch controls and mid-wave saves.",
+			"area": "games"
+		},
+		{
 			"date": "2026-12-18",
 			"event": "SureWord 1.67.1 added Apple Watch devotionals and dictated verse notes. Android 1.164.2 fixed startup with a watch paired and syncs Wear OS notes when the phone app opens.",
 			"area": "sureword"
@@ -2617,7 +2622,7 @@
 		},
 		{
 			"subject": "Gunmetal Orbit",
-			"fact": "Steam lists Austin Spraggins as developer and LineCrush Games as publisher. Gunmetal Orbit launched September 10, 2026 on Windows and Linux. Apple silicon Mac support followed in October. The game has 34 Steam achievements and Steam Cloud.",
+			"fact": "Steam lists Austin Spraggins as developer and LineCrush Games as publisher. Gunmetal Orbit launched September 10, 2026 on Windows and Linux. Apple silicon Mac support followed in October. The game has 34 Steam achievements and Steam Cloud. LineCrush Inc released version 2.17 on the App Store for iPhone and iPad on November 30, 2026.",
 			"as_of": "2026-12-19"
 		},
 		{

@@ -52,6 +52,7 @@ const portfolioPaths: Record<string, Brand> = {
 const storeListings = new Map<string, Brand>([
 	["id6774968606", "linecrush"],
 	["id6820260211", "sureword"],
+	["id6835639113", "studio"],
 	["com.linecrush.android", "linecrush"],
 	["com.spragginsdesigns.sureword", "sureword"]
 ]);

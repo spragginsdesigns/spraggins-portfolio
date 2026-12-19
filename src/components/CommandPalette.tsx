@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { BrandIcon } from "@/components/BrandIcon";
 import { PROFILES } from "@/lib/profiles";
 import { projects } from "@/lib/projects";
+import { GUNMETAL_ORBIT } from "@/lib/stats";
 
 interface PaletteItem {
 	id: string;
@@ -77,18 +78,27 @@ const PALETTE_ITEMS: PaletteItem[] = [
 	{
 		id: "games",
 		label: "LineCrush Games",
-		hint: "Gunmetal Orbit - available on Steam",
+		hint: "Gunmetal Orbit on Steam and the App Store",
 		icon: <BrandIcon href="/games" size={18} />,
-		keywords: "games gunmetal orbit steam deck godot studio wishlist space miner",
+		keywords: "games gunmetal orbit steam deck godot studio quest glovr",
 		href: "/games",
 	},
 	{
 		id: "steam",
-		label: "Buy Gunmetal Orbit",
+		label: "Gunmetal Orbit on Steam",
 		hint: "Steam · September 10, 2026",
-		icon: <BrandIcon href="https://store.steampowered.com" size={18} />,
-		keywords: "wishlist gunmetal orbit steam game buy",
-		href: "https://store.steampowered.com/app/4975430",
+		icon: <BrandIcon href={GUNMETAL_ORBIT.steamUrl} size={18} />,
+		keywords: "gunmetal orbit steam game buy windows linux mac",
+		href: GUNMETAL_ORBIT.steamUrl,
+		external: true,
+	},
+	{
+		id: "gunmetal-apple",
+		label: "Gunmetal Orbit on the App Store",
+		hint: "iPhone and iPad",
+		icon: <BrandIcon href={GUNMETAL_ORBIT.appStoreUrl} size={18} />,
+		keywords: "gunmetal orbit game ios iphone ipad touch app store apple",
+		href: GUNMETAL_ORBIT.appStoreUrl,
 		external: true,
 	},
 	{

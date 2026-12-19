@@ -7,14 +7,14 @@ import { GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 const BASE_URL = "https://www.spragginsdesigns.xyz";
 
 export const metadata: Metadata = {
-	title: `LineCrush Games | ${GUNMETAL_ORBIT.name} - Buy on Steam`,
-	description: `${STUDIO.motto} ${GUNMETAL_ORBIT.name} is a ${GUNMETAL_ORBIT.genre.toLowerCase()} built on Steam Deck first, available on Steam for Windows, Linux and Apple silicon Macs.`,
+	title: `LineCrush Games | ${GUNMETAL_ORBIT.name} on Steam and the App Store`,
+	description: `Play ${GUNMETAL_ORBIT.name} on Steam Deck, Windows, Linux, Apple silicon Mac, iPhone and iPad. Preview GLOVR, a hand-tracking game for Meta Quest.`,
 	alternates: {
 		canonical: `${BASE_URL}/games`
 	},
 	openGraph: {
 		title: `${GUNMETAL_ORBIT.name} - ${STUDIO.name}`,
-		description: `${GUNMETAL_ORBIT.genre}. "${GUNMETAL_ORBIT.tagline}" Steam release ${GUNMETAL_ORBIT.releaseDateDisplay}.`,
+		description: `${GUNMETAL_ORBIT.genre}. Available on Steam and the App Store.`,
 		url: `${BASE_URL}/games`,
 		siteName: "Austin Spraggins - Senior Software Engineer",
 		images: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: `${GUNMETAL_ORBIT.name} - ${STUDIO.name}`,
-		description: `${GUNMETAL_ORBIT.genre}. Play on Steam Deck, Windows, Linux or Apple silicon Mac.`,
+		description: `${GUNMETAL_ORBIT.genre}. Play on Steam Deck, Windows, Linux, Apple silicon Mac, iPhone or iPad.`,
 		images: [
 			{
 				url: "/images/games/gunmetal-orbit/capsule-release.jpg",
@@ -49,7 +49,7 @@ const videoGameJsonLd = {
 	url: `${BASE_URL}/games`,
 	image: `${BASE_URL}/images/games/gunmetal-orbit/capsule-release.jpg`,
 	genre: ["Action Roguelike", "Arena Shooter", "Twin Stick Shooter"],
-	gamePlatform: ["Steam Deck", "PC (Windows)", "Linux (SteamOS)", "macOS (Apple silicon)"],
+	gamePlatform: ["Steam Deck", "PC (Windows)", "Linux (SteamOS)", "macOS (Apple silicon)", "iOS", "iPadOS"],
 	playMode: "https://schema.org/SinglePlayer",
 	applicationCategory: "Game",
 	datePublished: GUNMETAL_ORBIT.releaseDate,
@@ -63,11 +63,11 @@ const videoGameJsonLd = {
 		name: STUDIO.name,
 		url: STUDIO.url
 	},
-	offers: {
+	offers: [GUNMETAL_ORBIT.steamUrl, GUNMETAL_ORBIT.appStoreUrl].map(url => ({
 		"@type": "Offer",
 		availability: "https://schema.org/InStock",
-		url: GUNMETAL_ORBIT.steamUrl
-	}
+		url
+	}))
 };
 
 const studioJsonLd = {
@@ -82,11 +82,10 @@ const studioJsonLd = {
 		addressRegion: "CA",
 		addressCountry: "US"
 	},
-	founder: {
-		"@type": "Person",
-		name: "Austin Spraggins",
-		url: BASE_URL
-	}
+	founder: [
+		{ "@type": "Person", name: "Austin Spraggins", url: BASE_URL },
+		{ "@type": "Person", name: "Jay Raynor" }
+	]
 };
 
 export default function GamesPage() {
