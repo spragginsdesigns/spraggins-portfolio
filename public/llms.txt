@@ -102,7 +102,7 @@ Shipped software anyone can open, install or buy.
 
 Engineering essays, interview notes and hand-written code from the blog, newest first. Each post is a single readable page.
 
-- [Writing Code by Hand Again](https://www.spragginsdesigns.xyz/blog/2026-12-19-writing-code-by-hand-again): Why he started a repo where he writes the code himself and the AI only tutors (December 19, 2026)
+- [Ten Small Programs I Wrote by Hand](https://www.spragginsdesigns.xyz/blog/2026-12-19-writing-code-by-hand-again): A task pool, a reactive system, a typed emitter, a retry, a cache, a result type, a streak query, a live search, a Redis rate limiter and a Rails API, each explained (December 19, 2026)
 - [I Thought I Did a Pretty Good Job](https://www.spragginsdesigns.xyz/blog/2026-12-19-i-thought-i-did-a-pretty-good-job): A take-home, a pairing hour, an architecture hour and the feedback that followed (December 19, 2026)
 - [I Talked for Twelve Minutes Straight](https://www.spragginsdesigns.xyz/blog/2026-12-19-i-talked-for-twelve-minutes-straight): What one long answer on a manager call taught him (December 19, 2026)
 - [I Built an App to Find My Next Job](https://www.spragginsdesigns.xyz/blog/2026-12-12-building-job-finder): Rebuilding his job-search dashboard around interviews (December 12, 2026)
