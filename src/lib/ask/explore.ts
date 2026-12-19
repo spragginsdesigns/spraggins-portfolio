@@ -18,7 +18,7 @@ export const profiles: Record<Project, Profile> = {
 		stop: "linecrush", preview: "preview-linecrush", match: /line\s?crush/i,
 		stack: "Next.js, Python, SwiftUI, Kotlin",
 		work: "Austin wrote the first version, started both native apps and built the coding fleet he runs with Jay.",
-		links: [["App Store", "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606"], ["Google Play", "https://play.google.com/store/apps/details?id=com.linecrush.android"]],
+		links: [["App Store", projects.linecrush.appStoreUrl], ["Google Play", projects.linecrush.playStoreUrl]],
 		steps: ["Apple saw an error the demo account missed.", "Austin reproduced it on an iPad simulator with a new account that had no history.", "He fixed the empty state and added a fresh account to release testing."],
 		question: "What went wrong during LineCrush App Review?"
 	},
@@ -26,7 +26,7 @@ export const profiles: Record<Project, Profile> = {
 		stop: "sureword", preview: "preview-sureword", match: /sure\s?word/i,
 		stack: "SwiftUI, React Native, Next.js, pgvector",
 		work: "Austin built a daily devotional around each reader’s questions, Bible reading and notes. Readers can also dictate a verse note on Apple Watch or Wear OS.",
-		links: [["Web", "https://sureword.app"], ["Release journal", "https://sureword.app/whats-new"], ["App Store", "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211"], ["Google Play", "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword"]],
+		links: [["Web", "https://sureword.app"], ["Release journal", "https://sureword.app/whats-new"], ["App Store", projects.sureword.appStoreUrl], ["Google Play", projects.sureword.playStoreUrl]],
 		steps: ["A second AI review slowed replies and sometimes blocked an answer.", "Austin changed the model’s job to explaining a passage and identifying the reference.", "The server inserts the exact verse from the stored Bible."],
 		question: "How does SureWord quote Scripture accurately?"
 	},

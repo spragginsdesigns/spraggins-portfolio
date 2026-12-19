@@ -40,12 +40,12 @@ type CaseStudy = {
 
 const publicEngineering = "https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering";
 const lineCrushWeb = { label: "LineCrush web app", href: "https://www.linecrush.com" };
-const lineCrushApple = { label: "LineCrush on the App Store", href: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606" };
-const lineCrushPlay = { label: "LineCrush on Google Play", href: "https://play.google.com/store/apps/details?id=com.linecrush.android" };
+const lineCrushApple = { label: "LineCrush on the App Store", href: projects.linecrush.appStoreUrl };
+const lineCrushPlay = { label: "LineCrush on Google Play", href: projects.linecrush.playStoreUrl };
 const lineCrushChangelog = { label: "Mobile release history", href: "https://www.linecrush.com/changelog" };
 const sureWordWeb = { label: "SureWord web app", href: "https://sureword.app" };
-const sureWordApple = { label: "SureWord on the App Store", href: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211" };
-const sureWordPlay = { label: "SureWord on Google Play", href: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword" };
+const sureWordApple = { label: "SureWord on the App Store", href: projects.sureword.appStoreUrl };
+const sureWordPlay = { label: "SureWord on Google Play", href: projects.sureword.playStoreUrl };
 const steam = { label: "Gunmetal Orbit on Steam", href: GUNMETAL_ORBIT.steamUrl };
 const orbitApple = { label: "Gunmetal Orbit for iPhone and iPad", href: GUNMETAL_ORBIT.appStoreUrl };
 const cutLoose = { label: "Cut Loose on itch.io", href: "https://spragginsdesigns.itch.io/cut-loose" };

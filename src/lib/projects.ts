@@ -1,6 +1,16 @@
 export const projects = {
-	linecrush: { name: "LineCrush", category: "Sports research", role: "Co-founder & CTO", image: "/images/work/editorial-linecrush.webp", href: "/work/linecrush", color: "#57baff", ink: "#043988" },
-	sureword: { name: "SureWord", category: "Bible study", role: "Creator & developer", image: "/images/work/editorial-sureword.webp", href: "/work/sureword", color: "#ffd68d", ink: "#4f3017" },
+	linecrush: {
+		name: "LineCrush", category: "Sports research", role: "Co-founder & CTO",
+		appStoreUrl: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606",
+		playStoreUrl: "https://play.google.com/store/apps/details?id=com.linecrush.android",
+		image: "/images/work/editorial-linecrush.webp", href: "/work/linecrush", color: "#57baff", ink: "#043988"
+	},
+	sureword: {
+		name: "SureWord", category: "Bible study", role: "Creator & developer",
+		appStoreUrl: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211",
+		playStoreUrl: "https://play.google.com/store/apps/details?id=com.spragginsdesigns.sureword",
+		image: "/images/work/editorial-sureword.webp", href: "/work/sureword", color: "#ffd68d", ink: "#4f3017"
+	},
 	gunmetal: { name: "Gunmetal Orbit", category: "Space mining", role: "Game developer", image: "/images/games/gunmetal-orbit/screenshot-v2-1.jpg", href: "/games", color: "#ffaf89", ink: "#502b62" },
 	tabs: {
 		name: "Tab Sweep", category: "Chrome extension", role: "Creator & developer",
