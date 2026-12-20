@@ -1,16 +1,26 @@
-// Shared by the guide, WebMCP and server. Only these IDs can change the page.
+// Shared by the guide, WebMCP and server. The server adds the published
+// pages and their sections in site-directory.ts. Never navigate to raw text.
 export interface Destination {
 	label: string;
 	href: string;
-	note: string;
+	note?: string;
+	aliases?: string[];
+	category?: string;
 	preview?: import("../projects").Project;
 }
 
-export const places = {
+const shortcuts = {
+	home: { label: "Home", href: "/", aliases: ["homepage", "home page", "portfolio home", "introduction", "hero"], note: "Start with Austin’s introduction and featured projects." },
+	expertise: { label: "Expertise & impact", href: "/#expertise", aliases: ["skills", "technical skills", "expertise"], note: "Explore Austin’s engineering skills, the technology he uses and his coding activity." },
+	github: { label: "GitHub activity", href: "/#github", aliases: ["GitHub", "GitHub showcase", "GitHub stats", "public repositories"], note: "See the public repositories and contribution activity on Austin’s GitHub profile." },
+	studio: { label: "LineCrush Games", href: "/games", aliases: ["game studio", "games page", "games", "studio"], note: "Explore the games Austin and Jay have released and the studio’s other projects." },
+	privacy: { label: "Privacy policy", href: "/privacy", aliases: ["privacy", "website privacy"], note: "Read how this site handles information, guide conversations and analytics." },
+	terms: { label: "Terms & conditions", href: "/terms", aliases: ["terms", "terms of service"], note: "Read the terms for the website and the Echo SMS program." },
+	"tab-sweep-privacy": { label: "Tab Sweep privacy", href: "/privacy/tab-sweep", aliases: ["Tab Sweep privacy policy", "privacy policy for Tab Sweep"], note: "See what Tab Sweep reads, stores and changes on your device." },
 	work: { label: "Selected work", href: "/#projects", note: "Start with LineCrush, the sports research product Austin founded with Jay. Scroll down for his independent projects." },
 	catalog: { label: "All projects", href: "/work", note: "Browse apps, games, open-source tools and client work. Search by project or technology to find a release, a demo or the source code." },
 	files: { label: "FileSteward AI", href: "/work/independent#filesteward", note: "See how FileSteward reviews proposed file changes and rechecks a moved file on Android." },
-	story: { label: "Austin’s story", href: "/#about", note: "Austin drove trucks, went back to school and taught web development before starting LineCrush with Jay." },
+	story: { label: "Austin’s story", href: "/#about", aliases: ["about", "about Austin", "about me", "experience", "career", "background", "journey"], note: "Austin drove trucks, went back to school and taught web development before starting LineCrush with Jay." },
 	linecrush: { label: "LineCrush", href: "/work/linecrush#ownership", note: "Austin started the codebase. He and Jay grew it from an athlete search into a paid sports research platform." },
 	c2: { label: "AI fleet & C2", href: "/work/linecrush#c2", note: "Austin built the agent fleet and the tracker that replaced Linear. He and Jay run it together. Follow one change all the way to the App Store." },
 	mobile: { label: "Native iOS & Android", href: "/work/linecrush#native-apps", note: "Austin wrote the first month of both LineCrush apps. His fleet now writes most feature code, and he owns releases and store review." },
@@ -26,8 +36,8 @@ export const places = {
 	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Austin built a free Chrome extension that can automatically delete saved groups when their names match a rule." },
 	opensource: { label: "Open source", href: "/work/independent#tty7", note: "Review Austin’s contributions to tty7, including a fix for keyboard input reaching a session that had exited." },
 	log: { label: "Daily work log", href: "/#work-log", note: "Explore the measured activity by day. These are recorded signals, not a timesheet." },
-	blog: { label: "Writing", href: "/blog", note: "Read Austin’s own accounts of shipping products, directing agents and working through mistakes." },
-	services: { label: "Services", href: "/local-websites", note: "Austin builds websites and custom software for businesses. This page explains the options." },
+	blog: { label: "Writing", href: "/blog", aliases: ["blog", "all posts", "articles", "blog posts", "blog index", "all articles"], note: "Read Austin’s own accounts of shipping products, directing agents and working through mistakes." },
+	services: { label: "Services", href: "/local-websites", aliases: ["local websites", "software services", "Spraggins Designs"], note: "Austin builds websites and custom software for businesses. This page explains the options." },
 	resume: { label: "Résumé", href: "/resume", note: "Read Austin’s engineering résumé or download the PDF here." },
 	contact: { label: "Contact Austin", href: "/#contact", note: "Austin is open to full-time roles, contracts and consulting. Send him a message directly here." },
 	faith: { label: "Faith", href: "/faith", note: "Austin shares his testimony in his own words." },
@@ -40,18 +50,61 @@ export const places = {
 	"preview-games": { label: "Gunmetal Orbit preview", href: "/#releases", preview: "gunmetal", note: "See Gunmetal Orbit in action." }
 } satisfies Record<string, Destination>;
 
-export type Place = keyof typeof places;
+export type Place = keyof typeof shortcuts | `site-${string}`;
+export type Directory = Record<Place, Destination>;
+export const places: Directory = shortcuts;
 export const ids = Object.keys(places) as Place[];
-export const isPlace = (id: unknown): id is Place => typeof id === "string" && Object.hasOwn(places, id);
+export const isPlace = (id: unknown, directory: Directory = places): id is Place => typeof id === "string" && Object.hasOwn(directory, id);
+
+// Send just the variable parts of the public index with the root layout.
+// Derive IDs, repeated article controls and footer anchors on both sides.
+export type DirectoryData = {
+	links: [href: string, label: string, ...aliases: string[]][];
+	posts: { slug: string; title: string; category: string; reference: string; headings: [string, string][] }[];
+};
+
+export function buildDirectory({ links, posts }: DirectoryData) {
+	const directory: Directory = { ...places };
+	const byHref = new Map(ids.map(id => [places[id].href, id]));
+	function add(href: string, label: string, ...aliases: string[]) {
+		const existing = byHref.get(href);
+		const id: Place = existing ?? `site-${href.slice(1).replace(/^#/, "home#").replace(/[/?=]/g, "-").replace("#", "--")}`;
+		if (!existing && Object.hasOwn(directory, id)) throw new Error("Duplicate guide destination " + id);
+		const previous = existing && directory[existing];
+		const names = new Set([...(previous?.aliases ?? []), label, ...aliases]);
+		names.delete(previous?.label ?? label);
+		directory[id] = { ...(previous || { label, href }), ...(names.size && { aliases: Array.from(names) }) };
+		byHref.set(href, id);
+		return directory[id];
+	}
+	for (const link of links) add(...link);
+	for (const { slug, title, category, reference, headings } of posts) {
+		const path = "/blog/" + slug;
+		add(path, title, slug.replace(/^\d{4}-\d\d-\d\d-/, "")).category = category;
+		if (headings.length) add(path + "#contents", "In this article", "table of contents");
+		for (const [id, text] of headings) add(path + "#" + id, text);
+		add(path + "#verse", "Scripture", reference, "verse");
+		add(path + "#tags", "Tags");
+		add(path + "#share", "Share this post", "share buttons");
+		if (posts.length > 1) add(path + "#more-posts", "More posts");
+		add(path + "#author", "About the author", "author");
+		add(path + "#consulting", "Have a project in mind?", "consulting");
+	}
+	for (const path of Array.from(byHref.keys())) {
+		if (!/[?#]/.test(path)) add(path + "#footer", "Footer", "bottom", "bottom of the page");
+	}
+	return directory;
+}
+
 export const tours: { label: string; stops: Place[] }[] = [
 	{ label: "Hiring Austin", stops: ["linecrush", "mobile", "c2", "contact"] },
 	{ label: "AI engineering", stops: ["c2", "grounding", "memory"] },
 	{ label: "Explore everything", stops: ["linecrush", "sureword", "games", "opensource", "clients"] }
 ];
 
-export function validTour(stops: unknown): stops is Place[] {
+export function validTour(stops: unknown, directory: Directory = places): stops is Place[] {
 	return Array.isArray(stops) && stops.length >= 3 && stops.length <= 5 &&
-		stops.every(isPlace) && new Set(stops).size === stops.length;
+		stops.every(id => isPlace(id, directory)) && new Set(stops).size === stops.length;
 }
 
 // Direct navigation is authorized by a visitor's own command. Model proposals always need a click.
@@ -106,6 +159,19 @@ export function requestedTour(text: string): Place[] | undefined {
 	return Array.from(new Set([...destinations(text), ...(audienceTour(text) ?? base.stops)])).slice(0, 5);
 }
 
-export function placeForHref(href: string, label?: string) {
-	return ids.find(id => places[id].href === href && (href !== "/#releases" || !label || places[id].label === label));
+const hrefIndexes = new WeakMap<Directory, Map<string, Place>>();
+export function placeForHref(href: string, label?: string, directory: Directory = places) {
+	if (href === "/#releases" && label) return ids.find(id => directory[id].href === href && directory[id].label === label);
+	let index = hrefIndexes.get(directory);
+	if (!index) {
+		index = new Map();
+		for (const id of Object.keys(directory) as Place[]) {
+			if (!index.has(directory[id].href)) index.set(directory[id].href, id);
+			for (const alias of directory[id].aliases ?? []) {
+				if (alias.startsWith("/")) index.set(alias, id);
+			}
+		}
+		hrefIndexes.set(directory, index);
+	}
+	return index.get(href);
 }

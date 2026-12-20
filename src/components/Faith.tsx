@@ -79,7 +79,7 @@ export default function Faith() {
 					</figure>
 				</div>
 
-				<div className={styles.sureword}>
+				<div id="practice" className={styles.sureword}>
 					<div className={styles.surewordCopy}>
 						<h2>Faith, put into practice.</h2>
 						<p>

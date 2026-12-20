@@ -1,6 +1,6 @@
 "use client";
 
-import { ids, isPlace, type Place } from "@/lib/ask/guide";
+import { isPlace, type Directory, type Place } from "@/lib/ask/guide";
 import { measureTool } from "@/lib/measure-webmcp";
 import { useEffect } from "react";
 
@@ -32,7 +32,7 @@ function isDescriptor(value: unknown): value is ToolDescriptor {
 	return typeof tool.name === "string" && typeof tool.description === "string" && typeof tool.inputSchema === "object" && tool.inputSchema !== null;
 }
 
-export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Promise<boolean>) {
+export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Promise<boolean>, directory: Directory) {
 	useEffect(() => {
 		const context = (document as Document & { modelContext?: ModelContext }).modelContext
 			?? (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
@@ -55,13 +55,13 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 		try {
 			void Promise.resolve(context.registerTool({
 				name: "show_work_example",
-				description: "Show a public portfolio example in this tab by its destination ID.",
-				inputSchema: { type: "object", properties: { id: { type: "string", enum: ids } }, required: ["id"], additionalProperties: false },
+				description: "Open a public page, article, project or section in this tab using an ID from find_destination.",
+				inputSchema: { type: "object", properties: { id: { type: "string", enum: Object.keys(directory) } }, required: ["id"], additionalProperties: false },
 				annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
 				execute: (input, { signal }) => measureTool("show_work_example", async () => {
 					if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length !== 1 || !Object.hasOwn(input, "id")) return JSON.stringify({ shown: false });
 					const id = (input as { id?: unknown }).id;
-					return JSON.stringify({ shown: isPlace(id) && await show(id, AbortSignal.any([signal, lifecycle.signal])) });
+					return JSON.stringify({ shown: isPlace(id, directory) && await show(id, AbortSignal.any([signal, lifecycle.signal])) });
 				})
 			}, { signal: lifecycle.signal })).catch(() => undefined);
 		} catch { /* Older implementations may support lookups only. */ }
@@ -97,5 +97,5 @@ export function usePortfolioWebMcp(show: (id: Place, signal: AbortSignal) => Pro
 		try { context.waitForToolsUntil?.(Promise.all([pending, localPending])); } catch { /* Optional in Chrome 160+. */ }
 
 		return () => lifecycle.abort();
-	}, [show]);
+	}, [show, directory]);
 }

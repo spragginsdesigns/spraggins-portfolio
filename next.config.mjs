@@ -11,8 +11,10 @@ const rehypePrettyCodeOptions = {
 const nextConfig = {
 	pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 	experimental: {
-		// The ask agent's tools read blog posts from disk at request time.
+		// The guide builds its directory from MDX at request time in the
+		// dynamic project index and both lookup endpoints.
 		outputFileTracingIncludes: {
+			"/work": ["./src/content/blog/**/*"],
 			"/api/ask-ai": ["./src/content/blog/**/*"],
 			"/api/portfolio-tools": ["./src/content/blog/**/*"]
 		}

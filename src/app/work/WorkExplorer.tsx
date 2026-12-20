@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { ProjectIcon } from "@/components/ProjectIcon";
-import { filterWork, searchLimit, workAreas, workUrl, type WorkArea, type WorkEntry } from "@/lib/work-index";
+import { filterWork, isWorkArea, searchLimit, workAreas, workUrl, type WorkArea, type WorkEntry } from "@/lib/work-index";
 import { AreaMark, TechnologyList, WorkMark } from "@/components/WorkMarks";
 import styles from "./index.module.css";
 
@@ -63,6 +64,14 @@ function Project({ entry }: { entry: WorkEntry }) {
 export default function WorkExplorer({ initialArea, initialQuery }: { initialArea: WorkArea; initialQuery: string }) {
 	const [area, setArea] = useState(initialArea);
 	const [query, setQuery] = useState(initialQuery);
+	const params = useSearchParams();
+	// A guide visit or Back can reuse this component after a local filter
+	// changed the URL with replaceState. Reveal the requested card again.
+	useEffect(() => {
+		const nextArea = params?.get("area");
+		setArea(isWorkArea(nextArea) ? nextArea : "all");
+		setQuery(params?.get("q")?.slice(0, searchLimit) ?? "");
+	}, [params]);
 	const input = useRef<HTMLInputElement>(null);
 	const count = useRef<HTMLParagraphElement>(null);
 	const results = filterWork(area, query);

@@ -1,5 +1,6 @@
 import ProjectDeck from "../ProjectDeck";
 import Image from "next/image";
+import { slugifyHeading } from "@/lib/article-headings";
 import { BrandIcon } from "../BrandIcon";
 import { ArrowDown, ArrowUpRight, Bot, Eye, Globe, Mail, MapPin, MessageSquare, PanelsTopLeft,
 	Phone, Plus, Scale, Server, Smartphone, Store, Wrench, type LucideIcon } from "lucide-react";
@@ -60,7 +61,7 @@ export default function LocalWebsitesShowcase() {
 			</section>
 
 			<CredibilityStrip />
-			<section className={split}>
+			<section id="what-i-build" className={split}>
 				<div>
 					<h2 className={heading}>What I build</h2>
 					<p className="mt-4 leading-relaxed text-muted-foreground">
@@ -77,7 +78,7 @@ export default function LocalWebsitesShowcase() {
 				</div>
 			</section>
 
-			<section className="border-b py-14 md:py-20">
+			<section id="software" className="border-b py-14 md:py-20">
 				<h2 className={heading}>Software people use</h2>
 				<div className="mt-8 grid gap-9 md:grid-cols-2">
 					{[
@@ -118,7 +119,7 @@ export default function LocalWebsitesShowcase() {
 				</div>
 			</section>
 
-			<section className="border-b py-14 md:py-20">
+			<section id="demos" className="border-b py-14 md:py-20">
 				<h2 className={heading}>Explore two demo sites</h2>
 				<p className="mt-3 max-w-2xl text-muted-foreground">Open either example to see how a customer would find a service or get in touch.</p>
 				<div className="mt-8 grid gap-9 md:grid-cols-2">
@@ -136,7 +137,7 @@ export default function LocalWebsitesShowcase() {
 				</div>
 			</section>
 
-			<section className={split}>
+			<section id="process" className={split}>
 				<h2 className={heading}>How the website package works</h2>
 				<ol className="space-y-7">
 					{HOW_IT_LANDS.map((item, i) => (
@@ -151,11 +152,11 @@ export default function LocalWebsitesShowcase() {
 				</ol>
 			</section>
 
-			<section className={split}>
+			<section id="faq" className={split}>
 				<h2 className={heading}>Common questions</h2>
 				<div className="-my-5 divide-y">
 					{FAQ_ITEMS.map(item => (
-						<details key={item.title} className="group">
+						<details key={item.title} id={slugifyHeading(item.title)} className="group">
 							<summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
 								{item.title}<Plus size={20} aria-hidden className="shrink-0 text-primary group-open:rotate-45" />
 							</summary>

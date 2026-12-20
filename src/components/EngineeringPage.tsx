@@ -39,8 +39,8 @@ export default function EngineeringPage({ page }: { page: PageContent }) {
 					</header>
 					<div className="grid gap-12 py-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20">
 						<aside className="space-y-8">
-							<nav aria-label="On this page"><h2 className="text-xs font-semibold uppercase tracking-widest text-primary">On this page</h2><ul className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">{page.sections.map(section => <li key={section.id}><a href={`#${section.id}`} className="inline-flex items-start gap-2 hover:text-primary"><ArrowDown className="mt-1 shrink-0 text-primary" size={16} aria-hidden="true" />{section.title}</a></li>)}</ul></nav>
-							<div><h2 className="text-xs font-semibold uppercase tracking-widest text-primary">{page.kind === "service" ? "Project scope" : "Topics"}</h2><ul className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">{page.scope.map(item => <li key={item} className="flex items-start gap-2"><Check size={16} aria-hidden="true" className="mt-1 shrink-0 text-primary" />{item}</li>)}</ul></div>
+							<nav id="contents" aria-label="On this page"><h2 className="text-xs font-semibold uppercase tracking-widest text-primary">On this page</h2><ul className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">{page.sections.map(section => <li key={section.id}><a href={`#${section.id}`} className="inline-flex items-start gap-2 hover:text-primary"><ArrowDown className="mt-1 shrink-0 text-primary" size={16} aria-hidden="true" />{section.title}</a></li>)}</ul></nav>
+							<div id="scope-list"><h2 className="text-xs font-semibold uppercase tracking-widest text-primary">{page.kind === "service" ? "Project scope" : "Topics"}</h2><ul className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">{page.scope.map(item => <li key={item} className="flex items-start gap-2"><Check size={16} aria-hidden="true" className="mt-1 shrink-0 text-primary" />{item}</li>)}</ul></div>
 						</aside>
 						<div className="max-w-[76ch] space-y-14">
 							{page.sections.map(section => (

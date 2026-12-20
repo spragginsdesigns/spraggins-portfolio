@@ -277,7 +277,7 @@ export default async function BlogPostPage({ params }: Props) {
 			<footer className="relative">
 				<div className="max-w-3xl mx-auto px-6 sm:px-8 py-14 sm:py-20">
 					{/* Share section */}
-					<div className="text-center mb-14">
+					<div id="share" className="text-center mb-14">
 						<p className="text-sm text-muted-foreground mb-4">
 							Enjoyed this post? Share it with others.
 						</p>
@@ -307,7 +307,7 @@ export default async function BlogPostPage({ params }: Props) {
 					{/* Previous / next posts */}
 					{(newerPost || olderPost) && (
 						<nav
-							aria-label="More posts"
+							id="more-posts" aria-label="More posts"
 							className="grid sm:grid-cols-2 gap-4 mb-14"
 						>
 							{newerPost ? (
@@ -344,7 +344,7 @@ export default async function BlogPostPage({ params }: Props) {
 					)}
 
 					{/* Author card */}
-					<div className="p-6 sm:p-8 rounded-2xl bg-card/30 border border-border/30 backdrop-blur-sm">
+					<div id="author" className="p-6 sm:p-8 rounded-2xl bg-card/30 border border-border/30 backdrop-blur-sm">
 						<div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
 							<Link href="/" className="relative shrink-0">
 								<div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-primary/20">
@@ -412,7 +412,7 @@ export default async function BlogPostPage({ params }: Props) {
 					</div>
 
 					{/* Consulting CTA */}
-					<div className="mt-6 p-6 sm:p-8 rounded-2xl border border-primary/20 bg-primary/5 backdrop-blur-sm">
+					<div id="consulting" className="mt-6 p-6 sm:p-8 rounded-2xl border border-primary/20 bg-primary/5 backdrop-blur-sm">
 						<div className="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
 							<div className="flex items-start gap-4">
 								<div className="hidden sm:flex p-2.5 rounded-lg bg-primary/10 border border-primary/20 shrink-0">

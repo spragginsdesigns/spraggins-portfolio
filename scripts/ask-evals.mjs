@@ -32,6 +32,13 @@ const atMost = (limit) => (r) => words(r.text) <= limit ? null : `${words(r.text
 
 const readingSlug = "2026-11-19-linecrush-doesnt-need-me-full-time-anymore";
 const CASES = [
+	{ id: "navigation-title", question: "I thought I did a pretty good job. Looks like a good one. Can you open it please?", current: "blog",
+		checks: [r => r.direct && r.sources[0]?.href === "/blog/2026-12-19-i-thought-i-did-a-pretty-good-job" && !r.tools.length ? null : "missing direct article visit"] },
+	{ id: "navigation-pronoun", question: "Can you open it please?", current: "blog",
+		history: [{ question: "Which article was that?", answer: "I Thought I Did a Pretty Good Job" }],
+		checks: [r => r.direct && r.sources[0]?.href === "/blog/2026-12-19-i-thought-i-did-a-pretty-good-job" ? null : "wrong article for open it"] },
+	{ id: "navigation-private", question: "Open the private repo for SureWord", current: "blog",
+		checks: [r => r.direct || r.sources.length ? "private request offered a destination" : null] },
 	{ id: "reading-post", question: "What is this blog article about?",
 		article: { slug: readingSlug, heading: "what-id-like-to-work-on-next" },
 		history: [{ question: "What is the latest post?", answer: "I Built an App to Find My Next Job" }],
@@ -118,6 +125,7 @@ async function ask(testCase) {
 		if (event.type === "replace") result.text = event.text;
 		if (event.type === "tool_start") result.tools.push(event.name);
 		if (event.type === "sources") result.sources = event.sources;
+		if (event.type === "proposal") result.direct = event.direct && event.stops?.length === 1;
 		if (event.type === "error") result.error = event.error;
 	}
 	return result;

@@ -69,7 +69,7 @@ export default async function GitHubShowcase() {
 						</div>
 					</div>
 					<div className="min-w-0 bg-card/50 backdrop-blur-sm border border-border/50 p-6 rounded-lg shadow-xl md:col-span-2">
-						<h4 className="text-xl font-semibold mb-4 text-center">Contribution Activity</h4>
+						<h4 id="contributions" className="text-xl font-semibold mb-4 text-center">Contribution Activity</h4>
 						<div className="overflow-x-auto">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img

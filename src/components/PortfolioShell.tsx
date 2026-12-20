@@ -1,12 +1,13 @@
 "use client";
 
-import { readingPosition } from "./ask/reading";
+import { navigationOrder, readingPosition } from "./ask/reading";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { FMT, GUNMETAL_ORBIT, STUDIO } from "@/lib/stats";
 
 import { actions, completions, help, parseCommand, searchHistory, shortcuts } from "@/lib/shell";
-import { ids, isPlace, places, tours, type Place } from "@/lib/ask/guide";
+import { isPlace, tours, type Directory, type Place } from "@/lib/ask/guide";
+import { resolveNavigation } from "@/lib/ask/navigation";
 
 interface CommandOutput {
 	type: "input" | "output" | "error" | "ascii" | "system";
@@ -487,10 +488,8 @@ const CD_DIRS: Record<string, string> = {
 
 // Candidates for tab completion and typo suggestions
 const COMPLETION_CANDIDATES = Object.keys(actions);
-const destinations = Object.fromEntries(ids.map(id => [id, places[id].label]));
 const tourNames = ["hiring", "ai", "all"];
-const argumentsByName = {
-	open: destinations,
+const fixedArguments = {
 	tour: Object.fromEntries(tours.map((tour, i) => [tourNames[i], tour.label])),
 	cat: CAT_FILES,
 	cd: CD_DIRS,
@@ -779,13 +778,19 @@ const ASK_USAGE = `Usage: ask <question>
 const HISTORY_STORAGE_KEY = "spraggins-terminal-history";
 
 interface ShellProps {
+	directory: Directory;
+	current?: Place;
 	close: () => void;
 	guide: () => void;
 	visit: (id: Place) => Promise<boolean>;
 	start: (stops: Place[]) => void;
 }
 
-const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
+const PortfolioShell = ({ directory, current, close, guide, visit, start }: ShellProps) => {
+	const argumentsByName = React.useMemo(() => ({
+		...fixedArguments,
+		open: Object.fromEntries(Object.entries(directory).map(([id, place]) => [id, place.label]))
+	}), [directory]);
 	const [chat, setChat] = useState(false);
 	const [picker, setPicker] = useState<"commands" | "history" | null>(null);
 	const [selected, setSelected] = useState(0);
@@ -984,6 +989,8 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 	// Streaming AI ask command
 	const handleAskCommand = useCallback(
 		async (question: string) => {
+			const order = navigationOrder(question, directory);
+			const navigation = resolveNavigation(question, directory, { current, previous: turns.current.at(-1), order });
 			setIsTyping(true);
 			cancelRef.current = false;
 			abortRef.current = new AbortController();
@@ -993,7 +1000,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				const response = await fetch("/api/ask-ai", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ question, article: readingPosition(), history: turns.current }),
+					body: JSON.stringify({ question, current, order: navigation ? order : undefined, article: readingPosition(), history: turns.current }),
 					signal: abortRef.current.signal,
 				});
 
@@ -1033,6 +1040,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				text += decoder.decode();
 				replaceLastLine(text || "No answer received. Try again.");
 				if (text) turns.current = [...turns.current, { question, answer: text.slice(0, 1800) }].slice(-6);
+				if (!cancelRef.current && navigation?.length === 1 && response.headers.get("X-Guide-Destination") === navigation[0]) void visit(navigation[0]);
 			} catch (err) {
 				if (cancelRef.current) return;
 				setHistory((prev) =>
@@ -1046,7 +1054,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				abortRef.current = null;
 			}
 		},
-		[appendLine, replaceLastLine]
+		[appendLine, replaceLastLine, current, directory, visit]
 	);
 
 	// Handle command execution
@@ -1116,9 +1124,12 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 				case "status":
 					return appendLine("system", [chat ? "Chat mode" : "Command mode", commandHistory.length + " commands in this tab", turns.current.length + " follow-ups in context", "Simulated shell · No system access"].join("\n"));
 				case "guide": return guide();
-				case "open":
-					if (isPlace(args[0])) { void visit(args[0]); return; }
-					return typeOutput("Use /open <section>\n" + ids.join("  "));
+				case "open": {
+					if (args.length === 1 && isPlace(args[0], directory)) { void visit(args[0]); return; }
+					const matches = resolveNavigation("Open " + rawArgs, directory, { current, order: navigationOrder(rawArgs, directory) });
+					if (matches?.length === 1) { void visit(matches[0]); return; }
+					return typeOutput("Use /open <page, post or section>\n" + (matches ?? Object.keys(directory)).join("  "));
+				}
 				case "tour": {
 					const tour = tours[tourNames.indexOf(args[0])];
 					if (tour) return start(tour.stops);
@@ -1297,7 +1308,7 @@ const PortfolioShell = ({ close, guide, visit, start }: ShellProps) => {
 		},
 		[
 			appendLine,
-			commandHistory, chat, close, guide, history, start, visit,
+			commandHistory, chat, close, guide, history, start, visit, directory, current,
 			handleAskCommand,
 			isMobile,
 			runAgentSimulation,

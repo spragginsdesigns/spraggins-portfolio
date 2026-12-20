@@ -31,7 +31,7 @@ export default function BlogListing({ title, intro, posts, categories, current }
 						<h1 id="writing-title">{title}</h1>
 						<p>{intro}</p>
 					</div>
-					<a href="/feed.xml" className={styles.action}><Rss size={16} aria-hidden="true" /> RSS feed</a>
+					<a id="rss-feed" href="/feed.xml" className={styles.action}><Rss size={16} aria-hidden="true" /> RSS feed</a>
 				</header>
 				{categories.length > 0 && (
 					<nav className={styles.filters} aria-label="Post categories">

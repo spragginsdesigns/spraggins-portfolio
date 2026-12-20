@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className="bg-card/50 border-t border-border/50 text-foreground py-8">
+		<footer id="footer" className="bg-card/50 border-t border-border/50 text-foreground py-8">
 			<div className="container mx-auto px-4">
 				<nav aria-label="Services and engineering" className="mb-8 grid gap-6 border-b border-border/50 pb-8 sm:grid-cols-2">
 					{(["service", "engineering"] as const).map(kind => (

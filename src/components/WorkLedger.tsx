@@ -81,7 +81,7 @@ const DataTable: React.FC<{
 		"Contributions"
 	];
 	return (
-		<details className="rounded-xl border border-border/50 bg-card/20 text-sm">
+		<details id="work-table" className="rounded-xl border border-border/50 bg-card/20 text-sm">
 			<summary className="cursor-pointer select-none rounded-xl px-5 py-3.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
 				Show the last 30 days as a table
 			</summary>
@@ -212,7 +212,7 @@ const WorkLedger: React.FC = () => {
 
 						<SecondaryStats tiles={buildSecondaryTiles(summary, ledger.agentTrackingSince)} />
 
-						<motion.div {...rise(0.1)}>
+						<motion.div id="heatmap" {...rise(0.1)}>
 							<Card className="rounded-2xl border-primary/15 bg-card/40 p-5 shadow-[0_0_80px_-30px_hsl(var(--primary)/0.35)] backdrop-blur-sm md:p-8">
 								<YearHeatmap
 									index={index}
@@ -224,7 +224,7 @@ const WorkLedger: React.FC = () => {
 						</motion.div>
 
 						<div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-							<motion.div {...rise(0.1)} className="lg:col-span-3">
+							<motion.div id="recent-days" {...rise(0.1)} className="lg:col-span-3">
 								<Card className={`${panel} h-full rounded-2xl p-5 md:p-7`}>
 									<RecentDaysChart
 										index={index}
@@ -236,7 +236,7 @@ const WorkLedger: React.FC = () => {
 									/>
 								</Card>
 							</motion.div>
-							<motion.div {...rise(0.15)} className="lg:col-span-2">
+							<motion.div id="breakdown" {...rise(0.15)} className="lg:col-span-2">
 								<Card className={`${panel} h-full rounded-2xl p-5 md:p-7`}>
 									<BucketBreakdown index={index} end={summary.latestDate} buckets={ledger.buckets} />
 									<p className="mt-4 text-xs text-muted-foreground">
@@ -255,7 +255,7 @@ const WorkLedger: React.FC = () => {
 					</div>
 				)}
 
-				<details className="mt-4 text-sm text-muted-foreground">
+				<details id="measurement" className="mt-4 text-sm text-muted-foreground">
 					<summary className="w-fit cursor-pointer rounded px-2 py-2 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
 						How the work log is measured
 					</summary>

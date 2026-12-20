@@ -25,6 +25,7 @@ import { Card } from "@/components/ui/card";
 import { SiWakatime } from "react-icons/si";
 import { TechnologyList } from "@/components/WorkMarks";
 import { FMT } from "@/lib/stats";
+import { slugifyHeading } from "@/lib/article-headings";
 
 interface ExpertiseCardProps {
 	icon: React.ReactNode;
@@ -45,6 +46,7 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 }) => {
 	return (
 		<motion.div
+			id={slugifyHeading(title)}
 			initial={{ opacity: 0, y: 20 }}
 			whileInView={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -173,6 +175,7 @@ const Expertise: React.FC = () => {
 
 				{/* Stats Row */}
 				<motion.div
+					id="stats"
 					initial={{ opacity: 0 }}
 					whileInView={{ opacity: 1 }}
 					transition={{ duration: 0.5 }}
@@ -197,6 +200,7 @@ const Expertise: React.FC = () => {
 
 				{/* Coding Activity Section */}
 				<motion.div
+					id="coding-activity"
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.5, delay: 0.2 }}
@@ -249,6 +253,7 @@ const Expertise: React.FC = () => {
 
 				{/* Tech Stack Section */}
 				<motion.div
+					id="tech-stack"
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.5, delay: 0.3 }}

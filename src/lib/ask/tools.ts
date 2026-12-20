@@ -8,7 +8,9 @@
 // (/api/portfolio-tools) that the page's WebMCP tools call.
 
 import recordJson from "@/data/engineering-record.json";
-import { ids, isPlace, places, validTour, type Place } from "./guide";
+import { ids, isPlace, validTour, type Place } from "./guide";
+import { findDestinations } from "./navigation";
+import { destinationSources, siteDirectory as places } from "./site-directory";
 import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
@@ -39,6 +41,7 @@ export interface ToolOutcome {
 	/** One line for the tool row in the interface. */
 	summary: string;
 	sources: PortfolioSource[];
+	stops?: Place[];
 }
 
 type Args = Record<string, unknown>;
@@ -846,25 +849,28 @@ async function steamListing(_args: Args, signal: AbortSignal): Promise<ToolOutco
 // Registry
 // ---------------------------------------------------------------------------
 
-const stopField = { type: "string", enum: ids };
+// Keep the full set of post and heading IDs out of every model prompt.
+const stopField = { type: "string", description: "An ID returned by find_destination or a shortcut: " + ids.join(", ") };
 const projectField = { type: "string", enum: caseStudySlugs };
 
 function destinationResult(stops: Place[]): ToolOutcome {
 	return {
-		data: stops.map(id => ({ id, ...places[id] })),
+		stops,
+		data: stops.map(id => ({ id, label: places[id].label, href: places[id].href, note: places[id].note })),
 		summary: "Found " + stops.length + " stops",
-		sources: stops.map(id => ({ label: places[id].label, href: places[id].href }))
+		sources: destinationSources(stops)
 	};
 }
 
 export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "find_destination", label: "Found a destination",
-		description: "Find a specific public section, project preview or page. Returns its real link. This only suggests a visit.",
-		parameters: { type: "object", properties: { id: stopField }, required: ["id"], additionalProperties: false },
-		execute: async ({ id }) => {
-			if (!isPlace(id)) throw new ToolInputError("Unknown destination");
-			return destinationResult([id]);
+		description: "Find public pages, articles, categories, headings, project cards or previews by title or topic. Give either query or a known id. Returns the real links and IDs. Ask which one if several match.",
+		parameters: { type: "object", properties: { id: stopField, query: { type: "string", description: "A public title, heading or topic." } }, required: [], additionalProperties: false },
+		execute: async args => {
+			if (isPlace(args.id, places) && !args.query) return destinationResult([args.id]);
+			if (args.query && !args.id) return destinationResult(findDestinations(text(args, "query", 200), places).slice(0, 5));
+			throw new ToolInputError("Provide one known destination ID or a search phrase");
 		}
 	},
 	{
@@ -872,7 +878,7 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 		description: "Suggest an ordered tour of 3 to 5 distinct destinations matching the visitor's interests.",
 		parameters: { type: "object", properties: { stops: { type: "array", items: stopField, minItems: 3, maxItems: 5 } }, required: ["stops"], additionalProperties: false },
 		execute: async ({ stops }) => {
-			if (!validTour(stops)) throw new ToolInputError("Expected three to five distinct stops");
+			if (!validTour(stops, places)) throw new ToolInputError("Expected three to five distinct stops");
 			return destinationResult(stops);
 		}
 	},
@@ -1033,9 +1039,9 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 		execute: async () => {
 			const posts = getAllPosts();
 			return {
-				data: { posts: posts.map(({ slug, title, description, date, tags, readTime }) => ({ slug, title, description, date, tags, readTime, href: `/blog/${slug}` })) },
+				data: { posts: posts.map(({ slug, title, description, date, tags, category, readTime }) => ({ slug, title, description, date, tags, category, readTime, href: `/blog/${slug}` })) },
 				summary: `${posts.length} posts`,
-				sources: [{ label: "Blog", href: "/blog" }]
+				sources: [{ label: "Blog", href: "/blog" }, ...posts.map(post => ({ label: post.title, href: "/blog/" + post.slug }))]
 			};
 		}
 	},
@@ -1112,7 +1118,7 @@ export async function runTool(name: string, rawArgs: unknown, signal: AbortSigna
 			if (!Object.hasOwn(schema.properties, key)) throw new ToolInputError("Unknown argument");
 			const field = schema.properties[key] as { type: string; enum?: unknown[]; minimum?: number; maximum?: number };
 			const valid = field.type === "integer" ? typeof value === "number" && Number.isInteger(value) && value >= (field.minimum ?? 0) && value <= (field.maximum ?? 365)
-				: field.type === "array" ? validTour(value)
+				: field.type === "array" ? validTour(value, places)
 				: typeof value === "string" && value.length <= 500 && !!value.trim() && (!field.enum || field.enum.includes(value));
 			if (!valid) throw new ToolInputError("Invalid argument");
 		}

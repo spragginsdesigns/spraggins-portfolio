@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { slugifyHeading } from "@/lib/article-headings";
 
 export interface LegalSection {
 	id?: string;
@@ -36,7 +37,7 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections }: 
 					<div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">{intro}</div>
 
 					{sections.map((section) => (
-						<section key={section.heading} id={section.id} className="mt-10 scroll-mt-28">
+						<section key={section.heading} id={section.id ?? slugifyHeading(section.heading)} className="mt-10 scroll-mt-28">
 							<h2 className="font-poppins text-2xl font-semibold tracking-tight">{section.heading}</h2>
 							<div className="mt-3 space-y-3 leading-relaxed text-muted-foreground">{section.body}</div>
 						</section>

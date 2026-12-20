@@ -13,6 +13,7 @@ import MembershipReplay from "@/components/MembershipReplay";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
 import { getEngineeringPage } from "@/lib/engineering-pages";
+import { slugifyHeading } from "@/lib/article-headings";
 import { projects } from "@/lib/projects";
 import { NavigationIcon } from "@/components/NavigationIcon";
 import { ProjectIcon } from "@/components/ProjectIcon";
@@ -72,7 +73,7 @@ function GalleryIcon({ label }: { label?: string }) {
 
 function IndependentProjects() {
 	return (
-		<nav className={styles.showcase} aria-label="Featured independent projects">
+		<nav id="featured-independent" className={styles.showcase} aria-label="Featured independent projects">
 			{([
 				{ href: "#tab-sweep", icon: "tab-sweep", src: projects.tabs.image, label: "Tab Sweep" },
 				{ href: "#filesteward", icon: "filesteward", src: "/images/work/filesteward-review.webp", label: "FileSteward AI" },
@@ -171,7 +172,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 
 						<div className={styles.readingLayout}>
 							<aside className={styles.rail}>
-								<nav aria-labelledby="chapter-nav-title">
+								<nav id="chapters" aria-labelledby="chapter-nav-title">
 									<p className={styles.eyebrow} id="chapter-nav-title">In this case study</p>
 									<ul>
 										<li><a href="#milestones"><ChapterIcon id="milestones" />Milestones <ArrowDown size={13} aria-hidden="true" /></a></li>
@@ -211,7 +212,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 													<Fragment key={src}>
 														<input className="sr-only" type="radio" name={section.id} id={section.id + index} defaultChecked={index === 0} />
 														<label htmlFor={section.id + index}><GalleryIcon label={label} />{label}</label>
-														<figure className={styles.figure}>
+														<figure id={section.id + "-" + slugifyHeading(label ?? String(index))} data-gallery-panel className={styles.figure}>
 															<a href={src} aria-label={`View full-size ${label} screenshot`}>
 																<Image src={src} alt={alt} width={1280} height={800} sizes="(max-width: 800px) 92vw, 900px" />
 															</a>

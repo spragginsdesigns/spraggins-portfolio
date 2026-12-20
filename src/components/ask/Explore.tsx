@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight, Monitor, Smartphone, Globe, Puzzle, ChevronDown } from "lucide-react";
 import { projects, type Project } from "@/lib/projects";
 import { profiles, relatedProjects } from "@/lib/ask/explore";
-import { audienceTour, places, type Place } from "@/lib/ask/guide";
+import { audienceTour, type Directory, type Place } from "@/lib/ask/guide";
 import css from "./Explore.module.css";
 
 const platforms = {
@@ -44,6 +44,7 @@ export function TourPicker({start}: {start: (ids: Place[]) => void}) {
 }
 
 interface Props {
+	directory: Directory;
 	story?: string;
 	question: string;
 	current?: Place;
@@ -54,11 +55,11 @@ interface Props {
 	latest: boolean;
 }
 
-export function Explore({question,current,stops,story,visit,start,ask,latest}: Props) {
+export function Explore({directory: places,question,current,stops,story,visit,start,ask,latest}: Props) {
 	const ids = relatedProjects(question,current);
 	const timeline = story?.split("\n\n");
 	const mistake = /mistake|own bug/i.test(question);
-	const tour = stops && stops.length > 1 ? stops : audienceTour(question);
+	const tour = stops ? (stops.length > 1 ? stops : undefined) : audienceTour(question);
 	const target = stops?.[0];
 	const suggestions = mistake ? ["What went wrong during LineCrush App Review?", "What broke on Steam Deck in Gunmetal Orbit?"] : ids.length ? [
 		...ids.map(id => profiles[id].question),

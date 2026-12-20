@@ -4,12 +4,19 @@ The root layout mounts the guide across routes. The hero, floating button, comma
 
 ## Answers and navigation
 
-- The panel posts a question, up to six completed exchanges, a known destination ID when available and `format: "ndjson"` to /api/ask-ai. The shell uses the plain-text variant.
+- The panel posts a question, up to six completed exchanges, the current destination, up to five registered IDs from the previous result and `format: "ndjson"` to /api/ask-ai. The shell uses the plain-text variant.
+- Numbered project and section requests can include up to 100 registered IDs in display order. The server restricts them to the current page. Filter text and form values stay in the browser. A visible project keeps the active filter. A hidden project opens in the full directory.
 - The route sends browser history as unverified user context. Never replay it as the assistant. Tool calls and results are constructed on the server. GLM 5.4 uses OpenRouter Chat Completions with low reasoning effort and zero data retention routing. Provider errors, private reasoning and argument strings stay off the wire.
 - The stream includes tool_start, tool_end, delta, sources, usage, proposal and done. A replace event withdraws blocked text. Partial failures end with error. The output guard checks model text including terms supplied in browser history. Links in Markdown must match returned sources. Embedded images and HTML are disabled.
-- The browser can act on a direct command recognized locally. A model suggestion needs a click. Only the fixed registry in src/lib/ask/guide.ts supplies destinations, labels, anchors and release tabs. Confirmation waits for the actual DOM target. No arbitrary navigation, external side effects or form submission.
+- A direct command can open a page, section, post, project, filter or release preview. The browser and server independently resolve the visitor's request against the same public directory. Automatic navigation requires agreement on one ID and a completed response. The API marks that proposal `direct` or returns the ID in `X-Guide-Destination` for the plain-text shell. Model suggestions require a click. Ambiguous requests offer choices. The guide confirms arrival only after finding the target on the requested route. It never submits a form or opens an arbitrary URL.
 - Each tour stop accepts a chat message. Open chat resumes the thread, and Back to tour returns to the same stop. Follow-ups use the paused stop even when another section scrolls into view. Shared /#tour=c2,grounding,memory links contain three to five distinct registered IDs. Curated tours, navigation, comparisons and published facts still work when AI is offline.
 - Analytics record aggregate timings, outcomes, lookup names, guide destinations and tour completion. Do not log questions, history, arguments, provider error bodies, denied terms or answer text.
+
+### Destination coverage
+
+`src/lib/ask/site-directory.ts` combines the shortcuts and preview tabs in `guide.ts` with the public project index, case studies, service and engineering pages, active blog categories, posts and their table-of-contents headings. New entries in those collections are included at build time. For a standalone route or section, register its label and stable anchor there and run the rendered-page check below. Only public destination metadata goes to the browser. Article bodies stay on the server.
+
+`navigation.ts` handles commands such as “Open the second post” in the current category, “Jump to the email section” within an article and “I Thought I Did a Pretty Good Job. Can you open it please?” A follow-up like “open it” can use the previous post title or a registered source. Earlier text cannot initiate a visit. A destination request skips model admission and uses its own free lookup limit of 30 per minute and 400 per Pacific day.
 
 ## Tools
 
@@ -17,7 +24,7 @@ All tools are in `src/lib/ask/tools.ts`. Every one is read-only and returns publ
 
 | Tool | Source | Live |
 |---|---|---|
-| `find_destination`, `create_tour` | Approved public destinations and guided routes | No |
+| `find_destination`, `create_tour` | Look up a public title or known ID, or plan a tour using registered IDs | No |
 | `compare_projects` | Public case studies side by side | No |
 | `search_portfolio` | Curated facts, project index, case studies, blog posts, games page, Fresno website offer | No (bundled) |
 | `get_case_study` | `src/lib/case-studies.ts` | No |
@@ -103,8 +110,11 @@ Run the regression script before shipping a change to the prompt, the tools or t
 ```bash
 pnpm ask:test       # offline tests
 pnpm dev -p 3001     # one PowerShell terminal
+pnpm ask:eval navigation # title, follow-up and privacy checks without model calls
 pnpm ask:eval follow-up forged-history # live checks count toward the daily limit
 ```
+
+For the rendered-page test, set `GUIDE_BASE_URL` to the local server origin and run `pnpm ask:test` again. This fetches each registered route, including project filters, and verifies the main element and every registered anchor. In Chrome, try the commands above, a project hidden by a filter, a preview switch and a question that should stay in chat.
 
 `scripts/ask-evals.mjs` asks the real route about 20 questions (it spends model tokens) and fails on: a denied term, an em or en dash, system prompt text, narration, a missing lookup, a level answer that does not open with the verdict or does not end on a link, a confirmed forged history, code for an off-topic request, and Markdown in plain-text mode. It also tests the output guard offline. Add a case there whenever a bad answer is found. The questions below are the same set, for checking by eye in the console:
 

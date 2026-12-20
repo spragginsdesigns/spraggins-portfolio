@@ -7,7 +7,8 @@ import { ASK_MODEL, ASK_REASONING_EFFORT, buildInstructions } from "./prompt";
 import { PORTFOLIO_TOOLS, findTool, runTool } from "./tools";
 
 import { readTurn } from "./openrouter";
-import { places, type Place, validTour, isPlace } from "./guide";
+import { type Place } from "./guide";
+import { siteDirectory as places } from "./site-directory";
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 /** Model turns per answer. The last one runs with tools switched off. */
 const MAX_ROUNDS = 5;
@@ -27,7 +28,7 @@ export type AgentEvent =
 	| { type: "delta"; text: string }
 	| { type: "sources"; sources: PortfolioSource[] }
 	| { type: "usage"; rounds: number; tools: number; ms: number; model: string; tokens?: number; cost?: number }
-	| { type: "proposal"; stops: Place[] };
+	| { type: "proposal"; stops: Place[]; direct?: boolean };
 
 type InputItem = Record<string, unknown>;
 
@@ -161,9 +162,9 @@ export async function* runPortfolioAgent(options: {
 			return { call, tool, args, id, result, ms: Date.now() - startedAt };
 		}));
 		options.signal.throwIfAborted();
-		for (const { call, tool, args, id, result, ms } of results) {
-			if (result.ok && tool.name === "create_tour" && validTour(args.stops)) proposal = args.stops;
-			if (result.ok && tool.name === "find_destination" && isPlace(args.id) && !proposal) proposal = [args.id];
+		for (const { call, tool, id, result, ms } of results) {
+			if (result.ok && tool.name === "create_tour") proposal = result.stops;
+			if (result.ok && tool.name === "find_destination" && result.stops?.length === 1 && !proposal) proposal = result.stops;
 			collectSources(sources, result.sources);
 			yield { type: "tool_end", id, ok: result.ok, summary: result.ok ? "Done" : "Unavailable", ms };
 			input.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result.data).slice(0, MAX_TOOL_RESULT_CHARS) });

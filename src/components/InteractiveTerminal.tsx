@@ -2,7 +2,7 @@
 
 import { trackPortfolioEvent } from "@/components/PortfolioAnalytics";
 
-import { currentArticle, readingPosition } from "./ask/reading";
+import { currentArticle, navigationOrder, readingPosition } from "./ask/reading";
 
 import dynamic from "next/dynamic";
 import {
@@ -38,7 +38,8 @@ import { profiles, relatedProjects } from "@/lib/ask/explore";
 import { Explore, TourPicker } from "./ask/Explore";
 import { Dictate, ReadAloud } from "./ask/Voice";
 import AnswerMarkdown, { CopyButton } from "./ask/AnswerMarkdown";
-import { directRequest, isPlace, places, tours, validTour, placeForHref, type Place } from "@/lib/ask/guide";
+import { isPlace, tours, validTour, placeForHref, type Directory, type Place } from "@/lib/ask/guide";
+import { resolveNavigation } from "@/lib/ask/navigation";
 import type { Launch } from "./ask/Guide";
 import styles from "./ask/Guide.module.css";
 import { useRouter, usePathname } from "next/navigation";
@@ -52,6 +53,7 @@ const MAX_QUESTION_LENGTH = 500;
 const HISTORY_TURNS = 6;
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
+	find_destination: ArrowUpRight,
 	search_portfolio: Search,
 	get_case_study: FileText,
 	get_engineering_stats: BarChart3,
@@ -92,6 +94,7 @@ interface Answer {
 	elapsedMs?: number;
 	error?: string;
 	stops?: Place[];
+	navigation?: boolean;
 	usage?: { model: string; tokens?: number; cost?: number; rounds: number };
 }
 
@@ -161,6 +164,7 @@ function TourArt({ index }: { index: number }) {
 }
 
 interface Props {
+	directory: Directory;
 	open: boolean;
 	launch: Launch;
 	current?: Place;
@@ -170,7 +174,7 @@ interface Props {
 	start: (stops: Place[]) => void;
 }
 
-export default function InteractiveTerminal({ open, launch, current, tourProgress, close, visit, start }: Props) {
+export default function InteractiveTerminal({ directory: places, open, launch, current, tourProgress, close, visit, start }: Props) {
 	const router = useRouter();
 	const panel = useRef<HTMLDivElement>(null);
 	const handled = useRef<Launch>();
@@ -216,6 +220,12 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 	const ask = async (rawQuestion: string, retry?: Answer) => {
 		const nextQuestion = rawQuestion.trim();
 		if (!nextQuestion || controllerRef.current) return;
+		// The terminal is a view of this panel, not a page or a command to run.
+		if (!retry && /^(?:(?:can|could|would) you |please )?(?:open|show me|switch to|go to) (?:the )?(?:portfolio )?(?:shell|terminal|\/#terminal)(?: please)?[.!?]*$/i.test(nextQuestion)) {
+			setQuestion("");
+			setShellOpen(true);
+			return;
+		}
 		trackPortfolioEvent("ask");
 		const controller = new AbortController();
 		const requestId = ++requestIdRef.current;
@@ -232,10 +242,16 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		// A retry keeps only the turns that came before the one being retried.
 		const prior = answersRef.current;
 		const earlier = retry ? prior.slice(0, prior.findIndex((item) => item.id === retry.id)) : prior;
-		const history = earlier
+		const completedTurns = earlier
 			.filter((item) => item.status === "complete" && item.text.trim())
-			.slice(-HISTORY_TURNS)
-			.map((item) => ({ question: item.question, answer: item.text }));
+			.slice(-HISTORY_TURNS);
+		const history = completedTurns.map(item => ({ question: item.question, answer: item.text.slice(0, 1800) }));
+		const previous = completedTurns.at(-1);
+		const references = previous?.stops ?? previous?.sources
+			.map(source => placeForHref(source.href, source.label, places))
+			.filter((id): id is Place => !!id).slice(0, 5);
+		const order = tourProgress ? undefined : navigationOrder(nextQuestion, places);
+		const navigation = resolveNavigation(nextQuestion, places, { current, previous: history.at(-1), references, order });
 
 		controllerRef.current = controller;
 		followOutputRef.current = true;
@@ -261,7 +277,8 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 			const response = await fetch("/api/ask-ai", {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
-				body: JSON.stringify({ question: nextQuestion, history, current, article: tourProgress ? undefined : readingPosition(), format: "ndjson" }),
+				body: JSON.stringify({ question: nextQuestion, history, current, references, order: navigation ? order : undefined,
+					article: tourProgress ? undefined : readingPosition(), format: "ndjson" }),
 				signal: controller.signal,
 			});
 			if (!response.ok) {
@@ -310,8 +327,8 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 					update({ text, status: "writing" });
 				}
 				if (record.type === "usage") update({ usage: record });
-				if (record.type === "proposal" && (validTour(record.stops) || (Array.isArray(record.stops) && record.stops.length === 1 && isPlace(record.stops[0])))) {
-					approved = record.stops.length === 1 ? record.stops[0] : undefined;
+				if (record.type === "proposal" && (validTour(record.stops, places) || (Array.isArray(record.stops) && record.stops.length === 1 && isPlace(record.stops[0], places)))) {
+					approved = record.direct === true && record.stops.length === 1 ? record.stops[0] : undefined;
 					update({ stops: record.stops });
 				}
 				if (record.type === "sources") update({ sources: readSources(record.sources) });
@@ -331,10 +348,10 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 				}
 			}
 			if (!completed || !text.trim()) throw new Error("The connection ended before the answer finished. Please try again.");
-			update({ status: "complete", tools: settledTools(), elapsedMs: Date.now() - answer.startedAt });
+			update({ status: "complete", tools: settledTools(), navigation: !!navigation && !withheld, elapsedMs: Date.now() - answer.startedAt });
 			if (requestIdRef.current === requestId) {
 				setAnnouncement("Answer complete. Source links follow the answer.");
-				const id = directRequest(nextQuestion);
+				const id = navigation?.length === 1 ? navigation[0] : undefined;
 				if (id && id === approved && !controller.signal.aborted && !retry && !withheld) void visit(id);
 			}
 		} catch (error) {
@@ -440,7 +457,13 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 	const suggestions = articleTitle ? [
 		"What is this article about?",
 		"Explain this section.",
-		"What did Austin learn in this post?"
+		"What did Austin learn in this post?",
+		"Show me the table of contents"
+	] : pathname === "/blog" || pathname?.startsWith("/blog/category/") ? [
+		"Open the first post",
+		"Show me all projects",
+		"What did Austin personally build?",
+		"How does Austin work with agents?"
 	] : [
 		current ? "Tell me more about " + places[current].label : "What did Austin personally build?",
 		selected ? profiles[selected].question : "When did Austin decide to use less AI?",
@@ -456,11 +479,11 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 		}}
 		onClick={event => {
 			const href = (event.target as HTMLElement).closest("a")?.getAttribute("href");
-			if (!href?.startsWith("/") || event.ctrlKey || event.metaKey) return;
+			if (!href?.startsWith("/") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 			event.preventDefault();
-			const id = placeForHref(href, (event.target as HTMLElement).closest("a")?.textContent ?? "");
+			const id = placeForHref(href, (event.target as HTMLElement).closest("a")?.textContent ?? "", places);
 			if (id) void visit(id);
-			else { close(); router.push(href); }
+			else if (/^\/(?![\\/])/.test(href)) { close(); router.push(href); }
 		}}>
 		<header className={styles.bar}>
 			{!shellOpen && <span className={styles.mark}><Sparkles size={20}/></span>}
@@ -474,7 +497,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 			<button title={shellOpen ? "Back to guide" : "Open terminal"} aria-label={shellOpen ? "Back to guide" : "Open terminal"} disabled={isBusy} onClick={() => shellOpen ? backToGuide() : setShellOpen(true)}><Terminal size={17}/></button>
 			<button aria-label="Close guide" onClick={close}><X size={20}/></button>
 		</header>
-		{shellOpen ? (open && <PortfolioShell close={close} guide={backToGuide} visit={visit} start={start}/>) : <>
+		{shellOpen ? (open && <PortfolioShell directory={places} current={current} close={close} guide={backToGuide} visit={visit} start={start}/>) : <>
 			{tourProgress && <button className={styles.resumeTour} onClick={close}>
 				<ArrowLeft size={15}/> Back to tour <span>{tourProgress}</span>
 			</button>}
@@ -486,7 +509,7 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 			}}>
 				{!answers.length && <>
 					<h2>{tourProgress && current ? places[current].label : "Chat about Austin’s work"}</h2>
-					<p className="mb-5">{tourProgress ? "Ask about this stop or pick up another topic. Your tour is paused." : "Ask a question, follow up, or start a tour."}</p>
+					<p className="mb-5">{tourProgress ? "Ask about this stop or pick up another topic. Your tour is paused." : "Ask a question, open any page or section by name, or start a tour."}</p>
 					{!tourProgress && <div className={styles.choices}>{tours.map((t, i) => <button key={t.label} onClick={() => start(t.stops)}>
 						<TourArt index={i}/><span>{t.label}</span>{t.stops.length} stops
 					</button>)}</div>}
@@ -498,13 +521,13 @@ export default function InteractiveTerminal({ open, launch, current, tourProgres
 					<div className={styles.bubble}>{answer.question}</div>
 					<div className={styles.author}><Sparkles size={16}/> Portfolio guide</div>
 					{answer.status === "waiting" && <WorkingLine startedAt={answer.startedAt} label={answer.tools.at(-1)?.label ?? "Checking public work"}/>}
-					{answer.text && <div data-answer><AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/></div>}
-					{answer.status === "complete" && (answer.sources.length > 0 || answer.stops) &&
-						<Explore question={answer.question} current={answer.context} stops={answer.stops} visit={visit} start={start}
+					{answer.text && !(answer.navigation && answer.sources.length === 1) && <div data-answer><AnswerMarkdown text={answer.text} streaming={answer.status === "writing"} links={answer.sources.map(s => s.href)}/></div>}
+					{answer.status === "complete" && !answer.navigation && (answer.sources.length > 0 || answer.stops) &&
+						<Explore directory={places} question={answer.question} current={answer.context} stops={answer.stops} visit={visit} start={start}
 							story={answer.tools.some(t => t.id === "curated-story" && t.status === "done") ? answer.text : undefined}
 							ask={ask} latest={!isBusy && answer === answers.at(-1)}/>}
 					<div className={styles.sources}>{answer.sources.map(s => <a href={s.href} key={s.href} {...(s.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{s.label}<ArrowUpRight size={12}/></a>)}</div>
-					{answer.status === "complete" && <div className={styles.info}>
+					{answer.status === "complete" && !answer.navigation && <div className={styles.info}>
 						<details><summary>Details <ChevronDown size={14}/></summary>
 							<p>{answer.usage?.model ?? "Portfolio facts"} · {formatDuration(answer.elapsedMs ?? 0)}</p>
 							{answer.usage?.rounds ? <p>{answer.usage.rounds} model calls · {answer.usage.tokens ?? "Unknown"} tokens {typeof answer.usage.cost === "number" && " · $" + answer.usage.cost.toFixed(5)}</p> : <p>Using published portfolio text. Live AI is unavailable.</p>}

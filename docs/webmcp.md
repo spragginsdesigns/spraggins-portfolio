@@ -8,7 +8,7 @@ On a portfolio page, an agent can locate a project, compare it with another, and
 
 | Tool | Example input | Result or effect |
 | --- | --- | --- |
-| `find_destination` | `{"id":"sureword"}` | Destination label and internal link |
+| `find_destination` | `{"id":"sureword"}` or `{"query":"Pretty Good Job"}` | Registered IDs, public labels and internal links for matching pages, posts, projects and sections |
 | `create_tour` | `{"stops":["work","linecrush","sureword"]}` | Ordered plan for three to five stops |
 | `compare_projects` | `{"first":"sureword","second":"linecrush"}` | Two project summaries |
 | `search_portfolio` | `{"query":"SureWord"}` | Ranked public matches |

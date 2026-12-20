@@ -8,13 +8,16 @@ import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { fallbackSources, privateQuestion } from "@/lib/ask/fallback";
 import { resolveArticle } from "@/lib/ask/article";
 import { storyFallback } from "@/lib/ask/story-fallback";
-import { directRequest, requestedTour, isPlace, type Place } from "@/lib/ask/guide";
+import { requestedTour, isPlace, type Place } from "@/lib/ask/guide";
+import { resolveNavigation } from "@/lib/ask/navigation";
+import { destinationSources, siteDirectory } from "@/lib/ask/site-directory";
 import { type PortfolioSource } from "@/lib/portfolio-answers";
 
 export const config = { maxDuration: 60, api: { bodyParser: { sizeLimit: "64kb" } } };
 
 const LIMITS = {
 	rate: { perMinute: 8, perDay: 20 },
+	navigation: { perMinute: 30, perDay: 400 },
 	questionLength: 500,
 	historyTurns: 6,
 	historyAnswerLength: 1800,
@@ -76,14 +79,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 
 	const client = clientKey(req);
-	const command = body?.format === "ndjson" ? directRequest(question) : undefined;
+	const structured = body?.format === "ndjson";
+	const current = isPlace(body.current, siteDirectory) ? body.current : undefined;
+	const history = readHistory(body?.history);
+	const references: Place[] = Array.isArray(body.references)
+		? body.references.slice(0, 5).filter((id: unknown) => isPlace(id, siteDirectory)) : [];
+	const order: Place[] | undefined = Array.isArray(body.order)
+		? body.order.slice(0, 100).filter((id: unknown) => isPlace(id, siteDirectory)) : undefined;
 	const restricted = privateQuestion(question);
-	const localKey = command || restricted ? undefined : localChatKey(req);
-	const apiKey = command || restricted ? undefined : localKey || process.env.OPENROUTER_API_KEY;
+	const navigation = restricted ? undefined : resolveNavigation(question, siteDirectory, {
+		current, previous: history.at(-1), references, order
+	});
+	const localKey = navigation || restricted ? undefined : localChatKey(req);
+	const apiKey = navigation || restricted ? undefined : localKey || process.env.OPENROUTER_API_KEY;
 	const budget = localKey || !apiKey ? { verdict: "offline", release: undefined }
 		: await admit("ask", client, LIMITS.rate);
 	if (budget.verdict === "offline") {
-		const rate = checkRateLimit(command ? "navigation" : "ask", client, LIMITS.rate);
+		const rate = navigation ? checkRateLimit("navigation", client, LIMITS.navigation) : checkRateLimit("ask", client, LIMITS.rate);
 		if (!rate.allowed) budget.verdict = rate.daily ? "day" : "minute";
 	}
 	if (localKey && budget.verdict === "offline") {
@@ -100,11 +112,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			: budget.verdict === "busy" ? "An answer is already running. Please wait." : "Please wait a minute before asking again.";
 		return res.status(429).json({ error });
 	}
-	const current = isPlace(body.current) ? body.current : undefined;
-	const article = restricted || command ? undefined : resolveArticle(body.article, question);
-	const history = readHistory(body?.history);
+	const article = restricted || navigation ? undefined : resolveArticle(body.article, question);
 	// The command-line shell sends no format and prints the stream as plain text.
-	const structured = body?.format === "ndjson";
+	if (!structured && navigation?.length === 1) res.setHeader("X-Guide-Destination", navigation[0]);
 	res.writeHead(200, {
 		"Content-Type": structured ? "application/x-ndjson; charset=utf-8" : "text/plain; charset=utf-8",
 		"Cache-Control": "no-store, no-transform",
@@ -123,7 +133,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (structured) res.write(`${JSON.stringify(event)}\n`);
 		else if (event.type === "delta") res.write(event.text);
 	};
-	let stops: Place[] | undefined = requestedTour(question);
+	let stops: Place[] | undefined = navigation ? (navigation.length === 1 ? navigation : undefined) : requestedTour(question);
 	const guard = new OutputGuard("");
 	const release = (text: string) => { if (text) write({ type: "delta", text }); };
 
@@ -198,11 +208,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 		write({ type: "delta", text: `\n\n${INCOMPLETE_ANSWER}` });
 	}
-	if (!sentAnswer) {
+	if (navigation) {
+		outcome = "curated";
+		const choices = destinationSources(navigation.slice(0, 5));
+		const text = choices.length === 1 ? choices[0].label
+			: choices.length ? "Which one would you like to open?" : "Which page, post or section would you like to open?";
+		write({ type: "delta", text });
+		write({ type: "sources", sources: choices });
+	} else if (!sentAnswer) {
 		// No key or the model failed before writing: answer from the curated facts.
 		outcome = "curated";
 		const passage = article?.specific && !stops ? { text: article.fallback, sources: [article.source] } : undefined;
-		const story = command || restricted || stops || passage ? undefined : await storyFallback(question, history, event => {
+		const story = restricted || stops || passage ? undefined : await storyFallback(question, history, event => {
 			if (event.type === "tool_start") toolNames.push(event.name);
 			write(event);
 		});
@@ -210,10 +227,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		write({ type: "delta", text: fallback.text });
 		write({ type: "sources", sources: fallback.sources });
 	}
-	if (structured && !restricted && outcome !== "incomplete") {
-		if (!stops && command) stops = [command];
-		if (stops) write({ type: "proposal", stops });
-	}
+	if (structured && !restricted && outcome !== "incomplete" && stops) write({ type: "proposal", stops, direct: navigation?.length === 1 });
 	if (!structured && sources.length) {
 		write({ type: "delta", text: `\n\n${sources.slice(0, PLAIN_TEXT_SOURCES).map(({ label, href }) => `${label}: ${href}`).join("\n")}` });
 	}

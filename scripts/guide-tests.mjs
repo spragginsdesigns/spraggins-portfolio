@@ -59,6 +59,168 @@ const { caseStudies } = await import("../src/lib/case-studies.ts");
 const { FMT, STATS, GUNMETAL_ORBIT, STUDIO } = await import("../src/lib/stats.ts");
 const { replay, sequences } = await import("../src/lib/membership-replay.ts");
 const { workIndex, workAreas, workUrl, isWorkArea, filterWork } = await import("../src/lib/work-index.ts");
+const { siteDirectory, directoryData, destinationSources } = await import("../src/lib/ask/site-directory.ts");
+const { resolveNavigation } = await import("../src/lib/ask/navigation.ts");
+const { buildDirectory, placeForHref } = await import("../src/lib/ask/guide.ts");
+const { getAllPosts, getPostBySlug, getActiveCategories } = await import("../src/lib/blog.ts");
+const { articleSections } = await import("../src/lib/article-headings.ts");
+const { default: sitemap } = await import("../src/app/sitemap.ts");
+const at = href => placeForHref(href, undefined, siteDirectory);
+const targets = (question, page = "/blog", context = {}) =>
+	resolveNavigation(question, siteDirectory, { current: at(page), ...context })?.map(id => siteDirectory[id].href);
+const interview = "/blog/2026-12-19-i-thought-i-did-a-pretty-good-job";
+const screenshotRequest = "I thought I did a pretty good job. Looks like a good one. Can you open it please?";
+
+test("the visitor can name a post before the command or refer to the previous answer", () => {
+	for (const question of [screenshotRequest, "Can you please open the Pretty Good Job post?", "Take me to I Thought I Did a Pretty Good Job", "Open " + interview]) {
+		assert.deepEqual(targets(question), [interview], question);
+	}
+	const previous = { question: "What's that interview post called?", answer: "I Thought I Did a Pretty Good Job" };
+	assert.deepEqual(targets("Open it please", "/blog", { previous, references: ["blog"] }), [interview]);
+	assert.deepEqual(targets("I thought I did a pretty good job looks like a good one can you open it please"), [interview]);
+	assert.deepEqual(targets("Open it", "/blog", {previous:{question:"Tell me about I Thought I Did a Pretty Good Job", answer:"Also see No Humans in the Merge Loop."}}), [interview]);
+	assert.deepEqual(targets("Take me there", "/", { references: [at(interview)] }), [interview]);
+	assert.deepEqual(targets("Open that one", "/", { references: ["constructor", "https://example.org"] }), []);
+	assert.deepEqual(targets("Open it", "/", { references: ["resume", "contact"] }), ["/resume", "/#contact"]);
+	assert.deepEqual(targets("Show me the second one", "/", { references: ["resume", "contact"] }), ["/#contact"]);
+	assert.deepEqual(targets("Jump to the email section", interview), [interview + "#the-email"]);
+	assert.deepEqual(targets("Go to the next section", interview + "#the-email"), [interview + "#what-i-took-from-it"]);
+	assert.deepEqual(targets("Go to the top", interview + "#the-email"), [interview]);
+});
+
+test("unavailable AI still offers the article and a later explicit command opens it", () => {
+	const question = "What's the post I Thought I Did a Pretty Good Job about?";
+	assert.equal(targets(question), undefined);
+	const result = fallbackSources(question, "", "blog");
+	assert.equal(result.sources[0].href, interview);
+	assert.deepEqual(targets("Open it", "/blog", {previous: {question, answer:result.text}}), [interview]);
+	assert.equal(fallbackSources("What's his newest interview post?", "", "blog").sources[0].href,
+		"/blog/" + getAllPosts().find(post => post.category === "interviews").slug);
+});
+
+test("duplicate headings show their parent pages and require a choice", () => {
+	const ids = resolveNavigation("Open milestones", siteDirectory);
+	const choices = destinationSources(ids);
+	assert.equal(choices.length, Object.keys(caseStudies).length);
+	assert.equal(new Set(choices.map(item => item.label)).size, choices.length);
+	assert.match(choices[1].label, /SureWord/);
+	assert.deepEqual(targets("Open the second one", "/", { references:ids }), [choices[1].href]);
+	assert.deepEqual(targets("Open milestones", "/work/sureword"), ["/work/sureword#milestones"]);
+});
+
+test("positional requests follow the rendered cards and headings on this page", () => {
+	const games = filterWork("games", "").map(project => at("/work#" + project.id));
+	const page = "/work?area=games";
+	assert.deepEqual(targets("Open the first project", page, {order:games}), ["/work#gunmetal-orbit"]);
+	assert.deepEqual(targets("Show me the second one", page, {order:games, references:[at(page)]}), ["/work#react-steam-deck"]);
+	assert.deepEqual(targets("Open the first project", page, {order:["constructor", "contact", ...games]}), ["/work#gunmetal-orbit"]);
+	assert.deepEqual(targets("Open the first project", page, {order:[]}), []);
+	assert.deepEqual(targets("Open the 7th project", page, {order:games}), []);
+	const chapters = [at("/work/linecrush#milestones"), "c2", at("/work/linecrush#trading-infrastructure")];
+	assert.deepEqual(targets("Open the next section", "/work/linecrush#milestones", {order:chapters}), ["/work/linecrush#c2"]);
+	assert.deepEqual(targets("Open the previous section", "/work/linecrush#c2", {order:chapters}), ["/work/linecrush#milestones"]);
+});
+
+test("post titles, article headings and category order come from published content", () => {
+	const posts = getAllPosts();
+	for (const post of posts) {
+		const path = "/blog/" + post.slug;
+		assert.deepEqual(targets("Open " + post.title), [path]);
+		for (const { heading } of articleSections(getPostBySlug(post.slug).content)) {
+			assert.deepEqual(targets("Jump to " + heading.text, path), [path + "#" + heading.id], heading.text);
+		}
+	}
+	for (const category of getActiveCategories(posts)) {
+		const path = "/blog/category/" + category;
+		assert.deepEqual(targets("Switch to " + category), [path]);
+		const visible = posts.filter(post => post.category === category);
+		for (const [i, post] of visible.entries()) assert.deepEqual(targets("Open number " + (i+1), path), ["/blog/" + post.slug]);
+	}
+	assert.deepEqual(targets("Open his latest blog post"), ["/blog/" + posts[0].slug]);
+	assert.deepEqual(targets("Open the newest interview post"), ["/blog/" + posts.find(p => p.category === "interviews").slug]);
+	assert.deepEqual(targets("Open an interview post"), posts.filter(p => p.category === "interviews").map(p => "/blog/" + p.slug));
+	assert.deepEqual(targets("Open the interview category"), ["/blog/category/interviews"]);
+	assert.deepEqual(targets("The first post looks interesting, can you open it?"), ["/blog/" + posts[0].slug]);
+});
+
+test("every public page, project and section is a validated, addressable destination", async () => {
+	assert.deepEqual(buildDirectory(JSON.parse(JSON.stringify(directoryData))), siteDirectory);
+	for (const { url } of sitemap()) assert.ok(at(new URL(url).pathname), url);
+	for (const path of ["/privacy", "/privacy/tab-sweep", "/terms"]) assert.ok(at(path), path);
+	for (const item of workIndex) assert.ok(at("/work#" + item.id), item.name);
+	for (const [slug, study] of Object.entries(caseStudies)) {
+		for (const section of study.sections) assert.ok(at("/work/" + slug + "#" + section.id), section.id);
+	}
+	for (const [id, { label, href }] of Object.entries(siteDirectory)) {
+		assert.match(href, /^\/(?!\/)[a-z0-9/-]*(?:\?area=[a-z]+|#[a-z0-9-]+)?$/);
+		assert.deepEqual(resolveNavigation("Open " + label, siteDirectory, { current: at(href.split(/[?#]/)[0]) }), [id], href);
+		const result = await runTool("find_destination", { id }, AbortSignal.timeout(1000));
+		assert.ok(result.ok, id);
+		assert.equal(result.sources[0].href, href);
+	}
+	const byTitle = await runTool("find_destination", {query:"Pretty Good Job"}, AbortSignal.timeout(1000));
+	assert.deepEqual(byTitle.stops, [at(interview)]);
+	assert.ok(validTour(["blog", at(interview), at("/privacy")], siteDirectory));
+});
+
+test("natural navigation keeps close names, previews and partial titles distinct", () => {
+	for (const [question, href] of [
+		["Open contact", "/#contact"], ["Scroll to the contact form", "/#contact-form"],
+		["Open the teaching section", "/#teaching"], ["Go to education", "/#education"],
+		["Open the Tab Sweep rename screenshot", "/work/independent#tab-sweep-rename"],
+		["Open /images/work/tab-sweep-automatic.jpg", "/work/independent#tab-sweep-auto-cleanup"],
+		["Open /#faith", "/faith"], ["Open /work/sureword#case-study", "/work/sureword"],
+		["Go home", "/"], ["Can I see his CV?", "/resume"],
+		["Open the C2 section of the LineCrush case study", "/work/linecrush#c2"],
+		["Open the project directory", "/work"], ["Open Proof Market", "/work#proof-market"],
+		["Show me mobile projects", "/work?area=mobile"], ["Open the games page", "/games"],
+		["Show me the LineCrush iOS apps", "/work/linecrush#native-apps"],
+		["Open the LineCrush case study", "/work/linecrush"],
+		["Show me the SureWord notes and accessibility section", "/work/sureword#notes-accessibility"],
+		["Take me to his résumé", "/resume"], ["Open the résumé PDF", "/resume#resume-pdf"],
+		["Open the API integration service", "/services/api-integration"],
+		["Open AI engineering", "/engineering/ai-agents"], ["Go to the Tab Sweep privacy policy", "/privacy/tab-sweep"],
+		["Go to the FAQ", "/local-websites#faq"], ["Show me the heatmap", "/#heatmap"]
+	]) assert.deepEqual(targets(question), [href], question);
+	for (const [id, place] of Object.entries(siteDirectory)) {
+		if (place.preview) assert.deepEqual(resolveNavigation("Preview " + place.label.replace(" preview", ""), siteDirectory), [id]);
+	}
+});
+
+test("conversation, ambiguous requests and untrusted URLs cannot trigger an automatic visit", () => {
+	for (const question of [
+		"Show me more about C2", "Show me an example of the fleet in action", "Explain this section",
+		"Why did he write I Thought I Did a Pretty Good Job?", "Please don't open contact", "Open C2 and SureWord",
+		"Open https://example.org/resume", "Open //example.org/blog", "Open /api/ask-ai", "Open /blog/../resume",
+		"Open javascript:resume", "Open /work?area=games&q=unknown", "Open constructor", "Show me his private LineCrush code"
+	]) assert.notEqual(targets(question, "/blog", { previous: { question: "Open resume", answer: "Open contact" } })?.length, 1, question);
+});
+
+if (process.env.GUIDE_BASE_URL) {
+	test("each guide destination exists in the rendered site", async () => {
+		const pages = new Map();
+		for (const {href} of Object.values(siteDirectory)) {
+			const [path, anchor] = href.split("#");
+			if (!pages.has(path)) pages.set(path, new Set());
+			if (anchor) pages.get(path).add(anchor);
+		}
+		const missing = [];
+		for (const [path, anchors] of pages) {
+			const url = new URL(path, process.env.GUIDE_BASE_URL);
+			const response = await fetch(url, {redirect:"manual"});
+			const body = await response.text();
+			if (response.status !== 200 || !/<main\b/.test(body)) missing.push(path);
+			for (const anchor of anchors) if (!body.includes(' id="' + anchor + '"')) missing.push(path + "#" + anchor);
+			for (const [, href] of body.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)) {
+				const link = new URL(href.replaceAll("&amp;","&"), url);
+				if (link.origin !== url.origin || link.hash === "#terminal") continue;
+				if (link.hash.startsWith("#tour=") && validTour(link.hash.slice(6).split(","), siteDirectory)) continue;
+				if (!at(link.pathname + link.search + link.hash)) missing.push(link.href);
+			}
+		}
+		assert.deepEqual(missing, []);
+	});
+}
 
 test("the work index keeps public links, attribution and every case study target", () => {
 	assert.equal(new Set(workIndex.map(item => item.id)).size, workIndex.length);

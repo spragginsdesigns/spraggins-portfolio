@@ -133,7 +133,7 @@ const GamesShowcase: React.FC = () => {
 			</BackgroundLines>
 
 			{/* Gunmetal Orbit flagship */}
-			<section className="px-4 py-16 md:py-20">
+			<section id="gunmetal-orbit" className="px-4 py-16 md:py-20">
 				<div className="container mx-auto max-w-6xl">
 					<motion.div
 						initial={{ opacity: 0, y: 30 }}
@@ -249,7 +249,7 @@ const GamesShowcase: React.FC = () => {
 			</section>
 
 			{/* Built on Deck */}
-			<section className="px-4 py-12 md:py-16">
+			<section id="controls" className="px-4 py-12 md:py-16">
 				<div className="container mx-auto max-w-6xl">
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
@@ -332,7 +332,7 @@ const GamesShowcase: React.FC = () => {
 			</section>
 
 			{/* Roster */}
-			<section className="px-4 py-12 md:py-16">
+			<section id="roster" className="px-4 py-12 md:py-16">
 				<div className="container mx-auto max-w-6xl">
 					<motion.h2
 						initial={{ opacity: 0, y: 20 }}
@@ -372,7 +372,7 @@ const GamesShowcase: React.FC = () => {
 			</section>
 
 			{/* Closing CTA */}
-			<section className="px-4 py-16 md:py-20">
+			<section id="play" className="px-4 py-16 md:py-20">
 				<div className="container mx-auto max-w-4xl">
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}

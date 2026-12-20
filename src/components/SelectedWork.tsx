@@ -65,7 +65,7 @@ export default function SelectedWork() {
 					<h2 id="selected-work-title" className={styles.sectionTitle}>Selected work</h2>
 					<Link href="/work" className={styles.textAction}><NavigationIcon href="/work" />Browse all projects <ArrowRight size={17} aria-hidden="true" /></Link>
 				</div>
-				<article className={styles.leadCase} aria-labelledby="linecrush-lead-title">
+				<article id="linecrush" className={styles.leadCase} aria-labelledby="linecrush-lead-title">
 					<div className={styles.leadCopy}>
 						<ProjectSummary project="linecrush" id="linecrush-lead-title" role="Co-Founder &amp; CTO">
 							<p className={styles.projectTitle}>From the first codebase to a live research platform</p>
@@ -97,7 +97,7 @@ export default function SelectedWork() {
 					))}
 				</dl>
 
-				<article className={styles.project} data-project="sureword">
+				<article id="sureword" className={styles.project} data-project="sureword">
 					<div className={styles.projectCopy}>
 						<ProjectSummary project="sureword" role="Creator &amp; Engineer">
 							<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
@@ -189,7 +189,7 @@ export default function SelectedWork() {
 						<a href="https://twocitiesoffroad.com/" className={styles.textAction}><BrandIcon href="https://twocitiesoffroad.com/" /> Visit Two Cities Off Road <ArrowUpRight size={16} aria-hidden="true" /></a>
 						<Link href="/local-websites" className={styles.textAction}><NavigationIcon href="/local-websites" />Mobile apps, websites and custom software <ArrowRight size={16} aria-hidden="true" /></Link>
 					</div>
-					<div>
+					<div id="open-source">
 						<Code2 size={23} aria-hidden="true" />
 						<h3>Open source</h3>
 						<p>I’ve had five pull requests merged into tty7, including fixes for opening file links and checking for updates. I published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity.</p>

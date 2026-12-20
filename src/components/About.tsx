@@ -44,7 +44,7 @@ export default function About() {
 						className={styles.panorama}
 					/>
 					<div className={styles.storyGrid}>
-						<aside className={styles.context} aria-label="What matters to me">
+						<aside id="values" className={styles.context} aria-label="What matters to me">
 							<div className={styles.personal}>
 								<span className={styles.smallLabel}>The reason behind it</span>
 								<h3>A father.<br />A believer.<br />A builder.</h3>
@@ -61,7 +61,7 @@ export default function About() {
 									<NavigationIcon href="/faith" />My faith and testimony <ArrowUpRight size={16} aria-hidden="true" />
 								</Link>
 							</div>
-							<div className={styles.consistency}>
+							<div id="consistency" className={styles.consistency}>
 								<span className={styles.smallLabel}>Showing up / 2025</span>
 								<p className={styles.commitDays}>355<span> / 365</span></p>
 								<p>Days with a LineCrush commit under my name.</p>
@@ -77,7 +77,7 @@ export default function About() {
 						</aside>
 						<ol className={styles.timeline}>
 							{chapters.map((chapter) => (
-								<li key={chapter.period} className={styles.chapter}>
+								<li id={chapter.id} key={chapter.id} className={styles.chapter}>
 									<div className={styles.chapterMeta}>
 										<JourneyIcon period={chapter.period} /><span>{chapter.period}</span>
 									</div>

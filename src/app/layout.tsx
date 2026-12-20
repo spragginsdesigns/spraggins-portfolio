@@ -1,5 +1,6 @@
 import { portraitImage } from "@/lib/social-images";
 import Guide from "@/components/ask/Guide";
+import { directoryData } from "@/lib/ask/site-directory";
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Suspense } from "react";
@@ -165,7 +166,7 @@ export default function RootLayout({
 				/>
 			</head>
 			<body className="font-sans bg-background text-foreground">
-				<MotionProvider>{children}<Guide /></MotionProvider>
+				<MotionProvider>{children}<Guide data={directoryData} /></MotionProvider>
 				<Suspense fallback={null}><PortfolioAnalytics /></Suspense>
 			</body>
 		</html>

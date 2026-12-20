@@ -52,7 +52,7 @@ export function ArticleFeature({ post, headings, children }: {
 			</header>
 			<div className={styles.page}>
 				{feature && (
-					<div className={styles.deck}>
+					<div id="introduction" className={styles.deck}>
 						<p className={styles.pull}>“{feature.quote}”</p>
 						{feature.figures ? (
 							<figure className={styles.facts}>
@@ -64,7 +64,7 @@ export function ArticleFeature({ post, headings, children }: {
 						) : <div><h2>{feature.lead}</h2>{context && <p>{context}</p>}</div>}
 					</div>
 				)}
-				<div className={styles.reading}>
+				<div id="contents" className={styles.reading}>
 					<aside className={styles.rail}>
 						{headings.length > 0 && <><p>In this article</p><TableOfContents headings={headings} /></>}
 						{post.updated && <small>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></small>}
@@ -78,7 +78,7 @@ export function ArticleFeature({ post, headings, children }: {
 						)}
 						<div className={styles.body}>{children}</div>
 						<a
-							className={styles.scripture}
+							id="verse" className={styles.scripture}
 							href={scripture.url}
 							target="_blank"
 							rel="noopener noreferrer"

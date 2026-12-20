@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowRight, ArrowLeft, X, Share2, Check, Route } from "lucide-react";
 import { track } from "@vercel/analytics";
-import { ids, places, placeForHref, tours, validTour, type Place, type Destination } from "@/lib/ask/guide";
+import { buildDirectory, isPlace, placeForHref, tours, validTour, type DirectoryData, type Place } from "@/lib/ask/guide";
 import { usePortfolioWebMcp } from "./usePortfolioWebMcp";
 import styles from "./Guide.module.css";
 
@@ -44,9 +44,13 @@ export function HeroAsk() {
 
 type Tour = { stops: Place[]; index: number };
 
-export default function Guide() {
+export default function Guide({ data }: { data: DirectoryData }) {
+	const places = useMemo(() => buildDirectory(data), [data]);
 	const router = useRouter();
 	const pathname = usePathname();
+	const ids = useMemo(() => Object.keys(places) as Place[], [places]);
+	const renderedPath = useRef(pathname);
+	useEffect(() => { renderedPath.current = pathname; }, [pathname]);
 	const [launch, setLaunch] = useState<Launch>();
 	const [open, setOpen] = useState(false);
 	const [current, setCurrent] = useState<Place>();
@@ -79,28 +83,49 @@ export default function Guide() {
 	}, [cancel]);
 
 	const visit = useCallback(async (id: Place, signal?: AbortSignal) => {
-		if (signal?.aborted) return false;
+		if (signal?.aborted || !isPlace(id, places)) return false;
 		cancel();
 		const abort = new AbortController();
 		navigation.current = abort;
-		const dest: Destination = places[id];
-		const [path, anchor] = dest.href.split("#");
+		const dest = places[id];
+		const { pathname: path, search, hash } = new URL(dest.href, location.origin);
+		const anchor = hash.slice(1);
+		const keepFilters = path === "/work" && location.pathname === path && !!anchor && !!document.getElementById(anchor);
+		const atTarget = () => location.pathname === path && location.hash === hash &&
+			(path !== "/work" || keepFilters || location.search === search);
 		setMoving(true);
 		setOpen(false);
-		if (location.pathname !== path || location.hash !== (anchor ? "#" + anchor : "")) {
-			router.push(dest.href, { scroll: false });
+		if (!atTarget()) {
+			if (keepFilters) window.history.pushState(null, "", hash);
+			else router.push(dest.href, { scroll: false });
 		}
-		const until = performance.now() + 6000;
+		const until = performance.now() + 12000;
 		while (!abort.signal.aborted && !signal?.aborted && performance.now() < until) {
 			const section = anchor ? document.getElementById(anchor) : document.querySelector<HTMLElement>("main");
-			if (location.pathname === path && section && (anchor || document.querySelector("main"))) {
+			if (atTarget() && renderedPath.current === path && section) {
+				// The case-study gallery uses radio buttons to reveal its figures.
+				if (section.hasAttribute("data-gallery-panel")) {
+					const label = section.previousElementSibling;
+					const input = label instanceof HTMLLabelElement ? label.control : null;
+					if (input instanceof HTMLInputElement && input.type === "radio" && !input.form) input.checked = true;
+				}
 				if (dest.preview && section.dataset.preview !== dest.preview) {
 					window.dispatchEvent(new CustomEvent("portfolio-preview", { detail: dest.preview }));
-				} else {
+				} else if (section.getClientRects().length) {
+					if (section instanceof HTMLDetailsElement) section.open = true;
+					if (anchor === "contents") {
+						const contents = section.querySelector("details");
+						if (contents?.getClientRects().length) contents.open = true;
+					}
 					section.setAttribute("data-guide-highlight", "");
 					section.scrollIntoView({ block: "start", behavior: "instant" });
 					marked.current = section;
-					if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
+					const rect = section.getBoundingClientRect();
+					if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+						await new Promise(resolve => setTimeout(resolve, 50));
+						continue;
+					}
+					if (section.tabIndex < 0 && !section.hasAttribute("tabindex")) section.tabIndex = -1;
 					section.focus({ preventScroll: true });
 					setCurrent(id);
 					setMoving(false);
@@ -117,19 +142,19 @@ export default function Guide() {
 			if (!signal?.aborted) setStatus("Couldn’t open " + dest.label + ". Try again.");
 		}
 		return false;
-	}, [cancel, router]);
+	}, [cancel, router, places]);
 	const showExample = useCallback((id: Place, signal?: AbortSignal) => {
 		setTour(undefined);
 		return visit(id, signal);
 	}, [visit]);
-	usePortfolioWebMcp(showExample);
+	usePortfolioWebMcp(showExample, places);
 
 	const start = useCallback((stops: Place[], index = 0) => {
-		if (!validTour(stops) || !stops[index]) return;
+		if (!validTour(stops, places) || !stops[index]) return;
 		setTour({ stops, index });
 		setCopied(false);
 		void visit(stops[index]);
-	}, [visit]);
+	}, [visit, places]);
 
 	const show = useCallback((options: Launch = {}) => {
 		if (options.stops) return start(options.stops);
@@ -146,7 +171,7 @@ export default function Guide() {
 			if (hash === "#terminal") show({ shell: true });
 			else if (hash.startsWith("#tour=")) {
 				const stops = hash.slice(6).split(",");
-				if (validTour(stops)) start(stops);
+				if (validTour(stops, places)) start(stops);
 			}
 		};
 		readLink();
@@ -156,23 +181,23 @@ export default function Guide() {
 			window.removeEventListener("portfolio-guide", launchGuide);
 			window.removeEventListener("hashchange", readLink);
 		};
-	}, [show, start]);
+	}, [show, start, places]);
 
 	useEffect(() => {
 		const activePreview = () => {
-			const selected = document.querySelector<HTMLElement>("[data-preview]")?.dataset.preview;
-			return ids.find(id => selected && (places[id] as Destination).preview === selected);
+			const selected = document.getElementById("releases")?.dataset.preview;
+			return ids.find(id => selected && places[id].preview === selected);
 		};
 		const update = () => {
 			const path = location.pathname;
-			const target = placeForHref(path + location.hash) ?? placeForHref(path) ?? ids.find(id => path !== "/" && places[id].href.startsWith(path + "#"))
-				?? (path.startsWith("/blog/") ? "blog" : path === "/games" ? "games" : undefined);
+			const target = placeForHref(path + location.search + location.hash, undefined, places)
+				?? placeForHref(path + location.hash, undefined, places) ?? placeForHref(path, undefined, places);
 			setCurrent(location.hash === "#releases" || (!location.hash && !window.scrollY) ? activePreview() ?? target : target);
 		};
 		update();
 		const observer = new IntersectionObserver(entries => {
 			for (const entry of entries) {
-				const id = placeForHref(location.pathname + "#" + entry.target.id);
+				const id = placeForHref(location.pathname + "#" + entry.target.id, undefined, places);
 				if (id && entry.isIntersecting) setCurrent(entry.target.id === "releases" ? activePreview() : id);
 			}
 		}, { rootMargin: "-15% 0px -65% 0px" });
@@ -181,12 +206,12 @@ export default function Guide() {
 			const section = anchor && path === pathname && document.getElementById(anchor);
 			if (section) observer.observe(section);
 		}
-		const preview = document.querySelector<HTMLElement>("[data-preview]");
+		const preview = document.getElementById("releases");
 		const tabs = new MutationObserver(() => setCurrent(activePreview()));
 		if (preview) tabs.observe(preview, { attributes: true, attributeFilter: ["data-preview"] });
 		window.addEventListener("hashchange", update);
 		return () => { observer.disconnect(); tabs.disconnect(); window.removeEventListener("hashchange", update); };
-	}, [pathname]);
+	}, [pathname, ids, places]);
 
 	const end = useCallback(() => { cancel(); setTour(undefined); }, [cancel]);
 	useEffect(() => {
@@ -208,7 +233,7 @@ export default function Guide() {
 	}, [status, tour, cancel]);
 	const stop = tour && places[tour.stops[tour.index]];
 	return <>
-		{launch && <Panel open={open} launch={launch} current={tour ? tour.stops[tour.index] : current}
+		{launch && <Panel directory={places} open={open} launch={launch} current={tour ? tour.stops[tour.index] : current}
 			tourProgress={tour && `Stop ${tour.index + 1} of ${tour.stops.length}`} close={close} visit={showExample} start={start}/>}
 		{!open && (tour && stop ? <aside className={styles.tour} aria-label="Guided tour">
 			<div className={styles.row}>
@@ -220,7 +245,7 @@ export default function Guide() {
 				}}>{copied ? <Check size={16}/> : <Share2 size={16}/>} {copied ? "Copied" : "Share"}</button>
 				<button onClick={end} aria-label="End tour"><X size={18}/></button>
 			</div>
-			<div aria-live="polite"><strong>{stop.label}</strong><p>{moving ? "Opening this stop…" : stop.note}</p></div>
+			<div aria-live="polite"><strong>{stop.label}</strong>{(moving || stop.note) && <p>{moving ? "Opening this stop…" : stop.note}</p>}</div>
 			<form key={tour.stops[tour.index]} onSubmit={event => {
 				event.preventDefault();
 				const input = event.currentTarget.elements.namedItem("question") as HTMLInputElement;

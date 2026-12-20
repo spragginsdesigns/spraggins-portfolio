@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { getActiveCategories, getAllPosts } from "@/lib/blog";
 import { caseStudies, caseStudySlugs } from "@/lib/case-studies";
 import { engineeringPages } from "@/lib/engineering-pages";

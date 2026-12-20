@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
 import { TechnologyList } from "@/components/WorkMarks";
 import { RESUME_URL } from "@/lib/resume";
+import { slugifyHeading } from "@/lib/article-headings";
 
 const pageUrl = "https://www.spragginsdesigns.xyz/resume";
 const title = "Austin Spraggins Résumé | Senior Software Engineer";
@@ -100,7 +101,7 @@ export default function ResumePage() {
 
 				<div className="mt-8 grid gap-4 md:grid-cols-3">
 					{capabilities.map((capability) => (
-						<div key={capability.title} className="rounded-2xl border border-border/50 bg-card/40 p-6">
+						<div key={capability.title} id={slugifyHeading(capability.title)} className="rounded-2xl border border-border/50 bg-card/40 p-6">
 							<h2 className="flex items-center gap-2 font-heading text-lg font-semibold">
 								<capability.icon size={20} className="shrink-0 text-primary" aria-hidden="true" />
 								{capability.title}
@@ -120,7 +121,7 @@ export default function ResumePage() {
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/independent"><BrandIcon href="/work/independent" size={18} /> Client work and public tools</Link>
 				</nav>
 
-				<div className="mt-12 overflow-hidden rounded-2xl border border-border/60 bg-background">
+				<div id="resume-pdf" className="mt-12 overflow-hidden rounded-2xl border border-border/60 bg-background">
 					<object
 						data={RESUME_URL}
 						type="application/pdf"

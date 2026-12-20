@@ -1,7 +1,10 @@
 import { comparing, projectAnswer, profiles, relatedProjects } from "./explore";
 import { projects as deck } from "../projects";
 import { findDeniedTerm } from "./output-guard";
-import { audienceTour, destinations, directRequest, isPlace, places, requestedTour, type Place } from "./guide";
+import { audienceTour, destinations, directRequest, isPlace, requestedTour, type Place } from "./guide";
+import { siteDirectory as places } from "./site-directory";
+import { discussedPost } from "./navigation";
+import { getAllPosts } from "../blog";
 import { caseStudies, caseStudySlugs } from "../case-studies";
 import { selectPortfolioEvidence, type PortfolioSource } from "../portfolio-answers";
 import { namedWork } from "../work-index";
@@ -14,11 +17,19 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 	if (privateQuestion(question)) return { text: /kids|children|difficult period/i.test(question) ? "Austin describes a difficult period in his public testimony. The personal details are private." : "Those details are not public. I can answer questions about Austin’s published work and the decisions he’s written about.", sources: [] };
 	const tour = requestedTour(question);
 	const matches = destinations(question);
-	const id = directRequest(question) ?? matches[0] ?? (isPlace(current) && /this|here|tell me more/i.test(question) ? current : undefined);
+	const id = directRequest(question) ?? matches[0] ?? (isPlace(current, places) && /this|here|tell me more/i.test(question) ? current : undefined);
 	if (tour) return {
 		text: "Here’s a route through Austin’s work. " + tour.map(stop => places[stop].label).join(" → ") + ".",
 		sources: tour.map(stop => ({ label: places[stop].label, href: places[stop].href }))
 	};
+	const article = discussedPost(question, places, current);
+	if (article) {
+		const { label, href } = places[article];
+		const post = getAllPosts().find(item => href === "/blog/" + item.slug);
+		if (post && !findDeniedTerm(post.description, "")) {
+			return { text: label + "\n\nAustin writes, “" + post.description + "”", sources: [{ label, href }] };
+		}
+	}
 	const cards = relatedProjects(question, current);
 	if (comparing.test(question)) {
 		if (cards.length === 2 && cards.some(key => ["tabs", "gievs", "cities"].includes(key))) {
@@ -70,17 +81,17 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 	};
 	if (id && (directRequest(question) || ["catalog", "files", "grounding", "memory", "membership", "tools", "backend", "operations"].includes(id) || /this page|here/i.test(question))) {
 		const { note, label, href } = places[id];
-		return { text: note, sources: [{ label, href }] };
+		return { text: note ?? label, sources: [{ label, href }] };
 	}
 	const audience = audienceTour(question);
 	if (audience && (!matches.length || /hiring|interview|recruit/i.test(question))) return {
-		text: places[audience[0]].note,
+		text: places[audience[0]].note ?? places[audience[0]].label,
 		sources: audience.map(stop => ({ label: places[stop].label, href: places[stop].href }))
 	};
 	const evidence = selectPortfolioEvidence(question, previousQuestion || undefined);
 	const sources = new Map<string, PortfolioSource>();
 	evidence.forEach(item => item.sources.forEach(source => sources.set(source.href, source)));
-	if (!evidence.length && id) return { text: places[id].note, sources: [{ label: places[id].label, href: places[id].href }] };
+	if (!evidence.length && id) return { text: places[id].note ?? places[id].label, sources: [{ label: places[id].label, href: places[id].href }] };
 	return {
 		text: evidence.map(item => item.answer).join("\n\n") || "I can show you Austin’s projects, experience and published work. Try asking about C2 or SureWord.",
 		sources: Array.from(sources.values()).slice(0, 3)
