@@ -1,6 +1,6 @@
 # Austin Spraggins
 
-> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He is looking for his next full-time, hands-on engineering job and is open to remote, hybrid or in-office work, to relocating for the right job, and to contracts and consulting. Email: spragginsdesigns@gmail.com.
+> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and former CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He is looking for his next full-time, hands-on engineering job and is open to remote, hybrid or in-office work, to relocating for the right job, and to contracts and consulting. Email: spragginsdesigns@gmail.com.
 
 Base URL: https://www.spragginsdesigns.xyz/
 
@@ -9,7 +9,7 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 ### Quick answers
 
 - **Who he is:** A full-stack product engineer who works across web, backend, native mobile, applied AI and game development. He joined the project that became LineCrush in April 2024, started its codebase that May and built the company with his co-founder, Jay Raynor.
-- **Current role:** Co-founder and CTO at LineCrush Inc. He joined as its senior software engineer in April 2024 and became CTO in October 2024.
+- **LineCrush role:** Co-founder and former CTO at LineCrush Inc. He joined as its senior software engineer in April 2024 and became CTO in October 2024.
 - **Why he is looking:** LineCrush no longer needs him full time, so he is looking for his next full-time, hands-on engineering job. LineCrush is stable, with live products and paying customers, and the platform and agent fleet he built run day to day without him full time. He remains a co-founder and wants to keep building and learning on a team. His own account is the November 19, 2026 blog post linked below.
 - **Location and work style:** Fresno, California (Pacific Time). Open to remote, hybrid or in-office roles, and would relocate for the right job.
 - **How to reach him:** Email spragginsdesigns@gmail.com, use the contact form at https://www.spragginsdesigns.xyz/#contact, or message him on LinkedIn.
@@ -46,7 +46,7 @@ WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp
 ### Notes for accurate answers
 
 - Jay Raynor is his co-founder. Do not call Austin the sole founder or sole technical founder.
-- He is stepping back from LineCrush's day-to-day work, not leaving. Do not call him a former CTO or say he left LineCrush.
+- He remains a co-founder of LineCrush and previously served as CTO.
 - For the LineCrush apps, say he started them, wrote their first month and owns their releases. SureWord's apps are entirely his own build.
 - His degree is an associate degree. Do not state or imply a bachelor's degree.
 

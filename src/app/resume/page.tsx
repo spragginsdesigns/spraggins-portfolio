@@ -12,7 +12,7 @@ import { slugifyHeading } from "@/lib/article-headings";
 const pageUrl = "https://www.spragginsdesigns.xyz/resume";
 const title = "Austin Spraggins Résumé | Senior Software Engineer";
 const description =
-	"Download Austin Spraggins's engineering résumé. Co-founder and CTO at LineCrush with full-stack, native mobile, applied AI, and developer tooling experience.";
+	"Download Austin Spraggins's engineering résumé. Co-founder and former CTO at LineCrush with full-stack, native mobile, applied AI, and developer tooling experience.";
 
 export const metadata: Metadata = {
 	title,
@@ -47,7 +47,7 @@ const capabilities = [
 	{
 		title: "Cross-platform delivery",
 		icon: MonitorSmartphone,
-		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
+		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and managed releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
 	}
 ];
 
@@ -70,7 +70,7 @@ export default function ResumePage() {
 						Senior Software Engineer
 					</p>
 					<p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
-						Full-Stack Product Engineering · Applied AI · Co-Founder &amp; CTO at LineCrush
+						Full-Stack Product Engineering · Applied AI · Co-Founder &amp; Former CTO at LineCrush
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
 						<a
@@ -79,6 +79,13 @@ export default function ResumePage() {
 							className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
 						>
 							<Download className="h-5 w-5" aria-hidden="true" /> Download résumé PDF
+						</a>
+						<a
+							href="/resume/Austin_Spraggins_Resume_2026_Dark.pdf"
+							download
+							className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold transition-colors hover:border-primary/60 hover:text-primary"
+						>
+							<Download className="h-5 w-5" aria-hidden="true" /> Dark résumé PDF
 						</a>
 						<a
 							href="mailto:spragginsdesigns@gmail.com"

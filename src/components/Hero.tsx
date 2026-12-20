@@ -28,8 +28,8 @@ export default function Hero() {
 						<p className={styles.role}>Senior Software Engineer</p>
 						<p className={styles.heroHeadline}>I build products.<br /><span>From the interface<br className={styles.desktopBreak} /> to the infrastructure.</span></p>
 						<p className={styles.intro}>
-							I’m the co-founder and CTO of LineCrush. I started the codebase,
-							built the product with Jay and designed the AI fleet we use to ship it.
+							I’m the co-founder and former CTO of LineCrush. I started the codebase,
+							built the product with Jay and designed the AI fleet that ships updates.
 							I also built SureWord and shipped Gunmetal Orbit on Steam and the App Store.
 						</p>
 						<HeroAsk />

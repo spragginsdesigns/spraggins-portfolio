@@ -70,7 +70,7 @@ const personJsonLd = {
 	name: "Austin Spraggins",
 	url: "https://www.spragginsdesigns.xyz",
 	image: "https://www.spragginsdesigns.xyz/images/profile_pic_main2_lessthan1MB.png",
-	jobTitle: "Co-Founder & Chief Technology Officer",
+	jobTitle: "Senior Software Engineer, Co-Founder and Former CTO",
 	worksFor: {
 		"@type": "Organization",
 		name: "LineCrush Inc",
