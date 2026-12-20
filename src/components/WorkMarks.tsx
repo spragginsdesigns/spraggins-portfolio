@@ -15,7 +15,7 @@ import {
 } from "react-icons/si";
 import { FaCreativeCommonsZero } from "react-icons/fa6";
 import type { WorkArea } from "@/lib/work-index";
-import styles from "./index.module.css";
+import styles from "./WorkMarks.module.css";
 
 // The color marks are local SVGs from Iconify's Logos (CC0) and Simple Icons
 // (MCP and Convex, CC0). External SVGs keep gradient IDs isolated per image.
@@ -141,5 +141,19 @@ export function WorkMark({ name, type }: { name: string; type: "technology" | "a
 				? <Image src={`/images/tech/${mark}.svg`} width={18} height={18} alt="" unoptimized />
 				: mark ?? <SquareCode />}
 		</span>
+	);
+}
+
+export function TechnologyList({ items, label = "Technologies", className = "" }: {
+	items: readonly string[];
+	label?: string;
+	className?: string;
+}) {
+	return (
+		<ul className={`${styles.technology} ${className}`} aria-label={label}>
+			{items.map(name => (
+				<li key={name}><WorkMark name={name} type="technology" />{name}</li>
+			))}
+		</ul>
 	);
 }

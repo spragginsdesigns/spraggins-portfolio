@@ -1,0 +1,21 @@
+.icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	width: 100%;
+	overflow: hidden;
+	border-radius: .7rem;
+	background: #131416;
+	outline: 1px solid #ffffff1f;
+	outline-offset: -1px;
+}
+.icon img { width: 100%; height: 100%; object-fit: contain; }
+.icon[data-project-icon="neon-mcp"] { padding: .5rem; background: #0c211c; }
+.icon[data-project-icon="constrong"] { padding: .3rem; background: #f4f3ed; }
+.icon[data-project-icon="bluffstuff"] img { transform: scale(1.55); }
+.icon[data-project-icon="perplexity-mcp"] { color: #93e2e5; background: #113639; }
+.icon[data-project-icon="perplexity-cli"] { color: #113639; background: #93e2e5; }
+.icon[data-project-icon="seven-days"] { color: #0668e1; background: #edf5ff; }
+.icon[data-project-icon="react-steam-deck"] { color: #8bbcff; background: #182740; }
+.icon[data-project-icon="item-icons"] { color: white; background: #2369d3; }

@@ -30,3 +30,46 @@ export const projects = {
 	gievs: { name: "Gievs", category: "Website delivery", role: "Product engineering", image: "/images/work/gievs-preview.webp", href: "/work/linecrush#founder-operations", color: "#8df7bd", ink: "#134d40" }
 };
 export type Project = keyof typeof projects;
+
+// Kept separate from the full directory so the deck and case studies only need the marks.
+export const projectIcons = {
+	"linecrush": "/images/brands/linecrush.webp",
+	"sureword": "/images/brands/sureword.webp",
+	"gunmetal-orbit": "/images/brands/gunmetal-orbit.webp",
+	"c2": "/images/brands/c2.svg",
+	"scout": "/images/brands/scout.webp",
+	"tab-sweep": "/images/brands/tab-sweep.webp",
+	"filesteward": "/images/brands/filesteward.svg",
+	"two-cities": "/images/brands/two-cities.webp",
+	"savealife": "/images/brands/savealife.webp",
+	"gievs": "/images/brands/gievs.webp",
+	"tty7": "/images/brands/tty7.svg",
+	"portfolio-guide": "/favicon.svg",
+	"react-steam-deck": { brand: "steamdeck" },
+	"perplexity-mcp": { brand: "perplexity" },
+	"neon-mcp": "/images/brands/neon.svg",
+	"formup": "/images/brands/formup.webp",
+	"sideline": "/images/brands/sideline.svg",
+	"cut-loose": "/images/brands/cut-loose.webp",
+	"seven-days": { brand: "meta" },
+	"glovr": "/images/brands/glovr.webp",
+	"litrpg": "/images/brands/litrpg.webp",
+	"ghostcount": "/images/brands/ghostcount.svg",
+	"proof-market": "/images/brands/proof-market.svg",
+	"jury-swarm": "/images/brands/jury-swarm.svg",
+	"constrong": "/images/brands/constrong.webp",
+	"gelateria": "/images/brands/gelateria.webp",
+	"hoe-ink": "/images/brands/hoe-ink.png",
+	"study-buddy": "/images/brands/study-buddy.webp",
+	"clearline": "/images/brands/clearline.svg",
+	"docs-digest": "/images/brands/docs-digest.webp",
+	"docmagic": "/images/brands/docmagic.webp",
+	"prompt-perfector": "/images/brands/prompt-perfector.webp",
+	"perplexity-cli": { brand: "perplexity" },
+	"treemapmd": "/images/brands/treemapmd.webp",
+	"spotlistmd": "/images/brands/spotlistmd.webp",
+	"item-icons": { brand: "1password" },
+	"bluffstuff": "/images/brands/bluffstuff.webp"
+} as const;
+
+export type ProjectId = keyof typeof projectIcons;

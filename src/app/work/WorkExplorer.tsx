@@ -4,25 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
-import { Si1Password, SiMeta, SiPerplexity, SiSteamdeck } from "react-icons/si";
+import { ProjectIcon } from "@/components/ProjectIcon";
 import { filterWork, searchLimit, workAreas, workUrl, type WorkArea, type WorkEntry } from "@/lib/work-index";
-import { AreaMark, WorkMark } from "./WorkMarks";
+import { AreaMark, TechnologyList, WorkMark } from "@/components/WorkMarks";
 import styles from "./index.module.css";
-
-const brandIcons = {
-	"1password": Si1Password,
-	meta: SiMeta,
-	perplexity: SiPerplexity,
-	steamdeck: SiSteamdeck
-};
-
-function ProjectIcon({ icon }: Pick<WorkEntry, "icon">) {
-	if (typeof icon === "string") {
-		return <Image src={icon} width={44} height={44} unoptimized alt="" />;
-	}
-	const Mark = brandIcons[icon.brand];
-	return <Mark size={26} focusable="false" />;
-}
 
 function ProjectLinks({ entry }: { entry: WorkEntry }) {
 	return (
@@ -55,9 +40,7 @@ function Project({ entry }: { entry: WorkEntry }) {
 				</div>
 			)}
 			<div className={styles.identity}>
-				<span className={styles.icon} data-project-icon={entry.id} aria-hidden="true">
-					<ProjectIcon icon={entry.icon} />
-				</span>
+				<ProjectIcon id={entry.id} />
 				<div>
 					<p>{entry.kind}</p>
 					<h2 id={entry.id + "-title"}>{entry.name}</h2>
@@ -65,11 +48,7 @@ function Project({ entry }: { entry: WorkEntry }) {
 			</div>
 			<div className={styles.description}>
 				<p>{entry.summary}</p>
-				<ul className={styles.technology} aria-label="Technologies">
-					{entry.technology.split(" · ").map(name => (
-						<li key={name}><WorkMark name={name} type="technology" />{name}</li>
-					))}
-				</ul>
+				<TechnologyList items={entry.technology.split(" · ")} className={styles.technology} />
 				{entry.story && <Link href={entry.story.href} prefetch={false}>
 					<WorkMark name={entry.story.label} type="action" />
 					<span>{entry.story.label}</span>
