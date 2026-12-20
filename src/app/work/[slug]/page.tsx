@@ -3,7 +3,10 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+	ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, CalendarDays,
+	Eraser, ListChecks, Rocket, TextCursorInput
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MembershipReplay from "@/components/MembershipReplay";
@@ -11,6 +14,10 @@ import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
 import { getEngineeringPage } from "@/lib/engineering-pages";
 import { projects } from "@/lib/projects";
+import { NavigationIcon } from "@/components/NavigationIcon";
+import { ProjectIcon } from "@/components/ProjectIcon";
+import { TechnologyList } from "@/components/WorkMarks";
+import { ChapterIcon } from "./ChapterIcon";
 import styles from "./work.module.css";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
@@ -58,17 +65,22 @@ export function generateMetadata({ params }: PageProps): Metadata {
 	};
 }
 
+function GalleryIcon({ label }: { label?: string }) {
+	const Icon = label === "Review" ? ListChecks : label === "Rename" ? TextCursorInput : Eraser;
+	return <Icon size={15} aria-hidden="true" />;
+}
+
 function IndependentProjects() {
 	return (
 		<nav className={styles.showcase} aria-label="Featured independent projects">
-			{[
-				{ href: "#tab-sweep", src: projects.tabs.image, label: "Tab Sweep" },
-				{ href: "#filesteward", src: "/images/work/filesteward-review.webp", label: "FileSteward AI" },
-				{ href: "#client-delivery", src: projects.cities.image, label: "Two Cities Off Road" }
-			].map(({ href, src, label }) => (
+			{([
+				{ href: "#tab-sweep", icon: "tab-sweep", src: projects.tabs.image, label: "Tab Sweep" },
+				{ href: "#filesteward", icon: "filesteward", src: "/images/work/filesteward-review.webp", label: "FileSteward AI" },
+				{ href: "#client-delivery", icon: "two-cities", src: projects.cities.image, label: "Two Cities Off Road" }
+			] as const).map(({ href, src, label, icon }) => (
 				<a key={href} href={href}>
-					<span><Image src={src} alt="" fill priority sizes="(max-width: 800px) 54vw, 340px" /></span>
-					{label} <ArrowDown size={15} aria-hidden="true" />
+					<span className={styles.showcaseImage}><Image src={src} alt="" fill priority sizes="(max-width: 800px) 54vw, 340px" /></span>
+					<ProjectIcon id={icon} />{label} <ArrowDown size={15} aria-hidden="true" />
 				</a>
 			))}
 		</nav>
@@ -131,7 +143,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 					<article>
 						<header className={styles.hero}>
 							<div className={styles.heroCopy}>
-								<p className={styles.eyebrow}>{study.name}</p>
+								<p className={styles.eyebrow}><BrandIcon href={`/work/${slug}`} size={30} />{study.name}</p>
 								<h1>{study.title}</h1>
 								<p className={styles.intro}>{study.intro}</p>
 								<div className={styles.links}>
@@ -152,9 +164,9 @@ export default function CaseStudyPage({ params }: PageProps) {
 							</figure>}
 						</header>
 						<dl className={styles.facts}>
-							<div><dt>Role</dt><dd>{study.role}</dd></div>
-							<div><dt>Shipped</dt><dd>{study.result}</dd></div>
-							<div><dt>Timeline</dt><dd>{study.period}</dd></div>
+							<div><dt><BriefcaseBusiness size={15} aria-hidden="true" />Role</dt><dd>{study.role}</dd></div>
+							<div><dt><Rocket size={15} aria-hidden="true" />Shipped</dt><dd>{study.result}</dd></div>
+							<div><dt><CalendarDays size={15} aria-hidden="true" />Timeline</dt><dd>{study.period}</dd></div>
 						</dl>
 
 						<div className={styles.readingLayout}>
@@ -162,9 +174,9 @@ export default function CaseStudyPage({ params }: PageProps) {
 								<nav aria-labelledby="chapter-nav-title">
 									<p className={styles.eyebrow} id="chapter-nav-title">In this case study</p>
 									<ul>
-										<li><a href="#milestones">Milestones <ArrowDown size={13} aria-hidden="true" /></a></li>
+										<li><a href="#milestones"><ChapterIcon id="milestones" />Milestones <ArrowDown size={13} aria-hidden="true" /></a></li>
 										{study.sections.map(({ id, label }) => (
-											<li key={id}><a href={`#${id}`}>{label} <ArrowDown size={13} aria-hidden="true" /></a></li>
+											<li key={id}><a href={`#${id}`}><ChapterIcon id={id} />{label} <ArrowDown size={13} aria-hidden="true" /></a></li>
 										))}
 									</ul>
 								</nav>
@@ -172,7 +184,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 
 							<div className={styles.story}>
 								<section id="milestones" className={styles.storySection} aria-labelledby="milestones-title">
-									<h2 id="milestones-title">Milestones</h2>
+									<h2 id="milestones-title" className={styles.milestonesTitle}><ChapterIcon id="milestones" />Milestones</h2>
 									<ol className={styles.timeline}>
 										{study.timeline.map(({ date, event }) => (
 											<li key={date}><span>{date}</span><p>{event}</p></li>
@@ -181,7 +193,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 								</section>
 								{study.sections.map((section) => (
 									<section key={section.id} id={section.id} className={styles.storySection} aria-labelledby={`${section.id}-title`}>
-										<p className={styles.eyebrow}>{section.featured ?? section.label}</p>
+										<p className={styles.eyebrow}><ChapterIcon id={section.id} />{section.featured ?? section.label}</p>
 										<h2 id={`${section.id}-title`}>{section.title}</h2>
 										{section.featured && section.proof && (
 											<div className={styles.featureLinks}>
@@ -198,7 +210,7 @@ export default function CaseStudyPage({ params }: PageProps) {
 												{section.media.map(({ src, label, alt, caption }, index) => (
 													<Fragment key={src}>
 														<input className="sr-only" type="radio" name={section.id} id={section.id + index} defaultChecked={index === 0} />
-														<label htmlFor={section.id + index}>{label}</label>
+														<label htmlFor={section.id + index}><GalleryIcon label={label} />{label}</label>
 														<figure className={styles.figure}>
 															<a href={src} aria-label={`View full-size ${label} screenshot`}>
 																<Image src={src} alt={alt} width={1280} height={800} sizes="(max-width: 800px) 92vw, 900px" />
@@ -247,16 +259,14 @@ export default function CaseStudyPage({ params }: PageProps) {
 										)}
 									</section>
 								))}
-								<ul className={styles.stack} aria-label="Technologies used">
-									{study.stack.map((item) => <li key={item}>{item}</li>)}
-								</ul>
+								<TechnologyList id="technologies" className={styles.stack} label="Technologies used" items={study.stack} />
 							</div>
 						</div>
 					</article>
 
 					<section className="mt-12 border-t border-border pt-8" aria-labelledby="engineering-links-title">
 						<h2 id="engineering-links-title" className="font-heading text-2xl font-semibold">Related engineering and services</h2>
-						<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{relatedEngineering[slug].map(path => <li key={path}><Link href={path} className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4">{getEngineeringPage(path)?.label}<ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul>
+						<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{relatedEngineering[slug].map(path => <li key={path}><Link href={path} className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4"><NavigationIcon href={path} />{getEngineeringPage(path)?.label}<ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul>
 					</section>
 					<section className={styles.moreWork} aria-labelledby="more-work-title">
 						<h2 id="more-work-title">More case studies</h2>

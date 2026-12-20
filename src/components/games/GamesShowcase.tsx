@@ -6,15 +6,22 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
 	ArrowRight,
-	Bot,
+	Flag,
+	Gamepad2,
 	Box,
 	Crosshair,
 	Layers,
 	MonitorCheck,
 	Rocket,
+	Shield,
+	Trophy,
+	Waves,
 	Users
 } from "lucide-react";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
+import { WorkMark } from "../WorkMarks";
+import { ProjectIcon } from "../ProjectIcon";
+import { NavigationIcon } from "../NavigationIcon";
 import { BackgroundLines } from "@/components/ui/background-lines";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -29,14 +36,14 @@ const GameStores = () => (
 );
 
 const gameNumbers = [
-	{ value: GUNMETAL_ORBIT.weapons, label: "Weapons in the arsenal" },
-	{ value: GUNMETAL_ORBIT.weaponSlots, label: "Auto-firing slots" },
-	{ value: GUNMETAL_ORBIT.steamAchievements, label: "Steam achievements" }
+	{ value: GUNMETAL_ORBIT.weapons, label: "Weapons in the arsenal", icon: Crosshair },
+	{ value: GUNMETAL_ORBIT.weaponSlots, label: "Auto-firing slots", icon: Shield },
+	{ value: GUNMETAL_ORBIT.steamAchievements, label: "Steam achievements", icon: Trophy }
 ];
 
 const staticNumbers = [
-	{ value: GUNMETAL_ORBIT.campaignWaveRange, label: "Campaign waves by difficulty" },
-	{ value: String(GUNMETAL_ORBIT.playablePilots), label: "Playable pilots" }
+	{ value: GUNMETAL_ORBIT.campaignWaveRange, label: "Campaign waves by difficulty", icon: Waves },
+	{ value: String(GUNMETAL_ORBIT.playablePilots), label: "Playable pilots", icon: Users }
 ];
 
 const rosterTitles = [
@@ -60,7 +67,7 @@ const rosterTitles = [
 
 const pipelineHighlights = [
 	{
-		icon: <Bot className="h-5 w-5" />,
+		icon: <WorkMark name="Godot" type="technology" />,
 		title: "Agent-controlled Godot",
 		description: "Agents operate the editor: scenes, scripts, captures, playtests."
 	},
@@ -138,24 +145,24 @@ const GamesShowcase: React.FC = () => {
 							<div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-2">
 								<div className="flex flex-col justify-center">
 									<div className="mb-4 flex flex-wrap items-center gap-2">
-										<Badge className="border-primary/30 bg-primary/15 text-primary">
-											Flagship
+										<Badge className="gap-1.5 border-primary/30 bg-primary/15 text-primary">
+											<Flag size={14} aria-hidden="true" />Flagship
 										</Badge>
 										<Badge
 											variant="outline"
-											className="border-primary/40 text-primary"
+											className="gap-1.5 border-primary/40 text-primary [--mark-size:.92rem]"
 										>
-											Steam · {GUNMETAL_ORBIT.releaseDateDisplay}
+											<WorkMark name="Steam" type="action" />Steam · {GUNMETAL_ORBIT.releaseDateDisplay}
 										</Badge>
 										<Badge
 											variant="outline"
-											className="border-primary/40 text-primary"
+											className="gap-1.5 border-primary/40 text-primary [--mark-size:.92rem]"
 										>
-											iPhone and iPad
+											<WorkMark name="App Store" type="action" />iPhone and iPad
 										</Badge>
 									</div>
-									<h2 className="mb-3  font-heading text-4xl font-bold text-primary md:text-5xl">
-										{GUNMETAL_ORBIT.name}
+									<h2 className="mb-3 flex items-center gap-3 font-heading text-3xl font-bold text-primary [--project-icon-size:2.75rem] sm:text-4xl md:text-5xl">
+										<ProjectIcon id="gunmetal-orbit" />{GUNMETAL_ORBIT.name}
 									</h2>
 									<p className="mb-4 text-sm font-medium uppercase tracking-[0.16em] text-primary/80">
 										{GUNMETAL_ORBIT.genre}
@@ -220,8 +227,8 @@ const GamesShowcase: React.FC = () => {
 										<div className="text-3xl font-bold text-primary md:text-4xl">
 											<CountUp end={stat.value} />
 										</div>
-										<div className="text-xs text-muted-foreground sm:text-sm">
-											{stat.label}
+										<div className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+											<stat.icon size={15} aria-hidden="true" />{stat.label}
 										</div>
 									</div>
 								))}
@@ -230,8 +237,8 @@ const GamesShowcase: React.FC = () => {
 										<div className="text-3xl font-bold text-primary md:text-4xl">
 											{stat.value}
 										</div>
-										<div className="text-xs text-muted-foreground sm:text-sm">
-											{stat.label}
+										<div className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+											<stat.icon size={15} aria-hidden="true" />{stat.label}
 										</div>
 									</div>
 								))}
@@ -294,7 +301,7 @@ const GamesShowcase: React.FC = () => {
 							href="/blog/2026-07-12-from-godot-project-to-steam-deck-in-one-day"
 							className="inline-flex items-center gap-2 text-primary hover:underline"
 						>
-							From Godot Project to Steam Deck in One Day
+							<WorkMark name="Godot" type="technology" />From Godot Project to Steam Deck in One Day
 							<ArrowRight className="h-4 w-4" />
 						</Link>
 					</motion.div>
@@ -311,14 +318,14 @@ const GamesShowcase: React.FC = () => {
 					</figure>
 					<div className="px-5 pb-6 md:py-8 md:pl-0 md:pr-8">
 						<p className="text-sm font-semibold text-primary">Studio preview · Meta Quest 3 and 3S</p>
-						<h2 id="glovr-title" className="my-3 font-heading text-4xl font-bold">GLOVR</h2>
+						<h2 id="glovr-title" className="my-3 flex items-center gap-3 font-heading text-4xl font-bold [--project-icon-size:2.5rem]"><ProjectIcon id="glovr" />GLOVR</h2>
 						<p className="leading-relaxed text-muted-foreground">
 							Jay’s VR competition entry puts an LED on each fingertip. Follow the ghost hands
 							in slow motion to learn a trick, then perform it on a festival stage without controllers.
 						</p>
 						<div className="mt-4 flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
-							<a className="inline-flex min-h-11 items-center hover:underline" href={STUDIO.glovr.url}>Explore GLOVR</a>
-							<a className="inline-flex min-h-11 items-center hover:underline" href={STUDIO.glovr.video}>Watch the demo</a>
+							<a className="inline-flex min-h-11 items-center gap-2 hover:underline" href={STUDIO.glovr.url}><Gamepad2 size={17} aria-hidden="true" />Explore GLOVR</a>
+							<a className="inline-flex min-h-11 items-center gap-2 hover:underline" href={STUDIO.glovr.video}><WorkMark name="Watch demo" type="action" />Watch the demo</a>
 						</div>
 					</div>
 				</article>
@@ -389,7 +396,7 @@ const GamesShowcase: React.FC = () => {
 									href="/work"
 									className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-border/60 bg-card/60 px-7 py-3 text-base font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50"
 								>
-									See the rest of my work
+									<NavigationIcon href="/work" />See the rest of my work
 									<ArrowRight className="h-4 w-4" />
 								</Link>
 							</div>

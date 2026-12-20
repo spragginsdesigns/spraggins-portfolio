@@ -81,11 +81,10 @@ export default function WorkExplorer({ initialArea, initialQuery }: { initialAre
 			<form method="get" action="/work" role="search" className={styles.controls}
 				onSubmit={event => { event.preventDefault(); update(area, query); count.current?.focus(); }}>
 				<div className={styles.search}>
-					<Search aria-hidden size={20} />
 					<input ref={input} aria-label="Search projects" type="search" name="q" autoComplete="off" maxLength={searchLimit}
 						value={query} placeholder="Project or technology" onChange={event => setQuery(event.target.value)}
 						onBlur={() => update(area, query)} />
-					<button type="submit">Search</button>
+					<button type="submit"><Search aria-hidden size={16} />Search</button>
 				</div>
 				<div className={styles.filters} role="group" aria-label="Filter projects">
 					{(Object.keys(workAreas) as WorkArea[]).map(key => (

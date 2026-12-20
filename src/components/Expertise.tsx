@@ -12,10 +12,18 @@ import {
 	Code2,
 	Cpu,
 	GitBranch,
+	GitCommitHorizontal,
+	Bot,
+	Route,
+	PanelsTopLeft,
+	Gamepad2,
+	CalendarDays,
+	type LucideIcon,
 	Zap
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { SiWakatime } from "react-icons/si";
+import { TechnologyList } from "@/components/WorkMarks";
 import { FMT } from "@/lib/stats";
 
 interface ExpertiseCardProps {
@@ -43,11 +51,11 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 			viewport={{ once: true }}
 			className={className}
 		>
-			<Card className="h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-300 group overflow-hidden">
+			<Card className="relative h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-300 group overflow-hidden">
 				<div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
 				<div className="p-6 relative z-10">
 					<div className="flex items-center gap-3 mb-4">
-						<div className="p-2.5 rounded-lg bg-primary/10 text-primary">
+						<div className="p-2.5 rounded-lg bg-primary/10 text-primary" aria-hidden="true">
 							{icon}
 						</div>
 						<h3 className="text-xl font-bold text-foreground">{title}</h3>
@@ -55,17 +63,7 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 					<p className="text-muted-foreground mb-4 text-sm leading-relaxed">
 						{description}
 					</p>
-					<div className="flex flex-wrap gap-2">
-						{skills.map((skill, i) => (
-							<Badge
-								key={i}
-								variant="secondary"
-								className="text-xs bg-secondary/50 hover:bg-secondary/80 transition-colors"
-							>
-								{skill}
-							</Badge>
-						))}
-					</div>
+					<TechnologyList items={skills} label={title + " skills"} />
 				</div>
 			</Card>
 		</motion.div>
@@ -75,19 +73,30 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({
 const StatCard: React.FC<{
 	value: string;
 	label: string;
+	icon: LucideIcon;
 	index: number;
-}> = ({ value, label, index }) => (
+}> = ({ value, label, icon: Icon, index }) => (
 	<motion.div
 		initial={{ opacity: 0, scale: 0.9 }}
 		whileInView={{ opacity: 1, scale: 1 }}
 		transition={{ duration: 0.4, delay: index * 0.1 }}
 		viewport={{ once: true }}
-		className="text-center p-4"
+		className="text-center py-4 px-2"
 	>
 		<div className="text-3xl md:text-4xl font-bold text-primary mb-1">{value}</div>
-		<div className="text-xs sm:text-sm leading-tight text-muted-foreground">{label}</div>
+		<div className="inline-flex items-center justify-center gap-1.5 text-xs leading-tight text-muted-foreground lg:text-sm">
+			<Icon aria-hidden="true" size={15} className="shrink-0 text-primary/80" />
+			<span className="text-balance text-left">{label}</span>
+		</div>
 	</motion.div>
 );
+
+const coreStack = [
+	{ title: "Frontend", icon: Code2, items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"] },
+	{ title: "Backend", icon: Server, items: ["Python", "Node.js", "PostgreSQL", "Redis"] },
+	{ title: "AI/ML", icon: Zap, items: ["OpenAI", "Anthropic", "Gemini", "Perplexity", "MCP", "WebMCP"] },
+	{ title: "Infrastructure", icon: GitBranch, items: ["AWS", "Vercel", "Ubuntu VPS", "Docker"] }
+];
 
 const Expertise: React.FC = () => {
 	const expertiseAreas = [
@@ -117,7 +126,7 @@ const Expertise: React.FC = () => {
 			title: "DevOps & Infrastructure",
 			description:
 				"Managing Ubuntu VPS with automated deployments, Vercel edge functions, AWS services, and production monitoring for 24/7 operations.",
-			skills: ["AWS S3/SES/CloudFront", "Ubuntu VPS", "Vercel", "Docker", "CI/CD"]
+			skills: ["AWS S3", "AWS SES", "CloudFront", "Ubuntu VPS", "Vercel", "Docker", "CI/CD"]
 		},
 		{
 			icon: <Users className="w-5 h-5" />,
@@ -136,12 +145,12 @@ const Expertise: React.FC = () => {
 	];
 
 	const stats = [
-		{ value: FMT.commitsCompact, label: "Monorepo Commits" },
-		{ value: FMT.agentSkills, label: "Agent Skills" },
-		{ value: FMT.apiHandlers, label: "App Router Handlers" },
-		{ value: FMT.productClients, label: "Product Clients" },
-		{ value: FMT.gameBuilds, label: "Shipped Game Builds" },
-		{ value: FMT.yearsInProduction, label: "Years in Production" }
+		{ value: FMT.commitsCompact, label: "Monorepo Commits", icon: GitCommitHorizontal },
+		{ value: FMT.agentSkills, label: "Agent Skills", icon: Bot },
+		{ value: FMT.apiHandlers, label: "App Router Handlers", icon: Route },
+		{ value: FMT.productClients, label: "Product Clients", icon: PanelsTopLeft },
+		{ value: FMT.gameBuilds, label: "Shipped Game Builds", icon: Gamepad2 },
+		{ value: FMT.yearsInProduction, label: "Years in Production", icon: CalendarDays }
 	];
 
 	return (
@@ -171,7 +180,7 @@ const Expertise: React.FC = () => {
 					className="mb-16"
 				>
 					<Card className="bg-card/30 backdrop-blur-sm border-border/50">
-						<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-y-2 py-2">
+						<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-2 py-2">
 							{stats.map((stat, index) => (
 								<StatCard key={index} {...stat} index={index} />
 							))}
@@ -194,8 +203,8 @@ const Expertise: React.FC = () => {
 					viewport={{ once: true }}
 					className="mt-16"
 				>
-					<Card className="bg-card/30 backdrop-blur-sm border-border/50 p-8">
-						<h3 className="text-2xl font-bold text-center mb-2">Coding Activity</h3>
+					<Card className="bg-card/30 backdrop-blur-sm border-border/50 p-5 sm:p-8">
+						<h3 className="flex items-center justify-center gap-2 text-2xl font-bold text-center mb-2"><SiWakatime aria-hidden="true" />Coding Activity</h3>
 						<p className="text-muted-foreground text-center text-sm mb-6">
 							Live coding stats tracked by WakaTime
 						</p>
@@ -246,45 +255,17 @@ const Expertise: React.FC = () => {
 					viewport={{ once: true }}
 					className="mt-16"
 				>
-					<Card className="bg-card/30 backdrop-blur-sm border-border/50 p-8">
+					<Card className="bg-card/30 backdrop-blur-sm border-border/50 p-5 sm:p-8">
 						<h3 className="text-2xl font-bold text-center mb-8">Core Tech Stack</h3>
-						<div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-							<div className="text-center">
-								<div className="flex justify-center mb-3">
-									<Code2 className="w-8 h-8 text-primary" />
+						<div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+							{coreStack.map(({ title, icon: Icon, items }) => (
+								<div key={title} className="text-center">
+									<h4 className="mb-4 flex items-center justify-center gap-2 font-semibold">
+										<Icon size={19} aria-hidden="true" className="text-primary" />{title}
+									</h4>
+									<TechnologyList items={items} label={title + " technologies"} />
 								</div>
-								<h4 className="font-semibold mb-2">Frontend</h4>
-								<p className="text-sm text-muted-foreground">
-									Next.js, React, TypeScript, Tailwind, shadcn/ui
-								</p>
-							</div>
-							<div className="text-center">
-								<div className="flex justify-center mb-3">
-									<Server className="w-8 h-8 text-primary" />
-								</div>
-								<h4 className="font-semibold mb-2">Backend</h4>
-								<p className="text-sm text-muted-foreground">
-									Python, Node.js, PostgreSQL, Redis
-								</p>
-							</div>
-							<div className="text-center">
-								<div className="flex justify-center mb-3">
-									<Zap className="w-8 h-8 text-primary" />
-								</div>
-								<h4 className="font-semibold mb-2">AI/ML</h4>
-								<p className="text-sm text-muted-foreground">
-									OpenAI, Anthropic, Gemini, Perplexity, MCP, WebMCP
-								</p>
-							</div>
-							<div className="text-center">
-								<div className="flex justify-center mb-3">
-									<GitBranch className="w-8 h-8 text-primary" />
-								</div>
-								<h4 className="font-semibold mb-2">Infrastructure</h4>
-								<p className="text-sm text-muted-foreground">
-									AWS, Vercel, Ubuntu VPS, Docker
-								</p>
-							</div>
+							))}
 						</div>
 					</Card>
 				</motion.div>

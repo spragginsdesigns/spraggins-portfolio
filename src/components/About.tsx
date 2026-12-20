@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GraduationCap, MapPin, Presentation, Store, Truck, Layers, Users, type LucideIcon } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
+import { NavigationIcon } from "./NavigationIcon";
 import styles from "./About.module.css";
 
 const chapters = [
@@ -47,12 +48,26 @@ const chapters = [
 	},
 ];
 
+const journeyIcons: Record<string, LucideIcon> = {
+	"Before tech": Truck,
+	"2021": GraduationCap,
+	"Jan 2022 - Jul 2023": Presentation,
+	"2023 - 2024": Store,
+	"2024 - today": Users,
+	"2026": Layers
+};
+
+function JourneyIcon({ period }: { period: string }) {
+	const Icon = journeyIcons[period] ?? Layers;
+	return <Icon size={17} aria-hidden="true" />;
+}
+
 export default function About() {
 	return (
 			<section id="about" aria-labelledby="about-heading" className={styles.about}>
 				<div className={styles.container}>
 					<div className={styles.sectionLabel}>
-						<span className={styles.location}>Fresno, California</span>
+						<span className={styles.location}><MapPin className="mr-2 inline" size={14} aria-hidden="true" />Fresno, California</span>
 					</div>
 					<header className={styles.header}>
 						<h2 id="about-heading">From the road<br />to building <span>products.</span></h2>
@@ -85,7 +100,7 @@ export default function About() {
 									that help people. That&apos;s what I&apos;m working toward.
 								</p>
 								<Link href="/faith" className={styles.personalLink}>
-									My faith and testimony <ArrowUpRight size={16} aria-hidden="true" />
+									<NavigationIcon href="/faith" />My faith and testimony <ArrowUpRight size={16} aria-hidden="true" />
 								</Link>
 							</div>
 							<div className={styles.consistency}>
@@ -98,7 +113,7 @@ export default function About() {
 									timestamps show which days I was active.
 								</p>
 								<a href="#work-log" className={styles.textLink}>
-									See the measured work log <ArrowUpRight size={16} aria-hidden="true" />
+									<NavigationIcon href="/#work-log" />See the measured work log <ArrowUpRight size={16} aria-hidden="true" />
 								</a>
 							</div>
 						</aside>
@@ -106,7 +121,7 @@ export default function About() {
 							{chapters.map((chapter) => (
 								<li key={chapter.period} className={styles.chapter}>
 									<div className={styles.chapterMeta}>
-										<span>{chapter.period}</span>
+										<JourneyIcon period={chapter.period} /><span>{chapter.period}</span>
 									</div>
 									<h3>{chapter.title}</h3>
 									<p>{chapter.text}</p>

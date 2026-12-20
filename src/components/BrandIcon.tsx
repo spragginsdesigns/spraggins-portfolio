@@ -1,61 +1,58 @@
 import Image from "next/image";
+import { Braces, Globe, History } from "lucide-react";
+import { projectIcons } from "@/lib/projects";
+import { NavigationIcon } from "./NavigationIcon";
 
-const icons = {
-	linecrush: "linecrush.webp",
-	sureword: "sureword.webp",
-	studio: "studio.webp",
-	"two-cities": "two-cities.webp",
-	"hoe-ink": "hoe-ink.png",
-	gievs: "gievs.webp",
-	steam: "steam.ico",
-	itch: "itch-icon.svg",
-	github: "github.svg",
-	linkedin: "linkedin.ico",
-	gitwork: "gitwork.svg",
-	x: "x.png",
-	npm: "npm.svg",
-	chatgpt: "chatgpt.svg",
-	google: "google.ico"
-} as const;
-
-type Brand = keyof typeof icons;
-
-const hosts: Record<string, Brand> = {
-	"linecrush.com": "linecrush",
-	"games.linecrush.com": "studio",
-	"sureword.app": "sureword",
-	"twocitiesoffroad.com": "two-cities",
-	"hoeink.vercel.app": "hoe-ink",
-	"gievs.com": "gievs",
-	"store.steampowered.com": "steam",
-	"spragginsdesigns.itch.io": "itch",
-	"itch.io": "itch",
-	"github.com": "github",
-	"linkedin.com": "linkedin",
-	"gitwork.dev": "gitwork",
-	"twitter.com": "x",
-	"x.com": "x",
-	"npmjs.com": "npm",
-	"chatgpt.com": "chatgpt",
-	"google.com": "google",
-	"chromewebstore.google.com": "google",
-	"share.google": "google"
+const hostIcons: Record<string, string> = {
+	"linecrush.com": projectIcons.linecrush,
+	"games.linecrush.com": "/images/brands/studio.webp",
+	"sureword.app": projectIcons.sureword,
+	"twocitiesoffroad.com": projectIcons["two-cities"],
+	"hoeink.vercel.app": projectIcons["hoe-ink"],
+	"gievs.com": projectIcons.gievs,
+	"constrong.vercel.app": projectIcons.constrong,
+	"soccer-team-management-umber.vercel.app": projectIcons.formup,
+	"bluffstuff.vercel.app": projectIcons.bluffstuff,
+	"ai-docs-digest.vercel.app": projectIcons["docs-digest"],
+	"filesteward-ai.vercel.app": "/images/tech/android.svg",
+	"store.steampowered.com": "/images/brands/steam.ico",
+	"spragginsdesigns.itch.io": "/images/brands/itch-icon.svg",
+	"itch.io": "/images/brands/itch-icon.svg",
+	"github.com": "/images/brands/github.svg",
+	"linkedin.com": "/images/brands/linkedin.ico",
+	"gitwork.dev": "/images/brands/gitwork.svg",
+	"twitter.com": "/images/brands/x.png",
+	"x.com": "/images/brands/x.png",
+	"npmjs.com": "/images/tech/npm.svg",
+	"chatgpt.com": "/images/brands/chatgpt.svg",
+	"google.com": "/images/brands/google.ico",
+	"share.google": "/images/brands/google.ico",
+	"chromewebstore.google.com": "/images/tech/chrome.svg",
+	"addons.mozilla.org": "/images/tech/firefox.svg",
+	"apps.apple.com": "/images/tech/app-store.svg",
+	"play.google.com": "/images/tech/google-play.svg",
+	"youtube.com": "/images/tech/youtube.svg",
+	"youtu.be": "/images/tech/youtube.svg"
 };
 
-const portfolioPaths: Record<string, Brand> = {
-	"/work/linecrush": "linecrush",
-	"/work/sureword": "sureword",
-	"/work/game-development": "studio",
-	"/games": "studio"
+const projectLinks: Record<string, string> = {
+	"/work/linecrush": projectIcons.linecrush,
+	"/work/linecrush#c2": projectIcons.c2,
+	"/work/sureword": projectIcons.sureword,
+	"/work/game-development": projectIcons["gunmetal-orbit"],
+	"/work/independent#tab-sweep": projectIcons["tab-sweep"],
+	"/work/independent#filesteward": projectIcons.filesteward,
+	"/work/independent#tty7": projectIcons.tty7,
+	"/games": hostIcons["games.linecrush.com"],
+	"/games#glovr": projectIcons.glovr
 };
 
-const storeListings = new Map<string, Brand>([
-	["id6774968606", "linecrush"],
-	["id6820260211", "sureword"],
-	["id6835639113", "studio"],
-	["com.linecrush.android", "linecrush"],
-	["com.spragginsdesigns.sureword", "sureword"]
-]);
+const projectSites: Record<string, string> = {
+	"linecrush.com/scout": projectIcons.scout,
+	"spragginsdesigns.github.io/ghostcount/": projectIcons.ghostcount,
+	"spragginsdesigns.github.io/jury-swarm/": projectIcons["jury-swarm"],
+	"spragginsdesigns.github.io/AI-Prompt-Perfector/": projectIcons["prompt-perfector"]
+};
 
 function getDestination(href: string) {
 	try {
@@ -69,13 +66,23 @@ export function BrandIcon({ href, size = 20 }: { href: string; size?: number }) 
 	const url = getDestination(href);
 	if (!url) return null;
 	const host = url.hostname.replace(/^www\./, "");
-	const brand = findBrand(url, host);
-	if (!brand) return null;
+	const local = host === "spragginsdesigns.xyz";
+	const path = url.pathname + url.hash;
+	const icon = local
+		? projectLinks[path] ?? projectLinks[url.pathname]
+		: projectSites[host + url.pathname] ?? hostIcons[host];
+
+	if (url.pathname.endsWith(".json")) return <Braces size={size} className="shrink-0" aria-hidden="true" />;
+	if (/\/(changelog|whats-new)(\/|$)/.test(url.pathname)) return <History size={size} className="shrink-0" aria-hidden="true" />;
+	if (!icon) return local
+		? <NavigationIcon href={path} size={size} />
+		: <Globe size={size} className="shrink-0" aria-hidden="true" />;
 
 	return (
 		<Image
-			src={`/images/brands/${icons[brand]}`}
+			src={icon}
 			alt=""
+			aria-hidden="true"
 			width={size}
 			height={size}
 			unoptimized
@@ -83,14 +90,6 @@ export function BrandIcon({ href, size = 20 }: { href: string; size?: number }) 
 			style={{ width: size, height: size }}
 		/>
 	);
-}
-
-function findBrand(url: URL, host: string): Brand | undefined {
-	if (host === "apps.apple.com") return storeListings.get(url.pathname.split("/").pop() ?? "");
-	if (host === "play.google.com") return storeListings.get(url.searchParams.get("id") ?? "");
-	const destinations = host === "spragginsdesigns.xyz" ? portfolioPaths : hosts;
-	const key = host === "spragginsdesigns.xyz" ? url.pathname : host;
-	return Object.prototype.hasOwnProperty.call(destinations, key) ? destinations[key] : undefined;
 }
 
 const storeBadges = {

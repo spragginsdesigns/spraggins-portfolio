@@ -72,6 +72,74 @@ test("all pages are discoverable in llms and share the sitemap and visible foote
 });
 
 if (process.env.SEO_BASE_URL) {
+	async function renderedPage(path) {
+		const response = await fetch(new URL(path, process.env.SEO_BASE_URL));
+		assert.equal(response.status, 200, path);
+		const html = (await response.text()).replace(/<script\b[^]*?<\/script>/g, "");
+		assert.ok(!html.includes('data-work-mark="fallback"'), path + " has a missing icon");
+		for (const [, tag, file] of html.matchAll(/(<img\b[^>]*src="(\/images\/(?:tech|brands)\/[^"]+)"[^>]*>)/g)) {
+			assert.ok(existsSync(resolve("public", file.slice(1))), file);
+			assert.ok(tag.includes('alt=""'), file + " would repeat a visible label");
+		}
+		return html;
+	}
+
+	function technologyLabels(html) {
+		return [...html.matchAll(/<li><span\b[^>]*aria-hidden="true"[^>]*data-work-mark="([^"]+)"[^>]*><(?:img|svg)\b[^]*?<\/span>([^<]+)<\/li>/g)]
+			.map(([, name, label]) => {
+				assert.equal(name, label);
+				return name;
+			});
+	}
+
+	test("homepage skills, the core stack and featured projects retain their own marks", async () => {
+		const home = await renderedPage("/");
+		const groups = [...home.matchAll(/<ul\b[^>]*aria-label="[^"]+ (?:skills|technologies)"[^>]*>([^]*?)<\/ul>/g)];
+		assert.equal(groups.length, 10);
+		for (const [, list] of groups) {
+			const labels = technologyLabels(list);
+			assert.ok(labels.length > 0);
+			assert.equal(labels.length, list.match(/<li>/g).length);
+		}
+		for (const brand of ["typescript", "chrome", "codex", "claude", "gemini", "redis", "docker"]) {
+			assert.ok(home.includes('src="/images/tech/' + brand + '.svg"'), brand);
+		}
+		const selected = home.split('id="projects"')[1].split('id="about"')[0];
+		const featured = ["linecrush", "sureword", "c2", "gunmetal-orbit", "tab-sweep"];
+		assert.deepEqual(technologyLabels(selected), featured.flatMap(id => workIndex.find(entry => entry.id === id).technology.split(" · ")));
+		for (const id of featured) {
+			assert.ok(selected.includes('data-project-icon="' + id + '" aria-hidden="true"'), id);
+		}
+	});
+
+	for (const [slug, study] of Object.entries(caseStudies)) test("case study icons and destinations: " + slug, async () => {
+		const html = await renderedPage("/work/" + slug);
+		assert.match(html, /<ul\b[^>]*id="technologies"/);
+		assert.deepEqual(technologyLabels(html), study.stack);
+		const rail = html.match(/<nav\b[^>]*aria-labelledby="chapter-nav-title"[^>]*>([^]*?)<\/nav>/)[1];
+		const links = [...rail.matchAll(/<a href="#([^"]+)">(<(?:span|svg)\b[^>]*>)/g)];
+		assert.deepEqual(links.map(match => match[1]), ["milestones", ...study.sections.map(section => section.id)]);
+		for (const [, id, icon] of links) assert.ok(icon.includes('aria-hidden="true"'), id);
+		// The mark must lead the link. A trailing external-link arrow alone doesn't count.
+		const destinations = new Set([...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(?:<span\b[^>]*>)?<(?:img|svg)\b/g)]
+			.map(match => match[1].replaceAll("&amp;", "&")));
+		for (const { href } of [...study.links, ...study.sections.flatMap(section => section.proof ?? [])]) {
+			assert.ok(destinations.has(href), href);
+		}
+		if (slug === "independent" || slug === "linecrush") {
+			assert.match(html, /href="https:\/\/chromewebstore.google.com[^"]*"><img[^>]*src="\/images\/tech\/chrome.svg"/);
+		}
+	});
+
+	test("blog topics, the résumé and games share the portfolio's marks", async () => {
+		const post = await renderedPage("/blog/2026-12-19-writing-code-by-hand-again");
+		assert.match(post, /<ul\b[^>]*id="tags"/);
+		assert.ok(technologyLabels(post).includes("TypeScript"));
+		assert.ok(technologyLabels(await renderedPage("/resume")).includes("Python"));
+		const games = await renderedPage("/games");
+		for (const id of ["gunmetal-orbit", "glovr"]) assert.ok(games.includes('data-project-icon="' + id + '"'));
+	});
+
 	test("rendered project directory and shareable searches work without client scripts", async () => {
 		const get = async path => {
 			const response = await fetch(new URL(path, process.env.SEO_BASE_URL));

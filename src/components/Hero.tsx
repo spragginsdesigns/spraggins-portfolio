@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, FileText, MapPin } from "lucide-react";
 import styles from "./Portfolio.module.css";
+import { NavigationIcon } from "./NavigationIcon";
 import ProjectDeck from "./ProjectDeck";
 
 export default function Hero() {
@@ -40,7 +41,7 @@ export default function Hero() {
 								<FileText size={17} aria-hidden="true" /> View résumé
 							</Link>
 						</div>
-						<Link href="/faith" className={styles.faithLink}>Saved by grace through faith in Jesus Christ</Link>
+						<Link href="/faith" className={styles.faithLink}><NavigationIcon href="/faith" size={13} />Saved by grace through faith in Jesus Christ</Link>
 					</div>
 					<ProjectDeck />
 				</div>

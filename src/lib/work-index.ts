@@ -55,7 +55,7 @@ const entries: Omit<WorkEntry, "icon">[] = [
 		id: "sureword", name: "SureWord", kind: "Personal product",
 		aliases: ["accessibility", "TalkBack", "screen reader", "PostgreSQL", "Wear OS", "App Store", "Google Play", "Stripe"],
 		summary: "I built a Bible reader, AI chat and daily devotional for web, Android, iPhone, iPad and Mac. You can also dictate verse notes on Apple Watch and Wear OS.",
-		technology: "SwiftUI · React Native · Kotlin · Next.js · pgvector", areas: ["web", "mobile", "ai"],
+		technology: "SwiftUI · React Native · Kotlin · Next.js · AI SDK · pgvector", areas: ["web", "mobile", "ai"],
 		image: "/images/work/sureword-study.webp",
 		story: { label: "Replay a refund reversal", href: "/work/sureword#membership" },
 		links: [study(projects.sureword.href), site("https://sureword.app"), ...stores(projects.sureword)]

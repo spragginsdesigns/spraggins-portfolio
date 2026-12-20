@@ -7,8 +7,22 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 import { BrandIcon } from "@/components/BrandIcon";
+import { ProjectIcon } from "./ProjectIcon";
+import type { ProjectId } from "@/lib/projects";
 import { formatDate } from "@/lib/format-date";
 import { getGitHubShowcase } from "@/lib/github-showcase";
+
+const repoIcons: Record<string, ProjectId> = {
+	"tab-sweep": "tab-sweep",
+	"item-icons-for-1password": "item-icons",
+	"filesteward-ai-releases": "filesteward",
+	"perplexity-mcp-server": "perplexity-mcp",
+	sideline: "sideline",
+	"neon-pg-mcp-server": "neon-mcp",
+	ghostcount: "ghostcount",
+	"react-steam-deck": "react-steam-deck",
+	"spraggins-portfolio": "portfolio-guide"
+};
 
 export default async function GitHubShowcase() {
 	const { user, repos, updatedAt } = await getGitHubShowcase();
@@ -33,7 +47,7 @@ export default async function GitHubShowcase() {
 								className="rounded-full mb-4"
 							/>
 							<h3 className="text-2xl font-bold">{user.name}</h3>
-							<a className="text-primary text-lg hover:underline" href={`https://github.com/${user.login}`}>@{user.login}</a>
+							<a className="inline-flex items-center gap-2 text-primary text-lg hover:underline" href={`https://github.com/${user.login}`}><BrandIcon href="https://github.com" size={18} />@{user.login}</a>
 						</div>
 						<p className="mb-6 text-center">{user.bio}</p>
 						<div className="grid grid-cols-3 gap-4 text-center mb-6">
@@ -73,7 +87,10 @@ export default async function GitHubShowcase() {
 							key={repo.name}
 							className="bg-card/50 backdrop-blur-sm border border-border/50 p-6 rounded-lg shadow-xl"
 						>
-							<h4 className="text-xl font-semibold mb-2">{repo.name}</h4>
+							<h4 className="mb-3 flex items-center gap-3 text-lg font-semibold [--project-icon-size:2.15rem]">
+								{repoIcons[repo.name] ? <ProjectIcon id={repoIcons[repo.name]} /> : <BrandIcon href="https://github.com" />}
+								<span className="min-w-0 [overflow-wrap:anywhere]">{repo.name}</span>
+							</h4>
 							<p className="text-sm text-muted-foreground mb-4 line-clamp-3">
 								{repo.description || "No description available"}
 							</p>

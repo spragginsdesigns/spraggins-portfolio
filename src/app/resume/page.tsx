@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { portraitImage } from "@/lib/social-images";
 import Link from "next/link";
-import { ArrowLeft, Download, Mail } from "lucide-react";
+import { ArrowLeft, Bot, Download, FileText, Layers, Mail, MonitorSmartphone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
+import { TechnologyList } from "@/components/WorkMarks";
 import { RESUME_URL } from "@/lib/resume";
 
 const pageUrl = "https://www.spragginsdesigns.xyz/resume";
@@ -34,14 +35,17 @@ export const metadata: Metadata = {
 const capabilities = [
 	{
 		title: "Product engineering",
-		copy: "Next.js, React, TypeScript, Python, PostgreSQL, Redis, APIs, and production operations."
+		icon: Layers,
+		items: ["Next.js", "React", "TypeScript", "Python", "PostgreSQL", "Redis", "APIs", "Production operations"]
 	},
 	{
 		title: "Applied AI",
+		icon: Bot,
 		copy: "An autonomous Claude Code and Codex fleet, MCP servers, multi-provider features, retrieval, vision/OCR, model routing, and review gates."
 	},
 	{
 		title: "Cross-platform delivery",
+		icon: MonitorSmartphone,
 		copy: "Started and shipped both native LineCrush apps, kept coding after launch, and own releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
 	}
 ];
@@ -97,18 +101,23 @@ export default function ResumePage() {
 				<div className="mt-8 grid gap-4 md:grid-cols-3">
 					{capabilities.map((capability) => (
 						<div key={capability.title} className="rounded-2xl border border-border/50 bg-card/40 p-6">
-							<h2 className="font-heading text-lg font-semibold">{capability.title}</h2>
-							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.copy}</p>
+							<h2 className="flex items-center gap-2 font-heading text-lg font-semibold">
+								<capability.icon size={20} className="shrink-0 text-primary" aria-hidden="true" />
+								{capability.title}
+							</h2>
+							{capability.items
+								? <TechnologyList items={capability.items} className="mt-3" />
+								: <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.copy}</p>}
 						</div>
 					))}
 				</div>
 
 				<nav aria-label="Selected work" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
-					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work">Browse all projects</Link>
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work"><BrandIcon href="/work" size={18} /> Browse all projects</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/linecrush"><BrandIcon href="/work/linecrush" size={18} /> LineCrush case study</Link>
 					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/sureword"><BrandIcon href="/work/sureword" size={18} /> SureWord case study</Link>
-					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/game-development">Game development</Link>
-					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/independent">Client work and public tools</Link>
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/game-development"><BrandIcon href="/work/game-development" size={18} /> Game development</Link>
+					<Link className="inline-flex items-center gap-2 underline underline-offset-4" href="/work/independent"><BrandIcon href="/work/independent" size={18} /> Client work and public tools</Link>
 				</nav>
 
 				<div className="mt-12 overflow-hidden rounded-2xl border border-border/60 bg-background">
@@ -119,7 +128,7 @@ export default function ResumePage() {
 						className="h-[70vh] min-h-[520px] w-full md:h-[900px]"
 					>
 						<p className="p-6 text-foreground">
-							<a href={RESUME_URL} className="underline">Open the résumé PDF</a>
+							<a href={RESUME_URL} className="inline-flex items-center gap-2 underline"><FileText aria-hidden="true" size={16} />Open the résumé PDF</a>
 						</p>
 					</object>
 				</div>

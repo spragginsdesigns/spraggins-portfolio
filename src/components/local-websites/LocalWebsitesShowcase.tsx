@@ -1,11 +1,31 @@
 import ProjectDeck from "../ProjectDeck";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
+import { BrandIcon } from "../BrandIcon";
+import { ArrowDown, ArrowUpRight, Bot, Eye, Globe, Mail, MapPin, MessageSquare, PanelsTopLeft,
+	Phone, Plus, Scale, Server, Smartphone, Store, Wrench, type LucideIcon } from "lucide-react";
 import CredibilityStrip from "./CredibilityStrip";
 import CallTextButtons from "./CallTextButtons";
 import IntakeForm from "./IntakeForm";
 import { ENGINEERING_SERVICES, FAQ_ITEMS, HOW_IT_LANDS, LOCAL_SITES, SAMPLE_SITES, WHAT_YOU_GET } from "@/lib/local-websites";
+
+const serviceIcons: Record<string, LucideIcon> = {
+	"Mobile app development": Smartphone,
+	"Custom web applications": PanelsTopLeft,
+	"AI and automation": Bot,
+	"Backend systems and APIs": Server,
+	"Website design and development": Globe,
+	"A site built around your work": Store,
+	"Easy contact on a phone": Phone,
+	"Local search setup": MapPin,
+	"Domain and hosting": Server,
+	"Walters & Associates": Scale,
+	"Woodward Park Optometric Group": Eye
+};
+
+function ServiceIcon({ name }: { name: string }) {
+	const Icon = serviceIcons[name] ?? Wrench;
+	return <Icon size={19} className="shrink-0 text-primary" aria-hidden="true" />;
+}
 
 const heading = "font-heading text-3xl font-bold tracking-tight md:text-4xl";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.16em] text-primary";
@@ -29,10 +49,10 @@ export default function LocalWebsitesShowcase() {
 					<CallTextButtons />
 					<div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
 						<a href="#get-started" className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-primary">
-							Tell me about your project <ArrowDown size={16} aria-hidden />
+							<MessageSquare size={16} aria-hidden />Tell me about your project <ArrowDown size={16} aria-hidden />
 						</a>
-						<a href="#websites" className="text-muted-foreground underline underline-offset-4 hover:text-primary">
-							Website package
+						<a href="#websites" className="inline-flex items-center gap-2 text-muted-foreground underline underline-offset-4 hover:text-primary">
+							<Globe size={16} aria-hidden />Website package
 						</a>
 					</div>
 				</div>
@@ -50,7 +70,7 @@ export default function LocalWebsitesShowcase() {
 				<div className="space-y-6">
 					{ENGINEERING_SERVICES.map(item => (
 						<div key={item.title}>
-							<h3 className="text-lg font-semibold">{item.title}</h3>
+							<h3 className="flex items-center gap-2 text-lg font-semibold"><ServiceIcon name={item.title} />{item.title}</h3>
 							<p className="mt-1 leading-relaxed text-muted-foreground">{item.description}</p>
 						</div>
 					))}
@@ -69,7 +89,7 @@ export default function LocalWebsitesShowcase() {
 								<Image src={`/images/work/${project.image}`} alt={project.alt} fill sizes="(max-width: 767px) 95vw, 590px" className="object-cover" />
 							</div>
 							<h3 className="mt-4 flex items-center justify-between font-heading text-xl font-bold group-hover:text-primary">
-								{project.title} <ArrowUpRight aria-hidden />
+								<span className="flex items-center gap-2.5"><BrandIcon href={project.href} size={28} />{project.title}</span> <ArrowUpRight className="shrink-0" aria-hidden />
 							</h3>
 							<p className="mt-2 leading-relaxed text-muted-foreground">{project.body}</p>
 						</a>
@@ -91,7 +111,7 @@ export default function LocalWebsitesShowcase() {
 				<div className="grid gap-7 sm:grid-cols-2">
 					{WHAT_YOU_GET.map(item => (
 						<div key={item.title}>
-							<h3 className="font-semibold">{item.title}</h3>
+							<h3 className="flex items-center gap-2 font-semibold"><ServiceIcon name={item.title} />{item.title}</h3>
 							<p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
 						</div>
 					))}
@@ -108,7 +128,7 @@ export default function LocalWebsitesShowcase() {
 								<Image src={site.preview} alt="" fill sizes="(max-width: 767px) 95vw, 590px" className="object-cover object-top" />
 							</div>
 							<h3 className="mt-4 flex items-center justify-between gap-2 font-heading text-lg font-bold group-hover:text-primary">
-								{site.name}<ArrowUpRight size={20} className="shrink-0" aria-hidden />
+								<span className="flex items-center gap-2.5"><ServiceIcon name={site.name} />{site.name}</span><ArrowUpRight size={20} className="shrink-0" aria-hidden />
 							</h3>
 							<p className="mt-1 text-sm leading-relaxed text-muted-foreground">{site.note}</p>
 						</a>
@@ -154,7 +174,7 @@ export default function LocalWebsitesShowcase() {
 					<h2 className={heading}>Tell me about your project</h2>
 					<p className="mb-6 mt-4 leading-relaxed text-muted-foreground">Call or text me directly, or send the form and I’ll text you back within one business day.</p>
 					<CallTextButtons />
-					<a href={`mailto:${LOCAL_SITES.email}`} className="mt-5 inline-block break-all text-primary hover:underline">{LOCAL_SITES.email}</a>
+					<a href={`mailto:${LOCAL_SITES.email}`} className="mt-5 inline-flex items-center gap-2 break-all text-primary hover:underline"><Mail size={17} aria-hidden />{LOCAL_SITES.email}</a>
 				</div>
 				<IntakeForm idPrefix="page-intake" />
 			</section>

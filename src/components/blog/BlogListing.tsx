@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Rss } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LayoutGrid, Mail, Rss } from "lucide-react";
 import type { BlogPostMeta } from "@/lib/blog";
 import { BLOG_CATEGORIES, type BlogCategory } from "@/lib/blog-categories";
 import Footer from "@/components/Footer";
+import CategoryIcon from "./CategoryIcon";
 import ArticleGallery from "./ArticleGallery";
 import styles from "./ArticleGallery.module.css";
 
@@ -20,7 +22,7 @@ export default function BlogListing({ title, intro, posts, categories, current }
 	return (
 		<>
 			<nav className={styles.nav} aria-label="Blog navigation">
-				<Link href="/">Austin Spraggins</Link>
+				<Link href="/"><Image src="/favicon.svg" alt="" width={23} height={23} unoptimized />Austin Spraggins</Link>
 				<Link href="/"><ArrowLeft size={15} aria-hidden="true" /> Portfolio</Link>
 			</nav>
 			<section className={styles.wrap} aria-labelledby="writing-title">
@@ -33,16 +35,16 @@ export default function BlogListing({ title, intro, posts, categories, current }
 				</header>
 				{categories.length > 0 && (
 					<nav className={styles.filters} aria-label="Post categories">
-						<Link href="/blog" aria-current={current ? undefined : "page"}>All</Link>
+						<Link href="/blog" aria-current={current ? undefined : "page"}><LayoutGrid size={16} aria-hidden="true" />All</Link>
 						{categories.map((category) => (
 							<Link key={category} href={`/blog/category/${category}`} aria-current={current === category ? "page" : undefined}>
-								{BLOG_CATEGORIES[category].label}
+								<CategoryIcon category={category} />{BLOG_CATEGORIES[category].label}
 							</Link>
 						))}
 					</nav>
 				)}
 				{posts.length ? <ArticleGallery posts={posts} /> : <p>No posts yet. Check back soon.</p>}
-				<div className="mt-16 border-t border-border pt-6"><Link href="/#contact" className="text-sm text-primary hover:underline">Work with me ↗</Link></div>
+				<div className="mt-16 border-t border-border pt-6"><Link href="/#contact" className="inline-flex items-center gap-2 text-sm text-primary hover:underline"><Mail size={16} aria-hidden="true" />Work with me <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
 			</section>
 			<Footer />
 		</>

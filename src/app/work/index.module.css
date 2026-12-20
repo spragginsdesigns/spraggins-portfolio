@@ -29,16 +29,19 @@
 .search:focus-within { border-color: var(--accent); }
 .search:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .main .search:has(input:focus-visible) input { outline: none; }
-.search svg { color: var(--secondary); flex-shrink: 0; }
+.search svg { flex-shrink: 0; }
 .search input { flex: 1; background: transparent; width: 0; min-width: 0; font-size: 1rem; line-height: 2.5; }
 .search input::placeholder { color: #aaa99f; }
 .search button {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
 	background: var(--accent);
 	min-height: 44px;
 	color: #11110e;
 	font-size: .9rem;
 	font-weight: 650;
-	padding-inline: 1.55rem;
+	padding-inline: 1.1rem;
 	border-radius: .45rem;
 }
 .search button:hover { background: #f2f6b6; }
@@ -97,6 +100,7 @@
 .links a:hover, .links a:focus-visible { color: var(--accent); text-decoration: none; }
 .main a:is(:hover, :focus-visible) .arrow { opacity: 1; }
 .row .links {
+	--mark-size: 1.1rem;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	width: min(100%, 12rem);
@@ -106,7 +110,6 @@
 .row .links a { padding-inline: .65rem; }
 .row .links a:is(:hover, :focus-visible) { background: #ffffff0c; }
 .row .links .arrow { margin-left: auto; }
-.row .links { --mark-size: 1.1rem; }
 .feature .links {
 	container-type: inline-size;
 	display: grid;
@@ -168,8 +171,7 @@
 	.intro a { grid-area: 1 / 2; }
 	.controls { margin-top: 1.25rem; gap: .7rem; }
 	.search { padding-left: .65rem; gap: .5rem; }
-	.search svg { display: none; }
-	.search button { padding-inline: .75rem; font-size: .8rem; }
+	.search button { padding-inline: .55rem; font-size: .8rem; }
 	.filters {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -197,10 +199,9 @@
 	.main a { overflow-wrap: anywhere; }
 }
 @media (max-width: 480px) {
-	.row .links { gap: 0 .85rem; }
+	.row .links { --mark-size: 1rem; gap: 0 .85rem; }
 	.row .links a { font-size: .79rem; gap: .35rem; }
 	.row .links .arrow { display: none; }
-	.row .links { --mark-size: 1rem; }
 }
 @media (max-width: 370px) {
 	.main { width: calc(100% - 2rem); }

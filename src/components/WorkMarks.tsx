@@ -1,17 +1,19 @@
 import Image from "next/image";
 import type { ReactElement } from "react";
 import {
-	AppWindow, Bell, BookOpen, BookOpenText, Bot, Braces, BriefcaseBusiness, Bug,
+	Activity, AppWindow, Bell, BookOpen, BookOpenText, Bot, Braces, BriefcaseBusiness, Bug,
 	CalendarCheck, CalendarDays, CalendarPlus, ChartNoAxesCombined, CirclePlay, ClipboardCheck,
-	Database, DatabaseZap, DraftingCompass, FileImage, Gamepad2, GitBranch,
-	GitPullRequest, Glasses, Globe, Hand, History, Images, LayoutGrid, ListChecks,
-	LogIn, Mic, MonitorPlay, MousePointerClick, PanelTop, Rocket, Route, ScanText,
-	Smartphone, Sparkles, SquareCode, SquareTerminal, Users, Webhook, Wrench
+	Clock, Database, DatabaseZap, DraftingCompass, FileImage, Gamepad2, GitBranch,
+	GitPullRequest, Glasses, Globe, Goal, Hand, History, Images, Languages, Layers, LayoutGrid,
+	ListChecks, LogIn, MessagesSquare, Mic, MonitorPlay, MousePointerClick, Network,
+	PanelTop, Rocket, Route, ScanText, SearchCode, Smartphone, Sparkles, SquareCode,
+	SquareTerminal, Users, Webhook, Workflow, Wrench, Zap
 } from "lucide-react";
 import {
-	SiApple, SiCss3, SiGithub, SiHtml5, SiItchdotio, SiJetpackcompose, SiMarkdown,
-	SiMeta, SiNear, SiNextdotjs, SiOpenai, SiPaypal, SiPerplexity, SiReact, SiRust,
-	SiSpotify, SiSteam, SiSvg, SiTailwindcss, SiUnrealengine, SiWindows
+	SiAnthropic, SiApple, SiCss3, SiExpo, SiGithub, SiHtml5, SiItchdotio, SiJetpackcompose, SiMarkdown,
+	SiLinux, SiMeta, SiNear, SiNextdotjs, SiOpenai, SiPaypal, SiPerplexity, SiReact,
+	SiRubyonrails, SiRust, SiShadcnui, SiSpotify, SiSteam, SiSteamdeck, SiSvg, SiTailwindcss,
+	SiUnrealengine, SiVercel, SiVuedotjs, SiWindows
 } from "react-icons/si";
 import { FaCreativeCommonsZero } from "react-icons/fa6";
 import type { WorkArea } from "@/lib/work-index";
@@ -22,6 +24,57 @@ import styles from "./WorkMarks.module.css";
 type Mark = string | ReactElement;
 const technologies: Record<string, Mark> = {
 	"Next.js": <SiNextdotjs />,
+	"Next.js 15": <SiNextdotjs />,
+	"Node.js": "nodejs",
+	"shadcn/ui": <SiShadcnui />,
+	Redis: "redis",
+	Vercel: <SiVercel />,
+	"AI SDK": <SiVercel />,
+	Expo: <SiExpo />,
+	Codex: "codex",
+	Claude: "claude",
+	"Claude Code": "claude-code",
+	Anthropic: <SiAnthropic />,
+	Gemini: "gemini",
+	Perplexity: <SiPerplexity color="#8bdbdf" />,
+	Docker: "docker",
+	"Ubuntu VPS": "ubuntu",
+	AWS: "aws",
+	"AWS S3": "aws-s3",
+	"AWS SES": "aws-ses",
+	CloudFront: "aws-cloudfront",
+	"Real-time Systems": <Activity color="#69dccc" />,
+	Caching: <Zap color="#ffcc77" />,
+	"Data Pipelines": <Network color="#9cc5ff" />,
+	"CI/CD": <GitBranch color="#80deae" />,
+	CTO: <BriefcaseBusiness color="#f6c781" />,
+	Architecture: <Layers color="#89cbff" />,
+	"Product Strategy": <Goal color="#efa6ac" />,
+	"Agent Operations": <Bot color="#c5adff" />,
+	"Code Review": <GitPullRequest color="#80deae" />,
+	"Web Scraping": <SearchCode color="#89cbff" />,
+	ETL: <Workflow color="#69dccc" />,
+	NLP: <Languages color="#c5adff" />,
+	Automation: <Bot color="#ebba88" />,
+	"Cron Jobs": <Clock color="#f6c781" />,
+	APIs: <Braces color="#ebd57a" />,
+	"Production operations": <Activity color="#69dccc" />,
+	SQL: <Database color="#87c5ff" />,
+	Vue: <SiVuedotjs color="#42d392" />,
+	"Ruby on Rails": <SiRubyonrails color="#ff6868" />,
+	"Steam Deck": <SiSteamdeck color="#8bbcff" />,
+	Linux: <SiLinux color="#ffda5c" />,
+	"Game Development": <Gamepad2 color="#8bbcff" />,
+	Agents: <Bot color="#c5adff" />,
+	Career: <BriefcaseBusiness color="#f6c781" />,
+	Engineering: <SquareCode color="#89cbff" />,
+	"Software Engineering": <SquareCode color="#89cbff" />,
+	Testing: <ClipboardCheck color="#80deae" />,
+	Interviewing: <MessagesSquare color="#92dbcd" />,
+	Product: <Goal color="#efa6ac" />,
+	Refactoring: <GitBranch color="#80deae" />,
+	Startups: <Rocket color="#ffb493" />,
+	Workflow: <Workflow color="#69dccc" />,
 	Python: "python",
 	SwiftUI: "swift",
 	Kotlin: "kotlin",
@@ -38,6 +91,7 @@ const technologies: Record<string, Mark> = {
 	Firefox: "firefox",
 	JavaScript: "javascript",
 	"Chrome extensions": "chrome",
+	"Chrome Extensions": "chrome",
 	"Jetpack Compose": <SiJetpackcompose color="#65dfae" />,
 	Room: <Database color="#87dfb7" />,
 	OCR: <ScanText color="#a2d5ff" />,
@@ -134,7 +188,8 @@ export function AreaMark({ area }: { area: WorkArea }) {
 }
 
 export function WorkMark({ name, type }: { name: string; type: "technology" | "action" }) {
-	const mark = (type === "technology" ? technologies : actions)[name];
+	const marks = type === "technology" ? technologies : actions;
+	const mark = Object.hasOwn(marks, name) ? marks[name] : null;
 	return (
 		<span className={styles.mark} aria-hidden="true" data-work-mark={mark ? name : "fallback"}>
 			{typeof mark === "string"
@@ -144,13 +199,14 @@ export function WorkMark({ name, type }: { name: string; type: "technology" | "a
 	);
 }
 
-export function TechnologyList({ items, label = "Technologies", className = "" }: {
+export function TechnologyList({ items, id, label = "Technologies", className = "" }: {
 	items: readonly string[];
+	id?: string;
 	label?: string;
 	className?: string;
 }) {
 	return (
-		<ul className={`${styles.technology} ${className}`} aria-label={label}>
+		<ul id={id} className={`${styles.technology} ${className}`.trim()} aria-label={label}>
 			{items.map(name => (
 				<li key={name}><WorkMark name={name} type="technology" />{name}</li>
 			))}

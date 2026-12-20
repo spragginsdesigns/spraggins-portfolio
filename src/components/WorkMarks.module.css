@@ -7,7 +7,8 @@
 	flex: none;
 }
 .mark :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
-.mark:is([data-work-mark="TypeScript"], [data-work-mark="JavaScript"], [data-work-mark="npm"], [data-work-mark="AWS Lambda"]) img { border-radius: .15rem; }
+.mark:is([data-work-mark="AWS"], [data-work-mark="Claude Code"]) { width: 1.35rem; }
+.mark:is([data-work-mark="TypeScript"], [data-work-mark="JavaScript"], [data-work-mark="npm"], [data-work-mark^="AWS "], [data-work-mark="CloudFront"]) img { border-radius: .15rem; }
 
 .technology {
 	--mark-size: .96rem;
@@ -17,6 +18,8 @@
 .technology li {
 	display: inline-flex;
 	vertical-align: top;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 	margin: 0 .4rem .4rem 0;
 	align-items: center;
 	gap: .4rem;

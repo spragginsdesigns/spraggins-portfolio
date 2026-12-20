@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useMemo } from "react";
+import {
+	Activity, Bot, CalendarCheck, ChartNoAxesCombined, Clock, Flame, MessagesSquare,
+	Monitor, Network, Send, Timer, Zap, type LucideIcon
+} from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { motion } from "framer-motion";
 import {
 	LONG_DAY_HOURS,
@@ -31,17 +36,20 @@ function dateWithYear(date: string, referenceDate: string): string {
 
 const HeroTile: React.FC<{
 	index: number;
+	icon: LucideIcon;
 	label: string;
 	value: string;
 	unit: string;
 	sub: string;
 	children: React.ReactNode;
-}> = ({ index, label, value, unit, sub, children }) => (
+}> = ({ index, icon: Icon, label, value, unit, sub, children }) => (
 	<motion.div
 		{...reveal(index)}
 		className="relative flex flex-col overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-b from-primary/[0.08] via-card/40 to-card/30 p-6 md:p-7"
 	>
-		<div className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{label}</div>
+		<div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+			<Icon size={17} className="shrink-0 text-primary" aria-hidden="true" />{label}
+		</div>
 		<div className="mt-3 flex items-baseline gap-2">
 			<span className="font-heading text-5xl font-bold leading-none text-foreground md:text-6xl">{value}</span>
 			<span className="text-lg font-semibold text-primary md:text-xl">{unit}</span>
@@ -130,6 +138,7 @@ export const HeroStats: React.FC<{ summary: WorkLedgerSummary; index: LedgerInde
 			{presence ? (
 				<HeroTile
 					index={0}
+					icon={Monitor}
 					label="Average day at the computer"
 					value={formatHours(presence.avgActive)}
 					unit="hours"
@@ -144,6 +153,7 @@ export const HeroStats: React.FC<{ summary: WorkLedgerSummary; index: LedgerInde
 			) : (
 				<HeroTile
 					index={0}
+					icon={Clock}
 					label="Average day, first to last prompt"
 					value={formatHours(workday.avgSpan)}
 					unit="hours"
@@ -158,6 +168,7 @@ export const HeroStats: React.FC<{ summary: WorkLedgerSummary; index: LedgerInde
 			)}
 			<HeroTile
 				index={1}
+				icon={Timer}
 				label={`${LONG_DAY_HOURS}+ hour days`}
 				value={formatInt(summary.tenHourDays)}
 				unit={`of the last ${window90}`}
@@ -167,6 +178,7 @@ export const HeroStats: React.FC<{ summary: WorkLedgerSummary; index: LedgerInde
 			</HeroTile>
 			<HeroTile
 				index={2}
+				icon={CalendarCheck}
 				label="Days worked"
 				value={formatInt(summary.daysWorked)}
 				unit={`of the last ${window90}`}
@@ -185,6 +197,7 @@ export const HeroStats: React.FC<{ summary: WorkLedgerSummary; index: LedgerInde
 // ---------------------------------------------------------------------------
 
 interface Tile {
+	icon: LucideIcon | typeof SiGithub;
 	label: string;
 	value: string;
 	sub: string;
@@ -195,24 +208,24 @@ export function buildSecondaryTiles(s: WorkLedgerSummary, agentTrackingSince: st
 	const agentTiles: Tile[] = s.agentTracked
 		? [
 				{
-					label: `Agent hours, ${agentScope}`,
+					icon: Bot, label: `Agent hours, ${agentScope}`,
 					value: `${formatHours(s.agentHours)}h`,
 					sub: `${formatInt(s.agentSessions)} parent sessions tallied by day`
 				},
 				{
-					label: "Peak agents at once",
+					icon: Network, label: "Peak agents at once",
 					value: s.peakAgents ? formatInt(s.peakAgents.count) : "0",
 					sub: s.peakAgents ? `on ${dateWithYear(s.peakAgents.date, s.latestDate)}` : `since ${formatShortDate(agentTrackingSince)}`
 				},
 				{
-					label: `Agent actions, ${agentScope}`,
+					icon: Zap, label: `Agent actions, ${agentScope}`,
 					value: formatInt(s.toolCalls),
 					sub: "file edits, commands, searches"
 				}
 			]
 		: [
 				{
-					label: "Agent tracking",
+					icon: Activity, label: "Agent tracking",
 					value: "Soon",
 					sub: `starts ${formatShortDate(agentTrackingSince)}`
 				}
@@ -224,31 +237,31 @@ export function buildSecondaryTiles(s: WorkLedgerSummary, agentTrackingSince: st
 	const thirdTile: Tile =
 		s.latestActive !== null
 			? {
-					label: s.latestIsCurrent ? "At the computer today" : "At the computer, latest day",
+					icon: Monitor, label: s.latestIsCurrent ? "At the computer today" : "At the computer, latest day",
 					value: `${formatHours(s.latestActive)}h`,
 					sub: "recent keyboard or mouse input, games excluded"
 				}
 			: {
-					label: "Current streak",
+					icon: Flame, label: "Current streak",
 					value: formatInt(s.streak),
 					sub: s.streak === 1 ? "day worked" : "consecutive days worked"
 				};
 
 	return [
 		{
-			label: s.latestIsCurrent ? "Today, first to last prompt so far" : "Latest day, first to last prompt",
+			icon: Clock, label: s.latestIsCurrent ? "Today, first to last prompt so far" : "Latest day, first to last prompt",
 			value: `${formatHours(s.latestSpan)}h`,
 			sub: `${handsOn}, ${day}`
 		},
 		{
-			label: "Active prompting, 7-day average",
+			icon: ChartNoAxesCombined, label: "Active prompting, 7-day average",
 			value: `${formatHours(s.avg7)}h`,
 			sub: "per day, last 7 full days"
 		},
 		thirdTile,
-		{ label: "Prompts sent", value: formatInt(s.prompts30), sub: "last 30 days" },
+		{ icon: Send, label: "Prompts sent", value: formatInt(s.prompts30), sub: "last 30 days" },
 		...agentTiles,
-		{ label: "GitHub contributions", value: formatInt(s.contributions365), sub: "last 365 days, includes fleet work" }
+		{ icon: SiGithub, label: "GitHub contributions", value: formatInt(s.contributions365), sub: "last 365 days, includes fleet work" }
 	];
 }
 
@@ -262,7 +275,10 @@ export const SecondaryStats: React.FC<{ tiles: Tile[] }> = ({ tiles }) => (
 					tiles.length % 2 === 1 && i === tiles.length - 1 ? " col-span-2 md:col-span-1" : ""
 				}`}
 			>
-				<dt className="text-xs leading-tight text-muted-foreground">{tile.label}</dt>
+				<dt className="flex items-center gap-1.5 text-xs leading-tight text-muted-foreground">
+					<tile.icon size={15} className="shrink-0 text-primary/80" aria-hidden="true" />
+					{tile.label}
+				</dt>
 				<dd className="mt-1.5 text-2xl font-semibold text-foreground md:text-[1.7rem]">{tile.value}</dd>
 				<dd className="mt-0.5 text-xs leading-tight text-muted-foreground">{tile.sub}</dd>
 			</motion.div>

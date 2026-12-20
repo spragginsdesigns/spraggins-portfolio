@@ -14,7 +14,8 @@
  align-items: center;
 }
 .heroCopy { min-width: 0; }
-.identity, .identity span, .actions, .projectRole, .textAction {
+.identity, .identity span, .actions, .evidenceLabel svg { flex: none; }
+.projectRole, .textAction {
  display: flex;
  align-items: center;
 }
@@ -80,7 +81,9 @@
 .secondaryAction { border-color: #55564d; color: #ecf3ee; }
 .secondaryAction:hover { background: #24251d; border-color: hsl(var(--primary)); }
 .faithLink {
- display: inline-block;
+ display: inline-flex;
+ gap: .45rem;
+ align-items: center;
  margin-top: 1.05rem;
  color: hsl(var(--primary));
  font-size: .7rem;
@@ -142,7 +145,7 @@
 .evidence a { display: inline-flex; align-items: center; gap: 1rem; color: #edf3ec; font-size: clamp(1.4rem, 2.7vw, 2.25rem); font-weight: 500; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
 .evidence a svg { color: hsl(var(--primary)); }
 .evidence a:hover { color: hsl(var(--primary)); }
-.evidenceLabel { color: #b2b3ab; font-size: .71rem; line-height: 1.4; }
+.evidenceLabel { display: flex; align-items: center; gap: .45rem; color: #b2b3ab; font-size: .71rem; line-height: 1.4; }
 .projectRole, .textAction { gap: .45rem; }
 .hero a:focus-visible, .workPreview button:focus-visible, .workPreview [role="tabpanel"]:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 5px; border-radius: .2rem; }
 .selected {
@@ -221,8 +224,17 @@
 	padding: clamp(1rem, 2.7vw, 2.1rem);
 }
 
-.projectRole,
-.projectStack {
+.projectIdentity {
+	--project-icon-size: clamp(2.6rem, 4.4vw, 3.7rem);
+	display: flex;
+	align-items: center;
+	gap: clamp(.65rem, 1.15vw, 1rem);
+}
+
+.projectIdentity > div { min-width: 0; }
+.projectIdentity h3 { text-wrap: balance; }
+
+.projectRole {
 	color: hsl(var(--primary));
 	font-size: .76rem;
 	font-weight: 650;
@@ -257,10 +269,8 @@
 	font-size: .89rem;
 }
 
-.projectStack {
-	margin-top: 1rem;
-	color: #c5c5bc;
-}
+.projectStack { margin-top: 1rem; }
+.textAction > svg { flex: none; }
 
 .textAction {
 	width: fit-content;
@@ -428,7 +438,7 @@
  .evidence > div { padding: 1rem .65rem; }
  .evidence a { font-size: 1.4rem; }
  .evidence a svg { display: none; }
- .evidenceLabel { font-size: .64rem; }
+ .evidenceLabel { flex-direction: column; align-items: flex-start; font-size: .7rem; }
  .selected { padding-block: 3rem 3.5rem; }
  .fleet, .game, .moreWork { grid-template-columns: 1fr; }
  .project { grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); }
@@ -436,6 +446,11 @@
  .fleetFact { padding-top: .8rem; padding-left: 0; border-top: 1px solid #5b5c50; border-left: 0; }
  .game { gap: 0; }
  .gameMedia { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 580px) {
+ .project { grid-template-columns: 1fr; }
+ .projectMedia { padding: 0 1rem 1rem; }
+ .projectMedia img { max-width: 9rem; }
 }
 @media (max-width: 400px) {
  .heroHeadline { font-size: 2.65rem; }
@@ -449,7 +464,6 @@
 }
 @media (max-width: 360px) {
  .heroHeadline { font-size: 2.35rem; }
- .project { grid-template-columns: 1fr; }
- .projectMedia img { max-width: 8.5rem; }
+ .leadCopy h3 { font-size: 2.15rem; }
  .primaryAction, .secondaryAction { padding-inline: .75rem; font-size: .73rem; }
 }

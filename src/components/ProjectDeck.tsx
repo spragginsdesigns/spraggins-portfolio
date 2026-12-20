@@ -8,8 +8,13 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import ReleaseFrame, { lineCrushRelease } from "./ReleaseFrame";
 import styles from "./ProjectDeck.module.css";
 
-import { projects, type Project } from "@/lib/projects";
+import { ProjectIcon } from "./ProjectIcon";
+import { projects, type Project, type ProjectId } from "@/lib/projects";
 
+const deckIcons: Record<Project, ProjectId> = {
+	linecrush: "linecrush", sureword: "sureword", gunmetal: "gunmetal-orbit",
+	tabs: "tab-sweep", cities: "two-cities", gievs: "gievs"
+};
 const home = Object.keys(projects) as Project[];
 const services: Project[] = ["cities", "gievs", ...home.filter(id => id !== "cities" && id !== "gievs")];
 const spring = { stiffness: 340, damping: 26 };
@@ -158,7 +163,7 @@ export default function ProjectDeck({ local = false }: { local?: boolean }) {
 			<div className={styles.controls}>
 				<button type="button" aria-label="Previous project" onClick={() => change(index - 1)}><ArrowLeft /></button>
 				<Link href={projects[shown].href} aria-live="polite" aria-atomic="true">
-					<b>{projects[shown].name} <ArrowUpRight size={15} /></b>
+					<b><ProjectIcon id={deckIcons[shown]} />{projects[shown].name} <ArrowUpRight size={15} aria-hidden="true" /></b>
 					<span>{number((hover ?? index) + 1)} / {number(count)}　 {projects[shown].role}</span>
 				</Link>
 				<button type="button" aria-label="Next project" onClick={() => change(index + 1)}><ArrowRight /></button>

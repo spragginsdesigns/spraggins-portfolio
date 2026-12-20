@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
+import { NavigationIcon } from "./NavigationIcon";
 import CommandPalette from "@/components/CommandPalette";
 
 const navLinks = [
@@ -47,15 +48,15 @@ const Header: React.FC = () => {
 				</Link>
 
 				{/* Desktop nav */}
-				<nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
+				<nav aria-label="Main navigation" className="hidden min-[1120px]:flex items-center gap-3 xl:gap-5">
 					{navLinks.map((link) => (
 						<Link
 							key={link.label}
 							href={link.href}
 							onClick={event => { if (link.href === "/#terminal") { event.preventDefault(); openGuide(); } }}
-							className="text-sm text-muted-foreground hover:text-primary transition-colors"
+							className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
 						>
-							{link.label}
+							<NavigationIcon href={link.href} />{link.label}
 						</Link>
 					))}
 					<button
@@ -71,14 +72,14 @@ const Header: React.FC = () => {
 					</button>
 					<Link
 						href="/#contact"
-						className="text-sm font-semibold bg-primary text-background px-4 py-1.5 rounded-full hover:shadow-lg hover:shadow-primary/25 transition-all"
+						className="inline-flex items-center gap-1.5 text-sm font-semibold bg-primary text-background px-4 py-1.5 rounded-full hover:shadow-lg hover:shadow-primary/25 transition-all"
 					>
-						Contact
+						<NavigationIcon href="/#contact" />Contact
 					</Link>
 				</nav>
 
 				{/* Mobile: search + menu buttons */}
-				<div className="flex items-center gap-1 lg:hidden">
+				<div className="flex items-center gap-1 min-[1120px]:hidden">
 					<button
 						type="button"
 						className="p-3 text-muted-foreground hover:text-primary transition-colors"
@@ -101,21 +102,21 @@ const Header: React.FC = () => {
 
 			{/* Mobile nav */}
 			{menuOpen && (
-				<nav aria-label="Main navigation" className="lg:hidden bg-background/95 backdrop-blur-md border-b border-border/40">
+				<nav aria-label="Main navigation" className="min-[1120px]:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background/95 backdrop-blur-md border-b border-border/40">
 					<div className="container mx-auto px-4 py-3 flex flex-col gap-1">
 						{navLinks.map((link) => (
 							<Link
 								key={link.label}
 								href={link.href}
-								className="py-3 text-sm text-muted-foreground hover:text-primary transition-colors"
+								className="py-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
 								onClick={event => { setMenuOpen(false); if (link.href === "/#terminal") { event.preventDefault(); openGuide(); } }}
 							>
-								{link.label}
+								<NavigationIcon href={link.href} />{link.label}
 							</Link>
 						))}
-						<Link href="/#contact" className="py-3 text-sm font-semibold text-primary"
+						<Link href="/#contact" className="inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-primary"
 							onClick={() => setMenuOpen(false)}>
-							Contact
+							<NavigationIcon href="/#contact" />Contact
 						</Link>
 					</div>
 				</nav>

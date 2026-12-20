@@ -1,5 +1,7 @@
 "use client";
 
+import { Clock, MessageSquare, type LucideIcon } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
 	HOURS_THRESHOLDS,
@@ -28,10 +30,10 @@ const DAY_LABELS: [number, string][] = [
 	[5, "Fri"]
 ];
 
-const METRICS: { id: HeatMetric; label: string; legend: string }[] = [
-	{ id: "span", label: "First to last", legend: "Hours from first to last prompt" },
-	{ id: "hours", label: "Prompting", legend: "Hours of active prompting" },
-	{ id: "contributions", label: "Contributions", legend: "Contributions" }
+const METRICS: { id: HeatMetric; label: string; icon: LucideIcon | typeof SiGithub; legend: string }[] = [
+	{ id: "span", icon: Clock, label: "First to last", legend: "Hours from first to last prompt" },
+	{ id: "hours", icon: MessageSquare, label: "Prompting", legend: "Hours of active prompting" },
+	{ id: "contributions", icon: SiGithub, label: "Contributions", legend: "Contributions" }
 ];
 
 function legendLabels(metric: HeatMetric, t: readonly [number, number, number]): string[] {
@@ -130,7 +132,7 @@ const YearHeatmap: React.FC<YearHeatmapProps> = ({ index, end, agentTrackingSinc
 
 	return (
 		<div>
-			<div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+			<div className="mb-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
 				<div>
 					<h3 className="font-heading text-2xl font-bold">The last year, day by day</h3>
 					<p className="mt-1 text-sm text-muted-foreground">
@@ -140,7 +142,7 @@ const YearHeatmap: React.FC<YearHeatmapProps> = ({ index, end, agentTrackingSinc
 				<div
 					role="group"
 					aria-label="Heatmap metric"
-					className="inline-flex self-start rounded-full border border-border/60 bg-background/60 p-1 sm:self-auto"
+					className="grid w-full shrink-0 grid-cols-3 self-start rounded-xl border border-border/60 bg-background/60 p-1 sm:w-fit sm:rounded-full md:self-auto"
 				>
 					{METRICS.map((m) => (
 						<button
@@ -148,13 +150,13 @@ const YearHeatmap: React.FC<YearHeatmapProps> = ({ index, end, agentTrackingSinc
 							type="button"
 							aria-pressed={metric === m.id}
 							onClick={() => setMetric(m.id)}
-							className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+							className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1.5 text-[.68rem] font-semibold transition-colors min-[420px]:text-xs sm:min-h-9 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
 								metric === m.id
 									? "bg-primary text-primary-foreground"
 									: "text-muted-foreground hover:text-foreground"
 							}`}
 						>
-							{m.label}
+							<m.icon size={15} aria-hidden="true" className="shrink-0" />{m.label}
 						</button>
 					))}
 				</div>

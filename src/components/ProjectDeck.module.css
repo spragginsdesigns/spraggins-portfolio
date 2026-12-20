@@ -126,8 +126,8 @@
  flex-shrink: 0;
 }
 .controls button svg { width: 18px; }
-.controls b { display: flex; align-items: center; justify-content: center; gap: .35rem; font-size: 1rem; }
-.controls span { display: block; color: #b8b9b0; font-size: .76rem; margin-top: .25rem; }
+.controls b { --project-icon-size: 1.45rem; display: flex; align-items: center; justify-content: center; gap: .35rem; font-size: 1rem; }
+.controls a > span { display: block; color: #b8b9b0; font-size: .76rem; margin-top: .25rem; }
 .controls :is(button, a):hover { color: hsl(var(--primary)); border-color: currentColor; }
 .deck :is(button,a):focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 5px; }
 @container (max-width: 440px) {
@@ -142,7 +142,7 @@
  .serial,.signature { font-size: 2.3cqw; }
  .category { font-size: 3cqw; }
  .controls b { font-size: .86rem; }
- .controls span { font-size: .68rem; }
+ .controls a > span { font-size: .68rem; }
 }
 @media (prefers-reduced-motion: reduce) {
  .slot,.face,.face::after { transition: none; }

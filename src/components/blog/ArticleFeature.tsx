@@ -1,11 +1,13 @@
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ChevronDown, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
 import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { formatDate } from "@/lib/format-date";
 import TableOfContents, { type TocHeading } from "@/components/TableOfContents";
+import { TechnologyList } from "../WorkMarks";
+import CategoryIcon from "./CategoryIcon";
 import styles from "./ArticleFeature.module.css";
 
 export function ArticleFeature({ post, headings, children }: {
@@ -28,8 +30,8 @@ export function ArticleFeature({ post, headings, children }: {
 					</div>
 				)}
 				<nav className={styles.mast} aria-label="Article navigation">
-					<Link href="/" className={styles.author}>Austin Spraggins</Link>
-					<span className={styles.publication}><Terminal aria-hidden="true" /> {BLOG_CATEGORIES[post.category].title}</span>
+					<Link href="/" className={styles.author}><Image src="/favicon.svg" alt="" width={22} height={22} unoptimized />Austin Spraggins</Link>
+					<span className={styles.publication}><CategoryIcon category={post.category} /> {BLOG_CATEGORIES[post.category].title}</span>
 					<Link href="/blog" className={styles.back}><ArrowLeft size={17} aria-hidden="true" /> All writing</Link>
 				</nav>
 				<div className={styles.titleBlock}>
@@ -88,7 +90,7 @@ export function ArticleFeature({ post, headings, children }: {
 							</p>
 						</a>
 						{post.updated && <p className={styles.mobileDate}>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></p>}
-						<ul className={styles.tags} aria-label="Topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+						<TechnologyList id="tags" items={post.tags} className={styles.tags} label="Topics" />
 					</div>
 				</div>
 			</div>
