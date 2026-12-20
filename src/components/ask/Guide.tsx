@@ -237,7 +237,7 @@ export default function Guide() {
 					else { track("guide_completed", { stops: tour.stops.length }); end(); }
 				}}>{tour.index + 1 === tour.stops.length ? "Finish" : "Next"} <ArrowRight size={14}/></button>
 			</div>
-		</aside> : <div className={styles.dock}>
+		</aside> : <div className={styles.dock} data-directory={pathname === "/work" || undefined}>
 			{(status || moving) && <div role="status">{moving ? "Opening…" : status}<button aria-label="Dismiss" onClick={end}><X size={16}/></button></div>}
 			<button data-guide-launch className={styles.launch} onClick={() => show()} aria-label="Ask about Austin"><Mark/><span>Ask about Austin</span></button>
 		</div>)}

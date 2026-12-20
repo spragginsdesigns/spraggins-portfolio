@@ -67,6 +67,12 @@
 	transition: transform .2s;
 }
 .launch:hover { transform: translateY(-2px); }
+/* Keep the directory's right-hand actions clear of the floating launcher. */
+@media (min-width: 641px) and (max-width: 1660px) {
+	.dock[data-directory] { right: clamp(8px, (100vw - 82rem) / 4, 24px); }
+	.dock[data-directory] .launch { width: 44px; height: 44px; padding: 0; justify-content: center; }
+	.dock[data-directory] .launch span { display: none; }
+}
 @media (max-width: 640px) {
 	.heroAsk form { gap: 8px; padding-left: 10px; }
 	.heroAsk input { font-size: 16px; }
