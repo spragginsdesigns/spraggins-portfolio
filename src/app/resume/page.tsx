@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/BrandIcon";
 import { TechnologyList } from "@/components/WorkMarks";
-import { RESUME_URL } from "@/lib/resume";
+import { DARK_RESUME_URL, RESUME_URL } from "@/lib/resume";
 import { slugifyHeading } from "@/lib/article-headings";
 
 const pageUrl = "https://www.spragginsdesigns.xyz/resume";
@@ -81,7 +81,8 @@ export default function ResumePage() {
 							<Download className="h-5 w-5" aria-hidden="true" /> Download résumé PDF
 						</a>
 						<a
-							href="/resume/Austin_Spraggins_Resume_2026_Dark.pdf"
+							id="dark-resume-pdf"
+							href={DARK_RESUME_URL}
 							download
 							className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold transition-colors hover:border-primary/60 hover:text-primary"
 						>

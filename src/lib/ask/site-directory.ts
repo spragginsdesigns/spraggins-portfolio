@@ -7,7 +7,7 @@ import { caseStudies, caseStudySlugs } from "../case-studies";
 import { engineeringPages } from "../engineering-pages";
 import { chapters } from "../journey";
 import { FAQ_ITEMS } from "../local-websites";
-import { RESUME_URL } from "../resume";
+import { DARK_RESUME_URL, RESUME_URL } from "../resume";
 import { workAreas, workIndex, workUrl, type WorkArea } from "../work-index";
 import { buildDirectory, placeForHref, type DirectoryData, type Place } from "./guide";
 
@@ -60,6 +60,7 @@ function publishedDirectoryData(): DirectoryData {
 	add("/faith#my-testimony", "My testimony", "testimony", "Austin's testimony", "A new life. A daily walk.", "/#my-testimony");
 	add("/faith#practice", "Faith, put into practice");
 	add("/resume#resume-pdf", "Résumé PDF", "PDF résumé", "PDF preview", RESUME_URL);
+	add("/resume#dark-resume-pdf", "Dark résumé PDF", "dark résumé", "dark PDF", DARK_RESUME_URL);
 	for (const title of ["Product engineering", "Applied AI", "Cross-platform delivery"]) {
 		add("/resume#" + slugifyHeading(title), title);
 	}

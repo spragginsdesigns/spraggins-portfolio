@@ -178,6 +178,7 @@ test("natural navigation keeps close names, previews and partial titles distinct
 		["Open the LineCrush case study", "/work/linecrush"],
 		["Show me the SureWord notes and accessibility section", "/work/sureword#notes-accessibility"],
 		["Take me to his résumé", "/resume"], ["Open the résumé PDF", "/resume#resume-pdf"],
+		["Open the dark résumé PDF", "/resume#dark-resume-pdf"], ["Show me the RSS feed", "/blog#rss-feed"],
 		["Open the API integration service", "/services/api-integration"],
 		["Open AI engineering", "/engineering/ai-agents"], ["Go to the Tab Sweep privacy policy", "/privacy/tab-sweep"],
 		["Go to the FAQ", "/local-websites#faq"], ["Show me the heatmap", "/#heatmap"]

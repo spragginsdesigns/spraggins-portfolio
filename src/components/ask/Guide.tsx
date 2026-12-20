@@ -204,7 +204,9 @@ export default function Guide({ data }: { data: DirectoryData }) {
 		for (const id of ids) {
 			const [path, anchor] = places[id].href.split("#");
 			const section = anchor && path === pathname && document.getElementById(anchor);
-			if (section) observer.observe(section);
+			// File links are explicit destinations. Scrolling past a download or
+			// the RSS button shouldn't switch the guide's current page.
+			if (section && !section.matches("a, button")) observer.observe(section);
 		}
 		const preview = document.getElementById("releases");
 		const tabs = new MutationObserver(() => setCurrent(activePreview()));
