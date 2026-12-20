@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { isWorkArea, searchLimit, workIndex } from "@/lib/work-index";
@@ -47,7 +47,7 @@ export default function WorkPage({ searchParams }: Props) {
 						<h1>Projects</h1>
 						<p>From the first LineCrush research cards to the Chrome extension I wrote to clean up after my coding agents.</p>
 					</div>
-					<Link href="/resume">Résumé <ArrowUpRight aria-hidden size={17} /></Link>
+					<Link href="/resume"><FileText aria-hidden size={17} />Résumé <ArrowUpRight aria-hidden size={15} /></Link>
 				</div>
 				<WorkExplorer key={JSON.stringify([area, query])} initialArea={area} initialQuery={query} />
 			</main>

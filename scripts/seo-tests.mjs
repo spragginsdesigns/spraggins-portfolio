@@ -83,6 +83,18 @@ if (process.env.SEO_BASE_URL) {
 		const iconIds = html => [...html.matchAll(/<span\b[^>]*data-project-icon="([^"]+)"[^>]*aria-hidden="true"[^>]*><(?:img|svg)\b/g)].map(match => match[1]);
 		assert.deepEqual(visibleIds(index), workIndex.map(entry => entry.id));
 		assert.deepEqual(iconIds(index), visibleIds(index));
+		const labels = html => [...html.matchAll(/data-work-mark="([^"]+)"/g)].map(match => match[1]);
+		const expected = entry => [
+			...entry.technology.split(" · "),
+			...(entry.story ? [entry.story.label] : []),
+			...entry.links.map(link => link.label)
+		];
+		assert.deepEqual(labels(index), workIndex.flatMap(expected), "Every technology and project action needs a matching icon");
+		for (const name of ["chrome", "typescript", "firefox", "app-store", "google-play"]) {
+			assert.ok(index.includes(`src="/images/tech/${name}.svg"`), name);
+		}
+		const images = new Set([...index.matchAll(/src="(\/images\/tech\/[^"]+\.svg)"/g)].map(match => match[1]));
+		for (const file of images) assert.ok(existsSync(resolve("public", file.slice(1))), file);
 		assert.ok(index.includes(`href="${SITE_URL}/work"`));
 		const scripts = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 		const list = scripts.find(script => script["@type"] === "ItemList");
@@ -91,8 +103,10 @@ if (process.env.SEO_BASE_URL) {
 		const mobile = await get("/work?area=mobile&q=File+Steward");
 		assert.deepEqual(visibleIds(mobile), ["filesteward"]);
 		assert.deepEqual(iconIds(mobile), visibleIds(mobile));
+		assert.deepEqual(labels(mobile), expected(workIndex.find(entry => entry.id === "filesteward")));
 		const mcp = await get("/work?q=perplexity+mcp");
 		assert.deepEqual(iconIds(mcp), ["perplexity-mcp"]);
+		assert.deepEqual(labels(mcp), ["TypeScript", "MCP", "Source"]);
 		assert.ok(mobile.includes("noindex"));
 		assert.deepEqual(visibleIds(await get("/work?area=games&q=C%2B%2B")), ["cut-loose"]);
 		const empty = await get("/work?area=client&q=Steamworks");

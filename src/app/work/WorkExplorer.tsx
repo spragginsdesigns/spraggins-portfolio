@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { Si1Password, SiMeta, SiPerplexity, SiSteamdeck } from "react-icons/si";
 import { filterWork, searchLimit, workAreas, workUrl, type WorkArea, type WorkEntry } from "@/lib/work-index";
+import { AreaMark, WorkMark } from "./WorkMarks";
 import styles from "./index.module.css";
 
 const brandIcons = {
@@ -27,13 +28,16 @@ function ProjectLinks({ entry }: { entry: WorkEntry }) {
 	return (
 		<div className={styles.links}>
 			{entry.links.map(({ label, href }) => {
-				const text = <>{label}<span className="sr-only"> for {entry.name}</span></>;
-				if (href.startsWith("/#tour=")) return <a href={href} key={href}>{text} <ArrowRight size={15} aria-hidden /></a>;
-				return href.startsWith("https://") || href.endsWith(".json") ? (
-					<a key={href} href={href}>{text} <ArrowUpRight size={15} aria-hidden /></a>
-				) : (
-					<Link key={href} href={href} prefetch={false}>{text} <ArrowRight size={15} aria-hidden /></Link>
-				);
+				const external = href.startsWith("https://") || href.endsWith(".json");
+				const Arrow = external ? ArrowUpRight : ArrowRight;
+				const content = <>
+					<WorkMark name={label} type="action" />
+					<span>{label}<span className="sr-only"> for {entry.name}</span></span>
+					<Arrow className={styles.arrow} size={14} aria-hidden />
+				</>;
+				return external || href.startsWith("/#tour=")
+					? <a key={href} href={href}>{content}</a>
+					: <Link key={href} href={href} prefetch={false}>{content}</Link>;
 			})}
 		</div>
 	);
@@ -61,9 +65,15 @@ function Project({ entry }: { entry: WorkEntry }) {
 			</div>
 			<div className={styles.description}>
 				<p>{entry.summary}</p>
-				<p className={styles.technology}>{entry.technology}</p>
+				<ul className={styles.technology} aria-label="Technologies">
+					{entry.technology.split(" · ").map(name => (
+						<li key={name}><WorkMark name={name} type="technology" />{name}</li>
+					))}
+				</ul>
 				{entry.story && <Link href={entry.story.href} prefetch={false}>
-					{entry.story.label} <ArrowRight size={16} aria-hidden />
+					<WorkMark name={entry.story.label} type="action" />
+					<span>{entry.story.label}</span>
+					<ArrowRight className={styles.arrow} size={15} aria-hidden />
 				</Link>}
 			</div>
 			<ProjectLinks entry={entry} />
@@ -106,7 +116,7 @@ export default function WorkExplorer({ initialArea, initialQuery }: { initialAre
 								event.preventDefault();
 								update(key, query);
 							}}>
-							{workAreas[key]}
+							<AreaMark area={key} />{workAreas[key]}
 						</a>
 					))}
 				</div>
@@ -128,7 +138,7 @@ export default function WorkExplorer({ initialArea, initialQuery }: { initialAre
 				<div className={styles.empty}>
 					<h2>No projects match those filters.</h2>
 					<p>Try a project name like Tab Sweep or a technology like Kotlin.</p>
-					<a href="/work">Show all projects <ArrowRight size={17} aria-hidden /></a>
+					<a href="/work"><AreaMark area="all" />Show all projects <ArrowRight size={17} aria-hidden /></a>
 				</div>
 			)}
 		</>
