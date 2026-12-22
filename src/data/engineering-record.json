@@ -440,7 +440,7 @@
 			"when": "2026-10-18 to 2026-11-02",
 			"situation": "Austin wanted LineCrush research available inside ChatGPT under OpenAI's review, but the site's terms are 21+ while OpenAI requires general-audience suitability.",
 			"action": "He shipped five anonymous, read-only tools over a hosted MCP server in TypeScript, with allowlisted outputs, source links, research dates and explicit statements of missing data, and wrote plugin-only terms and privacy pages to resolve the policy conflict. He proved behavior in real ChatGPT conversations and a real screen recording, submitted five positive and three negative test cases, and corrected the package after the portal rejected the first ZIP layout.",
-			"result": "Submitted 2026-10-19 and approved 2026-11-02; Austin published it the same day and the portal read back Listed publicly with all five tools Published. 11 of its 15 commits are his.",
+			"result": "Submitted 2026-10-19 and approved 2026-11-02; Austin published it the same day and the portal read back Listed publicly with all five tools Published.",
 			"lesson": "",
 			"attribution": "austin"
 		},
@@ -1598,7 +1598,7 @@
 		{
 			"id": "read-docs-try-until-it-works",
 			"lesson": "I had to learn extremely fast, so I jumped in with both feet, read the documentation and tried over and over until it worked.",
-			"from": "Joining LineCrush as CTO in April 2024 and learning to build web apps, native mobile apps, backend servers, webhooks and their infrastructure."
+			"from": "Joining LineCrush as Senior Software Engineer in April 2024 and learning to build web apps, native mobile apps, backend servers, webhooks and their infrastructure."
 		},
 		{
 			"id": "taste-not-volume",
@@ -1709,7 +1709,7 @@
 		},
 		{
 			"date": "2026-06-09",
-			"event": "Austin scaffolded the native SwiftUI iOS app and wrote all seven first-day iOS commits.",
+			"event": "Austin scaffolded the native SwiftUI iOS app and wrote the first day's iOS code.",
 			"area": "native-apps"
 		},
 		{
@@ -1729,7 +1729,7 @@
 		},
 		{
 			"date": "2026-06-24",
-			"event": "Austin scaffolded the native Kotlin and Jetpack Compose Android app and wrote all four first-day Android commits.",
+			"event": "Austin scaffolded the native Kotlin and Jetpack Compose Android app and wrote the first day's Android code.",
 			"area": "native-apps"
 		},
 		{
@@ -2563,7 +2563,7 @@
 		},
 		{
 			"subject": "LineCrush ChatGPT plugin",
-			"fact": "Five read-only tools; 11 of its 15 commits are Austin's; submitted 2026-10-19, approved and published 2026-11-02.",
+			"fact": "Five read-only tools; submitted 2026-10-19, approved and published 2026-11-02.",
 			"as_of": "2026-11-17"
 		},
 		{
@@ -2583,7 +2583,7 @@
 		},
 		{
 			"subject": "SureWord",
-			"fact": "Started in 2024, rebuilt and shipped in 2026: 94% of its commits were made between 2026-08-09 and 2026-11-17.",
+			"fact": "Started in 2024, rebuilt and shipped in 2026, with most of the work between 2026-08-09 and 2026-11-17.",
 			"as_of": "2026-11-17"
 		},
 		{

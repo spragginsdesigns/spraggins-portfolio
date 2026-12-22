@@ -23,7 +23,7 @@ export default async function Image({ params }: Props) {
 	const readTime = post?.readTime ?? "";
 	const tags = post?.tags.slice(0, 3) ?? [];
 	// Satori requires display:flex on multi-child divs, so keep this one string
-	const byline = ["Co-Founder & CTO, LineCrush", date, readTime && `${readTime} read`]
+	const byline = ["Senior Software Engineer", date, readTime && `${readTime} read`]
 		.filter(Boolean)
 		.join(" · ");
 
@@ -122,18 +122,19 @@ export default async function Image({ params }: Props) {
 						display: "flex",
 						alignItems: "center",
 						justifyContent: "space-between",
+						gap: "32px",
 						width: "100%"
 					}}
 				>
 					<div
-						style={{ display: "flex", flexDirection: "column", gap: "6px" }}
+						style={{ display: "flex", flexDirection: "column", gap: "6px", flexShrink: 0 }}
 					>
 						<div style={{ fontSize: "28px", fontWeight: 700 }}>
 							Austin Spraggins
 						</div>
 						<div style={{ fontSize: "22px", color: "#9aa7b1" }}>{byline}</div>
 					</div>
-					<div style={{ display: "flex", gap: "12px" }}>
+					<div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: "12px" }}>
 						{tags.map((tag) => (
 							<div
 								key={tag}

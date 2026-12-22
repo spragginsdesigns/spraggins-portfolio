@@ -6,7 +6,7 @@ export const scout = {
 
 export const projects = {
 	linecrush: {
-		name: "LineCrush", category: "Sports research", role: "Co-founder & CTO",
+		name: "LineCrush", category: "Sports research", role: "Co-founder & engineer",
 		appStoreUrl: "https://apps.apple.com/us/app/linecrush-sports-research/id6774968606",
 		playStoreUrl: "https://play.google.com/store/apps/details?id=com.linecrush.android",
 		image: "/images/work/editorial-linecrush.webp", href: "/work/linecrush", color: "#57baff", ink: "#043988"

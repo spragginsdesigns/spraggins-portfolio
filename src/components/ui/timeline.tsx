@@ -42,7 +42,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
           My Journey
         </h2>
         <p className="text-muted-foreground text-sm md:text-base max-w-xl">
-          From truck driver to Co-Founder & CTO. Here&apos;s the path that led me to building production systems at scale.
+          From truck driver to software engineer. Here&apos;s the path that got me here.
         </p>
       </div>
 

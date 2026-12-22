@@ -16,8 +16,8 @@ const poppins = Poppins({
 	variable: "--font-poppins"
 });
 
-const siteTitle = "Austin Spraggins | Senior Software Engineer & LineCrush Co-Founder";
-const siteDescription = "Austin Spraggins started LineCrush's native apps and leads their releases. Explore his work in applied AI, full-stack engineering, and native mobile.";
+const siteTitle = "Austin Spraggins | Senior Software Engineer | Full-Stack & Applied AI";
+const siteDescription = "Senior software engineer in Fresno, CA. Builds and runs web apps, native mobile apps and backends in TypeScript, Python, React and PostgreSQL. LineCrush co-founder.";
 
 export const metadata: Metadata = {
 	title: siteTitle,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 	authors: [{ name: "Austin Spraggins", url: "https://www.spragginsdesigns.xyz" }],
 	creator: "Austin Spraggins",
 	keywords:
-		"Austin Spraggins, CTO, Co-Founder, Agentic AI Engineer, AI Agents, Autonomous Software Delivery, LLM Orchestration, MCP Servers, Codex, Claude, React, Next.js, TypeScript, Python, PostgreSQL, Godot, Gunmetal Orbit, Steam, Steam Deck, Game Development, LineCrush, LineCrush Games, System Architecture, Fresno CA, Spraggins Designs, Fresno web design, small business websites",
+		"Austin Spraggins, Senior Software Engineer, Full-Stack Engineer, Applied AI, React, Next.js, TypeScript, Python, PostgreSQL, SwiftUI, Kotlin, AI Agents, MCP Servers, Codex, Claude, Godot, Gunmetal Orbit, Steam, Steam Deck, Game Development, LineCrush, LineCrush Games, System Architecture, Fresno CA, Spraggins Designs, Fresno web design, small business websites",
 	metadataBase: new URL("https://www.spragginsdesigns.xyz"),
 	alternates: {
 		canonical: "https://www.spragginsdesigns.xyz"
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: siteTitle,
 		description: siteDescription,
-		url: "https://www.spragginsdesigns.xyz/",
+		url: "https://www.spragginsdesigns.xyz",
 		siteName: "Austin Spraggins",
 		images: [portraitImage],
 		locale: "en_US",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 	},
 	verification: {
 		google:
-			"google-site-verification=bw8wGUVh-PMCf-cYVVbDt4SdImX1hpYsa_edlymxSaI" // May need to update this
+			"google-site-verification=bw8wGUVh-PMCf-cYVVbDt4SdImX1hpYsa_edlymxSaI"
 	}
 };
 

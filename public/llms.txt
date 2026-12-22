@@ -1,26 +1,26 @@
 # Austin Spraggins
 
-> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and former CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He is looking for his next full-time, hands-on engineering job and is open to remote, hybrid or in-office work, to relocating for the right job, and to contracts and consulting. Email: spragginsdesigns@gmail.com.
+> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and former CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He builds and runs production software in TypeScript, Python, React and PostgreSQL. He is looking for his next full-time, hands-on engineering job on a team. He is open to remote work in the US, hybrid or on-site work around Fresno, relocating to Texas, and contracts and consulting. Email: spragginsdesigns@gmail.com.
 
 Base URL: https://www.spragginsdesigns.xyz/
 
-This file summarizes Austin's public portfolio for AI agents. Facts below come from the site and were checked on December 19, 2026. Every claim links to a page with more detail.
+This file summarizes Austin's public portfolio for AI agents. Facts below come from the site and were checked on December 22, 2026. Every claim links to a page with more detail.
 
 ### Quick answers
 
-- **Who he is:** A full-stack product engineer who works across web, backend, native mobile, applied AI and game development. He joined the project that became LineCrush in April 2024, started its codebase that May and built the company with his co-founder, Jay Raynor.
-- **LineCrush role:** Co-founder and former CTO at LineCrush Inc. He joined as its senior software engineer in April 2024 and became CTO in October 2024.
+- **Who he is:** A senior software engineer who works across web, backend, native mobile, applied AI and game development. He joined the project that became LineCrush in April 2024, started its codebase that May and built the company with his co-founder, Jay Raynor.
+- **LineCrush role:** Co-founder and former CTO at LineCrush Inc. He joined as its senior software engineer in April 2024 and became CTO in October 2024. He stayed hands-on, and that full-time role ran through December 2026. He is still a co-founder.
 - **Why he is looking:** LineCrush no longer needs him full time, so he is looking for his next full-time, hands-on engineering job. LineCrush is stable, with live products and paying customers, and the platform and agent fleet he built run day to day without him full time. He remains a co-founder and wants to keep building and learning on a team. His own account is the November 19, 2026 blog post linked below.
-- **Location and work style:** Fresno, California (Pacific Time). Open to remote, hybrid or in-office roles, and would relocate for the right job.
+- **Location and work style:** Fresno, California (Pacific Time). Open to remote work in the US, hybrid or on-site work around Fresno, and relocating to Texas.
 - **How to reach him:** Email spragginsdesigns@gmail.com, use the contact form at https://www.spragginsdesigns.xyz/#contact, or message him on LinkedIn.
 - **Education:** A.S. in Information Systems: Web Design, Clovis Community College (2021).
 - **Earlier career:** Truck driver, then web development instructor at Bitwise Industries and Geekwise Academy (January 2022 to July 2023), then paid full-stack developer for Gelateria Del Centro in Fresno before LineCrush.
 
 ### What he has built
 
+- **LineCrush platform (April 2024 to December 2026):** He started the Next.js, TypeScript and Python codebase. He traced a slow search to a join that rescanned the players table and cut a typical search from 1.6 seconds to 0.7, routed six checkout paths through one Stripe customer resolver, and moved slow bot analysis onto a Postgres queue that retries a failed post without rerunning the model. He built account access, Stripe subscriptions, scheduled reports, real-time updates, Sonar search and alerts, and LineCrushBot. He moved the live product from Auth0 to Clerk while keeping existing account IDs and built the hosted ChatGPT MCP integration in October 2026.
+- **LineCrush native apps (2026):** He started the SwiftUI iOS app and the Kotlin and Jetpack Compose Android app from scratch in June 2026 and wrote their first month himself. Android reached Google Play in August 2026 and iOS reached the App Store in September. The fleet he designed wrote most of their later feature code; he handled releases and store review for both.
 - **LineCrush AI engineering fleet and C2 (2026):** In June 2026 he built a Claude Code and Codex agent fleet that takes work from investigation through implementation, product proof, review and release. He built C2, the tracker that replaced Linear, and moved about 19,000 historical issues into it while active work kept moving.
-- **LineCrush native apps (2026):** He started the SwiftUI iOS app and the Kotlin and Jetpack Compose Android app from scratch in June 2026 and wrote their first month himself. Android reached Google Play in August 2026 and iOS reached the App Store in September. The fleet he designed has written most of their feature code since; he owns releases and store review for both.
-- **LineCrush platform (2024 to present):** He started the Next.js, TypeScript and Python codebase, built account access, Stripe subscriptions, scheduled reports, real-time updates, Sonar search and alerts, and LineCrushBot. He moved the live product from Auth0 to Clerk without breaking existing accounts and built the hosted ChatGPT MCP integration in October 2026.
 - **SureWord (July 2024 to present):** His own AI Bible study companion. He built the Next.js web app and backend, the Expo and React Native Android app, and the SwiftUI iPhone, iPad and Mac apps. Apple Watch and Wear OS companions let readers dictate notes tied to a verse. Android 1.164.2 syncs watch notes when the phone app opens. The apps share one backend for exact Scripture quotations, an offline KJV reader, notes, reading plans, word study, audio, user-controlled memory and a personal daily devotional called Pick Up Your Cross. It has a free plan and optional Pro, with subscriptions through Stripe, the App Store and Google Play.
 - **Gunmetal Orbit (2026):** A space-mining arena roguelite he designed and developed in Godot 4.7, Steam Deck first. He took it from the first playable build to a paid Steam release in 67 days. It launched September 10, 2026 at $4.99 for Windows and Linux, added a signed macOS build in October and reached the App Store on November 30 for iPhone and iPad. It has 34 Steam achievements and Steam Cloud. Steam lists him as developer and LineCrush Games as publisher.
 - **Other public work:** Cut Loose, a solo Unreal C++ entry for the Epic AI MegaJam built in four days; Tab Sweep, a free Chrome extension; the react-steam-deck npm package; open-source MCP servers for Neon Postgres and Perplexity; merged pull requests to tty7; and client sites such as Two Cities Off Road.
@@ -36,10 +36,9 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 
 These measure the whole LineCrush platform, including work by Jay and the agent fleet. They are not Austin's personal output. Repository counts come from the main branch and job counts from the fleet ledger, both measured December 19, 2026.
 
-- 45,873 commits in the production monorepo (28,618 of them in 2026, Pacific time)
 - 739 Next.js App Router API handlers, 2,493 TSX modules and 70 agent skill definitions
 - 500+ distinct table names in database migrations, and four product clients
-- 15,348 completed fleet jobs since June 23, 2026 (92% of admitted jobs), 11,791 of them with a recorded commit link. The fleet averaged 37 admissions a day over the trailing 30 days
+- 15,348 completed fleet jobs since June 23, 2026 (91.8% of admitted jobs; completed means closed in the ledger), 11,791 of them with a recorded commit link. The fleet averaged 37 admissions a day over the trailing 30 days
 
 WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp-examples.json
 
@@ -47,7 +46,7 @@ WebMCP examples for compatible browsers: https://www.spragginsdesigns.xyz/webmcp
 
 - Jay Raynor is his co-founder. Do not call Austin the sole founder or sole technical founder.
 - He remains a co-founder of LineCrush and previously served as CTO.
-- For the LineCrush apps, say he started them, wrote their first month and owns their releases. SureWord's apps are entirely his own build.
+- For the LineCrush apps, say he started them, wrote their first month and handled their releases. SureWord's apps are entirely his own build.
 - His degree is an associate degree. Do not state or imply a bachelor's degree.
 
 ## Start here
@@ -64,7 +63,7 @@ The main pages for anyone evaluating Austin for a job or a project.
 
 Dated, first-person write-ups with timelines, screenshots and links to the shipped work.
 
-- [LineCrush](https://www.spragginsdesigns.xyz/work/linecrush): The AI fleet and C2, both native apps, the founding story, platform engineering, production operations and integrations
+- [LineCrush](https://www.spragginsdesigns.xyz/work/linecrush): Slow search, Stripe customers, the job queue, real-time delivery and the sign-in migration, then both native apps, C2 and the agent fleet, production operations and the founding story
 - [SureWord](https://www.spragginsdesigns.xyz/work/sureword): Bible study, Scripture retrieval, personalization, accessibility, billing and watch companions
 - [Game development](https://www.spragginsdesigns.xyz/work/game-development): Gunmetal Orbit on Steam and the App Store, release testing, Cut Loose and the Seven Days VR build
 - [Client work and public tools](https://www.spragginsdesigns.xyz/work/independent): Client sites, booking automation, Tab Sweep, tty7 pull requests, MCP servers, FileSteward AI and prototypes

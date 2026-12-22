@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Faith from "@/components/Faith";
+import { sierraImage } from "@/lib/social-images";
 
 const BASE_URL = "https://www.spragginsdesigns.xyz";
 const description =
@@ -15,8 +16,10 @@ export const metadata: Metadata = {
 		title: "Saved by grace. Living for Him.",
 		description,
 		url: `${BASE_URL}/faith`,
-		type: "profile"
-	}
+		type: "profile",
+		images: [sierraImage]
+	},
+	twitter: { card: "summary_large_image", images: [sierraImage] }
 };
 
 export default function FaithPage() {

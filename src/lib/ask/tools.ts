@@ -415,7 +415,7 @@ function passages(): Passage[] {
 	list.push({
 		id: "offer:local-websites",
 		title: `${LOCAL_SITES.businessName}: software engineering in ${LOCAL_SITES.city}`,
-		text: `Austin Spraggins is a senior software engineer with more than eight years of experience and co-founder and CTO of LineCrush. Custom projects are quoted separately. Only the small business website package costs ${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...ENGINEERING_SERVICES, ...FAQ_ITEMS, ...WHAT_YOU_GET, ...HOW_IT_LANDS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
+		text: `Austin Spraggins is a senior software engineer with more than eight years of experience and co-founder and former CTO of LineCrush. Custom projects are quoted separately. Only the small business website package costs ${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...ENGINEERING_SERVICES, ...FAQ_ITEMS, ...WHAT_YOU_GET, ...HOW_IT_LANDS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
 		source: { label: "Spraggins Designs services", href: "/local-websites" }
 	});
 
@@ -942,14 +942,12 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "get_engineering_stats",
 		label: "Checked the verified stats",
-		description: "The portfolio's verified numbers with their measurement dates and definitions: LineCrush monorepo scale (commits, API handlers, database tables, product clients) and the engineering fleet ledger (completed jobs, completion rate, jobs per day). Call this before quoting any LineCrush or fleet number.",
+		description: "The portfolio's verified numbers with their measurement dates and definitions: LineCrush monorepo scale (API handlers, database tables, product clients) and the engineering fleet ledger (completed jobs, completion rate, jobs per day). Call this before quoting any LineCrush or fleet number.",
 		parameters: emptyParameters,
 		execute: async () => ({
 			data: {
 				lineCrushMonorepo: {
 					measuredOn: STATS.repoMeasuredDate,
-					commits: STATS.monorepoCommitsExact,
-					commitsIn2026: STATS.monorepoCommits2026,
 					apiHandlers: STATS.apiHandlers,
 					apiScope: "Next.js App Router API route files",
 					agentSkills: STATS.agentSkills,
@@ -959,7 +957,7 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 					productClients: STATS.productClients,
 					llmProviders: STATS.llmProviders,
 					sportsCovered: FMT.sports,
-					caveat: "These describe the platform's scale. They are not a count of code Austin wrote personally; commits include work by Jay and by the engineering fleet."
+					caveat: "These describe the platform's scale. They include work by Jay and by the engineering fleet and are not a count of code Austin wrote personally."
 				},
 				engineeringFleet: {
 					measuredOn: STATS.verifiedDate,
@@ -968,7 +966,7 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 					completionRatePercentOfAdmitted: STATS.fleet.completionPct,
 					admissionsPerDayTrailing30: STATS.fleet.issuesPerDay,
 					completedJobsWithCommitLink: STATS.fleet.jobsWithCommitLinks,
-					caveat: "Jobs include investigations and documentation, so these are not unique features and not Austin's personal commits. Austin designed the fleet and C2; he and Jay operate it."
+					caveat: "Completed means closed in the fleet ledger. Jobs include investigations and documentation, so these are not unique features and not Austin's personal commits. Austin designed and built the fleet and C2."
 				},
 				other: {
 					linecrushEditorHoursOnPublicBadge: STATS.lineCrushEditorHours,

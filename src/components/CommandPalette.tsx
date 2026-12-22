@@ -120,7 +120,7 @@ const PALETTE_ITEMS: PaletteItem[] = [
 	{
 		id: "about",
 		label: "About",
-		hint: "Truck driver → CTO",
+		hint: "Truck driver → engineer",
 		icon: <User className="h-4 w-4" />,
 		keywords: "about journey story timeline bio",
 		href: "/#about",

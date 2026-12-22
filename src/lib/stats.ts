@@ -1,7 +1,7 @@
 // Canonical LineCrush / portfolio stats - single source of truth.
 // Fleet numbers measured 2026-12-19 against the fleet job ledger. Repository
 // numbers measured 2026-12-19 against the LineCrush monorepo's main branch:
-// commits reachable from main (calendar year in Pacific time), App Router route.ts files, shared agent skill
+// App Router route.ts files, shared agent skill
 // definitions, frontend .tsx files, and tables created by the migration
 // files (a floor, not a count of live tables).
 // Update here first; prose files (llms.txt, README.md, CLAUDE.md, AGENTS.md)
@@ -14,8 +14,6 @@ export const STATS = {
 	firstGameToSteamDays: 67,
 	verifiedDate: "2026-12-19",
 	repoMeasuredDate: "2026-12-19",
-	monorepoCommitsExact: 45873,
-	monorepoCommits2026: 28618,
 	apiHandlers: 739,
 	agentSkills: 70,
 	tsxModules: 2493,
@@ -26,7 +24,7 @@ export const STATS = {
 	fleet: {
 		since: "June 23, 2026",
 		completedJobs: 15348,
-		completionPct: 92,
+		completionPct: 91.8,
 		issuesPerDay: 37,
 		jobsWithCommitLinks: 11791
 	}
@@ -34,7 +32,6 @@ export const STATS = {
 
 // Pre-formatted strings, safe to interpolate into terminal ASCII art and prose.
 const count = (n: number) => n.toLocaleString("en-US");
-const commitThousands = Math.floor(STATS.monorepoCommitsExact / 1000);
 const snapshotDate = (date: string) => new Date(date).toLocaleDateString("en-US", {
 	month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
 });
@@ -42,10 +39,6 @@ const snapshotDate = (date: string) => new Date(date).toLocaleDateString("en-US"
 export const FMT = {
 	fleetDate: snapshotDate(STATS.verifiedDate),
 	repoDate: snapshotDate(STATS.repoMeasuredDate),
-	commits: `${count(commitThousands * 1000)}+`,
-	commitsCompact: `${commitThousands}K+`,
-	commitsExact: count(STATS.monorepoCommitsExact),
-	commits2026: count(STATS.monorepoCommits2026),
 	apiHandlers: count(STATS.apiHandlers),
 	agentSkills: count(STATS.agentSkills),
 	tsxModules: count(STATS.tsxModules),

@@ -1,6 +1,6 @@
 # Austin Spraggins Portfolio
 
-Personal portfolio website showcasing my work as a **Senior Software Engineer, Co-Founder and CTO** at [LineCrush Inc](https://www.linecrush.com).
+Personal portfolio website for Austin Spraggins, **Senior Software Engineer | Full-Stack & Applied AI**, co-founder of [LineCrush Inc](https://www.linecrush.com).
 
 ![Austin Spraggins portfolio](public/images/work/austin-social.jpg)
 
@@ -12,17 +12,22 @@ See [WebMCP operations](docs/webmcp.md) for all 35 tools, security boundaries, p
 
 ## About Me
 
-I build AI agents that ship production software - and the platforms they run. These December 19, 2026 figures cover the shared LineCrush codebase and include work by Jay and the fleet.
+I build, run and debug production software in TypeScript, Python, React and PostgreSQL. I joined LineCrush as Senior Software Engineer in April 2024, became CTO that October and stayed hands-on across web, native mobile, real-time data and billing through December 2026. I'm still a co-founder.
 
-- **45,000+ monorepo commits** across product, data, native, agent, and game work (source of truth: `src/lib/stats.ts`)
-- **Autonomous agent fleet:** 15,348 completed fleet jobs since June 23, 2026, including 11,791 completed jobs with a recorded commit link (ledger snapshot December 19, 2026)
+- **Slow search:** traced it to a join that rescanned the players table for every result, and cut a typical search from 1.6 seconds to 0.7
+- **Billing:** routed six checkout paths through one Stripe customer resolver that locks the user row and uses an idempotency key
+- **Native apps:** started both LineCrush apps in SwiftUI and Kotlin and took them through store review
+
+These December 19, 2026 figures cover the shared LineCrush codebase and include work by Jay and the fleet (source of truth: `src/lib/stats.ts`).
+
+- **Coding-agent fleet, with crash recovery and release checks:** 15,348 completed fleet jobs since June 23, 2026, including 11,791 completed jobs with a recorded commit link (ledger snapshot December 19, 2026)
 - **2,493 tracked TSX modules** and **739 App Router API handlers**
 - **70 tracked agent skills** powering autonomous investigation, implementation, proof, review, and release
 - **Multi-model product intelligence** across OpenAI, Gemini, Claude, Perplexity, and vision/OCR workflows
 - **Four client surfaces:** web, native iOS, native Android, and browser extensions
 - **LineCrush Games:** Gunmetal Orbit, a space-mining arena roguelite [released on Steam on September 10, 2026](https://store.steampowered.com/app/4975430) and [on the App Store for iPhone and iPad on November 30](https://apps.apple.com/app/id6835639113)
 
-LineCrush is stable and [doesn't need me full time anymore](https://www.spragginsdesigns.xyz/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore), so I'm looking for my next full-time, hands-on engineering job. Also open to contracts and consulting.
+LineCrush is stable and [doesn't need me full time anymore](https://www.spragginsdesigns.xyz/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore), so I'm looking for my next full-time, hands-on engineering job on a team: remote in the US, local to Fresno, or relocating to Texas. Also open to contracts and consulting.
 
 ## Tech Stack
 
@@ -34,7 +39,7 @@ LineCrush is stable and [doesn't need me full time anymore](https://www.spraggin
 - **Icons:** Lucide React
 - **Deployment:** Vercel
 
-### My Professional Stack (at LineCrush)
+### What I Used at LineCrush
 - **Frontend:** Next.js 15, React, TypeScript, Tailwind CSS
 - **Backend:** Python, Node.js
 - **Database:** PostgreSQL (Neon), Redis

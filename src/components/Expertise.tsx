@@ -12,7 +12,6 @@ import {
 	Code2,
 	Cpu,
 	GitBranch,
-	GitCommitHorizontal,
 	Bot,
 	Route,
 	PanelsTopLeft,
@@ -106,7 +105,7 @@ const Expertise: React.FC = () => {
 			icon: <Brain className="w-5 h-5" />,
 			title: "Agentic AI Engineering",
 			description:
-				"I built the fleet Jay and I run at LineCrush. On this site, a browser agent can find my SwiftUI work and open the example you want to see.",
+				"I built LineCrush's coding-agent platform, with crash recovery and release checks. On this site, a browser agent can find my SwiftUI work and open the example you want to see.",
 			skills: ["Codex", "Claude", "OpenAI", "Gemini", "Perplexity", "MCP", "WebMCP"]
 		},
 		{
@@ -134,8 +133,8 @@ const Expertise: React.FC = () => {
 			icon: <Users className="w-5 h-5" />,
 			title: "Technical Leadership",
 			description:
-				"As Co-Founder and CTO, I set technical direction, translate product bets into architecture, and created the agent workflows that let a small team ship with serious leverage.",
-			skills: ["CTO", "Architecture", "Product Strategy", "Agent Operations", "Code Review"]
+				"I joined LineCrush as Senior Software Engineer, became CTO and stayed hands-on. I set technical direction, turned product decisions into architecture and defined how changes get tested and released.",
+			skills: ["Architecture", "Product Strategy", "Agent Operations", "Code Review"]
 		},
 		{
 			icon: <Database className="w-5 h-5" />,
@@ -147,7 +146,7 @@ const Expertise: React.FC = () => {
 	];
 
 	const stats = [
-		{ value: FMT.commitsCompact, label: "Monorepo Commits", icon: GitCommitHorizontal },
+		{ value: FMT.postgresTables, label: "Tables in Migrations", icon: Database },
 		{ value: FMT.agentSkills, label: "Agent Skills", icon: Bot },
 		{ value: FMT.apiHandlers, label: "App Router Handlers", icon: Route },
 		{ value: FMT.productClients, label: "Product Clients", icon: PanelsTopLeft },

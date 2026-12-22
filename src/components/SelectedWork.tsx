@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Bot, Code2, GitPullRequest, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, GitPullRequest, Search, Store } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
 import { SiSteam, SiWakatime } from "react-icons/si";
 import { NavigationIcon } from "./NavigationIcon";
@@ -21,10 +21,10 @@ const evidence = [
 		href: "https://wakatime.com/badge/github/spragginsdesigns/Context-Pro-AI.svg"
 	},
 	{
-		value: FMT.fleetCompletedJobs,
-		icon: Bot,
-		label: "Jobs completed by the fleet",
-		href: "/work/linecrush#c2"
+		value: "1.6s to 0.7s",
+		icon: Search,
+		label: "A slow search, before and after",
+		href: "/work/linecrush#slow-search"
 	},
 	{
 		value: `${STATS.firstGameToSteamDays} days`,
@@ -67,12 +67,12 @@ export default function SelectedWork() {
 				</div>
 				<article id="linecrush" className={styles.leadCase} aria-labelledby="linecrush-lead-title">
 					<div className={styles.leadCopy}>
-						<ProjectSummary project="linecrush" id="linecrush-lead-title" role="Co-Founder &amp; CTO">
+						<ProjectSummary project="linecrush" id="linecrush-lead-title" role="Co-Founder &amp; Engineer">
 							<p className={styles.projectTitle}>From the first codebase to a live research platform</p>
 							<p className={styles.projectText}>
-								I started the Next.js and Python codebase and built LineCrush with Jay. I built real-time updates
-								and automated backend releases. I started both native apps, kept writing SwiftUI and Kotlin
-								after launch, and own both store releases. The fleet I built delivers most new app features.
+								I started the Next.js and Python codebase and built LineCrush with Jay. I traced a slow search to a join
+								that rescanned the players table and cut a typical search from 1.6 seconds to 0.7. I also built real-time
+								delivery and checkout, and started both native apps in SwiftUI and Kotlin.
 							</p>
 						</ProjectSummary>
 						<Link className={styles.textAction} href="/work/linecrush">
@@ -120,7 +120,7 @@ export default function SelectedWork() {
 					<div>
 						<ProjectSummary project="c2" id="fleet-title" role="Developer tooling">
 							<p className={styles.projectText}>
-								I built the engineering agent fleet and our issue tracker, C2. Jay and I operate the fleet together.
+								I built the engineering agent fleet and our issue tracker, C2, including crash recovery and release checks.
 								The LineCrush case study follows one change all the way to the App Store release notes.
 							</p>
 						</ProjectSummary>

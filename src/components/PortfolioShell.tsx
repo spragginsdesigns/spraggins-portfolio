@@ -42,8 +42,9 @@ ${box("ABOUT AUSTIN SPRAGGINS", m)}
 
   Jay and I started LineCrush in 2024. I wrote the first
   version of the site and the first month of our iPhone
-  and Android apps. The fleet I designed now writes most
-  new features. I own releases and store review.
+  and Android apps. I joined as Senior Software Engineer,
+  became CTO that October and stayed hands-on. The fleet
+  I designed later wrote most new features.
 
   My faith in Jesus Christ is why I built SureWord.
   I wanted to help people take what they're reading
@@ -61,70 +62,70 @@ ${box("TECHNICAL SKILLS", m)}
 
   FRONTEND
   ${rule(m)}
-  ■■■■■■■■■■ React/Next.js
-  ■■■■■■■■■■ TypeScript
-  ■■■■■■■■■■ Tailwind CSS
-  ■■■■■■■■■░ Framer Motion
+  React/Next.js
+  TypeScript
+  Tailwind CSS
+  Framer Motion
 
   BACKEND
   ${rule(m)}
-  ■■■■■■■■■■ Python
-  ■■■■■■■■■■ Node.js
-  ■■■■■■■■■░ FastAPI
-  ■■■■■■■■■■ REST APIs
+  Python
+  Node.js
+  FastAPI
+  REST APIs
 
   DATABASE
   ${rule(m)}
-  ■■■■■■■■■■ PostgreSQL
-  ■■■■■■■■■░ Redis
-  ■■■■■■■■■░ MongoDB
-  ■■■■■■■■■░ Neon
+  PostgreSQL
+  Redis
+  MongoDB
+  Neon
 
   AI/ML
   ${rule(m)}
-  ■■■■■■■■■■ OpenAI GPT
-  ■■■■■■■■■░ Anthropic Claude
-  ■■■■■■■■■░ Google Vision
-  ■■■■■■■■■░ Perplexity
+  OpenAI GPT
+  Anthropic Claude
+  Google Vision
+  Perplexity
 
   DEVOPS & TOOLS
   ${rule(m)}
-  ■■■■■■■■■■ Git/GitHub
-  ■■■■■■■■■░ Docker
-  ■■■■■■■■■░ AWS (S3, SES, CF)
-  ■■■■■■■■■■ Vercel
-  ■■■■■■■■■░ Linux/Ubuntu
-  ■■■■■■■■■░ CI/CD
+  Git/GitHub
+  Docker
+  AWS (S3, SES, CF)
+  Vercel
+  Linux/Ubuntu
+  CI/CD
 `
 			: `
 ${box("TECHNICAL SKILLS", m)}
 
   FRONTEND                        BACKEND
   ─────────────────────────────   ─────────────────────────────
-  ■■■■■■■■■■ React/Next.js        ■■■■■■■■■■ Python
-  ■■■■■■■■■■ TypeScript           ■■■■■■■■■■ Node.js
-  ■■■■■■■■■■ Tailwind CSS         ■■■■■■■■■░ FastAPI
-  ■■■■■■■■■░ Framer Motion        ■■■■■■■■■■ REST APIs
+  React/Next.js                   Python
+  TypeScript                      Node.js
+  Tailwind CSS                    FastAPI
+  Framer Motion                   REST APIs
 
   DATABASE                        AI/ML
   ─────────────────────────────   ─────────────────────────────
-  ■■■■■■■■■■ PostgreSQL           ■■■■■■■■■■ OpenAI GPT
-  ■■■■■■■■■░ Redis                ■■■■■■■■■░ Anthropic Claude
-  ■■■■■■■■■░ MongoDB              ■■■■■■■■■░ Google Vision
-  ■■■■■■■■■░ Neon                 ■■■■■■■■■░ Perplexity
+  PostgreSQL                      OpenAI GPT
+  Redis                           Anthropic Claude
+  MongoDB                         Google Vision
+  Neon                            Perplexity
 
   DEVOPS & TOOLS
   ${rule(m)}
-  ■■■■■■■■■■ Git/GitHub           ■■■■■■■■■░ Docker
-  ■■■■■■■■■░ AWS (S3, SES, CF)    ■■■■■■■■■■ Vercel
-  ■■■■■■■■■░ Linux/Ubuntu         ■■■■■■■■■░ CI/CD
+  Git/GitHub                      Docker
+  AWS (S3, SES, CF)               Vercel
+  Linux/Ubuntu                    CI/CD
 `,
 
 	experience: (m = false) => `
 ${box("WORK EXPERIENCE", m)}
 
-  CO-FOUNDER & CTO
-  LineCrush Inc. | 2024 - Present
+  CO-FOUNDER; SENIOR SOFTWARE ENGINEER, THEN CTO
+  LineCrush Inc. | Engineering role: Apr 2024 - Dec 2026
   ${rule(m)}
 
   I started the codebase and built LineCrush with Jay.
@@ -132,12 +133,11 @@ ${box("WORK EXPERIENCE", m)}
   and Android, and through our browser extension.
 
   I wrote the first month of both mobile apps myself.
-  These days the coding agents I built write most of
-  the new features. Jay and I run the fleet together.
-  I still work on the apps and handle store review.
+  Later the coding agents I built wrote most of the
+  new features, and I kept working on the apps and
+  handled store review. I'm still a co-founder.
 
   Across the team and fleet as of ${FMT.repoDate}
-  • ${FMT.commits} commits in the shared repository
   • ${FMT.tsxModules} TSX modules and ${FMT.apiHandlers} App Router API handlers
   • ${FMT.agentSkills} shared agent skills
   • ${FMT.fleetCompletedJobs} jobs completed by the fleet (${FMT.fleetCompletion} of admitted work)
@@ -258,8 +258,7 @@ ${box("EDUCATION", m)}
   🎓 A.S. IN INFORMATION SYSTEMS: WEB DESIGN
      Clovis Community College | 2021
 
-     Consistently achieved high grades while working
-     and supporting family. Focused on:
+     Focused on:
      • Web Development Fundamentals
      • Programming Languages
      • Database Design
@@ -278,6 +277,7 @@ ${box("EDUCATION", m)}
 ${box("GET IN TOUCH", m)}
 
   💼 OPEN TO FULL-TIME ROLES, CONTRACTS & CONSULTING
+  Remote in the US, local to Fresno, or relocating to Texas
 
   ${rule(m)}
 
@@ -304,17 +304,21 @@ ${box("GET IN TOUCH", m)}
 ${box("RESUME", m)}
 
   AUSTIN SPRAGGINS
-  Senior Software Engineer | Full-Stack Product Engineering & Applied AI | Co-Founder at LineCrush
+  Senior Software Engineer | Full-Stack & Applied AI
+  TypeScript, Python, React, PostgreSQL
+  Co-Founder at LineCrush
   Fresno, California
 
   ${rule(m)}
 
   SUMMARY
   ${rule(m)}
-  Full-stack engineer shipping web and software work since 2021,
-  with ${FMT.yearsInProduction} years running LineCrush in production.
-  Expertise in React, Python, PostgreSQL,
-  and AI/ML integration. Former educator, current CTO.
+  I build, run and debug production software in
+  TypeScript, Python, React and PostgreSQL. I joined
+  LineCrush as Senior Software Engineer, became CTO and
+  stayed hands-on across web, native mobile, real-time
+  data and billing. I'm looking for a full-time
+  engineering job on a team.
 
   TECHNICAL EXPERTISE
   ${rule(m)}
@@ -326,7 +330,7 @@ ${box("RESUME", m)}
 
   KEY METRICS
   ${rule(m)}
-  • ${FMT.commitsExact} monorepo commits (${FMT.commits2026} in 2026)
+  • Typical search cut from 1.6 seconds to 0.7
   • ${FMT.tsxModules} TSX modules · ${FMT.apiHandlers} App Router API handlers
   • ${FMT.postgresTables} table names in migrations · ${FMT.llmProviders} LLM providers
   • ${FMT.fleetCompletedJobs} jobs completed by the fleet
@@ -401,12 +405,11 @@ ${box("SOCIAL LINKS", m)}
   ${rule(m)}
   OS:        SpragginsOS v2.0 (Portfolio Edition)
   Host:      Austin Spraggins
-  Role:      Co-Founder & CTO @ LineCrush
+  Role:      Senior Software Engineer, LineCrush co-founder
   Uptime:    ${FMT.yearsInProduction} years in production
   Shell:     bash 5.1.16
   Terminal:  visitor@austin-portfolio
   ${rule(m)}
-  Commits:   ${FMT.commitsCompact} across the monorepo
   APIs:      ${FMT.apiHandlers} tracked handlers
   Agents:    ${FMT.agentSkills} shared skills
   Fleet:     ${FMT.fleetCompletedJobs} completed jobs at ${FMT.fleetCompletion}
@@ -442,7 +445,7 @@ ${box("🎉 SECRET UNLOCKED!", m)}
 const MAN_PAGES: Record<string, string> = {
 	help: "Display the list of available commands.",
 	about: "Display information about Austin Spraggins.",
-	skills: "Show Austin's technical skills and proficiency.",
+	skills: "Show Austin's technical skills.",
 	experience: "View Austin's work history and roles.",
 	projects: "List featured projects, including LineCrush.",
 	agents: "Describe the autonomous AI delivery system.",
@@ -1101,7 +1104,7 @@ const PortfolioShell = ({ directory, current, close, guide, visit, start }: Shel
 			if (lower === "sudo rm -rf /" || lower === "rm -rf /") {
 				appendLine("error", "  rm: it would be a shame if something happened to this portfolio...");
 				await sleep(600);
-				appendLine("output", `  ✗ Permission denied: protected by ${FMT.commits} commits of backups`);
+				appendLine("output", `  ✗ Permission denied: protected by encrypted off-host backups`);
 				appendLine("output", "  Nice try though. Austin appreciates the chaos energy. 😄");
 				return;
 			}

@@ -322,7 +322,7 @@ test("the guide and public snapshots agree with the dated platform totals", asyn
 	assert.equal(fleet.completedJobs.toLocaleString("en-US"), FMT.fleetCompletedJobs);
 	assert.equal(fleet.completedJobsWithCommitLink.toLocaleString("en-US"), FMT.fleetJobsWithCommitLinks);
 	assert.equal(data.lineCrushMonorepo.agentSkills, STATS.agentSkills);
-	assert.equal(data.lineCrushMonorepo.commits.toLocaleString("en-US"), FMT.commitsExact);
+	assert.equal(data.lineCrushMonorepo.commits, undefined);
 	const study = caseStudies.linecrush.sections.find(section => section.id === "c2");
 	assert.ok(study.metricNote.includes(FMT.fleetDate));
 	const records = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));

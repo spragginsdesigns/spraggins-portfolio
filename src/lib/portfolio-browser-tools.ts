@@ -83,7 +83,7 @@ const projectChoices = ["all", ...caseStudySlugs];
 function projectRows(project = "all") {
 	return caseStudySlugs.filter(slug => project === "all" || project === slug).map(slug => {
 		const study = caseStudies[slug];
-		return { id: slug, name: study.name, summary: study.description, role: study.role, outcome: study.result, period: study.period, published: study.published, stack: study.stack, sources: [source(study.name, `/work/${slug}`)], attribution: slug === "linecrush" ? "Shared product with Jay. Austin designed the fleet and C2, wrote the native foundations, and owns releases. The fleet writes most later mobile feature code." : "See the case study for work and authorship attribution." };
+		return { id: slug, name: study.name, summary: study.description, role: study.role, outcome: study.result, period: study.period, published: study.published, stack: study.stack, sources: [source(study.name, `/work/${slug}`)], attribution: slug === "linecrush" ? "Shared product with Jay. Austin designed the fleet and C2, wrote the native foundations, and handled releases. The fleet wrote most later mobile feature code." : "See the case study for work and authorship attribution." };
 	});
 }
 const caseRows = projectRows();

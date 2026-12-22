@@ -11,7 +11,7 @@ const journeyIcons: Record<string, LucideIcon> = {
 	"2021": GraduationCap,
 	"Jan 2022 - Jul 2023": Presentation,
 	"2023 - 2024": Store,
-	"2024 - today": Users,
+	"Apr 2024 - Dec 2026": Users,
 	"2026": Layers
 };
 
@@ -65,7 +65,6 @@ export default function About() {
 								<span className={styles.smallLabel}>Showing up / 2025</span>
 								<p className={styles.commitDays}>355<span> / 365</span></p>
 								<p>Days with a LineCrush commit under my name.</p>
-								<p>During the build-out I remember some weeks going past 100 hours between engineering and running the business.</p>
 								<p className={styles.measurementNote}>
 									From the commit history, checked November 17, 2026. Commit
 									timestamps show which days I was active.
