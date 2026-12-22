@@ -78,7 +78,7 @@ export function Explore({directory: places,question,current,stops,story,visit,st
 			<ol>
 				<li>Discord sign-in failed before it reached the SQL that had worked when run by hand.</li>
 				<li>He merged the accounts in one transaction and removed the duplicate before assigning the ID.</li>
-				<li>He completed sign-in. Database fixes now have to pass through the real handler.</li>
+				<li>The fix was checked through the real Discord sign-in. Database fixes now have to pass through the real handler.</li>
 			</ol>
 		</details>}
 		{tour ? <section className={css.route} aria-label="Suggested tour">

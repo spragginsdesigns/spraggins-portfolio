@@ -24,7 +24,7 @@ const shortcuts = {
 	linecrush: { label: "LineCrush", href: "/work/linecrush#ownership", note: "Austin started the codebase. He and Jay grew it from an athlete search into a paid sports research platform." },
 	c2: { label: "AI fleet & C2", href: "/work/linecrush#c2", note: "Austin built the agent fleet and the tracker that replaced Linear, including crash recovery and release checks. Follow one change all the way to the App Store." },
 	mobile: { label: "Native iOS & Android", href: "/work/linecrush#native-apps", note: "Austin started both native LineCrush apps. The fleet he built later wrote most feature code, and he handled releases and store review." },
-	backend: { label: "Platform engineering", href: "/work/linecrush#platform", note: "See how Austin tracked a sluggish interface to GPU compositing and measured the result on the live site." },
+	backend: { label: "Platform engineering", href: "/work/linecrush#platform", note: "See how Austin tracked a sluggish interface to GPU compositing and cut the layers from 360 to 80 in a local profile." },
 	operations: { label: "Production reliability", href: "/work/linecrush#production", note: "A backup completed. Could it be restored? Austin checked the actual files and repository to find out." },
 	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built SureWord to personalize daily Bible study around your questions, reading and walk with God." },
 	grounding: { label: "Exact Scripture quotations", href: "/work/sureword#grounding", note: "A second model used to review quotations. Austin replaced that step with a lookup. The model explains the passage and the server supplies the exact text." },

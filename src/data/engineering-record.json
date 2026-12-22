@@ -292,7 +292,7 @@
 			],
 			"when": "2026-05-20",
 			"situation": "A change to carry affiliate attribution across an account merge was tested by running its SQL by hand and shipped. Users still could not link their Discord account.",
-			"action": "Austin found that the handler set a unique column on the real account before deleting the shadow row that held the same value, so a unique-index violation threw before the new code was reached: the new statement was correct and unreachable. He reordered the handler into one transaction that merges and deletes the shadow row first, proved it by completing the real OAuth flow, and wrote the post-mortem.",
+			"action": "Austin found that the handler set a unique column on the real account before deleting the shadow row that held the same value, so a unique-index violation threw before the new code was reached: the new statement was correct and unreachable. He reordered the handler into one transaction that merges and deletes the shadow row first, and wrote the post-mortem. The fix was then checked through the real Discord sign-in, including the linked account.",
 			"result": "A rule now gates every change in the repo: a database fix is not proven until the real handler that contains it has run end to end.",
 			"lesson": "A database fix is not proven until the real handler that contains it has run end to end.",
 			"attribution": "austin"
@@ -513,9 +513,9 @@
 				"product-decision"
 			],
 			"when": "2026-10-30 to 2026-11-13",
-			"situation": "To guarantee Scripture was quoted exactly, every SureWord answer was held for a second-model review with rewrite rounds. On 2026-11-04, 11 of 26 answers were withheld, and by 2026-11-06 the median answer took 63 seconds and 11 to 12 model calls, up from 6 to 14 seconds.",
+			"situation": "To guarantee Scripture was quoted exactly, every SureWord answer was held for a second-model review with rewrite rounds. By 2026-11-06 the median answer took 63 seconds and 11 to 12 model calls, up from 6 to 14 seconds.",
 			"action": "He first added retry rounds, then cut to one review at medium effort and streamed a draft while checking. On 2026-11-13 he retired the review entirely: the model now writes [[SCRIPTURE:reference]] markers and the server expands them into the exact verse text from the stored Bible during the stream, across all five live AI surfaces.",
-			"result": "Quotations are exact by construction, in one model pass, with no withheld answers. Production telemetry had shown over 20% of answers withheld under the review gate.",
+			"result": "Quotations are exact by construction, in one model pass, with no withheld answers.",
 			"lesson": "When a guarantee can be made by code, do not ask a second model to enforce it.",
 			"attribution": "austin"
 		},
@@ -1491,7 +1491,7 @@
 			"title": "Retire the post-answer Scripture review",
 			"when": "2026-11-13",
 			"decision": "Stop holding answers for a second-model review and instead have the server insert canonical verse text where the model places Scripture markers.",
-			"why": "The review gate had pushed the median answer to 63 seconds and withheld over 20% of answers in production.",
+			"why": "The review gate had pushed the median answer to 63 seconds and 11 to 12 model calls, up from 6 to 14 seconds.",
 			"outcome": "Exact quotations by construction, one model pass, no withheld answers.",
 			"attribution": "austin"
 		},

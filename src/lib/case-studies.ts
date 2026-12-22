@@ -92,7 +92,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "stripe-customers", label: "Stripe customers", title: "One person, more than one Stripe customer",
 				paragraphs: [
 					"I found duplicate Stripe customers coming from separate checkout paths. Each one could create a customer before the user row had a saved customer ID.",
-					"I routed all six checkout paths through one resolver. It locks the user row while it decides, and it uses an idempotency key so a retry can't create a second customer."
+					"I routed all six checkout paths through one resolver. It locks the user row while it decides, checks any saved customer first, and uses an idempotency key to make retries safer."
 				]
 			},
 			{
@@ -117,7 +117,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				paragraphs: [
 					"I changed the SQL that carried information over when two accounts merged. It worked when it was run by hand on test rows, so it shipped. People still couldn’t link their Discord accounts.",
 					"The sign-in handler was trying to put the same Discord ID on two accounts at once. PostgreSQL rejected that write before it got to the part I’d fixed.",
-					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That test should’ve run the first time, so now a sign-in fix needs proof through the real flow."
+					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. The fix was then checked through the real Discord sign-in, including the linked account. That test should’ve run the first time, so now a sign-in fix needs proof through the real flow."
 				]
 			},
 			{
@@ -140,7 +140,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"I built the fleet in June 2026 around the process we already used to take an issue from investigation through release. An interrupted run picks up in the same working tree, each worker is isolated, and a change has to pass tests and release checks before it ships.",
 					"I wanted to be able to look at my phone and answer a simple question. Did the change actually reach the person who asked for it? I built C2 to keep the request, the run, the code change and the release together.",
 					"We had about 19,000 issues in Linear and agents were still picking up work. I gave the workers a common way to claim issues and report results before switching the tracker over. That let us move the history without changing issue numbers or stopping active work. We made the switch in 12 days.",
-					"The failures taught me the most. Agents started killing each other because a cleanup command matched process names, and other agents' prompts were sitting in their arguments. I moved the prompt to stdin, and a worker that dies from a signal gets its attempt back.",
+					"The failures taught me the most. Agents started killing each other because a cleanup command matched full command lines, and other agents' prompts were sitting in theirs. I moved the prompt to stdin, and a worker that dies from a signal gets its attempt back.",
 					"I also removed a global deploy lock after measuring that jobs waited about 20 minutes for a 4-minute hold.",
 					"On November 9 a subscriber asked for first-quarter NFL stats. The team and fleet updated the API and the web, iOS and Android apps. Look for version 2.9.0 in the release history. That’s where you’ll see the passing, rushing and receiving leaders show up in Signals."
 				],

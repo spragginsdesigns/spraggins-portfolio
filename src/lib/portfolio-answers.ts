@@ -118,7 +118,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "engineering-stack", topic: "stack",
 		patterns: [/\b(stack|technolog\w*|languages?|frameworks?|typescript|javascript|react|next\.?js|python|postgres(?:ql)?|redis|aws|vercel|docker|backend|frontend|full[ -]?stack|infrastructure|mcp|llm|ai sdk)\b/],
-		answer: "Austin's production work spans Next.js, React and TypeScript on the web, Python and Node.js services, PostgreSQL and Redis, and AWS, Vercel, Ubuntu VPS and Docker infrastructure. He built LineCrush's native foundations in SwiftUI and Kotlin with Jetpack Compose. SureWord uses Next.js, AI SDK, PostgreSQL and pgvector, Expo on Android and SwiftUI on Apple devices. His applied AI work includes multi-provider features, retrieval, streaming and developer tooling. The case studies tie those technologies to released products and specific ownership.",
+		answer: "Austin's production work spans Next.js, React and TypeScript on the web, Python and Node.js services, PostgreSQL and Redis, and AWS, Vercel, Ubuntu VPS and Docker infrastructure. He started both LineCrush native apps, in SwiftUI and in Kotlin with Jetpack Compose. SureWord uses Next.js, AI SDK, PostgreSQL and pgvector, Expo on Android and SwiftUI on Apple devices. His applied AI work includes multi-provider features, retrieval, streaming and developer tooling. The case studies tie those technologies to released products and specific ownership.",
 		sources: [resumeSource, linecrushSource, surewordSource]
 	},
 	{
@@ -166,7 +166,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "engineering-fit", topic: "fit",
 		patterns: [/\b(why (?:should|would)|good fit|strengths?|qualif\w*|experience|resume|résumé|senior|product engineer|role|candidate|evaluate|proof|evidence|portfolio|projects|products|accomplishments?|achievements?|shipped work)\b/],
-		answer: "Austin's strongest public evidence is end-to-end product ownership: starting LineCrush's codebase, co-building it with Jay, fixing slow search and checkout bugs at the cause, implementing native app foundations, handling release failures, and building C2 and the engineering fleet. SureWord shows independent applied AI and cross-platform product work. Gunmetal Orbit adds a commercial Steam release, while client sites and the tty7 contribution provide other inspectable examples. That supports a discussion about full-stack product, mobile and applied AI roles. The résumé and case studies provide concrete starting points rather than a guarantee of fit for every team.",
+		answer: "Austin's strongest public evidence is end-to-end product ownership: starting LineCrush's codebase, co-building it with Jay, fixing slow search and checkout bugs at the cause, starting both native apps, handling release failures, and building C2 and the engineering fleet. SureWord shows independent applied AI and cross-platform product work. Gunmetal Orbit adds a commercial Steam release, while client sites and the tty7 contribution provide other inspectable examples. That supports a discussion about full-stack product, mobile and applied AI roles. The résumé and case studies provide concrete starting points rather than a guarantee of fit for every team.",
 		sources: [resumeSource, linecrushSource, surewordSource]
 	}
 ];

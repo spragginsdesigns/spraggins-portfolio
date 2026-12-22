@@ -45,7 +45,7 @@ export default function WorkPage({ searchParams }: Props) {
 				<div className={styles.intro}>
 					<div>
 						<h1>Projects</h1>
-						<p>From the first LineCrush research cards to the Chrome extension I wrote to clean up after my coding agents.</p>
+						<p>From the first LineCrush research cards to the Chrome extension I built to clean up after my coding agents.</p>
 					</div>
 					<Link href="/resume"><FileText aria-hidden size={17} />Résumé <ArrowUpRight aria-hidden size={15} /></Link>
 				</div>

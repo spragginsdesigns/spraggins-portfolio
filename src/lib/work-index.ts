@@ -83,7 +83,7 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	},
 	{
 		id: "tab-sweep", name: projects.tabs.name, kind: "Chrome extension",
-		summary: "I wrote a Chrome extension to clean up the saved tab groups my coding agents left behind. You can rename open groups or set a cleanup rule by name.",
+		summary: "I built a Chrome extension to clean up the saved tab groups my coding agents left behind. You can rename open groups or set a cleanup rule by name.",
 		technology: "JavaScript · Chrome extensions", areas: ["tools", "source"],
 		links: [{ label: "Add to Chrome", href: projects.tabs.storeUrl }, study(projects.tabs.href), { label: "Source", href: projects.tabs.sourceUrl }]
 	},
