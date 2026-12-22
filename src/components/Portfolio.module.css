@@ -14,11 +14,11 @@
  align-items: center;
 }
 .heroCopy { min-width: 0; }
-.identity, .identity span, .actions, .evidenceLabel svg { flex: none; }
-.projectRole, .textAction {
+.identity, .identity span, .actions, .projectRole, .textAction {
  display: flex;
  align-items: center;
 }
+.evidenceLabel svg { flex: none; }
 .identity { gap: .85rem; }
 .portrait {
  width: 3rem;
@@ -38,7 +38,8 @@
 }
 .identity span { gap: .3rem; color: #aeafa8; font-size: .71rem; }
 .role {
- margin-top: 2.3rem;
+ margin-top: 1.1rem;
+ line-height: 1.7;
  color: hsl(var(--primary));
  font-family: var(--font-poppins), sans-serif;
  font-size: .72rem;
@@ -47,7 +48,7 @@
  font-weight: 500;
 }
 .heroHeadline {
- margin-top: .85rem;
+ margin-top: 1.9rem;
  font-family: var(--font-poppins), sans-serif;
  font-size: clamp(2.5rem, 4vw, 3.75rem);
  font-weight: 600;
@@ -61,7 +62,8 @@
  font-size: .98rem;
  line-height: 1.7;
 }
-.intro { margin-top: 1.5rem; font-size: .91rem; }
+.intro { margin-top: 1.2rem; font-size: .95rem; }
+.intro strong { color: #f5f5ee; font-weight: 600; }
 .actions { flex-wrap: wrap; gap: .65rem; margin-top: 1.1rem; }
 .primaryAction, .secondaryAction {
  display: inline-flex;

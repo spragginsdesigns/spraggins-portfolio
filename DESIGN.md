@@ -27,11 +27,6 @@ typography:
     fontSize: "36px"
     fontWeight: 700
     lineHeight: 1.111111
-  signature:
-    fontFamily: "Dancing Script, cursive"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.555556
   faith-display:
     fontFamily: "DM Serif Display, Georgia, serif"
     fontSize: "clamp(76px, 10.1vw, 132px)"

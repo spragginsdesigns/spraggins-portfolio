@@ -210,10 +210,6 @@
         "displayName": "Portfolio heading",
         "purpose": "Poppins heading example from Contact.tsx."
       },
-        "signature": {
-          "displayName": "Personal signature",
-          "purpose": "Existing Dancing Script name signature in About.tsx, imported by globals.css before the faith redesign. Preserve this scoped legacy treatment."
-        },
       "faith-display": {
         "displayName": "Faith display",
         "purpose": "DM Serif Display 400 normal and italic, scoped to the opening statement."
