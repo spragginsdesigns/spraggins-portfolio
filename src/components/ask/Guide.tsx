@@ -58,6 +58,7 @@ export default function Guide({ data }: { data: DirectoryData }) {
 	const [status, setStatus] = useState("");
 	const [copied, setCopied] = useState(false);
 	const [moving, setMoving] = useState(false);
+	const [heroAskVisible, setHeroAskVisible] = useState(pathname === "/");
 	const opener = useRef<HTMLElement | null>(null);
 	const navigation = useRef<AbortController>();
 	const marked = useRef<HTMLElement>();
@@ -77,8 +78,11 @@ export default function Guide({ data }: { data: DirectoryData }) {
 		cancel();
 		setOpen(false);
 		requestAnimationFrame(() => {
-			const target = opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>("[data-guide-launch], [aria-label='Guided tour'] input");
+			const launcher = document.querySelector<HTMLElement>("[data-guide-launch], [aria-label='Guided tour'] input");
+			const target = opener.current?.isConnected ? opener.current : launcher;
 			target?.focus({ preventScroll: true });
+			// The launcher can't take focus while the hero ask form stands in for it.
+			if (target && document.activeElement !== target) document.querySelector<HTMLElement>("#terminal input")?.focus({ preventScroll: true });
 		});
 	}, [cancel]);
 
@@ -215,6 +219,15 @@ export default function Guide({ data }: { data: DirectoryData }) {
 		return () => { observer.disconnect(); tabs.disconnect(); window.removeEventListener("hashchange", update); };
 	}, [pathname, ids, places]);
 
+	// The hero ask form does the launcher's job, and on phones the two overlap.
+	useEffect(() => {
+		const form = document.querySelector("#terminal form");
+		if (!form) return setHeroAskVisible(false);
+		const observer = new IntersectionObserver(([entry]) => setHeroAskVisible(entry.isIntersecting), { rootMargin: "-64px 0px 0px" });
+		observer.observe(form);
+		return () => observer.disconnect();
+	}, [pathname]);
+
 	const end = useCallback(() => { cancel(); setTour(undefined); }, [cancel]);
 	useEffect(() => {
 		const escape = (e: KeyboardEvent) => {
@@ -264,7 +277,7 @@ export default function Guide({ data }: { data: DirectoryData }) {
 					else { track("guide_completed", { stops: tour.stops.length }); end(); }
 				}}>{tour.index + 1 === tour.stops.length ? "Finish" : "Next"} <ArrowRight size={14}/></button>
 			</div>
-		</aside> : <div className={styles.dock} data-directory={pathname === "/work" || undefined}>
+		</aside> : <div className={styles.dock} data-directory={pathname === "/work" || undefined} data-hero-ask={heroAskVisible || undefined}>
 			{(status || moving) && <div role="status">{moving ? "Opening…" : status}<button aria-label="Dismiss" onClick={end}><X size={16}/></button></div>}
 			<button data-guide-launch className={styles.launch} onClick={() => show()} aria-label="Ask about Austin"><Mark/><span>Ask about Austin</span></button>
 		</div>)}

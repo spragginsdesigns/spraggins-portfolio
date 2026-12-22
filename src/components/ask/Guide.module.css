@@ -54,7 +54,8 @@
 	bottom: max(22px, env(safe-area-inset-bottom));
 	right: 24px;
 }
-.dock { display: grid; justify-items: end; gap: 8px; }
+.dock { display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+.dock > * { pointer-events: auto; }
 .launch {
 	background: var(--lime);
 	color: #15160c;
@@ -67,6 +68,8 @@
 	transition: transform .2s;
 }
 .launch:hover { transform: translateY(-2px); }
+/* Keep a focused launcher on screen so scrolling never drops keyboard focus. */
+.dock[data-hero-ask] .launch:not(:focus-visible) { visibility: hidden; }
 /* Keep the directory's right-hand actions clear of the floating launcher. */
 @media (min-width: 641px) and (max-width: 1660px) {
 	.dock[data-directory] { right: clamp(8px, (100vw - 82rem) / 4, 24px); }
