@@ -55,19 +55,21 @@ const github = { label: "Austin's GitHub", href: "https://github.com/spragginsde
 export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	linecrush: {
 		name: "LineCrush",
-		title: "LineCrush: an AI engineering fleet, C2 and native apps.",
-		intro: "I built LineCrush's self-sustaining, self-improving AI engineering fleet and C2, our replacement for Linear. I started the web codebase and grew LineCrush into a paid sports research product with Jay. I started both native apps from scratch and took them through store review and release.",
-		description: "Austin Spraggins started the LineCrush codebase, built its AI fleet and C2, and took both native apps from their first commits to the stores.",
-		role: "Co-founder & CTO",
+		title: "LineCrush: product engineering from slow queries to app stores.",
+		intro: "I joined LineCrush as Senior Software Engineer, started its Next.js and Python codebase, became CTO and stayed hands-on. This is the work I'd want to talk through: a slow search, duplicate Stripe customers, a job queue, real-time delivery and a live sign-in migration. Then both native apps, and the coding-agent platform we used to ship them. Jay Raynor and I built the company and product together.",
+		description: "How Austin Spraggins fixed slow search and duplicate Stripe customers at LineCrush, built its job queue and real-time delivery, and shipped both native apps.",
+		role: "Co-founder. Senior Software Engineer, then CTO",
 		result: "Operating subscription business · Web, iOS and Android",
-		period: "April 2024 to present",
+		period: "April 2024 to December 2026",
 		published: "2026-11-17",
-		updated: "2026-12-19",
+		updated: "2026-12-22",
 		cover: "/images/work/linecrush-sunburst-26.webp",
 		stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis", "SwiftUI", "Kotlin", "Claude Code", "Codex"],
 		links: [{ ...lineCrushWeb, label: "Web app" }, { ...lineCrushApple, badgeProduct: "LineCrush" }, { ...lineCrushPlay, badgeProduct: "LineCrush" }],
 		timeline: [
+			{ date: "April 2024", event: "Joined as Senior Software Engineer." },
 			{ date: "May 2024", event: "Started the athlete research codebase and built the first search, profiles and summaries." },
+			{ date: "October 2024", event: "Became CTO and stayed hands-on in the code." },
 			{ date: "Fall 2024", event: "Launched the research product after building account access, subscriptions and scheduled reports." },
 			{ date: "2025", event: "Built out reports, live research and integrations with Jay. We adopted the LineCrush name in October." },
 			{ date: "June 2026", event: "Started the SwiftUI and Kotlin apps and the engineering agent fleet." },
@@ -76,11 +78,70 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		],
 		sections: [
 			{
+				id: "slow-search", label: "Slow search", title: "A join that rescanned the players table",
+				paragraphs: [
+					"I traced a slow search to a join that rescanned the players table for every result.",
+					"I moved the enrichment out of SQL and into two batched lookups. That cut a typical search from 1.6 seconds to 0.7."
+				],
+				metrics: [
+					{ label: "Typical search before", value: "1.6 s" },
+					{ label: "Typical search after", value: "0.7 s" }
+				]
+			},
+			{
+				id: "stripe-customers", label: "Stripe customers", title: "One person, more than one Stripe customer",
+				paragraphs: [
+					"I found duplicate Stripe customers coming from separate checkout paths. Each one could create a customer before the user row had a saved customer ID.",
+					"I routed all six checkout paths through one resolver. It locks the user row while it decides, and it uses an idempotency key so a retry can't create a second customer."
+				]
+			},
+			{
+				id: "job-queue", label: "Job queue", title: "Retry the failed post without rerunning the model",
+				paragraphs: [
+					"Slow bot analysis was tying up the Discord bot. I moved it onto a PostgreSQL queue with leases, idempotency keys and a saved-response state. If the Discord post fails, the worker retries the post with the answer it already has.",
+					"After rollout I found a difference in how replies were delivered. I fixed it, and the follow-up passed all 39 database assertions across seven scenarios.",
+					"I also fixed a race between two generation jobs with a partial unique index and one transaction. When a second service repeated the work the next day, I added per-item cooldowns and a retry limit."
+				]
+			},
+			{
+				id: "platform", label: "Real-time & migration", title: "Live updates, and a sign-in migration on a running product",
+				paragraphs: [
+					"I started the Next.js and TypeScript web app and the Python backend. I built the real-time delivery on PostgreSQL LISTEN/NOTIFY, which carries research updates to the web app over WebSockets and to Telegram and Discord. My work also covered data ingestion, search, reports, PostgreSQL, caching, and background jobs.",
+					"Early on, I wired billing updates into the cached account views so a plan change would show up across the site.",
+					"One of my hardest infrastructure changes was moving a live product from Auth0 to Clerk. I kept existing account IDs so saved data and subscriptions could still resolve to their owners, and the import failed closed on duplicate emails. I built a compatibility layer for existing endpoints, rehearsed the import, checked the results, and updated the native clients to work with the new sessions.",
+					"I added health monitoring for scheduled jobs and automated backend deploys. When Picks felt sluggish, I profiled it in DevTools and found hundreds of elements paying for the same blur effect. In a local profile I cut GPU compositing layers from 360 to 80. I also got an example player headshot from about 238 KB down to 3 KB, and moved code people only needed after interacting off the initial load. On March 16, 2026, Vercel recorded a desktop production Real Experience Score of 100."
+				]
+			},
+			{
+				id: "account-linking", label: "Debugging", title: "My SQL worked. The app never got to it.",
+				paragraphs: [
+					"I changed the SQL that carried information over when two accounts merged. I ran it by hand, checked the result and shipped it. People still couldn’t link their Discord accounts.",
+					"The sign-in handler was trying to put the same Discord ID on two accounts at once. PostgreSQL rejected that write before it got to the part I’d fixed.",
+					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That was the test I should’ve run the first time, so now a sign-in fix needs proof through the real flow."
+				]
+			},
+			{
+				id: "native-apps", label: "iOS & Android", title: "I started and shipped both native apps",
+				paragraphs: [
+					"Jay and I decided to move from a Capacitor wrapper to platform-native apps so we could build the research experience around how people use each phone. I started both apps from scratch in June 2026 and wrote their first month myself. In SwiftUI, I built the swipeable research cards, stats and insights on their reverse faces, and a chart fed by line history. In Kotlin and Jetpack Compose, I built the typed API client, native sign-in and guest entry, and the swipe deck with rewind and cart.",
+					"I kept writing native code after launch. I updated the research cards across web, iOS, and Android so the player's name and matchup stayed visible when a card flipped to its stats. I also moved answer narration on-device in the iOS app.",
+					"App Review hit a case the demo account had missed. A fresh user with no history got an error. I traced the review requests, reproduced the failure with an empty account on an iPad simulator, and fixed the empty state. It made the new-account journey part of what a release had to prove.",
+					"I shipped Android to Google Play in August 2026 and iOS to the App Store in September. I built release automation for signed test builds, store submissions, and staged rollouts. The fleet I designed wrote most of the apps' feature code after the first month. I handled releases and store review for both."
+				],
+				media: [
+					{ src: "/images/work/linecrush-research.webp", alt: "LineCrush iPhone research card with player data and a chart", caption: "Player research · App Store screenshot", shape: "portrait" },
+					{ src: "/images/work/linecrush-native.webp", alt: "A second screen from the released LineCrush mobile app", caption: "LineCrush mobile · App Store screenshot", shape: "portrait" }
+				],
+				proof: [lineCrushChangelog, lineCrushApple, lineCrushPlay]
+			},
+			{
 				id: "c2", label: "AI fleet & C2", title: "How the fleet keeps shipping",
 				paragraphs: [
-					"I built the fleet in June 2026 around the process we already used to take an issue from investigation through release. I designed it to sustain and improve itself, so routine work rarely needs a person to step in. Jay and I oversee it together.",
+					"I built the fleet in June 2026 around the process we already used to take an issue from investigation through release. An interrupted run picks up in the same working tree, each worker is isolated, and a change has to pass tests and release checks before it ships.",
 					"I wanted to be able to look at my phone and answer a simple question. Did the change actually reach the person who asked for it? I built C2 to keep the request, the run, the code change and the release together.",
 					"We had about 19,000 issues in Linear and agents were still picking up work. I gave the workers a common way to claim issues and report results before switching the tracker over. That let us move the history without changing issue numbers or stopping active work. We made the switch in 12 days.",
+					"The failures taught me the most. Agents started killing each other because a cleanup command matched process names, and other agents' prompts were sitting in their arguments. I moved the prompt to stdin, and a worker that dies from a signal gets its attempt back.",
+					"I also removed a global deploy lock after measuring that jobs waited about 20 minutes for a 4-minute hold.",
 					"On November 9 a subscriber asked for first-quarter NFL stats. The team and fleet updated the API and the web, iOS and Android apps. Look for version 2.9.0 in the release history. That’s where you’ll see the passing, rushing and receiving leaders show up in Signals."
 				],
 				steps: ["Investigate", "Implement", "Verify the product", "Review", "Ship", "Check the release"],
@@ -92,45 +153,30 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "Completed jobs with a recorded commit URL", value: FMT.fleetJobsWithCommitLinks },
 					{ label: "Admitted jobs completed", value: FMT.fleetCompletion }
 				],
-				metricNote: `Fleet ledger as of ${FMT.fleetDate}. The fleet averaged ${STATS.fleet.issuesPerDay} new jobs a day over the previous 30 days. A job can be an investigation, a documentation change or an implementation. Multiple jobs can link to the same commit.`,
+				metricNote: `Fleet ledger as of ${FMT.fleetDate}. The fleet averaged ${STATS.fleet.issuesPerDay} new jobs a day over the previous 30 days. Completed means closed in the ledger. A job can be an investigation, a documentation change or an implementation. Multiple jobs can link to the same commit.`,
 				proof: [{ label: "Trace an agent fix into a release", href: `${publicEngineering}/linecrush-agent-fleet` }, { ...lineCrushChangelog, label: "LineCrush mobile release history" }, { label: "Published fleet walkthrough", href: "/blog/2026-08-08-no-humans-in-the-merge-loop" }]
 			},
 			{
-				id: "trading-infrastructure", label: "Trading infrastructure", title: "From paper trading to live execution",
+				id: "production", label: "Production operations", title: "Measure the problem on the running service",
 				paragraphs: [
-					"I built the first paper-trading engine so we could test order handling against live prices without moving money. I extended it to live execution across multiple venues. A partial fill is still a position, and a lost response can mean an order already went through. I built order tracking and reconciliation around those cases to protect against duplicate orders.",
-					"I also built a way to type an order in plain English. The model proposes the order, and a person reviews and approves it before the system submits it."
+					"When an outbound traffic alert fired in November 2026, I directed a production audit to find what was driving it and keep sports data current. We traced the traffic to individual workloads, then tested a change to the database writer against the existing one. On a bounded replay of 12 players, it sent about 36% fewer bytes to PostgreSQL with matching stored results. After deploy, we watched a scheduled production refresh complete.",
+					"I built off-host backups and tested what I could actually get back. In October 2026 the restore recovered six selected production artifacts that matched byte for byte. A restored Git checkout also passed its integrity check and kept six commits that had never been pushed.",
+					"The November audit found that a backup run could produce a snapshot without passing verification. We fixed its recovery behavior, verified a new encrypted snapshot, and restored a sample of configuration and schema files to check against the originals."
 				]
 			},
 			{
-				id: "native-apps", label: "iOS & Android", title: "I started and shipped both native apps",
+				id: "integrations", label: "Integrations", title: "Put research where people already work",
 				paragraphs: [
-					"Jay and I decided to move from a Capacitor wrapper to platform-native apps so we could build the research experience around how people use each phone. I started both apps from scratch in June 2026 and wrote their first month myself. In SwiftUI, I built the swipeable research cards, stats and insights on their reverse faces, and a chart fed by line history. In Kotlin and Jetpack Compose, I built the typed API client, native sign-in and guest entry, and the swipe deck with rewind and cart.",
-					"I kept writing native code after launch. I updated the research cards across web, iOS, and Android so the player's name and matchup stayed visible when a card flipped to its stats. I also moved answer narration on-device in the iOS app.",
-					"App Review hit a case the demo account had missed. A fresh user with no history got an error. I traced the review requests, reproduced the failure with an empty account on an iPad simulator, and fixed the empty state. It made the new-account journey part of what a release had to prove.",
-					"I shipped Android to Google Play in August 2026 and iOS to the App Store in September. I built release automation for signed test builds, store submissions, and staged rollouts. The fleet I designed has written most of the apps' feature code since the first month. I own releases and store review for both."
+					"I built the first version of Scout for Chrome. If you’re reading an article and want to look up a player, you can highlight the name and pull up the research right there. We added Firefox support too. Both stores still list it under our old name, ContextPro Scout.",
+					"In October 2026 I built the hosted ChatGPT MCP integration. It exposes a bounded set of read-only public research tools that return structured results with source context. I also built WebMCP tools for the browser. Jay and I also delivered a paid real-time sports news API with Stripe billing.",
+					"Jay wanted to take our narrated adventures out of the browser. Our team used the fleet to build LitRPG: Choice Adventure. On iPhone you can listen to the narrator and say the letter of your choice to decide what happens next."
 				],
-				media: [
-					{ src: "/images/work/linecrush-research.webp", alt: "LineCrush iPhone research card with player data and a chart", caption: "Player research · App Store screenshot", shape: "portrait" },
-					{ src: "/images/work/linecrush-native.webp", alt: "A second screen from the released LineCrush mobile app", caption: "LineCrush mobile · App Store screenshot", shape: "portrait" }
-				],
-				proof: [lineCrushChangelog, lineCrushApple, lineCrushPlay]
-			},
-			{
-				id: "ownership", label: "Founding & ownership", title: "From athlete search to a paid research product",
-				paragraphs: [
-					"I took the Gelateria Del Centro job because I wanted to build software full time. After I built their site, an introduction through that work led to the project that became LineCrush and to meeting Jay Raynor. He brought deep sports research expertise. I started the original Next.js, TypeScript and Python codebase in May 2024.",
-					"The first player search, profiles and AI summaries answered a practical question: what's changed about an athlete since the last time you looked? I added source-linked quotes and reports, then built account access, Stripe subscriptions and scheduled processing so people could use it every day.",
-					"Jay and I built out the product together. My work included the swipeable Picks experience, matchup and player research, LineCrushBot, and Sonar search and alerts. We connected those surfaces to the data and services behind them so readers could move from a current story to the quote, the matchup and the numbers in context.",
-					"In 2025 the LineCrush repository recorded a non-merge commit under my Git identity on 355 of 365 days. That was before the fleet launched. The count measures days with recorded Git activity."
-				],
-				proof: [{ label: "LineCrush founders and launch video", href: "https://www.linecrush.com/about-us" }, { label: "See Sonar overview", href: "/work/linecrush#sonar" }, { label: "Read the daily work log", href: "/#work-log" }]
-			},
-			{
-				id: "sonar", label: "Sonar search & alerts", title: "Follow a story back to its source",
-				paragraphs: [
-					"My Sonar work covered search and alerts across sports quotes, podcast clips and social posts. The feature brought those sources into one feed so readers could follow a player or topic, open the source and keep the context behind an update.",
-					"Readers could set alerts for lineup changes, injuries and other updates they wanted to follow. Search helped them look back through the available history, while alerts helped them keep up with what changed next."
+				proof: [
+					{ label: "How Scout works", href: scout.site },
+					{ label: "Scout for Chrome", href: scout.chrome },
+					{ label: "Scout for Firefox", href: scout.firefox },
+					{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" },
+					{ label: "LitRPG for iPhone", href: "https://apps.apple.com/app/id6822390514" }
 				]
 			},
 			{
@@ -146,45 +192,28 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "platform", label: "Platform engineering", title: "Make changing sports data usable across clients",
+				id: "sonar", label: "Sonar search & alerts", title: "Follow a story back to its source",
 				paragraphs: [
-					"I started the Next.js and TypeScript web app and the Python backend. I built the real-time delivery that brought research updates to the web app and notifications. My work also covered data ingestion, search, reports, PostgreSQL, caching, and background jobs.",
-					"Early on, I wired billing updates into the cached account views so a plan change would show up across the site. Later I fixed a case where overlapping jobs could regenerate the same research at the same time. I made replacement atomic, kept the previous history, and bounded how often a failed item could retry.",
-					"One of my hardest infrastructure changes was moving a live product from Auth0 to Clerk. I kept existing account identifiers stable so saved data and subscriptions could still resolve to their owners. I built a compatibility layer for existing endpoints, rehearsed the import, checked the results, and updated the native clients to work with the new sessions.",
-					"I added health monitoring for scheduled jobs and automated backend deploys. When Picks felt sluggish, I profiled it in DevTools and found hundreds of elements paying for the same blur effect. I cut GPU compositing layers from 360 to 80, got an example player headshot from about 238 KB down to 3 KB, and moved code people only needed after interacting off the initial load. On March 16, 2026, Vercel recorded a desktop production Real Experience Score of 100."
+					"My Sonar work covered search and alerts across sports quotes, podcast clips and social posts. The feature brought those sources into one feed so readers could follow a player or topic, open the source and keep the context behind an update.",
+					"Readers could set alerts for lineup changes, injuries and other updates they wanted to follow. Search helped them look back through the available history, while alerts helped them keep up with what changed next."
 				]
 			},
 			{
-				id: "account-linking", label: "Debugging", title: "My SQL worked. The app never got to it.",
+				id: "trading-infrastructure", label: "Trading infrastructure", title: "From paper trading to live execution",
 				paragraphs: [
-					"I changed the SQL that carried information over when two accounts merged. I ran it by hand, checked the result and shipped it. People still couldn’t link their Discord accounts.",
-					"The sign-in handler was trying to put the same Discord ID on two accounts at once. PostgreSQL rejected that write before it got to the part I’d fixed.",
-					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That was the test I should’ve run the first time."
+					"I built the first paper-trading engine so we could test order handling against live prices without moving money. I extended it to live execution across multiple venues. A partial fill is still a position, and a lost response can mean an order already went through. I built order tracking and reconciliation around those cases to protect against duplicate orders.",
+					"I also built a way to type an order in plain English. The model proposes the order, and a person reviews and approves it before the system submits it."
 				]
 			},
 			{
-				id: "production", label: "Production operations", title: "Measure the problem on the running service",
+				id: "ownership", label: "Founding & ownership", title: "From athlete search to a paid research product",
 				paragraphs: [
-					"When an outbound traffic alert fired in November 2026, I directed a production audit to find what was driving it and keep sports data current. We traced the traffic to individual workloads, then tested a change to the database writer against the existing one. On a bounded replay of 12 players, it sent about 36% fewer bytes to PostgreSQL with matching stored results. After deploy, we watched a scheduled production refresh complete.",
-					"I built off-host backups and tested what I could actually get back. In October 2026 the restore recovered six selected production artifacts that matched byte for byte. A restored Git checkout also passed its integrity check and kept six commits that had never been pushed.",
-					"The November audit found that a backup run could produce a snapshot without passing verification. We fixed its recovery behavior, verified a new encrypted snapshot, and restored a sample of configuration and schema files to check against the originals."
-				]
-			},
-			{
-				id: "integrations", label: "Integrations", title: "Put research where people already work",
-				paragraphs: [
-					"I built the first version of Scout for Chrome. If you’re reading an article and want to look up a player, you can highlight the name and pull up the research right there. We added Firefox support too. Both stores still list it under our old name, ContextPro Scout.",
-					"I moved long-running Discord bot requests to background workers so the bot could keep accepting messages. After rollout I found a difference in how replies were delivered. I fixed it, and the follow-up passed all 39 database assertions across seven scenarios.",
-					"In October 2026 I built the hosted ChatGPT MCP integration. It exposes a bounded set of read-only public research tools that return structured results with source context. I also built WebMCP tools for the browser. With Jay and the fleet, we delivered a real-time sports news API for a business customer.",
-					"Jay wanted to take our narrated adventures out of the browser. Our team used the fleet to build LitRPG: Choice Adventure. On iPhone you can listen to the narrator and say the letter of your choice to decide what happens next."
+					"I took the Gelateria Del Centro job because I wanted to build software full time. After I built their site, an introduction through that work led to the project that became LineCrush and to meeting Jay Raynor. He brought deep sports research expertise. I started the original Next.js, TypeScript and Python codebase in May 2024.",
+					"The first player search, profiles and AI summaries answered a practical question: what's changed about an athlete since the last time you looked? I added source-linked quotes and reports, then built account access, Stripe subscriptions and scheduled processing so people could use it every day.",
+					"Jay and I built out the product together. My work included the swipeable Picks experience, matchup and player research, LineCrushBot, and Sonar search and alerts. We connected those surfaces to the data and services behind them so readers could move from a current story to the quote, the matchup and the numbers in context.",
+					"In 2025 the LineCrush repository recorded a non-merge commit under my Git identity on 355 of 365 days. That was before the fleet launched. The count measures days with recorded Git activity."
 				],
-				proof: [
-					{ label: "How Scout works", href: scout.site },
-					{ label: "Scout for Chrome", href: scout.chrome },
-					{ label: "Scout for Firefox", href: scout.firefox },
-					{ label: "LineCrush in ChatGPT", href: "https://chatgpt.com/plugins/plugin_asdk_app_6ad6200f5d308191826093af74536aa2" },
-					{ label: "LitRPG for iPhone", href: "https://apps.apple.com/app/id6822390514" }
-				]
+				proof: [{ label: "LineCrush founders and launch video", href: "https://www.linecrush.com/about-us" }, { label: "See Sonar overview", href: "/work/linecrush#sonar" }, { label: "Read the daily work log", href: "/#work-log" }]
 			},
 			{
 				id: "founder-operations", label: "Founder operations", title: "Build tools the business can make decisions with",

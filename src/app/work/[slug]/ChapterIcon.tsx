@@ -1,7 +1,7 @@
 import {
 	Accessibility, Activity, Archive, BookOpen, Search, BriefcaseBusiness, Bug,
 	ChartCandlestick, ClipboardCheck, Code2, CreditCard, Database, FlaskConical, Gamepad2,
-	Handshake, History, Lightbulb, Milestone, PanelsTopLeft, Plug, Radio, Rocket, Settings2,
+	Handshake, History, Lightbulb, ListChecks, Milestone, PanelsTopLeft, Plug, Radio, Rocket, Settings2,
 	Smartphone, Target, Users, type LucideIcon
 } from "lucide-react";
 import { ProjectIcon } from "@/components/ProjectIcon";
@@ -9,6 +9,9 @@ import type { ProjectId } from "@/lib/projects";
 
 const chapters: Record<string, ProjectId | LucideIcon> = {
 	milestones: Milestone,
+	"slow-search": Search,
+	"stripe-customers": CreditCard,
+	"job-queue": ListChecks,
 	c2: "c2",
 	"trading-infrastructure": ChartCandlestick,
 	"native-apps": Smartphone,

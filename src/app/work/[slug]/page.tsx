@@ -37,7 +37,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
 	if (!isCaseStudySlug(params.slug)) return {};
 	const study = caseStudies[params.slug];
-	const title = params.slug === "linecrush" ? "LineCrush: AI Engineering Fleet, C2 & Native Apps | Austin Spraggins" : `${study.name} case study | Austin Spraggins`;
+	const title = params.slug === "linecrush" ? "LineCrush: Product Engineering, Native Apps & C2 | Austin Spraggins" : `${study.name} case study | Austin Spraggins`;
 	const url = `${BASE_URL}/work/${params.slug}`;
 	const images = [{ url: study.cover, width: 1536, height: 1024, alt: `${study.name} case study cover` }];
 
