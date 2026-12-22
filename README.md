@@ -27,7 +27,7 @@ These December 19, 2026 figures cover the shared LineCrush codebase and include 
 - **Four client surfaces:** web, native iOS, native Android, and browser extensions
 - **LineCrush Games:** Gunmetal Orbit, a space-mining arena roguelite [released on Steam on September 10, 2026](https://store.steampowered.com/app/4975430) and [on the App Store for iPhone and iPad on November 30](https://apps.apple.com/app/id6835639113)
 
-LineCrush is stable and [doesn't need me full time anymore](https://www.spragginsdesigns.xyz/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore), so I'm looking for my next full-time, hands-on engineering job on a team: remote in the US, local to Fresno, or relocating to Texas. Also open to contracts and consulting.
+LineCrush [no longer needs me full time](https://www.spragginsdesigns.xyz/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore), so I'm looking for my next full-time, hands-on engineering job: remote in the US, local to Fresno, or relocating to Texas. Also open to contracts and consulting.
 
 ## Tech Stack
 

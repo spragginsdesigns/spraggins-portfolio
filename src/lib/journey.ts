@@ -40,7 +40,7 @@ export const chapters = [
 		id: "recent-products", label: "More products", alias: "recent products",
 		period: "2026",
 		title: "More products. A different way to build.",
-		text: "I started both native LineCrush apps from scratch, wrote their first month, and kept coding after launch. I built the coding-agent fleet that wrote most later features, and I managed releases and store review. I built SureWord's apps and brought it to Mac, and I released Gunmetal Orbit on Steam and the App Store. I run agents from my desktop, laptop, and phone. I know how to brief them, review their work, and when to stop one that's headed the wrong way.",
+		text: "I started both native LineCrush apps from scratch, wrote their first month, and stayed hands-on after launch. I built the coding-agent fleet that wrote most later features, and I managed releases and store review. I built SureWord's apps and brought it to Mac, and I released Gunmetal Orbit on Steam and the App Store. I run agents from my desktop, laptop, and phone. I know how to brief them, review their work, and when to stop one that's headed the wrong way.",
 		footnote: "Native apps, applied AI, and games",
 		href: "/work/sureword",
 		linkLabel: "Why I built SureWord",

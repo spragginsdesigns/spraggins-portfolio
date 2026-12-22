@@ -69,7 +69,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		timeline: [
 			{ date: "April 2024", event: "Joined as Senior Software Engineer." },
 			{ date: "May 2024", event: "Started the athlete research codebase and built the first search, profiles and summaries." },
-			{ date: "October 2024", event: "Became CTO and stayed hands-on in the code." },
+			{ date: "October 2024", event: "Became CTO and stayed hands-on." },
 			{ date: "Fall 2024", event: "Launched the research product after building account access, subscriptions and scheduled reports." },
 			{ date: "2025", event: "Built out reports, live research and integrations with Jay. We adopted the LineCrush name in October." },
 			{ date: "June 2026", event: "Started the SwiftUI and Kotlin apps and the engineering agent fleet." },
@@ -124,7 +124,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "native-apps", label: "iOS & Android", title: "I started and shipped both native apps",
 				paragraphs: [
 					"Jay and I decided to move from a Capacitor wrapper to platform-native apps so we could build the research experience around how people use each phone. I started both apps from scratch in June 2026 and wrote their first month myself. In SwiftUI, I built the swipeable research cards, stats and insights on their reverse faces, and a chart fed by line history. In Kotlin and Jetpack Compose, I built the typed API client, native sign-in and guest entry, and the swipe deck with rewind and cart.",
-					"I kept writing native code after launch. I updated the research cards across web, iOS, and Android so the player's name and matchup stayed visible when a card flipped to its stats. I also moved answer narration on-device in the iOS app.",
+					"I stayed hands-on after launch. I updated the research cards across web, iOS, and Android so the player's name and matchup stayed visible when a card flipped to its stats. I also moved answer narration on-device in the iOS app.",
 					"App Review hit a case the demo account had missed. A fresh user with no history got an error. I traced the review requests, reproduced the failure with an empty account on an iPad simulator, and fixed the empty state. It made the new-account journey part of what a release had to prove.",
 					"I shipped Android to Google Play in August 2026 and iOS to the App Store in September. I built release automation for signed test builds, store submissions, and staged rollouts. The fleet I designed wrote most of the apps' feature code after the first month. I handled releases and store review for both."
 				],
@@ -293,7 +293,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "membership", label: "Subscription billing", title: "What if Apple reverses a refund?",
 				paragraphs: [
-					"A reader paid for Pro, got a refund and then had that refund reversed. SureWord could leave them on Free until their next renewal. Just turning Pro back on for every reversal would create the opposite bug. A reversal from last month could undo a valid refund this month.",
+					"A reader paid for Pro, got a refund and then had that refund reversed. SureWord could leave them on the free plan until their next renewal. Just turning Pro back on for every reversal would create the opposite bug. A reversal from last month could undo a valid refund this month.",
 					"I made the update depend on which purchase it belonged to and whether there was a newer decision for that purchase. Stripe, Apple and Google Play all feed one membership. The example below starts after verification and shows just the ordering problem."
 				],
 				proof: [{ label: "Run the membership tests", href: `${publicEngineering}/sureword-membership` }]
@@ -450,7 +450,6 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "How SaveALife course registration works", href: `${publicEngineering}/savealife-registration` },
 					twoCities,
 					{ label: "Live content version", href: "https://twocitiesoffroad.com/build.json" },
-					{ label: "Gelateria Del Centro source", href: "https://github.com/spragginsdesigns/Gelateria-Del-Centro-WebApp" },
 					{ label: "Constrong site", href: "https://constrong.vercel.app/" },
 					{ label: "Constrong source", href: "https://github.com/spragginsdesigns/constrong" },
 					{ label: "H.O.E INK site", href: "https://hoeink.vercel.app/" }
@@ -459,7 +458,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "tty7", label: "tty7 contributions", title: "Five changes merged into tty7",
 				paragraphs: [
-					"I use tty7, a Rust terminal for coding agents, on Windows and Mac. My MacBook could check for updates while the PC on the same network kept getting a 403. Both machines were sharing GitHub’s anonymous request limit. I changed the updater to use the same GitHub sign-in tty7 already had.",
+					"I use tty7, a Rust terminal for coding agents, on Windows and Mac. My MacBook could check for updates while the PC on the same network kept getting a 403. GitHub gives everything behind one router the same 60 anonymous requests an hour, and other tools on my network were using them up within minutes. I changed the updater to use the same GitHub sign-in tty7 already had.",
 					"I also fixed a link that went nowhere when an agent printed a path relative to a different folder. The search now runs off the UI thread. My earlier changes added Kimi Code support, fixed input leaking into the next terminal prompt and added a shortcut to jump to the agent that’s been waiting longest.",
 					"As of December 19, 2026, five more pull requests are open, including one draft."
 				],

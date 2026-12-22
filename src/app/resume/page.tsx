@@ -48,7 +48,7 @@ const capabilities = [
 	{
 		title: "Cross-platform delivery",
 		icon: MonitorSmartphone,
-		copy: "Started and shipped both native LineCrush apps in SwiftUI and Kotlin, kept coding after launch, and managed releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
+		copy: "Started and shipped both native LineCrush apps in SwiftUI and Kotlin, stayed hands-on after launch, and managed releases and store review. Built SureWord for web, Android, iPhone, iPad and Mac with Apple Watch and Wear OS companions. Shipped Gunmetal Orbit on Steam and the App Store."
 	}
 ];
 
@@ -113,7 +113,14 @@ export default function ResumePage() {
 						I build, run and debug production software in TypeScript, Python, React and PostgreSQL. I joined
 						LineCrush as Senior Software Engineer, became CTO and stayed hands-on across web, native mobile,
 						real-time data and billing. I also built the coding-agent platform we used to ship it, including
-						crash recovery and release checks. I&apos;m looking for a full-time engineering job on a team.
+						crash recovery and release checks.{" "}
+						<Link
+							href="/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore"
+							className="text-primary underline underline-offset-4"
+						>
+							LineCrush no longer needs me full time
+						</Link>
+						, so I&apos;m looking for my next full-time, hands-on engineering job. I&apos;m still a co-founder.
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
 						<a
@@ -148,16 +155,6 @@ export default function ResumePage() {
 						))}
 					</div>
 					<p className="mt-5 text-sm text-muted-foreground">Fresno, California · Pacific Time · Remote in the US, hybrid or on-site around Fresno, or relocating to Texas</p>
-					<p className="mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
-						Why I&apos;m looking:{" "}
-						<Link
-							href="/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore"
-							className="text-primary underline underline-offset-4"
-						>
-							LineCrush no longer needs me full time
-						</Link>
-						. I&apos;m still a co-founder.
-					</p>
 				</div>
 
 				<div className="mt-8 grid gap-4 md:grid-cols-3">

@@ -207,8 +207,8 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "gelateria", name: "Gelateria Del Centro", kind: "Client site",
 		summary: "I built and maintained the Fresno gelato shop’s site, including responsive layouts, content updates and search visibility.",
-		technology: "React · JavaScript · CSS", areas: ["web", "client", "source"],
-		links: [source("Gelateria-Del-Centro-WebApp")]
+		technology: "React · JavaScript · CSS", areas: ["web", "client"],
+		links: [study("/work/independent#client-delivery")]
 	},
 	{
 		id: "hoe-ink", name: "H.O.E INK", kind: "Studio website",

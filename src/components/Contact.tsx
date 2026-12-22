@@ -83,12 +83,12 @@ const Contact: React.FC = () => {
 					Get In Touch
 				</h2>
 				<p className="text-muted-foreground text-center max-w-xl mx-auto mb-8">
-					LineCrush is stable and{" "}
+					LineCrush{" "}
 					<Link
 						href="/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore"
 						className="text-primary underline underline-offset-4"
 					>
-						doesn&apos;t need me full time anymore
+						no longer needs me full time
 					</Link>
 					, so I&apos;m looking for my next full-time, hands-on engineering job. I&apos;m also open to
 					contracts and consulting. Tell me what you&apos;re building or what you&apos;d like to talk about.

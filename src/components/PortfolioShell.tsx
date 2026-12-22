@@ -40,9 +40,9 @@ ${box("ABOUT AUSTIN SPRAGGINS", m)}
   back to school for web design and ended up teaching
   web development here in Fresno.
 
-  Jay and I started LineCrush in 2024. I wrote the first
-  version of the site and the first month of our iPhone
-  and Android apps. I joined as Senior Software Engineer,
+  Jay and I started LineCrush in 2024. I coded most of
+  the first version by hand that year, then wrote the
+  first month of our iPhone and Android apps. I joined as Senior Software Engineer,
   became CTO that October and stayed hands-on. The fleet
   I designed later wrote most new features.
 
@@ -317,8 +317,9 @@ ${box("RESUME", m)}
   TypeScript, Python, React and PostgreSQL. I joined
   LineCrush as Senior Software Engineer, became CTO and
   stayed hands-on across web, native mobile, real-time
-  data and billing. I'm looking for a full-time
-  engineering job on a team.
+  data and billing. LineCrush no longer needs me
+  full time, so I'm looking for my next full-time,
+  hands-on engineering job.
 
   TECHNICAL EXPERTISE
   ${rule(m)}

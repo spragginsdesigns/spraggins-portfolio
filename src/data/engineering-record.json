@@ -482,7 +482,7 @@
 				"testing"
 			],
 			"when": "2026",
-			"situation": "If Apple reversed a refund, a paying SureWord reader could stay on Free until renewal. On Google Play, a cached verification could hide a renewal and put the plan and quota in different periods.",
+			"situation": "If Apple reversed a refund, a paying SureWord reader could stay on the free plan until renewal. On Google Play, a cached verification could hide a renewal and put the plan and quota in different periods.",
 			"action": "Austin added a handler that reinstates access only for the latest transaction, so a late event from an older period cannot roll the account back, and made plan and quota on Google Play read from one membership snapshot. He also addressed charging a reader's allowance when an answer was withheld.",
 			"result": "The Apple billing suite, 29 tests with the Apple verifier and database mocked, all passed when rerun on 2026-11-17.",
 			"lesson": "",

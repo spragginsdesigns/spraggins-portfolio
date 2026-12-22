@@ -17,7 +17,7 @@ export const profiles: Record<Project, Profile> = {
 	linecrush: {
 		stop: "linecrush", preview: "preview-linecrush", match: /line\s?crush/i,
 		stack: "Next.js, Python, SwiftUI, Kotlin",
-		work: "Austin wrote the first version, started both native apps and built the coding fleet he runs with Jay.",
+		work: "Austin coded most of the first version in 2024, started both native apps and built the coding fleet he runs with Jay.",
 		links: [["App Store", projects.linecrush.appStoreUrl], ["Google Play", projects.linecrush.playStoreUrl]],
 		steps: ["Apple saw an error the demo account missed.", "Austin reproduced it on an iPad simulator with a new account that had no history.", "He fixed the empty state and added a fresh account to release testing."],
 		question: "What went wrong during LineCrush App Review?"
