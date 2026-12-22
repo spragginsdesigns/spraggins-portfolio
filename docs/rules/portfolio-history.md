@@ -98,7 +98,7 @@ YOUTUBE_API_KEY=        # YouTube Data API key
 OPENAI_API_KEY=         # Portfolio agent (needs gpt-6.2-sol access); without it answers fall back to curated facts
 GITHUB_TOKEN=           # Optional, raises the GitHub rate limit for the agent's public-repo tools
 ASK_DAILY_ANSWER_CEILING= # Optional, site-wide model answers per day before the agent serves curated facts (default 300)
-ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may never write (added to the built-in list)
+ASK_DENY_TERMS=         # Required in production: comma-separated private names the agent may never write (added to the built-in list). Never commit the value
 ```
 
 ### SEO
@@ -114,7 +114,7 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 When updating portfolio content:
 - **LineCrush** is the flagship project - emphasize scale and the autonomous agent fleet
 - Highlight CTO leadership and architectural decision-making
-- **LineCrush native apps wording:** Austin started both apps from scratch and wrote their first month himself; since then the fleet he designed has written most of their feature code, and he owns releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
+- **LineCrush native apps wording:** Austin started both native apps from scratch; since then the fleet he designed has written most of their feature code, and he owns releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
 - **Stats single source of truth: `src/lib/stats.ts`** (fleet ledger on 2026-11-17: 14,111 completed fleet jobs, 91% of admitted, ~124 admissions a day over the trailing 30 days, 10,745 completed jobs with a recorded commit link; repository counts measured 2026-11-18 on the monorepo's main branch). Canonical set: 725 API handlers, 70 agent skills, ~2,300 TSX modules, 4 product clients, 450+ database tables (tables created by migrations, a floor), 5 LLM providers, 14+ sports, 2+ years production. These are platform numbers that include Jay's and the fleet's work, never Austin's personal output. Older published figures (August 8, 2026 blog post): Fleet ledger since June 23, 2026: 4,426 Linear issues worked, 95% completed, ~90/day, 2,730 jobs shipped commits. Update stats.ts first; llms.txt, README.md, CLAUDE.md, and AGENTS.md must be kept in sync manually.
 - **Gunmetal Orbit** is the flagship game: space-mining arena roguelite, Steam release September 10, 2026 at $4.99, store URL https://store.steampowered.com/app/4975430, studio site games.linecrush.com
 - **SureWord** is the personal flagship (spotlight card alongside LineCrush and Gunmetal Orbit): sureword.app, Android on Google Play (com.spragginsdesigns.sureword), Apple apps on the App Store (id6820260211); the GitHub repo is private, so never link it (spragginsdesigns/bible-ai-explorer)

@@ -1709,7 +1709,7 @@
 		},
 		{
 			"date": "2026-06-09",
-			"event": "Austin scaffolded the native SwiftUI iOS app and wrote the first day's iOS code.",
+			"event": "Austin started the native SwiftUI iOS app.",
 			"area": "native-apps"
 		},
 		{
@@ -1729,7 +1729,7 @@
 		},
 		{
 			"date": "2026-06-24",
-			"event": "Austin scaffolded the native Kotlin and Jetpack Compose Android app and wrote the first day's Android code.",
+			"event": "Austin started the native Kotlin and Jetpack Compose Android app.",
 			"area": "native-apps"
 		},
 		{

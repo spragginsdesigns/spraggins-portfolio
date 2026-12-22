@@ -45,7 +45,7 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "linecrush", name: "LineCrush", kind: "Co-founder & engineer",
 		aliases: ["iPhone", "iPad", "C2", "App Store", "Google Play", "Clerk", "PostgreSQL", "WebSockets"],
-		summary: "I started the codebase and built the sports research platform with Jay: search, billing, real-time delivery and the first month of both native apps. I also built the coding-agent fleet that later wrote most of their features.",
+		summary: "I started the codebase and built the sports research platform with Jay: search, billing and real-time delivery. I started both native apps and built the coding-agent fleet that later wrote most of their features.",
 		technology: "Next.js · Python · SwiftUI · Kotlin · AI", areas: ["web", "mobile", "ai"],
 		image: "/images/work/linecrush-web-live.webp",
 		story: { label: "Why my SQL fix never ran", href: "/work/linecrush#account-linking" },

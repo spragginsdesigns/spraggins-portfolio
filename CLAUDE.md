@@ -157,7 +157,7 @@ YOUTUBE_API_KEY=        # YouTube Data API key
 OPENROUTER_API_KEY=     # Portfolio guide. See docs/ask-agent.md for the counter and key requirements.
 GITHUB_TOKEN=           # Optional, raises the GitHub rate limit for the agent's public-repo tools
 ASK_DAILY_ANSWER_CEILING= # Optional, site-wide model answers per day before the agent serves curated facts (default and maximum 20)
-ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may never write (added to the built-in list)
+ASK_DENY_TERMS=         # Required in production: comma-separated private names the agent may never write (added to the built-in list). Never commit the value
 ```
 
 ### Styling
@@ -185,7 +185,7 @@ When updating portfolio content:
 - **Why he is looking:** "LineCrush no longer needs me full time, so I'm looking for my next full-time, hands-on engineering job." He remains a co-founder. The wording appears in the home contact section, the résumé page, `public/llms.txt`, the README and the Ask agent (`src/lib/ask/prompt.ts`, `src/lib/portfolio-answers.ts`); change them together.
 - **Figures that stay off the site:** commit counts, hours worked per week, self-rated skill levels, revenue and user counts.
 - **Personal content:** use only what `/faith` and the About section already publish. Further guidance is kept privately, ask Austin.
-- **LineCrush native apps wording:** Austin started both apps from scratch and wrote their first month himself; the fleet he designed later wrote most of their feature code, and he handled releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
+- **LineCrush native apps wording:** Austin started both native apps from scratch; never say he wrote their first month or wrote them by hand. The fleet he designed later wrote most of their feature code, and he handled releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
 - **Stats single source of truth: `src/lib/stats.ts`**. Update it first, then sync llms.txt, README.md, CLAUDE.md and AGENTS.md. Include Jay and the fleet in platform totals, never attribute them to Austin alone. December 19, 2026 snapshot: 739 App Router API handlers, 2,493 TSX modules, 70 skills, 500+ migration table names, 4 product clients, 5 LLM providers, 14+ sports, 2+ years in production. Since June 23, 15,348 jobs completed (91.8%, completed means closed in the ledger), 11,791 with commit links, about 37 admissions/day over the last 30 days. Before comparing earlier snapshots, read `docs/rules/portfolio-history.md`.
 - **Gunmetal Orbit** is the flagship game: space-mining arena roguelite, Steam release September 10, 2026 at $4.99, store URL https://store.steampowered.com/app/4975430, studio site games.linecrush.com
 - **SureWord** is the personal flagship (spotlight card alongside LineCrush and Gunmetal Orbit): sureword.app, Android on Google Play (com.spragginsdesigns.sureword), Apple apps on the App Store (id6820260211); the GitHub repo is private, so never link it (spragginsdesigns/bible-ai-explorer)

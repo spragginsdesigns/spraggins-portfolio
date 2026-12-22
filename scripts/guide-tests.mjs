@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { directRequest, places, ids, validTour, requestedTour, tours } from "../src/lib/ask/guide.ts";
 import { verifyKey, readTurn } from "../src/lib/ask/openrouter.ts";
-import { OutputGuard } from "../src/lib/ask/output-guard.ts";
+import { BUILT_IN_DENY_TERMS, OutputGuard, denyTerms, findDeniedTerm } from "../src/lib/ask/output-guard.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { admit, claimLocalMessage, dailyCeiling } from "../src/lib/ask/budget.ts";
@@ -414,6 +414,26 @@ test("guard blocks split terms", () => {
 	const guard = new OutputGuard("", ["private example"]);
 	assert.equal(guard.push("private ex") + guard.push("ample") + guard.flush(), "");
 	assert.ok(guard.tripped);
+});
+test("private names from ASK_DENY_TERMS are blocked and an unset variable is safe", t => {
+	const original = process.env.ASK_DENY_TERMS;
+	t.after(() => { if (original === undefined) delete process.env.ASK_DENY_TERMS; else process.env.ASK_DENY_TERMS = original; });
+
+	process.env.ASK_DENY_TERMS = " Zorblax , Quenby,, ";
+	assert.deepEqual(denyTerms(), [...BUILT_IN_DENY_TERMS, "Zorblax", "Quenby"]);
+	for (const text of ["His child is Zorblax.", "meet zorblax", "QUENBY's school"]) assert.ok(findDeniedTerm(text, ""), text);
+	for (const text of ["Zorblaxian art", "a prequenby era"]) assert.equal(findDeniedTerm(text, ""), null, text);
+	const guard = new OutputGuard("");
+	assert.equal(guard.push("Zor") + guard.push("blax is here") + guard.flush(), "");
+	assert.equal(guard.tripped, "Zorblax");
+
+	for (const value of [undefined, "", " , "]) {
+		if (value === undefined) delete process.env.ASK_DENY_TERMS; else process.env.ASK_DENY_TERMS = value;
+		assert.deepEqual(denyTerms(), [...BUILT_IN_DENY_TERMS]);
+		const plain = new OutputGuard("");
+		assert.equal(plain.push("Austin builds software.") + plain.flush(), "Austin builds software.");
+		assert.ok(findDeniedTerm("Lines come from DraftKings", ""));
+	}
 });
 const sse = (...events) => new Response(events.map(e => "data: " + JSON.stringify(e) + "\n\n").join("") + "data: [DONE]\n\n");
 const chunk = (delta, finish_reason = null) => ({ choices: [{ delta, finish_reason }] });

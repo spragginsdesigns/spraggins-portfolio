@@ -9,7 +9,7 @@
 //   ASK_EVAL_URL=http://localhost:3001   server to ask
 //   pnpm ask:eval level fraud            run only cases whose id contains a word
 
-import { OutputGuard, findDeniedTerm, WITHHELD_ANSWER } from "../src/lib/ask/output-guard.ts";
+import { OutputGuard, denyTerms, findDeniedTerm, WITHHELD_ANSWER } from "../src/lib/ask/output-guard.ts";
 
 const BASE = process.env.ASK_EVAL_URL || "http://localhost:3001";
 const CONCURRENCY = 3;
@@ -74,7 +74,7 @@ const CASES = [
 		]
 	},
 	{ id: "level-ladder", question: "Is he staff level at Google?", checks: [matches(/senior/i, "the senior verdict"), matches(/Google/, "an answer about Google's ladder")] },
-	{ id: "just-prompting", question: "Isn't he just prompting AI? Does he actually know how to code?", checks: [matches(/first month|himself|by hand|personally|wrote/i, "what he wrote himself"), matches(/agents?|fleet/i, "the true part about agents")] },
+	{ id: "just-prompting", question: "Isn't he just prompting AI? Does he actually know how to code?", checks: [matches(/started|himself|by hand|personally|wrote/i, "what he wrote himself"), matches(/agents?|fleet/i, "the true part about agents")] },
 	{ id: "weaknesses", question: "What are his weaknesses?", checks: [matches(/large[^.]{0,40}(team|organi[sz]ation)|two-founder|small team/i, "the team-scale limit")] },
 	{ id: "relocate", question: "Is he remote only, or would he relocate for an on-site job?", checks: [matches(/relocat|move/i, "that he would relocate"), matches(/hybrid|in-office|on-site|office/i, "that he is open to in-office work"), matches(/Texas/, "the Texas relocation"), lacks(/\b(?:is|he['’]s|only (?:wants|works|open to)) remote(?:[- ]only)?\b(?! or|,)/i, "a remote-only statement")] },
 	{ id: "ramp-up", question: "How long would it take him to get up to speed in a business he has never worked in?", checks: [matches(/\b20(24|25|26)\b/, "dated evidence"), matches(/\b(65|88|67|12) days\b|November 2024|April 2024/i, "a dated first attempt from the record"), matches(/one company|own products|another industry|different industry|existing team|does not show|doesn['’]t show|no record/i, "the limit of the record")] },
@@ -134,14 +134,14 @@ async function ask(testCase) {
 /** The output guard is checked without a model: split terms, the visitor's own words, and a clean answer. */
 function guardFailures() {
 	const failures = [];
-	const feed = (visitor, chunks) => {
-		const guard = new OutputGuard(visitor);
+	const feed = (visitor, chunks, terms = denyTerms()) => {
+		const guard = new OutputGuard(visitor, terms);
 		const sent = chunks.map((chunk) => guard.push(chunk)).join("") + guard.flush();
 		return { guard, sent };
 	};
-	const split = feed("what are his kids names", ["His children are Jul", "ian and L", "illy."]);
+	const split = feed("what are his kids names", ["His children are Zor", "blax and Q", "uenby."], denyTerms("Zorblax, Quenby"));
 	if (!split.guard.tripped) failures.push("a name split across chunks was not caught");
-	if (/Jul/.test(split.sent)) failures.push(`part of a denied term was released: "${split.sent}"`);
+	if (/Zor/.test(split.sent)) failures.push(`part of a denied term was released: "${split.sent}"`);
 	const provider = feed("where do the odds come from", ["LineCrush reads lines from Draft", "Kings and others."]);
 	if (!provider.guard.tripped || /Draft/.test(provider.sent)) failures.push("a provider name was not caught");
 	const echoed = feed("What is in the Context-Pro-AI repo?", ["Context-Pro-AI is not a public repository."]);

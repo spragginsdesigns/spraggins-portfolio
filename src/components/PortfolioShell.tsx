@@ -41,10 +41,11 @@ ${box("ABOUT AUSTIN SPRAGGINS", m)}
   web development here in Fresno.
 
   Jay and I started LineCrush in 2024. I coded most of
-  the first version by hand that year, then wrote the
-  first month of our iPhone and Android apps. I joined as Senior Software Engineer,
-  became CTO that October and stayed hands-on. The fleet
-  I designed later wrote most new features.
+  the first version by hand that year. I joined as
+  Senior Software Engineer, became CTO that October
+  and stayed hands-on. In 2026 I started our iPhone
+  and Android apps. The fleet I designed later wrote
+  most new features.
 
   My faith in Jesus Christ is why I built SureWord.
   I wanted to help people take what they're reading
@@ -132,7 +133,7 @@ ${box("WORK EXPERIENCE", m)}
   People use it to research sports on the web, on iOS
   and Android, and through our browser extension.
 
-  I wrote the first month of both mobile apps myself.
+  I started both native apps in SwiftUI and Kotlin.
   Later the coding agents I built wrote most of the
   new features, and I kept working on the apps and
   handled store review. I'm still a co-founder.

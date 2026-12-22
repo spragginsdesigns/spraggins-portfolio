@@ -23,7 +23,7 @@ const shortcuts = {
 	story: { label: "Austin’s story", href: "/#about", aliases: ["about", "about Austin", "about me", "experience", "career", "background", "journey"], note: "Austin drove trucks, went back to school and taught web development before starting LineCrush with Jay." },
 	linecrush: { label: "LineCrush", href: "/work/linecrush#ownership", note: "Austin started the codebase. He and Jay grew it from an athlete search into a paid sports research platform." },
 	c2: { label: "AI fleet & C2", href: "/work/linecrush#c2", note: "Austin built the agent fleet and the tracker that replaced Linear, including crash recovery and release checks. Follow one change all the way to the App Store." },
-	mobile: { label: "Native iOS & Android", href: "/work/linecrush#native-apps", note: "Austin wrote the first month of both LineCrush apps. The fleet he built later wrote most feature code, and he handled releases and store review." },
+	mobile: { label: "Native iOS & Android", href: "/work/linecrush#native-apps", note: "Austin started both native LineCrush apps. The fleet he built later wrote most feature code, and he handled releases and store review." },
 	backend: { label: "Platform engineering", href: "/work/linecrush#platform", note: "See how Austin tracked a sluggish interface to GPU compositing and measured the result on the live site." },
 	operations: { label: "Production reliability", href: "/work/linecrush#production", note: "A backup completed. Could it be restored? Austin checked the actual files and repository to find out." },
 	sureword: { label: "SureWord", href: "/work/sureword#product", note: "Austin built SureWord to personalize daily Bible study around your questions, reading and walk with God." },
