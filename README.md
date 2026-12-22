@@ -14,7 +14,7 @@ See [WebMCP operations](docs/webmcp.md) for all 35 tools, security boundaries, p
 
 I build, run and debug production software in TypeScript, Python, React and PostgreSQL. I joined LineCrush as Senior Software Engineer in April 2024, became CTO that October and stayed hands-on across web, native mobile, real-time data and billing through December 2026. I'm still a co-founder.
 
-- **Slow search:** traced it to a join that rescanned the players table for every result, and cut a typical search from 1.6 seconds to 0.7
+- **Slow search:** traced it to a join that rescanned the players table for every result, and cut one search from 1.6 seconds to 0.7
 - **Billing:** routed six checkout paths through one Stripe customer resolver that locks the user row and uses an idempotency key
 - **Native apps:** started both LineCrush apps in SwiftUI and Kotlin and took them through store review
 

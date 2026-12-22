@@ -5,7 +5,7 @@ See [the profile record](google-business-profile.md) for the posting restriction
 
 ## Business description
 
-I’m Austin Spraggins, a senior software engineer in Fresno with more than eight years of experience. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
+I’m Austin Spraggins, a senior software engineer in Fresno. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
 
 I’m the co-founder and former CTO of LineCrush, a sports research startup with paying customers and apps on the web, iPhone and Android.
 

@@ -72,7 +72,7 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 		}
 	}
 	if (/mistake|own bug/i.test(question)) return {
-		text: "Austin tested a database fix by running the SQL himself. It worked, so he shipped it. People still couldn't link their Discord accounts.\n\nOn May 20, 2026, he found out why. The sign-in code tried to save the same ID on two accounts, so the database rejected the change before it ever reached his fix. He changed the order of the merge and went through the whole sign-in process to check it. Now a database fix has to pass through the code that actually runs it.",
+		text: "A database fix worked when its SQL was run by hand on test rows, so it shipped. People still couldn't link their Discord accounts.\n\nOn May 20, 2026, Austin found out why. The sign-in code tried to save the same ID on two accounts, so the database rejected the change before it ever reached his fix. He changed the order of the merge and went through the whole sign-in process to check it. Now a database fix has to pass through the code that actually runs it.",
 		sources: [{ label: "Discord account linking", href: "/work/linecrush#account-linking" }]
 	};
 	if (id === "grounding" && /when|less ai/i.test(question)) return {

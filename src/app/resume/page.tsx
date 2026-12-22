@@ -57,12 +57,12 @@ const roles: { title: string; company: string; dates: string; intro?: string; po
 		title: "Senior Software Engineer, then CTO",
 		company: "LineCrush Inc. · Co-Founder",
 		dates: "Apr 2024 - Dec 2026",
-		intro: "I co-founded LineCrush with Jay Raynor and started its Next.js and Python codebase. I joined as Senior Software Engineer, became CTO in October 2024, and stayed hands-on across the stack. I'm still a co-founder.",
+		intro: "I joined LineCrush as Senior Software Engineer in April 2024, started its Next.js and Python codebase, and became CTO that October. Jay Raynor and I are the co-founders, and I stayed hands-on across the stack.",
 		points: [
-			"Traced a slow search to a join that rescanned the players table for every result. Moved enrichment into two batched lookups and cut a typical search from 1.6 seconds to 0.7.",
+			"Traced a slow search to a join that rescanned the players table for every result. Moved enrichment into two batched lookups and cut one search from 1.6 seconds to 0.7.",
 			"Found duplicate Stripe customers coming from separate checkout paths. Routed all six through one resolver that locks the user row and uses an idempotency key.",
 			"Moved slow bot analysis onto a Postgres queue with leases, idempotency keys and a saved-response state, so a failed Discord post retries without rerunning the model.",
-			"Built real-time delivery on Postgres LISTEN/NOTIFY to WebSockets, Telegram and Discord.",
+			"Built real-time delivery on Postgres LISTEN/NOTIFY to WebSockets, Telegram and Discord. A listener that is down misses the event, so web clients also refetch.",
 			"Led the Auth0 to Clerk migration across web, iOS and Android. Kept existing account IDs and failed closed on duplicate emails.",
 			"Started both native apps in SwiftUI and Kotlin with Jetpack Compose, and automated signed builds, launch tests and store releases.",
 			"Built C2, which replaced Linear in 12 days with about 19,000 issues moved, and the Claude Code and Codex platform behind it, with crash recovery, isolated work, tests and release checks."
@@ -120,7 +120,7 @@ export default function ResumePage() {
 						>
 							LineCrush no longer needs me full time
 						</Link>
-						, so I&apos;m looking for my next full-time, hands-on engineering job. I&apos;m still a co-founder.
+						, so I&apos;m looking for my next full-time, hands-on engineering job, remote in the US or local to Fresno.
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
 						<a

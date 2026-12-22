@@ -331,7 +331,7 @@ ${box("RESUME", m)}
 
   KEY METRICS
   ${rule(m)}
-  • Typical search cut from 1.6 seconds to 0.7
+  • One slow search cut from 1.6 seconds to 0.7
   • ${FMT.tsxModules} TSX modules · ${FMT.apiHandlers} App Router API handlers
   • ${FMT.postgresTables} table names in migrations · ${FMT.llmProviders} LLM providers
   • ${FMT.fleetCompletedJobs} jobs completed by the fleet

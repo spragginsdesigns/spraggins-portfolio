@@ -76,7 +76,7 @@ export function Explore({directory: places,question,current,stops,story,visit,st
 		{mistake && !ids.length && <details className={css.incident}>
 			<summary>Account linking · May 20, 2026</summary>
 			<ol>
-				<li>Discord sign-in failed before it reached the SQL Austin had tested by hand.</li>
+				<li>Discord sign-in failed before it reached the SQL that had worked when run by hand.</li>
 				<li>He merged the accounts in one transaction and removed the duplicate before assigning the ID.</li>
 				<li>He completed sign-in. Database fixes now have to pass through the real handler.</li>
 			</ol>

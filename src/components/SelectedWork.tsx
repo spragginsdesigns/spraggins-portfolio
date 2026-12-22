@@ -71,7 +71,7 @@ export default function SelectedWork() {
 							<p className={styles.projectTitle}>From the first codebase to a live research platform</p>
 							<p className={styles.projectText}>
 								I started the Next.js and Python codebase and built LineCrush with Jay. I traced a slow search to a join
-								that rescanned the players table and cut a typical search from 1.6 seconds to 0.7. I also built real-time
+								that rescanned the players table and cut one search from 1.6 seconds to 0.7. I also built real-time
 								delivery and checkout, and started both native apps in SwiftUI and Kotlin.
 							</p>
 						</ProjectSummary>

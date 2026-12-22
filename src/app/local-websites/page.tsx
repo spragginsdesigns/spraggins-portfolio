@@ -7,7 +7,7 @@ import { ENGINEERING_SERVICES, FAQ_ITEMS, LOCAL_SITES } from "@/lib/local-websit
 const BASE_URL = "https://www.spragginsdesigns.xyz";
 
 const title = `Custom Software & Mobile App Development in ${LOCAL_SITES.city} | ${LOCAL_SITES.businessName}`;
-const description = `Austin Spraggins is a senior software engineer in ${LOCAL_SITES.city} with 8+ years of experience. The LineCrush co-founder builds mobile apps, websites and custom software.`;
+const description = `Austin Spraggins is a senior software engineer in ${LOCAL_SITES.city}. The LineCrush co-founder builds mobile apps, websites and custom software.`;
 
 export const metadata: Metadata = {
 	title,

@@ -81,11 +81,11 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "slow-search", label: "Slow search", title: "A join that rescanned the players table",
 				paragraphs: [
 					"I traced a slow search to a join that rescanned the players table for every result.",
-					"I moved the enrichment out of SQL and into two batched lookups. That cut a typical search from 1.6 seconds to 0.7."
+					"I moved the enrichment out of SQL and into two batched lookups. Running locally against the production database, one search went from 1.6 seconds to 0.7."
 				],
 				metrics: [
-					{ label: "Typical search before", value: "1.6 s" },
-					{ label: "Typical search after", value: "0.7 s" }
+					{ label: "One search before", value: "1.6 s" },
+					{ label: "Same search after", value: "0.7 s" }
 				]
 			},
 			{
@@ -106,18 +106,18 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "platform", label: "Real-time & migration", title: "Live updates, and a sign-in migration on a running product",
 				paragraphs: [
-					"I started the Next.js and TypeScript web app and the Python backend. I built the real-time delivery on PostgreSQL LISTEN/NOTIFY, which carries research updates to the web app over WebSockets and to Telegram and Discord. My work also covered data ingestion, search, reports, PostgreSQL, caching, and background jobs.",
+					"I started the Next.js and TypeScript web app and the Python backend. I built the real-time delivery on PostgreSQL LISTEN/NOTIFY, which carries research updates to the web app over WebSockets and to Telegram and Discord. A listener that is down misses the event, so web clients also refetch. My work also covered data ingestion, search, reports, PostgreSQL, caching, and background jobs.",
 					"Early on, I wired billing updates into the cached account views so a plan change would show up across the site.",
 					"One of my hardest infrastructure changes was moving a live product from Auth0 to Clerk. I kept existing account IDs so saved data and subscriptions could still resolve to their owners, and the import failed closed on duplicate emails. I built a compatibility layer for existing endpoints, rehearsed the import, checked the results, and updated the native clients to work with the new sessions.",
 					"I added health monitoring for scheduled jobs and automated backend deploys. When Picks felt sluggish, I profiled it in DevTools and found hundreds of elements paying for the same blur effect. In a local profile I cut GPU compositing layers from 360 to 80. I also got an example player headshot from about 238 KB down to 3 KB, and moved code people only needed after interacting off the initial load. On March 16, 2026, Vercel recorded a desktop production Real Experience Score of 100."
 				]
 			},
 			{
-				id: "account-linking", label: "Debugging", title: "My SQL worked. The app never got to it.",
+				id: "account-linking", label: "Debugging", title: "The SQL worked. The app never got to it.",
 				paragraphs: [
-					"I changed the SQL that carried information over when two accounts merged. I ran it by hand, checked the result and shipped it. People still couldn’t link their Discord accounts.",
+					"I changed the SQL that carried information over when two accounts merged. It worked when it was run by hand on test rows, so it shipped. People still couldn’t link their Discord accounts.",
 					"The sign-in handler was trying to put the same Discord ID on two accounts at once. PostgreSQL rejected that write before it got to the part I’d fixed.",
-					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That was the test I should’ve run the first time, so now a sign-in fix needs proof through the real flow."
+					"I put the merge in one transaction and changed the order so the old account gave up the ID before the other one claimed it. Then I went through Discord sign-in and checked the linked account. That test should’ve run the first time, so now a sign-in fix needs proof through the real flow."
 				]
 			},
 			{

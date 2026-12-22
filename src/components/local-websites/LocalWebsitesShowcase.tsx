@@ -42,7 +42,7 @@ export default function LocalWebsitesShowcase() {
 						Senior Software <span className="text-primary">Engineer</span>
 					</h1>
 					<p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
-						I’m Austin Spraggins. I have more than eight years of experience building software, from local business websites to full-scale web and mobile apps.
+						I’m Austin Spraggins. I build software, from local business websites to full-scale web and mobile apps.
 					</p>
 					<p className="mb-7 mt-4 max-w-xl leading-relaxed text-muted-foreground md:text-lg">
 						I’m the co-founder and former CTO of LineCrush. I started the web app, and Jay Raynor and I grew it into a sports research business with paying customers. I started both native apps and led our iPhone and Android releases.

@@ -1517,7 +1517,7 @@
 	"lessons": [
 		{
 			"id": "proving-the-path",
-			"lesson": "Proving a statement is not proving the path to it. We ran a fix's SQL by hand, called it proven, and shipped code the handler could never reach. Now a database fix is not done until the real handler has been triggered end to end.",
+			"lesson": "Proving a statement is not proving the path to it. A fix's SQL worked when run by hand, so it was called proven, and we shipped code the handler could never reach. Now a database fix is not done until the real handler has been triggered end to end.",
 			"from": "On 2026-05-20 a fix verified by running its SQL by hand shipped as unreachable code and never ran in production."
 		},
 		{
