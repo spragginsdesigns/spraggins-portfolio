@@ -4,15 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio website for **Austin Spraggins** - Co-Founder, CTO & Senior Software Engineer at **LineCrush Inc**. Built with Next.js 14, React 18, TypeScript, Tailwind CSS, shadcn/ui, and Aceternity UI components. Live at [spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/).
+Personal portfolio website for **Austin Spraggins** - Senior Software Engineer (Full-Stack & Applied AI) and co-founder of **LineCrush Inc**. Built with Next.js 14, React 18, TypeScript, Tailwind CSS, shadcn/ui, and Aceternity UI components. Live at [spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/).
 
-**Purpose:** Showcase professional work, experience, and technical expertise. This portfolio represents 2+ years of intensive full-stack development experience at LineCrush, building production systems at scale.
+**Purpose:** Showcase professional work, experience, and technical expertise. It should help a hiring manager see within ten seconds that Austin is a hands-on engineer looking for a full-time engineering job on a team.
 
 ## About Austin
 
 ### Professional
 
-- **Current Role:** Co-Founder & CTO at LineCrush Inc. Jay Raynor is his co-founder; never write "sole technical founder"
+- **LineCrush role:** Co-founder (current). Joined as Senior Software Engineer in April 2024, became CTO in October 2024, stayed hands-on; that full-time role ended in December 2026. Never write that he is the current CTO or give the engineering role an open end date. Jay Raynor is his co-founder; never write "sole technical founder"
 - **Company:** [LineCrush](https://www.linecrush.com) - Sports research platform
 - **Experience:** The current record is the public resume at `public/resume/Austin_Spraggins_Resume_2026.pdf`. In short:
   - Web: Next.js 15, React, TypeScript, Tailwind CSS
@@ -28,13 +28,10 @@ Personal portfolio website for **Austin Spraggins** - Co-Founder, CTO & Senior S
 ### Personal
 
 - **Location:** Fresno, California (grew up in the mountains of O'Neals, CA)
-- **Family:** Proud father of two children - Julian and Lilly
 - **Faith:** Born-again Christian, saved by grace through faith in Jesus Christ. Public testimony page at /faith (old /#faith links redirect there); faith is central to his life and work.
-- **Background:** Lost his father at age 8; later cared for his mother when she became blind. Former truck driver before transitioning to tech. Went through a transformative life experience that profoundly changed his perspective, helping him find faith, inner peace, and renewed purpose.
 
 ### Values & Approach
 
-- **Mission:** To serve God, be a good father and provider, and build technology that makes the world more intelligent, loving, and just
 - **Problem-Solving Style:** Thinks through problems deeply, plans carefully, and takes things step by step - testing and adjusting along the way. Prefers to understand every part of a plan before attempting it.
 - **Core Beliefs:**
   - Technology should extend human gifts, not replace them
@@ -172,7 +169,7 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 
 ### SEO
 
-- **Title:** "Austin Spraggins | Senior Software Engineer & LineCrush Co-Founder"
+- **Title:** "Austin Spraggins | Senior Software Engineer | Full-Stack & Applied AI"
 - **Sitemap:** Auto-generated at `/sitemap.xml`
 - **Robots:** Auto-generated at `/robots.txt`
 - **llms.txt:** `public/llms.txt` follows the llmstxt.org v2.1 format (H1, summary blockquote, `Base URL:` line, detail blocks, then descriptive H2 link sections; no `## Optional`). The root layout links it with `<link rel="describedby">`. It leaves out the phone number; contact is email, the contact form and LinkedIn.
@@ -181,19 +178,20 @@ ASK_DENY_TERMS=         # Optional, extra comma-separated terms the agent may ne
 ## Content Guidelines
 
 When updating portfolio content:
-- **LineCrush** is the flagship project - emphasize scale and the autonomous agent fleet
-- Highlight CTO leadership and architectural decision-making
-- Status is "Open to full-time roles, contracts & consulting" (Austin, 2026-11-18: the job search no longer needs hiding; Jay supports it). Pay, equity and employers applied to stay private.
-- **Where he will work (Austin, 2026-11-20):** based in Fresno, open to remote, hybrid or in-office work, and would relocate for the right job. Never describe him as remote-only. Which city or company stays private.
-- **Why he is looking, one wording everywhere (checked 2026-11-20):** "LineCrush no longer needs me full time, so I'm looking for my next full-time, hands-on engineering job." The longer form adds only these points: LineCrush is stable with live products and paying customers; the platform and the agent fleet he built run day to day without needing him full time; he and Jay worked well together and he remains a co-founder; he wants to keep building and learning full time on a team. He is stepping back from the day-to-day, not leaving the company, so never write "left", "leaving LineCrush" or "former CTO". Give no other reason. Source: the 2026-11-19 blog post. It appears in the home contact section, the résumé page, `public/llms.txt`, the README and the Ask agent (`src/lib/ask/prompt.ts`, `src/lib/portfolio-answers.ts`); change them together.
-- **LineCrush native apps wording:** Austin started both apps from scratch and wrote their first month himself; since then the fleet he designed has written most of their feature code, and he owns releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
-- **Stats single source of truth: `src/lib/stats.ts`**. Update it first, then sync llms.txt, README.md, CLAUDE.md and AGENTS.md. Include Jay and the fleet in platform totals, never attribute them to Austin alone. December 19, 2026 snapshot: 45,873 commits (28,618 in 2026), 739 App Router API handlers, 2,493 TSX modules, 70 skills, 500+ migration table names, 4 product clients, 5 LLM providers, 14+ sports, 2+ years in production. Since June 23, 15,348 jobs completed (92%), 11,791 with commit links, about 37 admissions/day over the last 30 days. Before comparing earlier snapshots, read `docs/rules/portfolio-history.md`.
+- **Lead with hands-on engineering (2026-12-22).** Headline: "Senior Software Engineer | Full-Stack & Applied AI | TypeScript, Python, React, PostgreSQL | Co-Founder at LineCrush". Then one specific engineering problem with how it was found and what changed. Agent work comes after that, as engineering: recovery, isolation, tests and release checks. Never lead with fleet job totals.
+- **LineCrush** is the flagship project. Its case study leads with product engineering, then the native apps, then C2 and the fleet. Keep existing section ids, other pages link to them.
+- **Status:** open to full-time roles, contracts and consulting. The preference is a full-time engineering job on a team.
+- **Where he will work, one wording everywhere:** remote in the US, hybrid or on-site around Fresno, or relocating to Texas.
+- **Why he is looking:** "LineCrush no longer needs me full time, so I'm looking for my next full-time, hands-on engineering job." He remains a co-founder. The wording appears in the home contact section, the résumé page, `public/llms.txt`, the README and the Ask agent (`src/lib/ask/prompt.ts`, `src/lib/portfolio-answers.ts`); change them together.
+- **Figures that stay off the site:** commit counts, hours worked per week, self-rated skill levels, revenue and user counts.
+- **Personal content:** use only what `/faith` and the About section already publish. Further guidance is kept privately, ask Austin.
+- **LineCrush native apps wording:** Austin started both apps from scratch and wrote their first month himself; the fleet he designed later wrote most of their feature code, and he handled releases and store review. Never "personally built" or "built myself" for the LineCrush apps. SureWord's apps are his own build.
+- **Stats single source of truth: `src/lib/stats.ts`**. Update it first, then sync llms.txt, README.md, CLAUDE.md and AGENTS.md. Include Jay and the fleet in platform totals, never attribute them to Austin alone. December 19, 2026 snapshot: 739 App Router API handlers, 2,493 TSX modules, 70 skills, 500+ migration table names, 4 product clients, 5 LLM providers, 14+ sports, 2+ years in production. Since June 23, 15,348 jobs completed (91.8%, completed means closed in the ledger), 11,791 with commit links, about 37 admissions/day over the last 30 days. Before comparing earlier snapshots, read `docs/rules/portfolio-history.md`.
 - **Gunmetal Orbit** is the flagship game: space-mining arena roguelite, Steam release September 10, 2026 at $4.99, store URL https://store.steampowered.com/app/4975430, studio site games.linecrush.com
 - **SureWord** is the personal flagship (spotlight card alongside LineCrush and Gunmetal Orbit): sureword.app, Android on Google Play (com.spragginsdesigns.sureword), Apple apps on the App Store (id6820260211); the GitHub repo is private, so never link it (spragginsdesigns/bible-ai-explorer)
 - **Spraggins Designs local-business offer** ($299 build + $19/mo hosting, live in a day, call or text 559-818-0467): single source of truth is `src/lib/local-websites.ts`, rendered on the homepage section and `/local-websites`. The matching Google Business Profile is documented in `docs/google-business-profile.md`. Read that file before touching the profile: posting is currently disabled after a policy strike, and the rules there (no phone numbers or prices in posts, no category churn, one edit at a time) are not optional.
 - Featured GitHub projects: SaveALife CPR, Constrong, AI Tutor WebApp
 - **CLAUDE.md and AGENTS.md are twins** - they must be edited in lockstep (they differ only in their title/intro lines)
-- **IMPORTANT:** When referencing Austin's transformative life experience, describe it as a "difficult period" or "challenging time" that led to personal growth, finding faith, and renewed purpose. Never be more specific than this.
 
 ## Blog Post Guidelines (CRITICAL)
 
