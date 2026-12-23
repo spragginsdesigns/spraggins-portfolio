@@ -33,7 +33,7 @@ export async function GET() {
 	<channel>
 		<title>Austin Spraggins - Dev Blog</title>
 		<link>${SITE_URL}/blog</link>
-		<description>Notes from the trenches: building AI-powered systems, leading engineering at LineCrush, and shipping code every day.</description>
+		<description>Engineering notes from Austin Spraggins, software engineer and LineCrush co-founder: full-stack development, applied AI, debugging, game dev and startup life.</description>
 		<language>en-us</language>
 		<atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}

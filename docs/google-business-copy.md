@@ -5,7 +5,7 @@ See [the profile record](google-business-profile.md) for the posting restriction
 
 ## Business description
 
-I’m Austin Spraggins, a senior software engineer in Fresno. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
+I’m Austin Spraggins, a software engineer in Fresno. Through Spraggins Designs, I build mobile apps, websites and custom software for businesses and startups.
 
 I’m the co-founder and former CTO of LineCrush, a sports research startup with paying customers and apps on the web, iPhone and Android.
 
@@ -13,7 +13,7 @@ I built SureWord to help you grow in your daily walk with God. I designed the AI
 
 Whether you have an idea for an app or need help with existing software, you’ll work directly with me.
 
-720 of 750 characters.
+679 of 750 characters.
 
 ## Services
 
@@ -78,6 +78,6 @@ The [LineCrush case study](https://www.spragginsdesigns.xyz/work/linecrush) and 
 
 ## Optional update after posting is restored
 
-I’m Austin Spraggins, a senior software engineer here in Fresno. I co-founded LineCrush and took our iPhone and Android apps through both app stores. I also built SureWord to help you grow in your daily walk with God. Its AI draws on what you’ve been reading and asking about to prepare a devotional for you each day. I put together a few examples of my work so you can see how I approach a project, from the first screen to the software running behind it.
+I’m Austin Spraggins, a software engineer here in Fresno. I co-founded LineCrush and took our iPhone and Android apps through both app stores. I also built SureWord to help you grow in your daily walk with God. Its AI draws on what you’ve been reading and asking about to prepare a devotional for you each day. I put together a few examples of my work so you can see how I approach a project, from the first screen to the software running behind it.
 
 Use the Learn more button with [the software services page](https://www.spragginsdesigns.xyz/local-websites). Leave the rejected September post alone.

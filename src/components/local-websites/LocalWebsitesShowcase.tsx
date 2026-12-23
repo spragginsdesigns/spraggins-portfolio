@@ -39,7 +39,7 @@ export default function LocalWebsitesShowcase() {
 				<div>
 					<p className={eyebrow}>{LOCAL_SITES.businessName} · {LOCAL_SITES.city}, CA</p>
 					<h1 className="mt-5 font-heading text-[clamp(2.5rem,5.1vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.05em]">
-						Senior Software <span className="text-primary">Engineer</span>
+						Software <span className="text-primary">Engineer</span>
 					</h1>
 					<p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
 						I’m Austin Spraggins. I build software, from local business websites to full-scale web and mobile apps.

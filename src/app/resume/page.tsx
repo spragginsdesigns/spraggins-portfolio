@@ -11,9 +11,9 @@ import { slugifyHeading } from "@/lib/article-headings";
 import { PROFILES } from "@/lib/profiles";
 
 const pageUrl = "https://www.spragginsdesigns.xyz/resume";
-const title = "Austin Spraggins Résumé | Senior Software Engineer";
+const title = "Austin Spraggins Résumé | Software Engineer";
 const description =
-	"Austin Spraggins, senior software engineer in Fresno, CA. TypeScript, Python, React and PostgreSQL across web, native mobile, real-time data and billing. Read or download the résumé.";
+	"Austin Spraggins, software engineer in Fresno, CA. TypeScript, Python, React and PostgreSQL across web, native mobile, real-time data and billing. Read or download the résumé.";
 
 export const metadata: Metadata = {
 	title,
@@ -104,7 +104,7 @@ export default function ResumePage() {
 				<div className="mt-5 rounded-2xl border border-border bg-card p-5 md:p-10">
 					<h1 className="font-heading text-4xl font-bold tracking-tight md:text-6xl">Austin Spraggins</h1>
 					<p className="mt-3 max-w-3xl text-xl font-semibold text-primary md:text-2xl">
-						Senior Software Engineer | Full-Stack &amp; Applied AI
+						Software Engineer | Full-Stack &amp; Applied AI
 					</p>
 					<p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
 						TypeScript, Python, React, PostgreSQL · Co-Founder at LineCrush

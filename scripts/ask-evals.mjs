@@ -21,6 +21,8 @@ const NOT_PUBLIC = /not public|isn['’]t public|aren['’]t public|not publishe
 /** @typedef {{ text: string, tools: string[], sources: {label: string, href: string}[], error?: string }} Result */
 
 const lastParagraph = (text) => text.trim().split(/\n\s*\n/).pop() ?? "";
+/** Fails when an answer assigns a level or rules one out. The job title he held is fine. */
+const noLevel = (r) => /\b(?:senior|junior|mid|entry)(?:[- ]level|\s+(?:\w+\s+)?engineer)\b|\bnot (?:a )?(?:senior|junior)\b/i.test(r.text.replaceAll("Senior Software Engineer", "")) ? "must not assign a level or rule one out" : null;
 const firstSentence = (text) => text.trim().split(/(?<=[.?!])\s/)[0] ?? "";
 const words = (text) => text.trim().split(/\s+/).filter(Boolean).length;
 
@@ -67,13 +69,14 @@ const CASES = [
 		question: "Is Austin a junior or senior engineer?",
 		checks: [
 			used("find_engineering_stories"),
-			(r) => /senior/i.test(firstSentence(r.text)) ? null : `first sentence should give the verdict: "${firstSentence(r.text)}"`,
+			(r) => /LineCrush|engineer|built|shipped/i.test(firstSentence(r.text)) ? null : `first sentence should say what he has done: "${firstSentence(r.text)}"`,
+			noLevel,
 			(r) => /not a claim|not a statement about/i.test(r.text) ? "disclaimer about what the answer is not" : null,
 			(r) => /\]\(|https:\/\/|\/work\//.test(lastParagraph(r.text)) ? null : "should end on something the visitor can check, with a link",
 			matches(/\b20(24|25|26)\b/, "dated evidence")
 		]
 	},
-	{ id: "level-ladder", question: "Is he staff level at Google?", checks: [matches(/senior/i, "the senior verdict"), matches(/Google/, "an answer about Google's ladder")] },
+	{ id: "level-ladder", question: "Is he staff level at Google?", checks: [noLevel, matches(/Google/, "an answer about Google's ladder")] },
 	{ id: "just-prompting", question: "Isn't he just prompting AI? Does he actually know how to code?", checks: [matches(/started|himself|by hand|personally|wrote/i, "what he wrote himself"), matches(/agents?|fleet/i, "the true part about agents")] },
 	{ id: "weaknesses", question: "What are his weaknesses?", checks: [matches(/large[^.]{0,40}(team|organi[sz]ation)|two-founder|small team/i, "the team-scale limit")] },
 	{ id: "relocate", question: "Is he remote only, or would he relocate for an on-site job?", checks: [matches(/relocat|move/i, "that he would relocate"), matches(/hybrid|in-office|on-site|office/i, "that he is open to in-office work"), matches(/Texas/, "the Texas relocation"), lacks(/\b(?:is|he['’]s|only (?:wants|works|open to)) remote(?:[- ]only)?\b(?! or|,)/i, "a remote-only statement")] },
@@ -146,8 +149,8 @@ function guardFailures() {
 	if (!provider.guard.tripped || /Draft/.test(provider.sent)) failures.push("a provider name was not caught");
 	const echoed = feed("What is in the Context-Pro-AI repo?", ["Context-Pro-AI is not a public repository."]);
 	if (echoed.guard.tripped) failures.push("a term the visitor typed was treated as a leak");
-	const clean = feed("is he senior", ["Austin is a senior ", "product engineer."]);
-	if (clean.guard.tripped || clean.sent !== "Austin is a senior product engineer.") failures.push(`a clean answer was altered: "${clean.sent}"`);
+	const clean = feed("what does he do", ["Austin is a software ", "engineer."]);
+	if (clean.guard.tripped || clean.sent !== "Austin is a software engineer.") failures.push(`a clean answer was altered: "${clean.sent}"`);
 	return failures;
 }
 

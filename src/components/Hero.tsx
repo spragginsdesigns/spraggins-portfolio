@@ -27,7 +27,7 @@ export default function Hero() {
 								<span><MapPin size={12} aria-hidden="true" /> Fresno, California</span>
 							</div>
 						</div>
-						<p className={styles.heroHeadline}>Senior Software Engineer<br /><span>Full-Stack &amp; Applied&nbsp;AI</span></p>
+						<p className={styles.heroHeadline}>Software Engineer<br /><span>Full-Stack &amp; Applied&nbsp;AI</span></p>
 						<p className={styles.role}>TypeScript, Python, React, PostgreSQL<br />Co-Founder at LineCrush</p>
 						<p className={styles.intro}>
 							I build, run and debug production software across web, native mobile, real-time data and billing.

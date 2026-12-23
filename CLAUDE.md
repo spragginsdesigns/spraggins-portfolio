@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio website for **Austin Spraggins** - Senior Software Engineer (Full-Stack & Applied AI) and co-founder of **LineCrush Inc**. Built with Next.js 14, React 18, TypeScript, Tailwind CSS, shadcn/ui, and Aceternity UI components. Live at [spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/).
+Personal portfolio website for **Austin Spraggins** - Software Engineer (Full-Stack & Applied AI) and co-founder of **LineCrush Inc**. Built with Next.js 14, React 18, TypeScript, Tailwind CSS, shadcn/ui, and Aceternity UI components. Live at [spragginsdesigns.xyz](https://www.spragginsdesigns.xyz/).
 
 **Purpose:** Showcase professional work, experience, and technical expertise. It should help a hiring manager see within ten seconds that Austin is a hands-on engineer looking for a full-time engineering job on a team.
 
@@ -169,7 +169,7 @@ ASK_DENY_TERMS=         # Required in production: comma-separated private names 
 
 ### SEO
 
-- **Title:** "Austin Spraggins | Senior Software Engineer | Full-Stack & Applied AI"
+- **Title:** "Austin Spraggins | Software Engineer | Full-Stack & Applied AI"
 - **Sitemap:** Auto-generated at `/sitemap.xml`
 - **Robots:** Auto-generated at `/robots.txt`
 - **llms.txt:** `public/llms.txt` follows the llmstxt.org v2.1 format (H1, summary blockquote, `Base URL:` line, detail blocks, then descriptive H2 link sections; no `## Optional`). The root layout links it with `<link rel="describedby">`. It leaves out the phone number; contact is email, the contact form and LinkedIn.
@@ -178,7 +178,7 @@ ASK_DENY_TERMS=         # Required in production: comma-separated private names 
 ## Content Guidelines
 
 When updating portfolio content:
-- **Lead with hands-on engineering (2026-12-22).** Headline: "Senior Software Engineer | Full-Stack & Applied AI | TypeScript, Python, React, PostgreSQL | Co-Founder at LineCrush". Then one specific engineering problem with how it was found and what changed. Agent work comes after that, as engineering: recovery, isolation, tests and release checks. Never lead with fleet job totals.
+- **Lead with hands-on engineering (2026-12-22).** Headline: "Software Engineer | Full-Stack & Applied AI | TypeScript, Python, React, PostgreSQL | Co-Founder at LineCrush". Then one specific engineering problem with how it was found and what changed. Agent work comes after that, as engineering: recovery, isolation, tests and release checks. Never lead with fleet job totals.
 - **LineCrush** is the flagship project. Its case study leads with product engineering, then the native apps, then C2 and the fleet. Keep existing section ids, other pages link to them.
 - **Status:** open to full-time roles, contracts and consulting. The preference is a full-time engineering job on a team.
 - **Where he will work, one wording everywhere:** remote in the US, hybrid or on-site around Fresno, or relocating to Texas.

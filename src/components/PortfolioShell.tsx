@@ -305,7 +305,7 @@ ${box("GET IN TOUCH", m)}
 ${box("RESUME", m)}
 
   AUSTIN SPRAGGINS
-  Senior Software Engineer | Full-Stack & Applied AI
+  Software Engineer | Full-Stack & Applied AI
   TypeScript, Python, React, PostgreSQL
   Co-Founder at LineCrush
   Fresno, California
@@ -407,7 +407,7 @@ ${box("SOCIAL LINKS", m)}
   ${rule(m)}
   OS:        SpragginsOS v2.0 (Portfolio Edition)
   Host:      Austin Spraggins
-  Role:      Senior Software Engineer, LineCrush co-founder
+  Role:      Software Engineer, LineCrush co-founder
   Uptime:    ${FMT.yearsInProduction} years in production
   Shell:     bash 5.1.16
   Terminal:  visitor@austin-portfolio
@@ -768,7 +768,7 @@ const KONAMI_SEQUENCE = [
 	"a",
 ];
 
-const welcome = "Austin Spraggins  /  Portfolio CLI\nSenior Software Engineer · Fresno, CA\n\nType / to browse or /help to get started.\nTry /projects, /tour ai or /chat.\n\nLocal simulation · /ask uses the portfolio guide.";
+const welcome = "Austin Spraggins  /  Portfolio CLI\nSoftware Engineer · Fresno, CA\n\nType / to browse or /help to get started.\nTry /projects, /tour ai or /chat.\n\nLocal simulation · /ask uses the portfolio guide.";
 
 const ASK_USAGE = `Usage: ask <question>
 

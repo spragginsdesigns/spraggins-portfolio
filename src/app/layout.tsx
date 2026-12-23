@@ -16,8 +16,8 @@ const poppins = Poppins({
 	variable: "--font-poppins"
 });
 
-const siteTitle = "Austin Spraggins | Senior Software Engineer | Full-Stack & Applied AI";
-const siteDescription = "Senior software engineer in Fresno, CA. Builds and runs web apps, native mobile apps and backends in TypeScript, Python, React and PostgreSQL. LineCrush co-founder.";
+const siteTitle = "Austin Spraggins | Software Engineer | Full-Stack & Applied AI";
+const siteDescription = "Software engineer in Fresno, CA. Builds and runs web apps, native mobile apps and backends in TypeScript, Python, React and PostgreSQL. LineCrush co-founder.";
 
 export const metadata: Metadata = {
 	title: siteTitle,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 	authors: [{ name: "Austin Spraggins", url: "https://www.spragginsdesigns.xyz" }],
 	creator: "Austin Spraggins",
 	keywords:
-		"Austin Spraggins, Senior Software Engineer, Full-Stack Engineer, Applied AI, React, Next.js, TypeScript, Python, PostgreSQL, SwiftUI, Kotlin, AI Agents, MCP Servers, Codex, Claude, Godot, Gunmetal Orbit, Steam, Steam Deck, Game Development, LineCrush, LineCrush Games, System Architecture, Fresno CA, Spraggins Designs, Fresno web design, small business websites",
+		"Austin Spraggins, Software Engineer, Full-Stack Engineer, Applied AI, React, Next.js, TypeScript, Python, PostgreSQL, SwiftUI, Kotlin, AI Agents, MCP Servers, Codex, Claude, Godot, Gunmetal Orbit, Steam, Steam Deck, Game Development, LineCrush, LineCrush Games, System Architecture, Fresno CA, Spraggins Designs, Fresno web design, small business websites",
 	metadataBase: new URL("https://www.spragginsdesigns.xyz"),
 	alternates: {
 		canonical: "https://www.spragginsdesigns.xyz"
@@ -70,7 +70,7 @@ const personJsonLd = {
 	name: "Austin Spraggins",
 	url: "https://www.spragginsdesigns.xyz",
 	image: "https://www.spragginsdesigns.xyz/images/profile_pic_main2_lessthan1MB.png",
-	jobTitle: "Senior Software Engineer, Co-Founder and Former CTO",
+	jobTitle: "Software Engineer, Co-Founder and Former CTO",
 	affiliation: {
 		"@type": "Organization",
 		name: "LineCrush Inc",

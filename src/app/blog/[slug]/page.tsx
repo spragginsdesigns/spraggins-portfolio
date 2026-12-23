@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			...post.tags,
 			"Austin Spraggins",
 			"LineCrush",
-			"Senior Software Engineer",
+			"Software Engineer",
 			"Software Engineering",
 			"Dev Blog"
 		],
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			publishedTime: post.date,
 			modifiedTime: post.updated ?? post.date,
 			url,
-			siteName: "Austin Spraggins - Senior Software Engineer",
+			siteName: "Austin Spraggins - Software Engineer",
 			locale: "en_US",
 			authors: ["Austin Spraggins"],
 			section: postSectionLabel(post),
@@ -206,7 +206,7 @@ export default async function BlogPostPage({ params }: Props) {
 			"@type": "Person",
 			name: "Austin Spraggins",
 			url: SITE_URL,
-			jobTitle: "Senior Software Engineer",
+			jobTitle: "Software Engineer",
 			sameAs: PROFILE_SAME_AS
 		},
 		publisher: {
@@ -364,7 +364,7 @@ export default async function BlogPostPage({ params }: Props) {
 									</h3>
 								</Link>
 								<p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-									Senior software engineer in Fresno, CA. I build and run web apps,
+									Software engineer in Fresno, CA. I build and run web apps,
 									native mobile apps and backends in TypeScript, Python, React and
 									PostgreSQL. Co-founder and former CTO of LineCrush, creator of SureWord.
 								</p>

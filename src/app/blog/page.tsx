@@ -9,7 +9,7 @@ const SITE_URL = "https://www.spragginsdesigns.xyz";
 export const metadata: Metadata = {
 	title: "Dev Blog | Austin Spraggins",
 	description:
-		"Engineering notes from Austin Spraggins, senior software engineer and LineCrush co-founder: full-stack development, applied AI, debugging, game dev and startup life.",
+		"Engineering notes from Austin Spraggins, software engineer and LineCrush co-founder: full-stack development, applied AI, debugging, game dev and startup life.",
 	keywords: [
 		"Austin Spraggins",
 		"Dev Blog",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 		description:
 			"Engineering notes on autonomous AI agent fleets, full-stack development, game dev, and startup life at LineCrush.",
 		url: `${SITE_URL}/blog`,
-		siteName: "Austin Spraggins - Senior Software Engineer",
+		siteName: "Austin Spraggins - Software Engineer",
 		locale: "en_US",
 		type: "website"
 	},

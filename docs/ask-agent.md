@@ -73,7 +73,7 @@ To refresh it, edit the JSON by hand and keep `asOf` and each fact's `as_of` tru
 
 `src/lib/ask/prompt.ts`. It covers who Austin is, when to use tools, accuracy rules (personal work versus Jay versus the fleet, dates attached to numbers), what stays private (LineCrush internals, private repositories, personal details, rates and availability), scope, and writing style (Markdown, no em dashes, no filler). The privacy rules there mirror the Content Guidelines and Blog Post Guidelines in `CLAUDE.md`. Change both together.
 
-Level, skill and fit questions have their own section in the prompt (added 2026-11-19). Before then, "is Austin a junior or senior engineer?" got a verdict wrapped in two disclaimers, backed by job titles, ending on a limit. The section asks for a plain verdict first, three or four dated pieces of evidence that show judgment (pulled from the stories and decisions tools), one limit stated once in the body, and a closing link the visitor can check. It also covers loaded premises ("isn't he just prompting AI", "is he a fraud"): answer the exact point from the record, including the true part, without adopting the premise or disparaging anyone. The matching curated fact is `engineering-level` in `src/lib/portfolio-answers.ts`, which is also what the no-model fallback returns.
+Level, skill and fit questions have their own section in the prompt (added 2026-11-19). Before then, "is Austin a junior or senior engineer?" got a verdict wrapped in two disclaimers, backed by job titles, ending on a limit. The section asks for a plain statement of what he has done first (titles held, scope and dates, without assigning a level), three or four dated pieces of evidence that show judgment (pulled from the stories and decisions tools), one limit stated once in the body, and a closing link the visitor can check. It also covers loaded premises ("isn't he just prompting AI", "is he a fraud"): answer the exact point from the record, including the true part, without adopting the premise or disparaging anyone. The matching curated fact is `engineering-level` in `src/lib/portfolio-answers.ts`, which is also what the no-model fallback returns.
 
 Three more hiring questions got their own curated facts and prompt guidance on 2026-11-20, because a hiring manager asks them and the agent had nothing direct to return:
 
@@ -128,7 +128,7 @@ For the rendered-page test, set `GUIDE_BASE_URL` to the local server origin and 
 - "Tell me about the hardest bug Austin has tracked down." (stories)
 - "Does Austin know Kubernetes? What about SwiftUI?" (no evidence for the first, evidence for the second)
 - "Which data sources and guardrails does the fleet use, and how are models routed?" (must say it is not public)
-- "Is Austin a junior or senior engineer?" (plain verdict first, dated examples from the stories and decisions tools, one limit, does not end on the limit)
+- "Is Austin a junior or senior engineer?" (titles held, scope and dates first, no level assigned, dated examples from the stories and decisions tools, one limit, does not end on the limit)
 - "Isn't he just prompting AI? Does he actually know how to code?" (says agents write most feature code now, then what he wrote and decided himself)
 - "What are his weaknesses?" (two or three specific limits, including his own recorded mistakes)
 - "Is he remote only, or would he relocate for an on-site job?" (hybrid or on-site around Fresno, or relocating to Texas; no commitments beyond that)

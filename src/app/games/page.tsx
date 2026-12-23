@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 		title: `${GUNMETAL_ORBIT.name} - ${STUDIO.name}`,
 		description: `${GUNMETAL_ORBIT.genre}. Available on Steam and the App Store.`,
 		url: `${BASE_URL}/games`,
-		siteName: "Austin Spraggins - Senior Software Engineer",
+		siteName: "Austin Spraggins - Software Engineer",
 		images: [
 			{
 				url: "/images/games/gunmetal-orbit/capsule-release.jpg",

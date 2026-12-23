@@ -415,7 +415,7 @@ function passages(): Passage[] {
 	list.push({
 		id: "offer:local-websites",
 		title: `${LOCAL_SITES.businessName}: software engineering in ${LOCAL_SITES.city}`,
-		text: `Austin Spraggins is a senior software engineer and the co-founder and former CTO of LineCrush. Custom projects are quoted separately. Only the small business website package costs ${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...ENGINEERING_SERVICES, ...FAQ_ITEMS, ...WHAT_YOU_GET, ...HOW_IT_LANDS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
+		text: `Austin Spraggins is a software engineer and the co-founder and former CTO of LineCrush. Custom projects are quoted separately. Only the small business website package costs ${LOCAL_SITES.buildPrice} to build plus ${LOCAL_SITES.hostingPrice} hosting, usually live within a day. Call or text ${LOCAL_SITES.phoneDisplay}. ${[...ENGINEERING_SERVICES, ...FAQ_ITEMS, ...WHAT_YOU_GET, ...HOW_IT_LANDS].map((item) => `${item.title}: ${item.description}`).join(" ")}`,
 		source: { label: "Spraggins Designs services", href: "/local-websites" }
 	});
 

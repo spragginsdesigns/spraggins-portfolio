@@ -1,6 +1,6 @@
 # Austin Spraggins Portfolio
 
-Personal portfolio website for Austin Spraggins, **Senior Software Engineer | Full-Stack & Applied AI**, co-founder of [LineCrush Inc](https://www.linecrush.com).
+Personal portfolio website for Austin Spraggins, **Software Engineer | Full-Stack & Applied AI**, co-founder of [LineCrush Inc](https://www.linecrush.com).
 
 ![Austin Spraggins portfolio](public/images/work/austin-social.jpg)
 

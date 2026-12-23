@@ -23,7 +23,7 @@ export default async function Image({ params }: Props) {
 	const readTime = post?.readTime ?? "";
 	const tags = post?.tags.slice(0, 3) ?? [];
 	// Satori requires display:flex on multi-child divs, so keep this one string
-	const byline = ["Senior Software Engineer", date, readTime && `${readTime} read`]
+	const byline = ["Software Engineer", date, readTime && `${readTime} read`]
 		.filter(Boolean)
 		.join(" · ");
 

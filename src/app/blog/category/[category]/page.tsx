@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			title: `${title} | Austin Spraggins`,
 			description: intro,
 			url,
-			siteName: "Austin Spraggins - Senior Software Engineer",
+			siteName: "Austin Spraggins - Software Engineer",
 			locale: "en_US",
 			type: "website"
 		},

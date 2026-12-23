@@ -1,6 +1,6 @@
 # Austin Spraggins
 
-> Austin Spraggins is a senior software engineer in Fresno, California, and the co-founder and former CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He builds and runs production software in TypeScript, Python, React and PostgreSQL. He is looking for his next full-time, hands-on engineering job on a team. He is open to remote work in the US, hybrid or on-site work around Fresno, relocating to Texas, and contracts and consulting. Email: spragginsdesigns@gmail.com.
+> Austin Spraggins is a software engineer in Fresno, California, and the co-founder and former CTO of LineCrush Inc, a sports research platform on the web, iPhone and Android. He also created SureWord, an AI Bible study app, and shipped Gunmetal Orbit on Steam and the App Store. He builds and runs production software in TypeScript, Python, React and PostgreSQL. He is looking for his next full-time, hands-on engineering job on a team. He is open to remote work in the US, hybrid or on-site work around Fresno, relocating to Texas, and contracts and consulting. Email: spragginsdesigns@gmail.com.
 
 Base URL: https://www.spragginsdesigns.xyz/
 
@@ -8,8 +8,8 @@ This file summarizes Austin's public portfolio for AI agents. Facts below come f
 
 ### Quick answers
 
-- **Who he is:** A senior software engineer who works across web, backend, native mobile, applied AI and game development. He joined the project that became LineCrush in April 2024, started its codebase that May and built the company with his co-founder, Jay Raynor.
-- **LineCrush role:** Co-founder and former CTO at LineCrush Inc. He joined as its senior software engineer in April 2024 and became CTO in October 2024. He stayed hands-on, and that full-time role ran through December 2026. He is still a co-founder.
+- **Who he is:** A software engineer who works across web, backend, native mobile, applied AI and game development. He joined the project that became LineCrush in April 2024, started its codebase that May and built the company with his co-founder, Jay Raynor.
+- **LineCrush role:** Co-founder and former CTO at LineCrush Inc. He joined as Senior Software Engineer in April 2024 and became CTO in October 2024. He stayed hands-on, and that full-time role ran through December 2026. He is still a co-founder.
 - **Why he is looking:** LineCrush no longer needs him full time, so he is looking for his next full-time, hands-on engineering job. LineCrush is stable, with live products and paying customers, and the platform and agent fleet he built run day to day without him full time. He remains a co-founder and wants to keep building and learning on a team. His own account is the November 19, 2026 blog post linked below.
 - **Location and work style:** Fresno, California (Pacific Time). Open to remote work in the US, hybrid or on-site work around Fresno, and relocating to Texas.
 - **How to reach him:** Email spragginsdesigns@gmail.com, use the contact form at https://www.spragginsdesigns.xyz/#contact, or message him on LinkedIn.
