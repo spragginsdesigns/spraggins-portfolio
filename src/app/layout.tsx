@@ -71,7 +71,7 @@ const personJsonLd = {
 	url: "https://www.spragginsdesigns.xyz",
 	image: "https://www.spragginsdesigns.xyz/images/profile_pic_main2_lessthan1MB.png",
 	jobTitle: "Senior Software Engineer, Co-Founder and Former CTO",
-	worksFor: {
+	affiliation: {
 		"@type": "Organization",
 		name: "LineCrush Inc",
 		url: "https://www.linecrush.com"
