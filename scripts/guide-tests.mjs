@@ -239,7 +239,7 @@ test("the work index keeps public links, attribution and every case study target
 		if (item.image) assert.ok(readFileSync("public" + item.image).length);
 		for (const { href } of item.story ? [item.story, ...item.links] : item.links) {
 			assert.match(href, /^(https:\/\/|\/(?!\/))/);
-			assert.doesNotMatch(href, /github\.com\/spragginsdesigns\/(?:jury-swarm|bible-ai-explorer|Context-Pro-AI)(?:\/|$)/i);
+			assert.doesNotMatch(href, /github\.com\/spragginsdesigns\/(?:jury-swarm|SureWord|bible-ai-explorer|Context-Pro-AI)(?:\/|$)/i);
 			if (!href.startsWith("/work/")) continue;
 			const [slug, anchor] = href.slice(6).split("#");
 			assert.ok(caseStudies[slug], href);
