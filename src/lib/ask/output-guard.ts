@@ -13,7 +13,7 @@
  * from ASK_DENY_TERMS (comma-separated), which production must have set.
  */
 export const BUILT_IN_DENY_TERMS: readonly string[] = [
-	"Context-Pro-AI", "bible-ai-explorer",
+	"Context-Pro-AI", "bible-ai-explorer", "spragginsdesigns/SureWord",
 	"DraftKings", "FanDuel", "BetMGM", "Caesars", "Pinnacle", "PrizePicks", "Underdog", "Bet365", "ESPN BET", "Fanatics",
 	"BetRivers", "Hard Rock Bet", "Bovada", "Circa", "Kalshi", "Polymarket", "Sportradar", "Genius Sports", "OddsJam", "The Odds API"
 ];
