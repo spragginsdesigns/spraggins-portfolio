@@ -69,7 +69,12 @@ export const projectIcons = {
 	"treemapmd": "/images/brands/treemapmd.webp",
 	"spotlistmd": "/images/brands/spotlistmd.webp",
 	"item-icons": { brand: "1password" },
-	"bluffstuff": "/images/brands/bluffstuff.webp"
+	"bluffstuff": "/images/brands/bluffstuff.webp",
+	"security-lab": { brand: "shield" },
+	"job-hunter": { brand: "briefcase" },
+	"investing-os": { brand: "ledger" },
+	"pc-manager": { brand: "desktop" },
+	"macbook-manager": { brand: "laptop" }
 } as const;
 
 export type ProjectId = keyof typeof projectIcons;

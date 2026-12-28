@@ -44,8 +44,8 @@ const walkthroughs = "https://github.com/spragginsdesigns/spragginsdesigns/tree/
 const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "linecrush", name: "LineCrush", kind: "Co-founder & engineer",
-		aliases: ["iPhone", "iPad", "C2", "App Store", "Google Play", "Clerk", "PostgreSQL", "WebSockets"],
-		summary: "I started the codebase and built the sports research platform with Jay: search, billing and real-time delivery. I started both native apps and built the coding-agent fleet that later wrote most of their features.",
+		aliases: ["billing", "search", "real-time delivery", "fleet", "sports research", "Android", "iPhone", "iPad", "C2", "App Store", "Google Play", "Clerk", "PostgreSQL", "WebSockets"],
+		summary: "Jay Raynor and I built LineCrush so you could see how a player did game by game. I started our iOS and Android apps so you could swipe through the stats on your phone.",
 		technology: "Next.js · Python · SwiftUI · Kotlin · AI", areas: ["web", "mobile", "ai"],
 		image: "/images/work/linecrush-web-live.webp",
 		story: { label: "Why my SQL fix never ran", href: "/work/linecrush#account-linking" },
@@ -53,8 +53,8 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	},
 	{
 		id: "sureword", name: "SureWord", kind: "Personal product",
-		aliases: ["accessibility", "TalkBack", "screen reader", "PostgreSQL", "Wear OS", "App Store", "Google Play", "Stripe"],
-		summary: "I built a Bible reader, AI chat and daily devotional for web, Android, iPhone, iPad and Mac. You can also dictate verse notes on Apple Watch and Wear OS.",
+		aliases: ["Apple Watch", "iPhone", "iPad", "Mac", "Android", "daily devotional", "verse notes", "accessibility", "TalkBack", "screen reader", "PostgreSQL", "Wear OS", "App Store", "Google Play", "Stripe"],
+		summary: "I built SureWord because even the best AI models aren't Christians. I designed SureWord AI to speak and act as a Christian saved by Jesus Christ. With memory on, it can remember what you share and what you've been studying so it gets to know you and your walk with God.",
 		technology: "SwiftUI · React Native · Kotlin · Next.js · AI SDK · pgvector", areas: ["web", "mobile", "ai"],
 		image: "/images/work/sureword-study.webp",
 		story: { label: "Replay a refund reversal", href: "/work/sureword#membership" },
@@ -62,221 +62,262 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	},
 	{
 		id: "gunmetal-orbit", name: GUNMETAL_ORBIT.name, kind: "Commercial game",
-		summary: `I took this mining roguelite from the first playable build to Steam in ${STATS.firstGameToSteamDays} days. I designed it for Steam Deck first, then adapted the controls for iPhone and iPad.`,
+		aliases: ["iPhone", "iPad", "mining roguelite"],
+		summary: `I wanted a game for my Steam Deck that kept me asking, “Do I mine one more asteroid or head back with the ore I've got?” I shipped it on Steam in ${STATS.firstGameToSteamDays} days.`,
 		technology: "Godot · GDScript · Steamworks", areas: ["games", "mobile"],
 		image: projects.gunmetal.image,
 		story: { label: "How 27 broken scripts got through", href: "/work/game-development#export-testing" },
 		links: [study("/work/game-development"), { label: "Gameplay", href: "/games" }, { label: "Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "App Store", href: GUNMETAL_ORBIT.appStoreUrl }]
 	},
 	{
-		id: "c2", name: "C2 and the engineering fleet", kind: "Internal system",
-		aliases: ["Claude Code", "Codex"],
-		summary: "I replaced Linear while the fleet kept working. We moved about 19,000 issues and preserved the links between requests, code changes and release checks.",
+		id: "c2", name: "C2 and the engineering fleet", kind: "AI-native command & control center",
+		aliases: ["engineering fleet", "command and control center", "release checks", "Claude Code", "Codex"],
+		summary: "I built C2 to replace Linear at LineCrush and connected it to my fleet of coding agents. We can assign dozens of jobs at once. Each agent follows my workflow step by step and uses /prove-it to show the fix works in the product.",
 		technology: "Python · TypeScript · PostgreSQL · AI agents", areas: ["ai", "tools", "web"],
 		links: [study("/work/linecrush#c2"), { label: "Follow a release", href: walkthroughs + "/linecrush-agent-fleet" }]
 	},
 	{
 		id: "scout", name: "LineCrush Scout", kind: "Browser extension",
-		summary: "I built the first Chrome version so readers could highlight a player’s name and look them up without leaving an article. Both stores list it as ContextPro Scout.",
+		summary: "I built the first Chrome version so you could highlight a player's name and check their stats without leaving the article. It's listed as ContextPro Scout.",
 		technology: "Chrome · Firefox", areas: ["web"],
 		links: [{ label: "How it works", href: scout.site }, { label: "Chrome", href: scout.chrome }, { label: "Firefox", href: scout.firefox }]
 	},
 	{
 		id: "tab-sweep", name: projects.tabs.name, kind: "Chrome extension",
-		summary: "I built a Chrome extension to clean up the saved tab groups my coding agents left behind. You can rename open groups or set a cleanup rule by name.",
+		aliases: ["automatic cleanup", "rename"],
+		summary: "I'd close every tab Claude and Codex opened, but the saved groups kept piling up in Chrome. I built Tab Sweep to clear them in one click.",
 		technology: "JavaScript · Chrome extensions", areas: ["tools", "source"],
 		links: [{ label: "Add to Chrome", href: projects.tabs.storeUrl }, study(projects.tabs.href), { label: "Source", href: projects.tabs.sourceUrl }]
 	},
 	{
 		id: "filesteward", name: "FileSteward AI", kind: "Android early access",
-		aliases: ["FileSteward", "File Steward"],
-		summary: "An Android file manager that lets you review suggested names and destinations. It checks the file again just before applying a change.",
+		aliases: ["file manager", "FileSteward", "File Steward"],
+		summary: "I built FileSteward so AI could organize the photos, downloads and other files on my Android phone. I can review the names and folders it suggests before anything moves.",
 		technology: "Kotlin · Jetpack Compose · Room · OCR", areas: ["mobile", "ai"],
 		links: [{ label: "Android build", href: "https://filesteward-ai.vercel.app/" }, study("/work/independent#filesteward"), { label: "Review tests", href: walkthroughs + "/filesteward-file-review" }]
 	},
 	{
 		id: "two-cities", name: projects.cities.name, kind: "Client site",
-		summary: "I built a fabrication gallery and parts catalog with an editor that checks which changes customers can actually see after the owner publishes.",
+		summary: "The shop owner needed to update his own parts catalog and build gallery. I built him an editor that checks the live site so he knows when customers can see the changes.",
 		technology: "Next.js · Cloudflare Workers · D1", areas: ["client", "web"],
 		links: [site("https://twocitiesoffroad.com/"), study(projects.cities.href)]
 	},
 	{
 		id: "savealife", name: "SaveALife CPR", kind: "Client integration",
 		aliases: ["Save a Life CPR", "SaveALife"],
-		summary: "I connected Bookeo bookings to Canadian Red Cross rosters. Matching the location keeps a student out of the wrong class when two sites teach the same course on the same day.",
+		summary: "Two locations can teach the same CPR class on the same day. I rebuilt the Bookeo integration to check the location before adding anyone to a Canadian Red Cross roster.",
 		technology: "Python · AWS Lambda · Webhooks", areas: ["client", "ai"],
 		links: [{ label: "Follow a booking", href: walkthroughs + "/savealife-registration" }, study("/work/independent#client-delivery")]
 	},
 	{
 		id: "gievs", name: "Gievs", kind: "Team product",
-		summary: "The fleet built much of the intake and checkout flow for custom websites. I fixed a notification bug that left people off shared sales assignments.",
+		summary: "When several people shared a sales lead at Gievs, only one got the notification. I fixed it so everyone assigned to the lead hears about it once.",
 		technology: "Web applications · Notifications", areas: ["web"],
 		links: [site("https://gievs.com/"), study(projects.gievs.href)]
 	},
 	{
 		id: "tty7", name: "tty7", kind: "Upstream contributions",
-		summary: "My merged changes include Kimi Code support, a shortcut to the longest-waiting agent and fixes for terminal input, relative file links and update checks.",
+		aliases: ["Kimi Code", "relative file links", "terminal input", "update checks"],
+		summary: "I love terminals and wanted to give back to an open source project I use on Windows and Mac. I added a shortcut to tty7 that jumps to the coding agent that's been waiting on me the longest.",
 		technology: "Rust · Terminal", areas: ["tools", "source"],
 		links: [{ label: "Pull requests", href: "/work/independent#tty7" }, { label: "Relative path fix", href: "https://github.com/l0ng-ai/tty7/pull/1361/files" }]
 	},
 	{
 		id: "portfolio-guide", name: "Ask about Austin", kind: "Portfolio guide",
-		summary: "I built the guide on this site so you can ask about a project, compare two of them or jump to a specific example. The published facts and tours also work without a model.",
+		aliases: ["tour", "compare"],
+		summary: "I wanted you to be able to ask what I've built for Android and go straight to the projects. That's why I added a guide to my portfolio.",
 		technology: "TypeScript · AI · OpenRouter · WebMCP", areas: ["ai", "web", "source"],
 		links: [{ label: "Take a tour", href: "/#tour=linecrush,mobile,c2,contact" }, { label: "Browser tools", href: "/engineering/ai-agents#webmcp" }, source("spraggins-portfolio")]
 	},
 	{
 		id: "react-steam-deck", name: "react-steam-deck", kind: "npm package",
-		summary: "I drew a Steam Deck in SVG and made the screen a React component. You can put a running app or video inside it without adding a runtime dependency.",
+		summary: "I wanted people to see how a game looks on a Steam Deck. I drew the device in SVG and made the screen a React component so you can put a live demo inside it.",
 		technology: "React · TypeScript · SVG", areas: ["tools", "web", "games", "source"],
 		links: [{ label: "npm", href: "https://www.npmjs.com/package/react-steam-deck" }, source("react-steam-deck")]
 	},
 	{
 		id: "perplexity-mcp", name: "Perplexity MCP server", kind: "Developer tool",
-		summary: "I connected assistants that speak Model Context Protocol to web search through the Perplexity API.",
+		aliases: ["Model Context Protocol"],
+		summary: "I built my MCP server in January 2025, before Perplexity released its own. I wanted my coding assistant to search the web without me copying answers between chats.",
 		technology: "TypeScript · MCP", areas: ["tools", "ai", "source"],
 		links: [source("perplexity-mcp-server")]
 	},
 	{
 		id: "neon-mcp", name: "Neon Postgres MCP server", kind: "Developer tool",
-		summary: "An assistant can inspect tables, look up column types and run SQL against a connected Neon database.",
+		aliases: ["inspect tables", "column types"],
+		summary: "I built my own Neon MCP server so my AI assistant could check the actual column names before writing SQL. Every result tells me which database it came from.",
 		technology: "PostgreSQL · JavaScript · MCP", areas: ["tools", "ai", "source"],
 		links: [source("neon-pg-mcp-server")]
 	},
 	{
 		id: "formup", name: "FormUp", kind: "Team management",
-		summary: "I built an assessment and roster app for youth soccer coaches. Players and parents get a read-only view of the team.",
+		aliases: ["assessment", "players"],
+		summary: "I built FormUp for a friend and his youth soccer team so the coaches could track each kid's progress and share the roster with parents.",
 		technology: "Next.js · Convex · TypeScript", areas: ["web", "source"],
 		links: [site("https://soccer-team-management-umber.vercel.app/"), source("soccer-team-management")]
 	},
 	{
 		id: "sideline", name: "Sideline", kind: "PayPal sandbox demo",
-		summary: "I directed a prototype for a volunteer team treasurer. A fictional team shows how dues, family credits and invoices fit together, with a read-only assistant for questions.",
+		summary: "After you apply a credit, how much does a family still owe the team? I directed this PayPal sandbox demo with a fictional team to help a volunteer treasurer answer that question.",
 		technology: "TypeScript · PayPal · Webhooks", areas: ["ai", "web", "demos", "source"],
 		links: [{ label: "Watch demo", href: "https://www.youtube.com/watch?v=fvb8oSl9lVQ" }, source("sideline")]
 	},
 	{
 		id: "cut-loose", name: "Cut Loose", kind: "Solo game jam",
-		summary: "I directed a four-day Unreal build around one move. Slow time, cut through the scenery and use what falls to get away.",
+		summary: "Could one move carry a whole chase game? I directed this four-day Unreal game jam project around a blade you can use to cut a path ahead or drop the floor behind you.",
 		technology: "Unreal Engine · C++ · Windows", areas: ["games", "demos"],
 		links: [{ label: "itch.io", href: "https://spragginsdesigns.itch.io/cut-loose" }, study("/work/game-development#cut-loose")]
 	},
 	{
 		id: "seven-days", name: "Seven Days", kind: "Quest competition build",
-		summary: "A hands-only VR creation garden. I checked the interaction flow in the XR simulator and uploaded a private competition build.",
+		aliases: ["XR simulator", "hand tracking"],
+		summary: "I wanted you to experience the seven days of creation in Genesis with your own hands. I built a VR garden for Quest where each day starts with a gesture.",
 		technology: "Godot · OpenXR · Meta Quest", areas: ["games"],
 		links: [study("/work/game-development#seven-days")]
 	},
 	{
 		id: "glovr", name: "GLOVR", kind: "Studio preview",
-		summary: "Jay’s VR competition entry for LineCrush Games teaches LED gloving tricks on Meta Quest. The desktop preview uses simulated hands.",
+		summary: "LED gloving tricks happen fast. Jay Raynor built GLOVR so you can slow them down in VR and follow along. The desktop preview uses simulated hands.",
 		technology: "Godot · OpenXR · Hand tracking", areas: ["games", "demos"],
 		links: [{ label: "Studio preview", href: STUDIO.glovr.url }, { label: "Watch demo", href: STUDIO.glovr.video }]
 	},
 	{
 		id: "litrpg", name: "LitRPG: Choice Adventure", kind: "LineCrush team release",
 		aliases: ["LitRPG", "Choice Adventure"],
-		summary: "Our team brought a narrated adventure to iPhone. Say a choice out loud to change the direction of the story.",
+		summary: "Jay wanted to take our narrated adventures beyond the browser. Our team built an iPhone game where you can listen to the story and say what you want to do next.",
 		technology: "iOS · SwiftUI · Voice", areas: ["games", "mobile"],
 		links: [{ label: "App Store", href: "https://apps.apple.com/app/id6822390514" }, { label: "Team work", href: "/work/linecrush#integrations" }]
 	},
 	{
 		id: "ghostcount", name: "Ghostcount", kind: "Historical replay",
-		summary: "I compared ledger balances with the assets backing them. A replay of a past incident showed a gap almost 40 hours before it was identified.",
+		summary: "I wanted to know how early we could spot a balance the assets didn't cover. When I replayed a past incident, the gap showed up almost 40 hours before anyone flagged it.",
 		technology: "Rust · JavaScript · NEAR", areas: ["demos", "source"],
 		links: [{ label: "Open replay", href: "https://spragginsdesigns.github.io/ghostcount/" }, source("ghostcount")]
 	},
 	{
 		id: "proof-market", name: "Proof Market", kind: "Testnet demo",
-		summary: "I built a demo where agents follow a repository’s README and report which steps work. A scripted dispute shows what happens when a second run contradicts the first.",
+		summary: "I built this demo to see if two coding agents could follow the same README and get the same result. A scripted dispute shows what happens when they disagree.",
 		technology: "NEAR testnet · JavaScript", areas: ["demos", "ai", "source"],
 		links: [{ label: "Open demo", href: "https://spragginsdesigns.github.io/proof-market/" }, source("proof-market")]
 	},
 	{
 		id: "jury-swarm", name: "Jury Swarm", kind: "Testnet demo",
-		summary: "A verdict board compares AI reviewers’ rankings of hackathon entries. The demo lets you replay recorded decisions.",
+		summary: "I wanted to see where AI judges disagreed on the same hackathon entries. The board lets you replay their reviews and compare rankings.",
 		technology: "NEAR testnet · AI evaluation", areas: ["ai", "demos"],
 		links: [{ label: "Verdict board", href: "https://spragginsdesigns.github.io/jury-swarm/" }]
 	},
 	{
 		id: "constrong", name: "Constrong", kind: "Client site",
-		summary: "Jay and I built a concrete contractor’s website with a project gallery, service pages and a customer inquiry flow.",
+		summary: "People hiring a concrete contractor want to see a job like theirs. Jay and I built a gallery so customers could browse past work and get in touch about their own project.",
 		technology: "Next.js · Tailwind CSS", areas: ["web", "client", "source"],
 		links: [site("https://constrong.vercel.app/"), source("constrong")]
 	},
 	{
 		id: "gelateria", name: "Gelateria Del Centro", kind: "Client site",
-		summary: "I built and maintained the Fresno gelato shop’s site, including responsive layouts, content updates and search visibility.",
+		summary: "I wanted people searching for gelato in Fresno to find Gelateria Del Centro on their phones. I built the site's mobile layout and worked on how it showed up in search.",
 		technology: "React · JavaScript · CSS", areas: ["web", "client"],
 		links: [study("/work/independent#client-delivery")]
 	},
 	{
 		id: "hoe-ink", name: "H.O.E INK", kind: "Studio website",
-		summary: "A henna and body art site that helps visitors choose a service and put together a booking inquiry by email.",
+		summary: "I built the henna studio's site so you could pick a service and have a booking email ready to send without figuring out what to write.",
 		technology: "Web design · Booking inquiries", areas: ["web", "client"],
 		links: [site("https://hoeink.vercel.app/")]
 	},
 	{
 		id: "study-buddy", name: "Study Buddy", kind: "AI tutor",
 		aliases: ["AI Tutor"],
-		summary: "I made a tutor that breaks a problem into smaller questions so a student can work through the answer.",
+		summary: "Getting the answer doesn't mean you know how to solve the next problem. I built Study Buddy to ask smaller questions and let the student work it out.",
 		technology: "TypeScript · Next.js · OpenAI", areas: ["web", "ai", "source"],
 		links: [source("ai-tutor-webapp"), { label: "Sign in", href: "https://ai-tutor-webapp.vercel.app/" }]
 	},
 	{
 		id: "clearline", name: "Clearline", kind: "Generated data demo",
-		summary: "A public health dashboard prototype for browsing sample results by region. All results in the demo are fictional.",
+		summary: "I wanted people to be able to check what turned up in drug samples in their area, even on a basic phone. I built this dashboard prototype with fictional results.",
 		technology: "Next.js · TypeScript · Bun", areas: ["web", "demos", "source"],
 		links: [{ label: "View demo", href: "https://clearline-eight-ebon.vercel.app/" }, source("clearline")]
 	},
 	{
 		id: "docs-digest", name: "AI Docs Digest", kind: "Developer tool",
-		summary: "Arrange documentation in sections, preview the combined Markdown, then copy or download the result.",
+		summary: "I built AI Docs Digest so I could give a custom GPT one organized Markdown file when the documentation I needed was spread across several pages.",
 		technology: "JavaScript · Markdown", areas: ["web", "tools", "source"],
 		links: [{ label: "Try it", href: "https://ai-docs-digest.vercel.app/" }, source("ai-docs-digest")]
 	},
 	{
 		id: "docmagic", name: "DocMagic", kind: "Document conversion",
-		summary: "Paste text, convert it into Markdown, check the preview and export either Markdown or HTML.",
+		summary: "I wanted to format a document once and use it in Markdown or HTML. I built DocMagic so I could paste in the text and check the result before exporting it.",
 		technology: "TypeScript · Markdown · HTML", areas: ["web", "tools", "ai", "source"],
 		links: [{ label: "Try it", href: "https://doc-magic.vercel.app/" }, source("doc-magic")]
 	},
 	{
 		id: "prompt-perfector", name: "AI Prompt Perfector", kind: "Browser tool",
-		summary: "Rewrite a prompt, choose an output format and save it to a personal prompt library. The tool uses your own API key.",
+		summary: "I didn't want to rewrite the same instructions every time I needed an answer in a specific format. I built a prompt library so I could save what worked.",
 		technology: "JavaScript · OpenAI · JSON · Markdown", areas: ["ai", "web", "tools", "source"],
 		links: [{ label: "Open tool", href: "https://spragginsdesigns.github.io/AI-Prompt-Perfector/" }, source("AI-Prompt-Perfector")]
 	},
 	{
 		id: "perplexity-cli", name: "Perplexity CLI", kind: "Terminal tool",
-		summary: "Ask a question from the command line and read the formatted Markdown response without leaving the terminal.",
+		summary: "I built this so I could ask Perplexity a question while I was coding and read the formatted answer without leaving my terminal.",
 		technology: "Python · Markdown · Perplexity API", areas: ["tools", "ai", "source"],
 		links: [source("perplexity-cli-tool")]
 	},
 	{
 		id: "treemapmd", name: "TreeMapMD", kind: "Desktop utility",
-		summary: "Choose a folder, leave out directories you don’t want to share and preview the file tree as Markdown before exporting.",
+		summary: "Sometimes I want to show someone how a project is organized without sharing every folder name. I built TreeMapMD so I can leave folders out and preview what I'm sending.",
 		technology: "Rust · Markdown", areas: ["tools", "source"],
 		links: [source("treemap_md")]
 	},
 	{
 		id: "spotlistmd", name: "SpotlistMD", kind: "Desktop utility",
-		summary: "I made a desktop app to export Spotify playlists to Markdown, including track names, artists and albums.",
+		summary: "I wanted a copy of my Spotify playlists I could read outside Spotify. I made a desktop app that saves the song titles, artists and albums in Markdown.",
 		technology: "Python · Tkinter · Spotify", areas: ["source"],
 		links: [source("SpotlistMD")]
 	},
 	{
 		id: "item-icons", name: "Item icons for 1Password", kind: "Community resource",
 		aliases: ["1Password icons"],
-		summary: "I published an unofficial set of 26 matching, AI-generated icons for 1Password items and developer secrets. The PNGs are public domain.",
+		summary: "I wanted to tell my saved items apart at a glance, including API keys and database logins. I published 26 matching AI-generated icons as a free, unofficial set for 1Password.",
 		technology: "PNG · CC0", areas: ["tools"],
 		links: [{ label: "Browse the icons", href: "https://github.com/spragginsdesigns/item-icons-for-1password" }]
 	},
 	{
 		id: "bluffstuff", name: "BluffStuff", kind: "Community site",
-		summary: "I built a calendar for Woodward Bluffs residents to find events, RSVP and send ideas to the activities committee.",
+		summary: "I built BluffStuff so Woodward Bluffs residents could see what's coming up, RSVP and tell the activities committee what they'd like to do next.",
 		technology: "TypeScript · Events · RSVP", areas: ["web", "source"],
 		links: [site("https://bluffstuff.vercel.app/"), source("bluffstuff")]
+	},
+	{
+		id: "security-lab", name: "Security Lab", kind: "Personal lab",
+		aliases: ["pentesting", "pentester"],
+		summary: "I practice penetration testing because I'm curious about how things break. I've collected a lot of Hak5 gear, and testing my own devices helps me write more secure software.",
+		technology: "Hardware · Linux · Windows", areas: ["tools"],
+		links: [study("/work/independent#security-lab")]
+	},
+	{
+		id: "job-hunter", name: "Job Hunter AI", kind: "Private dashboard",
+		aliases: ["job hunting", "applications", "follow-ups"],
+		summary: "I wanted an AI-native job search where I could track everything in one place. I built Job Hunter AI so I can see who I talked to, where we left off and what I need to prep for the next interview.",
+		technology: "Next.js · Bun · PostgreSQL · AI", areas: ["ai", "web"],
+		links: [study("/work/independent#dashboard")]
+	},
+	{
+		id: "investing-os", name: "Investing OS", kind: "Personal workflow",
+		summary: "I wanted to stick to an investing plan without rethinking it every month. I wrote down my rules and made a simple routine for logging contributions and reviewing them.",
+		technology: "Markdown · Checklists", areas: ["tools"],
+		links: [study("/work/independent#investing-os")]
+	},
+	{
+		id: "pc-manager", name: "PC Manager", kind: "Windows utility",
+		summary: "I built PC Manager to help me install new hardware, find junk files and figure out what's wrong with my PC. When I keep doing the same fix, I turn it into a PowerShell script.",
+		technology: "Windows · PowerShell · Automation", areas: ["tools", "ai"],
+		links: [study("/work/independent#pc-manager")]
+	},
+	{
+		id: "macbook-manager", name: "MacBook Manager", kind: "macOS utility",
+		aliases: ["Mac"],
+		summary: "I built MacBook Manager so I could check what's eating up storage and which developer tools are installed. I use that inventory to troubleshoot my Mac and write scripts for repeat tasks.",
+		technology: "macOS · Swift · Terminal", areas: ["tools"],
+		links: [study("/work/independent#macbook-manager")]
 	}
 ];
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BookOpen, BriefcaseBusiness, Laptop, Monitor, ShieldCheck } from "lucide-react";
 import { Si1Password, SiMeta, SiPerplexity, SiSteamdeck } from "react-icons/si";
 import { projectIcons, type ProjectId } from "@/lib/projects";
 import styles from "./ProjectIcon.module.css";
@@ -7,7 +8,12 @@ const brandIcons = {
 	"1password": Si1Password,
 	meta: SiMeta,
 	perplexity: SiPerplexity,
-	steamdeck: SiSteamdeck
+	steamdeck: SiSteamdeck,
+	shield: ShieldCheck,
+	briefcase: BriefcaseBusiness,
+	ledger: BookOpen,
+	desktop: Monitor,
+	laptop: Laptop
 };
 
 export function ProjectIcon({ id }: { id: ProjectId }) {

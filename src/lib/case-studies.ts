@@ -62,7 +62,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Operating subscription business · Web, iOS and Android",
 		period: "April 2024 to December 2026",
 		published: "2026-11-17",
-		updated: "2026-12-22",
+		updated: "2026-12-27",
 		cover: "/images/work/linecrush-sunburst-26.webp",
 		stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Redis", "SwiftUI", "Kotlin", "Claude Code", "Codex"],
 		links: [{ ...lineCrushWeb, label: "Web app" }, { ...lineCrushApple, badgeProduct: "LineCrush" }, { ...lineCrushPlay, badgeProduct: "LineCrush" }],
@@ -137,8 +137,8 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "c2", label: "AI fleet & C2", title: "How the fleet keeps shipping",
 				paragraphs: [
-					"I built the fleet in June 2026 around the process we already used to take an issue from investigation through release. An interrupted run picks up in the same working tree, each worker is isolated, and a change has to pass tests and release checks before it ships.",
-					"I wanted to be able to look at my phone and answer a simple question. Did the change actually reach the person who asked for it? I built C2 to keep the request, the run, the code change and the release together.",
+					"I built the fleet in June 2026 so Jay and I could assign dozens of jobs at once and still have each agent follow my engineering workflow. At the /prove-it step, I want evidence from the product. If a customer reports a bug, can the agent reproduce it, fix it and show that the same steps now work?",
+					"I wanted to be able to look at my phone and answer a simple question. Did the change actually reach the person who asked for it? I built C2, our AI-native replacement for Linear, to keep the request, the run, the code change and the release together.",
 					"We had about 19,000 issues in Linear and agents were still picking up work. I gave the workers a common way to claim issues and report results before switching the tracker over. That let us move the history without changing issue numbers or stopping active work. We made the switch in 12 days.",
 					"The failures taught me the most. Agents started killing each other because a cleanup command matched full command lines, and other agents' prompts were sitting in theirs. I moved the prompt to stdin, and a worker that dies from a signal gets its attempt back.",
 					"I also removed a global deploy lock after measuring that jobs waited about 20 minutes for a 4-minute hold.",
@@ -391,7 +391,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		result: "Chrome extension, Android early access, client sites and npm package",
 		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
-		updated: "2026-12-19",
+		updated: "2026-12-27",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Chrome Extensions", "Kotlin", "Python", "AWS Lambda", "Next.js", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
@@ -426,7 +426,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 			{
 				id: "filesteward", label: "FileSteward AI", title: "FileSteward AI for Android", featured: "Early access · Android 13 and up",
 				paragraphs: [
-					"I built FileSteward in Kotlin so I could ask it to organize a folder of receipts, look over the names and destinations it suggested, and apply just the changes I agreed with. It runs on Android 13 and up. You bring your own AI provider key.",
+					"I built FileSteward in Kotlin because I wanted AI to organize the photos, downloads and documents on my phone. I can ask it to sort a folder of receipts, review the names and folders it suggests, and approve just the changes I want. It runs on Android 13 and up. You bring your own AI provider key.",
 					"What happens if you leave the review open and another app changes a file? I check the whole batch before the first change and each file again right before I write to it. If the third file changes after the first two have moved, you can see what finished and what got skipped.",
 					"In 0.19.3, Recheck can find a file that moved or got renamed after the suggestion. If the app can verify it’s the same file, you can approve the change at its new location. Otherwise you can search for the file yourself."
 				],
@@ -492,10 +492,38 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "dashboard", label: "Personal software", title: "Keeping a job search dashboard in sync",
+				id: "dashboard", label: "Job Hunter AI", title: "Keeping a job search dashboard in sync",
 				paragraphs: [
-					"The dashboard brings interviews, assignments and reminders onto one board. An open reminder can mean work is underway or waiting on a reply. The board keeps that distinction when it syncs, even after someone reopens a completed task.",
+					"I built Job Hunter AI to keep my entire search in one place. I can have an agent find a role and track everything from the first conversation through interview prep on the same board. An open reminder can mean work is underway or waiting on a reply. The board keeps that distinction when it syncs, even after someone reopens a completed task.",
 					"The Mac and PC can each discover listings the other machine hasn’t seen. A partial import used to make missing listings disappear. Now a listing needs an explicit reason to drop off the board. A background refresh also preserves the version an edit started from, so an older draft can’t silently overwrite a newer change."
+				]
+			},
+			{
+				id: "security-lab", label: "Security Lab", title: "What my own devices teach me about security",
+				paragraphs: [
+					"I practice penetration testing with my own equipment, including a collection of Hak5 devices. I like seeing how Windows, macOS and Linux handle the same piece of hardware.",
+					"When I build software, that experience changes the questions I ask. What should the app be allowed to read? What should happen if someone takes that permission away halfway through a task?"
+				]
+			},
+			{
+				id: "investing-os", label: "Investing OS", title: "A monthly check on my investing plan",
+				paragraphs: [
+					"I wanted a way to tell whether I was following the plan I had already made. I wrote down my rules, kept a log of contributions and put the questions I needed to answer each month into a checklist.",
+					"I can check whether a contribution went through without reopening the whole question of what to invest in."
+				]
+			},
+			{
+				id: "pc-manager", label: "PC Manager", title: "What changed on my Windows PC?",
+				paragraphs: [
+					"Before I install hardware, I want to know what’s already in the machine. When something breaks, I want to see which drivers or applications changed. PC Manager keeps that inventory and a history of updates.",
+					"I also use it to find junk files and write PowerShell scripts for recurring tasks. When I automate an update, I check the installed version afterward so I know what actually changed."
+				]
+			},
+			{
+				id: "macbook-manager", label: "MacBook Manager", title: "Checking my Mac before I automate a fix",
+				paragraphs: [
+					"On my MacBook I wanted a quick way to answer questions like which developer tools are installed and how much storage is left. I wrote a Swift command line tool that checks the machine and saves the results locally.",
+					"The inventory is read-only. I use it to diagnose problems and decide what to automate in a separate script."
 				]
 			},
 			{
@@ -503,7 +531,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				paragraphs: [
 					"I built Ghostcount as a retrospective ledger-backing replay with a Rust attestation component and a public dashboard. The committed replay shows a gap almost 40 hours before the identification timestamp in the incident record. That timing comes from a historical replay.",
 					"For Jury Swarm, I built a testnet demo that compares AI reviewers and records how they rank hackathon entries. The public demo includes a replay of recorded outputs. I also directed an agent-assisted PayPal sandbox prototype for team treasurers, with recorded receipts and a read-only assistant.",
-					"I built FormUp for youth coaches to track player assessments, rosters, schedules, and messages. Coaches approve team roles, and players and parents have read-only portals. The Next.js and Convex web app is live, and the repo includes an Expo companion app in development.",
+					"I built FormUp for a friend and his youth soccer team. The coaches needed to track each player's progress and keep families up to date on the roster and schedule. Coaches approve team roles, and players and parents have read-only portals. The Next.js and Convex web app is live, and the repo includes an Expo companion app in development.",
 					"I also built an AI tutor that guides students through a problem and Clearline, a public-health dashboard demo built with generated sample data."
 				],
 				proof: [

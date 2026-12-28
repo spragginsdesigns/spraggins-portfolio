@@ -41,6 +41,10 @@ const chapters: Record<string, ProjectId | LucideIcon> = {
 	tty7: "tty7",
 	"developer-tools": Code2,
 	dashboard: PanelsTopLeft,
+	"security-lab": "security-lab",
+	"investing-os": "investing-os",
+	"pc-manager": "pc-manager",
+	"macbook-manager": "macbook-manager",
 	experiments: FlaskConical,
 	"earlier-builds": Archive
 };

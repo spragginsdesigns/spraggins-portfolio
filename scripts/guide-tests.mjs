@@ -262,6 +262,11 @@ test("project search supports shared links, spelling variations and empty states
 	assert.deepEqual(ids("mobile", "apple watch"), ["sureword"]);
 	assert.deepEqual(ids("games", "iPhone"), ["gunmetal-orbit", "litrpg"]);
 	assert.deepEqual(ids("games", "Kotlin"), []);
+	assert.deepEqual(ids("tools", "Hak5"), ["security-lab"]);
+	assert.deepEqual(ids("ai", "job hunting"), ["job-hunter"]);
+	assert.deepEqual(ids("tools", "MacBook Manager"), ["macbook-manager"]);
+	assert.deepEqual(ids("tools", "PC Manager"), ["pc-manager"]);
+	assert.deepEqual(ids("tools", "Investing OS"), ["investing-os"]);
 	assert.deepEqual(ids("all", "COBOL"), []);
 	assert.deepEqual(ids("all", "??"), []);
 	assert.deepEqual(ids("games", "C++"), ["cut-loose"]);
