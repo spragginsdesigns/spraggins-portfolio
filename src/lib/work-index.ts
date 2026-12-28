@@ -44,8 +44,8 @@ const walkthroughs = "https://github.com/spragginsdesigns/spragginsdesigns/tree/
 const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "linecrush", name: "LineCrush", kind: "Co-founder & engineer",
-		aliases: ["billing", "search", "real-time delivery", "fleet", "sports research", "Android", "iPhone", "iPad", "C2", "App Store", "Google Play", "Clerk", "PostgreSQL", "WebSockets"],
-		summary: "Jay Raynor and I built LineCrush so you could see how a player did game by game. I started our iOS and Android apps so you could swipe through the stats on your phone.",
+		aliases: ["billing", "search", "real-time delivery", "fleet", "sports research", "swipe cards", "native apps", "Android", "iPhone", "iPad", "C2", "App Store", "Google Play", "Clerk", "PostgreSQL", "WebSockets"],
+		summary: "Jay Raynor and I built LineCrush because Jay believed in the “vibes meta.” He thought what players said and how they felt going into a game mattered more than their stats.",
 		technology: "Next.js · Python · SwiftUI · Kotlin · AI", areas: ["web", "mobile", "ai"],
 		image: "/images/work/linecrush-web-live.webp",
 		story: { label: "Why my SQL fix never ran", href: "/work/linecrush#account-linking" },

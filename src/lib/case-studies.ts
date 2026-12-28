@@ -56,7 +56,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 	linecrush: {
 		name: "LineCrush",
 		title: "LineCrush: product engineering from slow queries to app stores.",
-		intro: "I joined LineCrush as Senior Software Engineer, started its Next.js and Python codebase, became CTO and stayed hands-on. This is the work I'd want to talk through: a slow search, duplicate Stripe customers, a job queue, real-time delivery and a live sign-in migration. Then both native apps, and the coding-agent platform we used to ship them. Jay Raynor and I built the company and product together.",
+		intro: "My co-founder Jay Raynor believed in the “vibes meta.” Going into a game, he cared more about what a player was saying and how they were feeling than what their stats showed. That’s why we built LineCrush together. I started the Next.js and Python codebase, built the first player search and profiles, and later started both native apps.",
 		description: "How Austin Spraggins fixed slow search and duplicate Stripe customers at LineCrush, built its job queue and real-time delivery, and shipped both native apps.",
 		role: "Co-founder. Senior Software Engineer, then CTO",
 		result: "Operating subscription business · Web, iOS and Android",
