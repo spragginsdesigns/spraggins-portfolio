@@ -695,6 +695,53 @@ test("this post follows the published slug and this section follows the reading 
 	assert.equal(second.context.visibleHeading, undefined);
 });
 
+const { parsePage, pageBrief, pagePassages, readPage } = await import("../src/lib/ask/page-text.ts");
+
+test("page text keeps prose and section IDs and leaves out controls, hidden content and private terms", async () => {
+	const page = parsePage(`<html><head><title>Privacy &amp; terms</title><meta name="description" content="How it&#x27;s handled."/></head><body><header>Menu</header>
+		<main id="main-content"><nav><a href="/">Home</a></nav><h1>Policy</h1><p>Intro <strong>text</strong> here.</p><p><a href="/resume">View résumé</a></p>
+		<section id="analytics"><h2 id="analytics-title">Analytics</h2><p>Visits are counted.<br/>Nothing else.</p><button>Copy</button>
+		<div hidden="">Draft</div><span aria-hidden="true">✦</span><p>Lines come from DraftKings.</p></section>
+		<h2 id="contact">Contact</h2><p>Use the form.</p></main><footer>After</footer></body></html>`);
+	assert.equal(page.title, "Privacy & terms");
+	assert.equal(page.description, "How it's handled.");
+	assert.deepEqual(page.blocks.map(block => block.text), ["Policy", "Intro text here.", "Analytics", "Visits are counted. Nothing else.", "Contact", "Use the form."]);
+	assert.deepEqual(page.blocks[3].ids, ["main-content", "analytics"]);
+	assert.equal(page.blocks[2].level, 2);
+	assert.equal(parsePage("<body><p>No main element</p></body>"), undefined);
+	// Offline there is no site to read, so answers fall back to the curated facts.
+	assert.equal(await pageBrief("privacy", "What is this page about?", AbortSignal.timeout(1000)), undefined);
+	assert.deepEqual(await pagePassages(AbortSignal.timeout(1000)), []);
+});
+
+if (process.env.GUIDE_BASE_URL) {
+	test("the guide can read every registered page and section as published", async () => {
+		const origin = process.env.GUIDE_BASE_URL.replace(/\/$/, "");
+		const brief = (id, question = "What is this page about?") => pageBrief(id, question, AbortSignal.timeout(30000), origin);
+		for (const [id, { href }] of Object.entries(siteDirectory)) {
+			const page = await brief(id);
+			assert.ok(page?.context.text.length > 40, href);
+			assert.equal(page.specific, true);
+			assert.equal(findDeniedTerm(JSON.stringify(page), ""), null, href);
+		}
+		const privacy = await brief("privacy", "Tell me more about Privacy policy");
+		assert.equal(privacy.specific, true);
+		assert.match(privacy.context.text, /Vercel Analytics/);
+		assert.match(privacy.fallback, /^Privacy Policy\n\n.+\n\nAustin writes, “/);
+		const section = await brief(at("/privacy#portfolio-analytics"), "Explain this section");
+		assert.equal(section.context.visibleSection, "Portfolio analytics");
+		assert.doesNotMatch(section.context.text, /Text messaging/);
+		assert.equal((await brief("privacy", "What did Austin personally build?")).specific, false);
+		assert.equal((await brief(at("/privacy#footer"))).context.visibleSection, undefined);
+		const passages = await pagePassages(AbortSignal.timeout(30000), origin);
+		for (const path of ["/privacy", "/terms", "/privacy/tab-sweep", "/resume", "/faith", "/games", "/local-websites", "/services/api-integration", "/engineering/mobile", "/fresno-web-design"]) {
+			assert.ok(passages.some(passage => passage.source.href.split("#")[0] === path), path);
+		}
+		for (const passage of passages) assert.ok(at(passage.source.href), passage.source.href);
+		assert.equal(await readPage("/api/ask-ai", AbortSignal.timeout(1000), origin), undefined);
+	});
+}
+
 test("scrolling without a hash updates the section and stale routes send nothing", t => {
 	const slug = "published-post";
 	let top = 500;

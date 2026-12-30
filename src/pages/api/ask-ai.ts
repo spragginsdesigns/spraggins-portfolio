@@ -7,6 +7,8 @@ import { OutputGuard, WITHHELD_ANSWER } from "@/lib/ask/output-guard";
 import { checkRateLimit } from "@/lib/ask/rate-limit";
 import { fallbackSources, privateQuestion } from "@/lib/ask/fallback";
 import { resolveArticle } from "@/lib/ask/article";
+import { pageBrief } from "@/lib/ask/page-text";
+import { comparing } from "@/lib/ask/explore";
 import { storyFallback } from "@/lib/ask/story-fallback";
 import { requestedTour, isPlace, type Place } from "@/lib/ask/guide";
 import { resolveNavigation } from "@/lib/ask/navigation";
@@ -113,6 +115,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(429).json({ error });
 	}
 	const article = restricted || navigation ? undefined : resolveArticle(body.article, question);
+	// Posts are read from their source. Every other page is read as published.
+	const page = restricted || navigation || article ? undefined : await pageBrief(current, question, AbortSignal.timeout(4500));
 	// The command-line shell sends no format and prints the stream as plain text.
 	if (!structured && navigation?.length === 1) res.setHeader("X-Guide-Destination", navigation[0]);
 	res.writeHead(200, {
@@ -146,7 +150,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (apiKey && budget.verdict === "ok") {
 			const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(LIMITS.answerTimeoutMs)]);
 			if (!localKey) await verifyKey(apiKey, signal);
-			for await (const event of runPortfolioAgent({ apiKey, question, history, current, article, plainText: !structured, signal })) {
+			for await (const event of runPortfolioAgent({ apiKey, question, history, current, article, page, plainText: !structured, signal })) {
 				if (event.type === "delta") {
 					release(guard.push(event.text));
 					// Leaving the loop closes the agent and its upstream request.
@@ -223,7 +227,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			if (event.type === "tool_start") toolNames.push(event.name);
 			write(event);
 		});
-		const fallback = passage ?? story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
+		let fallback = passage ?? story ?? fallbackSources(question, history[history.length - 1]?.question ?? "", current, !structured);
+		// A question about the open page gets that page's own words, unless a curated answer
+		// already covers this section ("here") or this page (when the visitor names it).
+		if (page?.specific && current && !passage && !story && !stops && !comparing.test(question)) {
+			const { href } = page.source;
+			const generic = [siteDirectory[current].note, siteDirectory[current].label].includes(fallback.text);
+			const covered = page.here ? fallback.sources.some(source => source.href === href)
+				: fallback.text.split(/[.\n]/)[0].includes(siteDirectory[current].label) || fallback.sources.some(source => source.href.split(/[?#]/)[0] === href.split(/[?#]/)[0]);
+			if (generic || !covered) fallback = { text: page.fallback, sources: [page.source] };
+		}
 		write({ type: "delta", text: fallback.text });
 		write({ type: "sources", sources: fallback.sources });
 	}

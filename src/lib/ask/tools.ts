@@ -11,6 +11,7 @@ import recordJson from "@/data/engineering-record.json";
 import { ids, isPlace, validTour, type Place } from "./guide";
 import { findDestinations } from "./navigation";
 import { destinationSources, siteDirectory as places } from "./site-directory";
+import { pagePassages } from "./page-text";
 import snapshotJson from "@/data/work-ledger.json";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { githubFetch, GITHUB_USER } from "@/lib/github-fetch";
@@ -453,13 +454,26 @@ function rankByQuery<T>(items: readonly T[], describe: (item: T) => { title: str
 	}).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(({ item }) => item);
 }
 
-function searchPortfolio(query: string): ToolOutcome {
+/** Pages with no structured source are read as published. A slow first read never holds up a search. */
+async function publishedPassages(query: string, signal: AbortSignal) {
+	const all = await Promise.race([pagePassages(signal), new Promise<never[]>(resolve => setTimeout(resolve, 1500, []))]);
+	const wanted = Array.from(new Set(tokens(query)));
+	const relevant = all.filter(passage => {
+		const words = new Set(tokens(passage.title + " " + passage.text));
+		// Most of the query has to appear, so a shared common word doesn't add a policy page to every search.
+		return wanted.filter(word => words.has(word)).length >= Math.max(Math.min(wanted.length, 2), Math.ceil(wanted.length * 0.6));
+	});
+	return rankByQuery(relevant, passage => passage, query, 2);
+}
+
+async function searchPortfolio(query: string, signal: AbortSignal): Promise<ToolOutcome> {
 	// A project name can be an ordinary word too, e.g. "proof" in Proof Market.
 	const project = namedWork(query);
 	const projectId = project && "project:" + project.id;
 	const curated = project ? [] : selectPortfolioEvidence(query);
 	const ranked = rankByQuery(passages(), passage => passage, query, 4)
 		.filter(passage => passage.id !== projectId).slice(0, project ? 3 : 4);
+	const pages = await publishedPassages(query, signal);
 
 	const results = [
 		...(project ? [{
@@ -467,11 +481,13 @@ function searchPortfolio(query: string): ToolOutcome {
 			sources: [{ label: project.name, href: "/work#" + project.id }, ...project.links.slice(0, 2)]
 		}] : []),
 		...curated.map((item) => ({ id: `fact:${item.id}`, title: "Curated portfolio fact", text: item.answer, sources: item.sources })),
-		...ranked.map(passage => ({ id: passage.id, title: passage.title, text: passage.text, sources: [passage.source] }))
+		...ranked.map(passage => ({ id: passage.id, title: passage.title, text: passage.text, sources: [passage.source] })),
+		...pages.map(passage => ({ id: passage.id, title: passage.title, text: passage.text, sources: [passage.source] }))
 	];
 	const sources = project ? results[0].sources.slice(0, 3) : [
 		...curated.flatMap(item => item.sources.slice(0, 2)),
-		...ranked.slice(0, 2).map(passage => passage.source)
+		...ranked.slice(0, 2).map(passage => passage.source),
+		...pages.slice(0, 1).map(passage => passage.source)
 	];
 	return {
 		data: results.length
@@ -902,9 +918,9 @@ export const PORTFOLIO_TOOLS: readonly PortfolioTool[] = [
 	{
 		name: "search_portfolio",
 		label: "Searched the portfolio",
-		description: "Search everything published on Austin's portfolio: curated facts about his work and background, the LineCrush and SureWord case studies, every blog post, the game studio page and Spraggins Designs software services. Returns the best matching passages with their source pages. Use it first for almost any question, and call it again with different wording when the first results miss.",
+		description: "Search everything published on Austin's portfolio: curated facts about his work and background, the LineCrush and SureWord case studies, every blog post, the game studio page, the service and engineering pages, the résumé, faith, privacy and terms pages. Returns the best matching passages with their source pages. Use it first for almost any question, and call it again with different wording when the first results miss.",
 		parameters: { type: "object", properties: { query: { type: "string", description: "What to look for, in plain words. Include product or topic names." } }, required: ["query"], additionalProperties: false },
-		execute: async (args) => searchPortfolio(text(args, "query", 200))
+		execute: async (args, signal) => searchPortfolio(text(args, "query", 200), signal)
 	},
 	{
 		name: "get_case_study",
