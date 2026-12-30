@@ -30,7 +30,7 @@ Before this, the model was told only the label and link of the page a visitor ha
 
 The path always comes from the destination registry. Nothing a visitor or the model types reaches `fetch`. The WebMCP tools share this: `search_portfolio` over `/api/portfolio-tools` returns the same page passages, with no model call.
 
-On a preview deployment with Deployment Protection, the read needs Vercel's Protection Bypass for Automation turned on for the project. Vercel then sets `VERCEL_AUTOMATION_BYPASS_SECRET` and the server sends it only to its own deployment URL. When the page can't be read (a protected preview without that secret, a timeout, the offline tests), everything falls back to what it did before. A new page needs nothing beyond its registry entry.
+On a preview deployment with Deployment Protection, the read needs Vercel's Protection Bypass for Automation turned on for the project. Vercel then sets `VERCEL_AUTOMATION_BYPASS_SECRET` and the server sends it only to its own deployment URL. It was turned on for this project on 2026-12-30 and checked on a protected preview: `search_portfolio` there returned passages from `/privacy` and `/faith`. A deployment built before that date has no secret. When the page can't be read (a protected preview without that secret, a timeout, the offline tests), everything falls back to what it did before. A new page needs nothing beyond its registry entry.
 
 ## Tools
 
