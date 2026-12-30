@@ -146,6 +146,7 @@ const technologies: Record<string, Mark> = {
 
 const actions: Record<string, Mark> = {
 	"Why my SQL fix never ran": <Bug />,
+	"View C2 gallery": <Images />,
 	"Replay a refund reversal": <History />,
 	"How 27 broken scripts got through": <Rocket />,
 	"Case study": <BookOpen />,

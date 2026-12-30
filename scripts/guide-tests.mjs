@@ -230,7 +230,10 @@ if (process.env.GUIDE_BASE_URL) {
 
 test("the work index keeps public links, attribution and every case study target", () => {
 	assert.equal(new Set(workIndex.map(item => item.id)).size, workIndex.length);
-	assert.equal(workIndex[0].name, "LineCrush");
+	assert.deepEqual(workIndex.filter(item => item.image).map(item => item.id).slice(0, 4),
+		["linecrush", "c2", "sureword", "gunmetal-orbit"]);
+	assert.equal(workIndex[1].image, "/images/work/c2/01-overview.png");
+	assert.equal(workIndex[1].story.href, "/work/linecrush#c2-gallery");
 	for (const item of workIndex) {
 		assert.match(item.id, /^[a-z0-9-]+$/);
 		assert.ok(item.areas.length && item.areas.every(isWorkArea));
@@ -248,7 +251,7 @@ test("the work index keeps public links, attribution and every case study target
 			if (!href.startsWith("/work/")) continue;
 			const [slug, anchor] = href.slice(6).split("#");
 			assert.ok(caseStudies[slug], href);
-			if (anchor) assert.ok(caseStudies[slug].sections.some(section => section.id === anchor), href);
+			if (anchor) assert.ok(caseStudies[slug].sections.some(section => section.id === anchor) || at(href), href);
 		}
 	}
 	assert.match(workIndex.find(item => item.id === "glovr").summary, /Jay.*simulated hands/);

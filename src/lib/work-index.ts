@@ -40,7 +40,12 @@ const stores = (project: { appStoreUrl: string; playStoreUrl: string }): Destina
 ];
 const walkthroughs = "https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering";
 
-// Public links only. The order keeps the three flagship products first.
+export const c2Gallery = {
+	image: "/images/work/c2/01-overview.png",
+	story: { label: "View C2 gallery", href: "/work/linecrush#c2-gallery" }
+};
+
+// Public links only. Keep the featured projects in homepage order.
 const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "linecrush", name: "LineCrush", kind: "Co-founder & engineer",
@@ -50,6 +55,14 @@ const entries: Omit<WorkEntry, "icon">[] = [
 		image: "/images/work/linecrush-web-live.webp",
 		story: { label: "Why my SQL fix never ran", href: "/work/linecrush#account-linking" },
 		links: [study(projects.linecrush.href), site("https://www.linecrush.com"), ...stores(projects.linecrush)]
+	},
+	{
+		id: "c2", name: "C2 and the engineering fleet", kind: "AI-native command & control center",
+		aliases: ["engineering fleet", "command and control center", "release checks", "Claude Code", "Codex"],
+		summary: "I built C2 to replace Linear at LineCrush and connected it to my fleet of coding agents. We can assign dozens of jobs at once. Each agent follows my workflow step by step and uses /prove-it to show the fix works in the product.",
+		technology: "Python · TypeScript · PostgreSQL · AI agents", areas: ["ai", "tools", "web"],
+		...c2Gallery,
+		links: [study("/work/linecrush#c2"), { label: "Follow a release", href: walkthroughs + "/linecrush-agent-fleet" }]
 	},
 	{
 		id: "sureword", name: "SureWord", kind: "Personal product",
@@ -68,13 +81,6 @@ const entries: Omit<WorkEntry, "icon">[] = [
 		image: projects.gunmetal.image,
 		story: { label: "How 27 broken scripts got through", href: "/work/game-development#export-testing" },
 		links: [study("/work/game-development"), { label: "Gameplay", href: "/games" }, { label: "Steam", href: GUNMETAL_ORBIT.steamUrl }, { label: "App Store", href: GUNMETAL_ORBIT.appStoreUrl }]
-	},
-	{
-		id: "c2", name: "C2 and the engineering fleet", kind: "AI-native command & control center",
-		aliases: ["engineering fleet", "command and control center", "release checks", "Claude Code", "Codex"],
-		summary: "I built C2 to replace Linear at LineCrush and connected it to my fleet of coding agents. We can assign dozens of jobs at once. Each agent follows my workflow step by step and uses /prove-it to show the fix works in the product.",
-		technology: "Python · TypeScript · PostgreSQL · AI agents", areas: ["ai", "tools", "web"],
-		links: [study("/work/linecrush#c2"), { label: "Follow a release", href: walkthroughs + "/linecrush-agent-fleet" }]
 	},
 	{
 		id: "scout", name: "LineCrush Scout", kind: "Browser extension",

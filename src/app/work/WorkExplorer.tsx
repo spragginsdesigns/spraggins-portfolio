@@ -37,7 +37,9 @@ function Project({ entry }: { entry: WorkEntry }) {
 					{entry.id === "sureword" ? <>
 						<Image src={entry.image} width={720} height={1565} alt="" sizes="(max-width: 640px) 40vw, 180px" />
 						<Image src="/images/work/sureword-reader.webp" width={600} height={1304} alt="" sizes="(max-width: 640px) 40vw, 180px" />
-					</> : <Image src={entry.image} fill alt="" sizes="(max-width: 640px) 91vw, (max-width: 940px) 40vw, 410px" />}
+					</> : <Image src={entry.image} fill
+						alt={entry.id === "c2" ? "C2 command center mockup with active jobs, decisions and releases" : ""}
+						sizes="(max-width: 640px) 94vw, (max-width: 1328px) 42vw, 512px" />}
 				</div>
 			)}
 			<div className={styles.identity}>
@@ -50,7 +52,7 @@ function Project({ entry }: { entry: WorkEntry }) {
 			<div className={styles.description}>
 				<p>{entry.summary}</p>
 				<TechnologyList items={entry.technology.split(" · ")} className={styles.technology} />
-				{entry.story && <Link href={entry.story.href} prefetch={false}>
+				{entry.story && <Link href={entry.story.href} prefetch={false} className={entry.id === "c2" ? styles.galleryLink : undefined}>
 					<WorkMark name={entry.story.label} type="action" />
 					<span>{entry.story.label}</span>
 					<ArrowRight className={styles.arrow} size={15} aria-hidden />

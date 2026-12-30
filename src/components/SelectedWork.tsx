@@ -8,7 +8,7 @@ import { NavigationIcon } from "./NavigationIcon";
 import { ProjectIcon } from "./ProjectIcon";
 import { TechnologyList, WorkMark } from "./WorkMarks";
 import { projects, type ProjectId } from "@/lib/projects";
-import { workIndex } from "@/lib/work-index";
+import { c2Gallery, workIndex } from "@/lib/work-index";
 import { FMT, GUNMETAL_ORBIT, STATS } from "@/lib/stats";
 import styles from "./Portfolio.module.css";
 import ReleaseFrame, { lineCrushRelease } from "./ReleaseFrame";
@@ -98,9 +98,9 @@ export default function SelectedWork() {
 				</dl>
 
 				<section id="ai-systems" aria-labelledby="fleet-title">
-					<Link href="/work/linecrush#c2-gallery" className={styles.fleet} aria-labelledby="fleet-action">
+					<Link href={c2Gallery.story.href} className={styles.fleet} aria-labelledby="fleet-action">
 						<div className={styles.fleetPreview}>
-							<Image src="/images/work/c2/01-overview.png" alt="C2 command center mockup showing active jobs, decisions and releases"
+							<Image src={c2Gallery.image} alt="C2 command center mockup showing active jobs, decisions and releases"
 								width={2880} height={1800} sizes="(max-width: 900px) 92vw, (max-width: 1328px) 52vw, 680px" />
 							<p className={styles.fleetFact}>
 								<span><strong>{FMT.fleetJobsWithCommitLinks}</strong> completed fleet jobs with a recorded commit link</span>
@@ -115,7 +115,7 @@ export default function SelectedWork() {
 								</p>
 							</ProjectSummary>
 							<span className={styles.primaryAction} id="fleet-action">
-								<Images size={17} aria-hidden="true" />View C2 gallery <ArrowRight size={17} aria-hidden="true" />
+								<Images size={17} aria-hidden="true" />{c2Gallery.story.label} <ArrowRight size={17} aria-hidden="true" />
 							</span>
 						</div>
 					</Link>
