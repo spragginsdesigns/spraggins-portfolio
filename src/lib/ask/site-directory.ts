@@ -27,6 +27,7 @@ function publishedDirectoryData(): DirectoryData {
 	add("/#work-log", "Work log", "ledger", "recent work");
 	add("/work", "Projects", "work", "project directory", "project list", "project index", "project catalog", "projects page");
 	add("/work/linecrush#c2", "Agent fleet", "AI fleet", "the fleet", "agents", "LineCrush agents", "AI agents", "LineCrush fleet");
+	add("/work/linecrush#c2-gallery", "C2 walkthrough", "Inside C2", "C2 mockups", "C2 screens", "C2 gallery");
 	add("/work/linecrush#native-apps", "Native apps", "mobile", "iOS apps", "Android apps", "LineCrush mobile apps", "Swift", "Kotlin");
 	add("/work/linecrush#platform", "Backend", "web performance");
 	add("/work/linecrush#production", "Reliability", "backups");

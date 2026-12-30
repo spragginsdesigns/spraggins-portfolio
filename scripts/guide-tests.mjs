@@ -215,6 +215,11 @@ if (process.env.GUIDE_BASE_URL) {
 			for (const [, href] of body.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)) {
 				const link = new URL(href.replaceAll("&amp;","&"), url);
 				if (link.origin !== url.origin || link.hash === "#terminal") continue;
+				// A link that opens an image is a file, so it only has to be served.
+				if (link.pathname.startsWith("/images/")) {
+					if (!(await fetch(link, {method:"HEAD"})).ok) missing.push(link.href);
+					continue;
+				}
 				if (link.hash.startsWith("#tour=") && validTour(link.hash.slice(6).split(","), siteDirectory)) continue;
 				if (!at(link.pathname + link.search + link.hash)) missing.push(link.href);
 			}
