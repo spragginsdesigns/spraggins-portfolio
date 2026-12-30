@@ -63,7 +63,7 @@ export default function C2Gallery() {
 	}
 
 	return (
-		<figure className={styles.gallery} aria-label="C2 walkthrough">
+		<figure id="c2-gallery" className={styles.gallery} aria-label="C2 walkthrough">
 			<div className={styles.heading}>
 				<strong>Inside C2</strong>
 				<span>Mockups with fictional data</span>

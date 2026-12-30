@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, GitPullRequest, Search, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, GitPullRequest, Images, Search, Store } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
 import { SiSteam, SiWakatime } from "react-icons/si";
 import { NavigationIcon } from "./NavigationIcon";
@@ -116,23 +116,28 @@ export default function SelectedWork() {
 					</div>
 				</article>
 
-				<section className={styles.fleet} id="ai-systems" aria-labelledby="fleet-title">
-					<div>
-						<ProjectSummary project="c2" id="fleet-title" role="Developer tooling">
-							<p className={styles.projectText}>
-								I built the engineering agent fleet and our issue tracker, C2, including crash recovery and release checks.
-								The LineCrush case study follows one change all the way to the App Store release notes.
+				<section id="ai-systems" aria-labelledby="fleet-title">
+					<Link href="/work/linecrush#c2-gallery" className={styles.fleet} aria-labelledby="fleet-action">
+						<div className={styles.fleetPreview}>
+							<Image src="/images/work/c2/01-overview.png" alt="C2 command center mockup showing active jobs, decisions and releases"
+								width={2880} height={1800} sizes="(max-width: 900px) 92vw, (max-width: 1328px) 52vw, 680px" />
+							<p className={styles.fleetFact}>
+								<span><strong>{FMT.fleetJobsWithCommitLinks}</strong> completed fleet jobs with a recorded commit link</span>
+								<time dateTime={STATS.verifiedDate}>As of {FMT.fleetDate}</time>
 							</p>
-						</ProjectSummary>
-						<Link href="/work/linecrush#c2" className={styles.textAction}>
-							<WorkMark name="Case study" type="action" />See how we ship <ArrowRight size={17} aria-hidden="true" />
-						</Link>
-					</div>
-					<div className={styles.fleetFact}>
-						<strong>{FMT.fleetJobsWithCommitLinks}</strong>
-						<span>completed fleet jobs with a recorded commit link</span>
-						<time dateTime={STATS.verifiedDate}>As of {FMT.fleetDate}</time>
-					</div>
+						</div>
+						<div>
+							<ProjectSummary project="c2" id="fleet-title" role="LineCrush · Developer tooling">
+								<p className={styles.projectText}>
+									I built our engineering agent fleet and C2, the issue tracker we use in place of Linear.
+									Jay and I can open an issue, see what the agent tested and check which change made it to production.
+								</p>
+							</ProjectSummary>
+							<span className={styles.primaryAction} id="fleet-action">
+								<Images size={17} aria-hidden="true" />View C2 gallery <ArrowRight size={17} aria-hidden="true" />
+							</span>
+						</div>
+					</Link>
 				</section>
 
 				<article className={styles.game} id="game-spotlight">

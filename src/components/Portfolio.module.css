@@ -319,33 +319,45 @@
 }
 
 .fleet {
-	grid-template-columns: 1.5fr 1fr;
+	grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
 	align-items: center;
-	padding: clamp(1.3rem, 3.75vw, 2.7rem);
+	gap: clamp(1.5rem, 3.2vw, 3rem);
+	padding: clamp(1rem, 2vw, 1.75rem);
 	border: 1px solid #404139;
 	border-radius: 1.2rem;
-	background: linear-gradient(110deg, #141414, #22231e);
+	background: hsl(var(--card));
+	color: inherit;
+	transition: border-color .2s;
 }
 
+.fleet:hover { border-color: hsl(var(--primary)); }
+.fleet:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+.fleet .primaryAction { margin-top: 1.15rem; font-size: .9rem; }
+.fleet:hover .primaryAction { background: #f2f6b6; }
+.fleetPreview img { width: 100%; height: auto; border: 1px solid #34393e; border-radius: .65rem; }
+
 .fleetFact {
-	display: grid;
-	gap: .2rem;
-	padding-left: 1.25rem;
-	border-left: 1px solid #5b5c50;
-	color: #d3e4e3;
-	font-size: .92rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	column-gap: .75rem;
+	margin-top: .8rem;
+	color: #d3d4cd;
+	font-size: .8rem;
+	line-height: 1.6;
 }
 
 .fleetFact strong {
+	margin-right: .2rem;
 	color: hsl(var(--primary));
-	font-size: clamp(2.6rem, 5vw, 4.25rem);
+	font-size: 1.15rem;
 	font-variant-numeric: tabular-nums;
-	letter-spacing: -.07em;
-	line-height: 1;
+	letter-spacing: -.03em;
 }
 
 .fleetFact time {
-	color: #c2d0d1;
+	color: #b6b6af;
 	font-size: .75rem;
 }
 
@@ -422,6 +434,10 @@
  .previewFrame { padding-inline: 2.1rem; }
  .project { grid-template-columns: 1.5fr 1fr; align-items: center; }
 }
+@media (max-width: 900px) {
+ .fleet { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+ .fleet .projectText { max-width: 65ch; }
+}
 @media (max-width: 760px) {
  .wrap { width: calc(100% - 2.5rem); }
  .hero { padding-top: 6rem; }
@@ -442,10 +458,9 @@
  .evidence a svg { display: none; }
  .evidenceLabel { flex-direction: column; align-items: flex-start; font-size: .7rem; }
  .selected { padding-block: 3rem 3.5rem; }
- .fleet, .game, .moreWork { grid-template-columns: 1fr; }
+ .game, .moreWork { grid-template-columns: 1fr; }
  .project { grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); }
  .projectMedia { padding: .5rem; }
- .fleetFact { padding-top: .8rem; padding-left: 0; border-top: 1px solid #5b5c50; border-left: 0; }
  .game { gap: 0; }
  .gameMedia { min-height: 0; aspect-ratio: 16 / 9; }
 }

@@ -1,4 +1,4 @@
-.gallery { margin: 28px 0; }
+.gallery { margin: 28px 0; scroll-margin-top: 96px; }
 .heading, .controls { display: flex; align-items: center; gap: 8px; }
 .heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
 .heading strong { font-size: 1.2rem; }
