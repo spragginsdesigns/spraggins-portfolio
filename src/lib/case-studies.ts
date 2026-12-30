@@ -14,6 +14,7 @@ type CaseStudySection = {
 	title: string;
 	paragraphs: string[];
 	media?: StudyImage[];
+	introLength?: number;
 	featured?: string;
 	steps?: string[];
 	metrics?: StudyMetric[];
@@ -145,9 +146,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					"On November 9 a subscriber asked for first-quarter NFL stats. The team and fleet updated the API and the web, iOS and Android apps. Look for version 2.9.0 in the release history. That’s where you’ll see the passing, rushing and receiving leaders show up in Signals."
 				],
 				steps: ["Investigate", "Implement", "Verify the product", "Review", "Ship", "Check the release"],
-				media: [
-					{ src: "/images/work/c2-sunburst-26.webp", alt: "Compute modules arranged around a gold light with cyan connections", caption: "Engineering fleet", shape: "landscape" }
-				],
+				introLength: 2,
 				metrics: [
 					{ label: "Completed fleet jobs", value: FMT.fleetCompletedJobs },
 					{ label: "Completed jobs with a recorded commit URL", value: FMT.fleetJobsWithCommitLinks },

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import C2Gallery from "@/components/C2Gallery";
 import MembershipReplay from "@/components/MembershipReplay";
 import { BrandIcon, StoreBadge } from "@/components/BrandIcon";
 import { caseStudies, caseStudySlugs, isCaseStudySlug } from "@/lib/case-studies";
@@ -202,8 +203,9 @@ export default function CaseStudyPage({ params }: PageProps) {
 											</div>
 										)}
 										<div className={styles.prose}>
-											{section.paragraphs.slice(0, section.featured ? 1 : undefined).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+											{section.paragraphs.slice(0, section.introLength ?? (section.featured ? 1 : undefined)).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 										</div>
+										{slug === "linecrush" && section.id === "c2" && <C2Gallery />}
 										{slug === "sureword" && section.id === "membership" && <MembershipReplay />}
 										{section.media?.[0]?.shape === "storeScreenshot" ? (
 											<fieldset className={styles.gallery}>
@@ -233,9 +235,9 @@ export default function CaseStudyPage({ params }: PageProps) {
 												))}
 											</div>
 										)}
-										{section.featured && (
+										{(section.featured || section.introLength) && (
 											<div className={styles.prose}>
-												{section.paragraphs.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+												{section.paragraphs.slice(section.introLength ?? 1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
 											</div>
 										)}
 										{section.steps && (
