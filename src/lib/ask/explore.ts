@@ -22,6 +22,14 @@ export const profiles: Record<Project, Profile> = {
 		steps: ["Apple saw an error the demo account missed.", "Austin reproduced it on an iPad simulator with a new account that had no history.", "He fixed the empty state and added a fresh account to release testing."],
 		question: "What went wrong during LineCrush App Review?"
 	},
+	c2: {
+		stop: "c2", preview: "preview-c2", match: /\bc2\b/i,
+		stack: "Python, TypeScript, PostgreSQL",
+		work: "Austin built C2 and the engineering fleet. He and Jay use C2 to follow an issue through testing, code review and release.",
+		links: [["View C2 gallery", projects.c2.href]],
+		steps: ["LineCrush had about 19,000 issues in Linear.", "Austin gave agents a common way to pick up work and report results before switching trackers.", "The move took 12 days. Issue numbers stayed the same and work continued throughout."],
+		question: "How did Austin move from Linear to C2?"
+	},
 	sureword: {
 		stop: "sureword", preview: "preview-sureword", match: /sure\s?word/i,
 		stack: "SwiftUI, React Native, Next.js, pgvector",
@@ -78,7 +86,7 @@ export function relatedProjects(question: string, current?: Place): Project[] {
 	const exact = projectIds.find(id => profiles[id].preview === topic || profiles[id].stop === topic);
 	if (exact) return [exact];
 	if (["grounding", "memory", "delivery", "membership"].includes(topic)) return ["sureword"];
-	if (["c2", "mobile", "backend", "operations"].includes(topic)) return ["linecrush"];
+	if (["mobile", "backend", "operations"].includes(topic)) return ["linecrush"];
 	return [];
 }
 

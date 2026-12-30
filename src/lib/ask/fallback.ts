@@ -32,7 +32,7 @@ export function fallbackSources(question: string, previousQuestion: string, curr
 	}
 	const cards = relatedProjects(question, current);
 	if (comparing.test(question)) {
-		if (cards.length === 2 && cards.some(key => ["tabs", "gievs", "cities"].includes(key))) {
+		if (cards.length === 2 && cards.some(key => ["c2", "tabs", "gievs", "cities"].includes(key))) {
 			return {
 				text: cards.map(key => deck[key].name + ". " + profiles[key].work).join("\n\n"),
 				sources: cards.map(key => ({ label: deck[key].name, href: places[profiles[key].stop].href }))

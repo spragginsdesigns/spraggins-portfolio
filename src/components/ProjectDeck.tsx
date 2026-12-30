@@ -9,29 +9,33 @@ import ReleaseFrame, { lineCrushRelease } from "./ReleaseFrame";
 import styles from "./ProjectDeck.module.css";
 
 import { ProjectIcon } from "./ProjectIcon";
-import { projects, type Project, type ProjectId } from "@/lib/projects";
+import { projectIcons, projects, type Project, type ProjectId } from "@/lib/projects";
 
 const deckIcons: Record<Project, ProjectId> = {
-	linecrush: "linecrush", sureword: "sureword", gunmetal: "gunmetal-orbit",
+	linecrush: "linecrush", c2: "c2", sureword: "sureword", gunmetal: "gunmetal-orbit",
 	tabs: "tab-sweep", cities: "two-cities", gievs: "gievs"
 };
 const home = Object.keys(projects) as Project[];
-const services: Project[] = ["cities", "gievs", ...home.filter(id => id !== "cities" && id !== "gievs")];
+const serviceProjects = home.filter(id => id !== "c2");
+const services: Project[] = ["cities", "gievs", ...serviceProjects.filter(id => id !== "cities" && id !== "gievs")];
 const spring = { stiffness: 340, damping: 26 };
 const number = (value: number) => String(value).padStart(2, "0");
 
-function Cover({ id, lifted, selected }: { id: Project; lifted: boolean; selected: boolean }) {
+function Cover({ id, serial, lifted, selected }: { id: Project; serial: number; lifted: boolean; selected: boolean }) {
 	const project = projects[id];
 	return (
 		<span className={styles.face} data-project={id} data-lifted={lifted}
 			style={{ "--foil": project.color, "--ink": project.ink } as CSSProperties}>
-			<span className={styles.serial}>✦　 {number(home.indexOf(id) + 1)}</span>
-			<strong>{project.name}</strong>
+			<span className={styles.serial}>✦　 {number(serial)}</span>
+			{id === "c2"
+				? <Image className={styles.c2Mark} src={projectIcons.c2} width={84} height={84} alt="C2" draggable={false} />
+				: <strong>{project.name}</strong>}
 			<span className={styles.category}>{project.category}</span>
 			<span className={styles.art}>
-				<Image src={project.image} fill alt="" sizes="(max-width: 480px) 56vw, 245px"
+				<Image src={project.image} fill alt={id === "c2" ? "Command center mockup" : ""} sizes="(max-width: 480px) 56vw, 245px"
 					priority={selected} draggable={false} />
 			</span>
+			{id === "c2" && <span className={styles.galleryAction}>View gallery <ArrowRight aria-hidden="true" /></span>}
 			<span className={styles.signature}>Spraggins Designs　✦</span>
 		</span>
 	);
@@ -39,6 +43,7 @@ function Cover({ id, lifted, selected }: { id: Project; lifted: boolean; selecte
 
 export default function ProjectDeck({ local = false }: { local?: boolean }) {
 	const order = local ? services : home;
+	const collection: readonly Project[] = local ? serviceProjects : home;
 	const count = order.length;
 	const [index, setIndex] = useState(0);
 	const [hover, setHover] = useState<number | null>(null);
@@ -153,7 +158,7 @@ export default function ProjectDeck({ local = false }: { local?: boolean }) {
 									animate={{ rotate: lifted ? 0 : slot * 8, y: lifted ? -40 : distance * distance * 10,
 										x: spread + "%", scale: lifted ? 1.08 : 1 }}
 									transition={reduce ? { duration: 0 } : { type: "spring", ...spring }}>
-									<Cover id={id} lifted={lifted} selected={slot === 0} />
+									<Cover id={id} serial={collection.indexOf(id) + 1} lifted={lifted} selected={slot === 0} />
 								</motion.span>
 							</Link>
 						);

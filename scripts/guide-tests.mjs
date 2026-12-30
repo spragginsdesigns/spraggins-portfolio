@@ -652,7 +652,12 @@ test("independent work keeps published anchors and matches the guide's release e
 });
 
 test("all project previews, images, comparisons and follow-ups resolve offline", () => {
-	assert.equal(projectIds.length, 6);
+	assert.deepEqual(Object.keys(projects).slice(0, 3), ["linecrush", "c2", "sureword"]);
+	assert.deepEqual(projectIds, Object.keys(projects));
+	assert.equal(projects.c2.image, "/images/work/c2/01-overview.png");
+	assert.equal(projects.c2.href, "/work/linecrush#c2-gallery");
+	assert.deepEqual(fallbackSources("Compare LineCrush and C2", "").sources.map(source => source.href),
+		[places.linecrush.href, places.c2.href]);
 	for (const id of projectIds) {
 		const { preview, stop, question } = profiles[id];
 		assert.equal(places[preview].preview, id);

@@ -6,7 +6,7 @@ import { audienceTour, type Directory, type Place } from "@/lib/ask/guide";
 import css from "./Explore.module.css";
 
 const platforms = {
-	linecrush: [Globe, Smartphone], sureword: [Globe, Smartphone, Monitor],
+	linecrush: [Globe, Smartphone], c2: [Globe], sureword: [Globe, Smartphone, Monitor],
 	gunmetal: [Monitor], cities: [Globe], tabs: [Puzzle], gievs: [Globe]
 };
 
@@ -15,7 +15,7 @@ function Card({id, visit}: {id: Project; visit: (id: Place) => void}) {
 	const profile = profiles[id];
 	return <section className={css.card} aria-label={project.name}>
 		<button className={css.cover} onClick={() => visit(profile.preview)} aria-label={"Preview " + project.name}>
-			<Image src={project.image} alt={project.name + " screenshot"} fill sizes="(max-width: 640px) 94vw, 500px" />
+			<Image src={project.image} alt={id === "c2" ? "C2 command center mockup" : project.name + " screenshot"} fill sizes="(max-width: 640px) 94vw, 500px" />
 			<ArrowUpRight size={16}/>
 		</button>
 		<div className={css.body}>

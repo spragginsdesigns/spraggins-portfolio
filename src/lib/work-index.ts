@@ -41,8 +41,8 @@ const stores = (project: { appStoreUrl: string; playStoreUrl: string }): Destina
 const walkthroughs = "https://github.com/spragginsdesigns/spragginsdesigns/tree/Spraggins-Designs/engineering";
 
 export const c2Gallery = {
-	image: "/images/work/c2/01-overview.png",
-	story: { label: "View C2 gallery", href: "/work/linecrush#c2-gallery" }
+	image: projects.c2.image,
+	story: { label: "View C2 gallery", href: projects.c2.href }
 };
 
 // Public links only. Keep the featured projects in homepage order.

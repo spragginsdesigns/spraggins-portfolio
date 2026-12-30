@@ -100,6 +100,25 @@
  box-shadow: 0 1cqw 2cqw #0007;
 }
 .art img { object-fit: cover; object-position: top center; }
+.c2Mark { width: 34%; height: auto; margin: auto 0 0; }
+.face[data-project="c2"] .art {
+ width: 100%;
+ aspect-ratio: 16 / 10;
+ flex: none;
+ margin-block: auto;
+ border: 1px solid #69e7fb4d;
+}
+.face[data-project="c2"] .art img { object-fit: contain; }
+.galleryAction {
+ display: inline-flex;
+ align-items: center;
+ gap: .45em;
+ margin-bottom: auto;
+ color: white;
+ font-size: clamp(.7rem, 2.2cqw, .9rem);
+ font-weight: 600;
+}
+.galleryAction svg { width: 1em; height: 1em; color: var(--foil); }
 .face:is([data-project="cities"],[data-project="tabs"],[data-project="gievs"],[data-project="gunmetal"]) .art {
  width: 108%;
  border-radius: 0;

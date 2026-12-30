@@ -11,6 +11,10 @@ export const projects = {
 		playStoreUrl: "https://play.google.com/store/apps/details?id=com.linecrush.android",
 		image: "/images/work/editorial-linecrush.webp", href: "/work/linecrush", color: "#57baff", ink: "#043988"
 	},
+	c2: {
+		name: "C2", category: "Engineering fleet", role: "Creator & engineer",
+		image: "/images/work/c2/01-overview.png", href: "/work/linecrush#c2-gallery", color: "#69e7fb", ink: "#083844"
+	},
 	sureword: {
 		name: "SureWord", category: "Bible study", role: "Creator & developer",
 		appStoreUrl: "https://apps.apple.com/us/app/sureword-ai-bible-study-guide/id6820260211",

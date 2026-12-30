@@ -46,6 +46,7 @@ const shortcuts = {
 	"preview-clients": { label: "Two Cities Off Road preview", href: "/#releases", preview: "cities", note: "Explore the catalog and fabrication gallery Austin built for Two Cities Off Road." },
 	"preview-gievs": { label: "Gievs preview", href: "/#releases", preview: "gievs", note: "See the website delivery product Austin worked on with the fleet." },
 	"preview-linecrush": { label: "LineCrush preview", href: "/#releases", preview: "linecrush", note: "See LineCrush running on a native client." },
+	"preview-c2": { label: "C2 preview", href: "/#releases", preview: "c2", note: "Open the command center mockup to follow a fictional issue from a failed check to release." },
 	"preview-sureword": { label: "SureWord preview", href: "/#releases", preview: "sureword", note: "See a personalized Bible study on iPad." },
 	"preview-games": { label: "Gunmetal Orbit preview", href: "/#releases", preview: "gunmetal", note: "See Gunmetal Orbit in action." }
 } satisfies Record<string, Destination>;
