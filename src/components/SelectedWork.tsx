@@ -97,25 +97,6 @@ export default function SelectedWork() {
 					))}
 				</dl>
 
-				<article id="sureword" className={styles.project} data-project="sureword">
-					<div className={styles.projectCopy}>
-						<ProjectSummary project="sureword" role="Creator &amp; Engineer">
-							<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
-							<p className={styles.projectText}>
-								I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
-								questions and notes to prepare a devotional for you each day. You can read it on the web, iPhone, iPad, Mac and Android, or dictate a verse note on Apple Watch or a paired Wear OS watch.
-							</p>
-						</ProjectSummary>
-						<Link className={styles.textAction} href="/work/sureword">
-							<WorkMark name="Case study" type="action" />Explore SureWord <ArrowRight size={17} aria-hidden="true" />
-						</Link>
-					</div>
-					<div className={styles.projectMedia}>
-						<Image src="/images/work/sureword-study.webp" alt="SureWord on iPhone answering a study question with Scripture citations"
-							width={720} height={1565} sizes="(max-width: 640px) 145px, 180px" />
-					</div>
-				</article>
-
 				<section id="ai-systems" aria-labelledby="fleet-title">
 					<Link href="/work/linecrush#c2-gallery" className={styles.fleet} aria-labelledby="fleet-action">
 						<div className={styles.fleetPreview}>
@@ -139,6 +120,25 @@ export default function SelectedWork() {
 						</div>
 					</Link>
 				</section>
+
+				<article id="sureword" className={styles.project} data-project="sureword">
+					<div className={styles.projectCopy}>
+						<ProjectSummary project="sureword" role="Creator &amp; Engineer">
+							<p className={styles.projectTitle}>A personal devotional for your daily walk with God</p>
+							<p className={styles.projectText}>
+								I built SureWord to help you apply Scripture to what you’re facing today. Its AI draws on your Bible reading,
+								questions and notes to prepare a devotional for you each day. You can read it on the web, iPhone, iPad, Mac and Android, or dictate a verse note on Apple Watch or a paired Wear OS watch.
+							</p>
+						</ProjectSummary>
+						<Link className={styles.textAction} href="/work/sureword">
+							<WorkMark name="Case study" type="action" />Explore SureWord <ArrowRight size={17} aria-hidden="true" />
+						</Link>
+					</div>
+					<div className={styles.projectMedia}>
+						<Image src="/images/work/sureword-study.webp" alt="SureWord on iPhone answering a study question with Scripture citations"
+							width={720} height={1565} sizes="(max-width: 640px) 145px, 180px" />
+					</div>
+				</article>
 
 				<article className={styles.game} id="game-spotlight">
 					<div className={styles.gameMedia}>
