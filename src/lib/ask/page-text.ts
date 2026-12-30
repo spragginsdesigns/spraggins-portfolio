@@ -96,7 +96,12 @@ export function readPage(path: string, signal: AbortSignal, origin = siteOrigin(
 	const key = origin + path;
 	const hit = cache.get(key);
 	if (hit && Date.now() - hit.at < CACHE_MS) return hit.page;
-	const page = fetch(origin + path, { signal: AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]), redirect: "error" })
+	// A protected preview answers its own server only with the bypass secret Vercel sets for the project.
+	const bypass = origin !== SITE_URL && process.env.VERCEL_URL ? process.env.VERCEL_AUTOMATION_BYPASS_SECRET : undefined;
+	const page = fetch(origin + path, {
+		signal: AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]), redirect: "error",
+		...(bypass && { headers: { "x-vercel-protection-bypass": bypass } })
+	})
 		.then(async response => {
 			if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
 				await response.body?.cancel();

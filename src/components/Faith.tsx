@@ -32,7 +32,7 @@ export default function Faith() {
 				</div>
 				<div className={`${styles.container} ${styles.heroContent}`}>
 					<h1 id="faith-heading" className={styles.headline}>
-						<span>Saved by grace.</span>
+						<span>Saved by grace.</span>{" "}
 						<em>Living for Him.</em>
 					</h1>
 					<p className={styles.declaration}>

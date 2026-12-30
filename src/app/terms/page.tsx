@@ -53,7 +53,7 @@ export default function TermsPage() {
 							<p>Message frequency varies. Message and data rates may apply.</p>
 							<p>
 								Reply STOP to opt out at any time; you will get one confirmation and no further messages. Reply HELP
-								for help, or email atmosphere9999@gmail.com.
+								for help, or email spragginsdesigns@gmail.com.
 							</p>
 							<p>Carriers are not liable for delayed or undelivered messages.</p>
 						</>

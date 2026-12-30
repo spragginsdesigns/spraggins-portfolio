@@ -98,7 +98,7 @@ src/
 ├── data/work-ledger.json # Bundled snapshot of the work ledger (generated, never hand-edit)
 ├── data/engineering-record.json # Curated, dated stories, decisions, lessons, timeline, skills and facts for the portfolio agent (screening rules in docs/ask-agent.md)
 ├── lib/
-│   ├── ask/            # Portfolio agent: agent.ts (model + tool loop), tools.ts (read-only tools), prompt.ts (system prompt), rate-limit.ts (per-minute bursts), budget.ts (distributed daily answer budget), output-guard.ts (deny-list check on every streamed answer)
+│   ├── ask/            # Portfolio agent: agent.ts (model + tool loop), tools.ts (read-only tools), prompt.ts (system prompt), rate-limit.ts (per-minute bursts), budget.ts (distributed daily answer budget), output-guard.ts (deny-list check on every streamed answer), page-text.ts (reads the published page a visitor has open)
 │   ├── portfolio-answers.ts # Curated public facts: the agent's search corpus and its no-model fallback
 │   ├── work-ledger.ts  # Work ledger types, type guard, summary helpers
 │   ├── stats.ts        # SINGLE SOURCE OF TRUTH for all LineCrush/game stats

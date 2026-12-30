@@ -44,7 +44,7 @@ export default function PrivacyPage() {
 					heading: "Portfolio guide",
 					body: <>
 						<p>The guide keeps your chat in memory in this tab. New chat clears it. Reloading the page also clears it. The optional terminal stores recent commands in this tab’s session storage.</p>
-						<p>For AI answers, the server sends your question, up to six earlier exchanges and a public page identifier through OpenRouter to a model provider with zero data retention routing enabled. Please leave private information out. The guide can look up public work and show pages. It cannot submit your contact form.</p>
+						<p>For AI answers, the server sends your question, up to six earlier exchanges and the public page you have open (its name and published text) through OpenRouter to a model provider with zero data retention routing enabled. Please leave private information out. The guide can look up public work and show pages. It cannot submit your contact form.</p>
 						<p>We measure response times, tool use, tour activity and errors. Guide analytics exclude message text. To limit abuse, short-lived counters in Upstash Redis use a daily hash of your network address.</p>
 					</>
 				},
@@ -69,13 +69,13 @@ export default function PrivacyPage() {
 					body: (
 						<p>
 							Reply STOP to any message to stop receiving texts, or HELP for help. You can also email
-							atmosphere9999@gmail.com.
+							spragginsdesigns@gmail.com.
 						</p>
 					)
 				},
 				{
 					heading: "Contact",
-					body: <p>Questions about this policy: atmosphere9999@gmail.com.</p>
+					body: <p>Questions about this policy: spragginsdesigns@gmail.com.</p>
 				}
 			]}
 		/>

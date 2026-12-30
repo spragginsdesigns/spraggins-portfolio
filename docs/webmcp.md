@@ -11,7 +11,7 @@ On a portfolio page, an agent can locate a project, compare it with another, and
 | `find_destination` | `{"id":"sureword"}` or `{"query":"Pretty Good Job"}` | Registered IDs, public labels and internal links for matching pages, posts, projects and sections |
 | `create_tour` | `{"stops":["work","linecrush","sureword"]}` | Ordered plan for three to five stops |
 | `compare_projects` | `{"first":"sureword","second":"linecrush"}` | Two project summaries |
-| `search_portfolio` | `{"query":"SureWord"}` | Ranked public matches |
+| `search_portfolio` | `{"query":"SureWord"}` | Ranked public matches, including passages from the published privacy, terms, résumé, faith, games, service and engineering pages (see [Page text](ask-agent.md#page-text-added-2026-12-30)) |
 | `get_case_study` | `{"slug":"sureword"}` | Case study and link |
 | `get_engineering_stats` | `{}` | Dated metrics |
 | `find_engineering_stories` | `{"topic":"mobile","theme":"any"}` | Engineering examples and pagination |

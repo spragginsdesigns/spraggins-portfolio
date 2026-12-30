@@ -28,7 +28,9 @@ Before this, the model was told only the label and link of the page a visitor ha
 - **Other pages:** `search_portfolio` adds up to two matching passages from the pages that have no structured source: games, privacy, terms, Tab Sweep privacy, services, résumé, faith and every service and engineering page. Case studies, posts and the project index are still searched from their own data. A slow first read is skipped after 1.5 seconds and used by the next search.
 - **Offline:** a question about this page, this section or the open page by name gets the page's heading, description and first sentences as "Austin writes". A curated answer still wins when it covers the same page or names it in its first sentence.
 
-The path always comes from the destination registry. Nothing a visitor or the model types reaches `fetch`. When the page can't be read (a protected preview, a timeout, the offline tests), everything falls back to what it did before. A new page needs nothing beyond its registry entry.
+The path always comes from the destination registry. Nothing a visitor or the model types reaches `fetch`. The WebMCP tools share this: `search_portfolio` over `/api/portfolio-tools` returns the same page passages, with no model call.
+
+On a preview deployment with Deployment Protection, the read needs Vercel's Protection Bypass for Automation turned on for the project. Vercel then sets `VERCEL_AUTOMATION_BYPASS_SECRET` and the server sends it only to its own deployment URL. When the page can't be read (a protected preview without that secret, a timeout, the offline tests), everything falls back to what it did before. A new page needs nothing beyond its registry entry.
 
 ## Tools
 
