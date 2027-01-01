@@ -47,6 +47,7 @@ export const projectIcons = {
 	"two-cities": "/images/brands/two-cities.webp",
 	"savealife": "/images/brands/savealife.webp",
 	"gievs": "/images/brands/gievs.webp",
+	"uncaged": "/images/brands/github.svg",
 	"tty7": "/images/brands/tty7.svg",
 	"portfolio-guide": "/favicon.svg",
 	"react-steam-deck": { brand: "steamdeck" },

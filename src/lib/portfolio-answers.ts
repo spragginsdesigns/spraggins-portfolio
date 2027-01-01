@@ -134,10 +134,16 @@ const entries: readonly Entry[] = [
 		sources: [workSource, { label: "Two Cities Off Road", href: "https://twocitiesoffroad.com/" }, { label: "Spraggins Designs services", href: "/local-websites" }]
 	},
 	{
+		id: "uncaged", topic: "opensource",
+		patterns: [/\buncaged\b/],
+		answer: "Two of Austin’s Rust fixes merged into Uncaged on December 31, 2026. He replaced a macOS-only command so three sidebar folders open in Explorer on Windows (#191). He also checked the model sent to a local test endpoint and fixed both profile views to show the model the engine actually requested (#192).",
+		sources: [{ label: "Uncaged pull requests and verification", href: "/work/independent#uncaged" }]
+	},
+	{
 		id: "public-code", topic: "opensource",
 		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm|tab[ -]?sweep|chrome extension|tab groups?)\b/],
-		answer: "As of December 19, 2026, Austin has five merged pull requests in tty7. He added Kimi Code support and a shortcut to the longest-waiting agent, and fixed session exit, relative file links and GitHub update checks. Four other pull requests are open for review and one is a draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
-		sources: [{ label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
+		answer: "Austin has two merged fixes in Uncaged for Windows folder navigation and model selection display. As of December 19, 2026, he had five merged pull requests in tty7. He added Kimi Code support and a shortcut to the longest-waiting agent, and fixed session exit, relative file links and GitHub update checks. Four other pull requests are open for review and one is a draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
+		sources: [{ label: "Uncaged contributions", href: "/work/independent#uncaged" }, { label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
 	},
 	{
 		id: "why-looking", topic: "contact",
@@ -166,7 +172,7 @@ const entries: readonly Entry[] = [
 	{
 		id: "engineering-fit", topic: "fit",
 		patterns: [/\b(why (?:should|would)|good fit|strengths?|qualif\w*|experience|resume|résumé|senior|product engineer|role|candidate|evaluate|proof|evidence|portfolio|projects|products|accomplishments?|achievements?|shipped work)\b/],
-		answer: "Austin's strongest public evidence is end-to-end product ownership: starting LineCrush's codebase, co-building it with Jay, fixing slow search and checkout bugs at the cause, starting both native apps, handling release failures, and building C2 and the engineering fleet. SureWord shows independent applied AI and cross-platform product work. Gunmetal Orbit adds a commercial Steam release, while client sites and the tty7 contribution provide other inspectable examples. That supports a discussion about full-stack product, mobile and applied AI roles. The résumé and case studies provide concrete starting points rather than a guarantee of fit for every team.",
+		answer: "Austin's strongest public evidence is end-to-end product ownership: starting LineCrush's codebase, co-building it with Jay, fixing slow search and checkout bugs at the cause, starting both native apps, handling release failures, and building C2 and the engineering fleet. SureWord shows independent applied AI and cross-platform product work. Gunmetal Orbit adds a commercial Steam release, while client sites and contributions to Uncaged and tty7 provide other inspectable examples. That supports a discussion about full-stack product, mobile and applied AI roles. The résumé and case studies provide concrete starting points rather than a guarantee of fit for every team.",
 		sources: [resumeSource, linecrushSource, surewordSource]
 	}
 ];
@@ -174,7 +180,7 @@ const entries: readonly Entry[] = [
 /** Every curated public fact, for the ask agent's portfolio search. */
 export const portfolioEvidence: readonly PortfolioEvidence[] = [overviewEvidence, ...entries];
 
-const explicitTopics = /\b(line\s?crush|c2|sure\s?word|gunmetal|steam|godot|tty7|savealife|two cities|gelateria|faith|jesus|christian|truck\w*|bitwise|geekwise|college|contact|email|resume|résumé|work[ -]?(log|ledger))\b/;
+const explicitTopics = /\b(line\s?crush|c2|sure\s?word|gunmetal|steam|godot|uncaged|tty7|savealife|two cities|gelateria|faith|jesus|christian|truck\w*|bitwise|geekwise|college|contact|email|resume|résumé|work[ -]?(log|ledger))\b/;
 const contextualFollowUp = /^(?:(?:and|also|but|so)\s+)?(?:what about\b|how about\b|what (?:did|does|has|is|was) (?:he|it|that|this|his)\b|how (?:did|does|has|is|was|would|can) (?:he|it|that|this)\b|(?:can|could) you (?:explain|expand|elaborate)\b|tell me more\b|more (?:detail|about)\b|why\b|how\??$|examples?\??$)/;
 const generalAbout = /^(?:(?:tell me|what can you tell me|give me (?:an? )?(?:overview|summary)) (?:about )?|who (?:is|was) )?(?:austin(?: spraggins)?|yourself|him)[?.!\s]*$/;
 const focusPatterns: Partial<Record<Topic, RegExp>> = {

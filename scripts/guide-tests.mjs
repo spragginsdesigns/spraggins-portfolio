@@ -514,6 +514,7 @@ test("story retrieval isolates projects, pages and authorship without sending th
 		["C2 optimistic refetch", /refresh reversed/i],
 		["LineCrush pagination", /skipped rows/i],
 		["Gunmetal Orbit timers", /wave timers/i],
+		["Uncaged DeepSeek", /wrong model/i],
 		["tty7 Ctrl-U", /terminal/i]
 	]) {
 		const {data} = await call(topic);
@@ -638,6 +639,11 @@ test("independent work keeps published anchors and matches the guide's release e
 		assert.ok(ids.includes(id), id);
 	}
 	const record = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
+	const uncaged = sections.find(section => section.id === "uncaged");
+	const fixes = record.facts.find(item => item.subject === "Uncaged (open source)").fact;
+	assert.deepEqual(uncaged.proof.filter(link => link.label.startsWith("Merged")).map(link => link.href),
+		fixes.match(/#\d+/g).map(pr => "https://github.com/getuncaged/uncaged/pull/" + pr.slice(1)));
+	assert.ok(filterWork("source", "Uncaged").some(item => item.id === "uncaged"));
 	const tty = sections.find(section => section.id === "tty7");
 	const merged = tty.proof.filter(link => link.label.startsWith("Merged"));
 	const fact = record.facts.find(item => item.subject === "tty7 (open source)").fact;

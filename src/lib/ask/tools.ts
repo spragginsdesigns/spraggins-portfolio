@@ -136,6 +136,7 @@ function storySource(story: RecordStory): PortfolioSource {
 	if (id === "sureword-store-billing-edge-cases") return { label: places.membership.label, href: places.membership.href };
 	if (id === "sureword-talkback" || id === "sureword-speech-timeout") return { label: "SureWord accessibility", href: "/work/sureword#notes-accessibility" };
 	if (id === "gunmetal-orbit-v203-parse-errors" || id === "gunmetal-orbit-headless-gameplay-proof") return { label: "Testing the exported game", href: "/work/game-development#export-testing" };
+	if (id === "client-work-uncaged") return { label: places.uncaged.label, href: places.uncaged.href };
 	if (id === "client-work-tty7") return { label: places.opensource.label, href: places.opensource.href };
 	if (id === "portfolio-cache") return { label: "GitHub showcase", href: "/#github" };
 	if (id === "portfolio-touch") return { label: "Writing", href: "/#blog" };
@@ -286,7 +287,7 @@ const FACT_SUBJECTS: Record<string, { match: RegExp; source: PortfolioSource }> 
 	"linecrush-platform": { match: /^(LineCrush (product|CI|ChatGPT|web)|Auth0)/, source: DEFAULT_AREA_SOURCE },
 	sureword: { match: /^SureWord/, source: AREA_SOURCES.sureword },
 	"gunmetal-orbit": { match: /^Gunmetal Orbit/, source: AREA_SOURCES.games },
-	"other-projects": { match: /^(Cut Loose|tty7|react-steam-deck|FileSteward|Two Cities|Constrong|FormUp)/, source: AREA_SOURCES["client-work"] },
+	"other-projects": { match: /^(Cut Loose|Uncaged|tty7|react-steam-deck|FileSteward|Two Cities|Constrong|FormUp)/, source: AREA_SOURCES["client-work"] },
 	"work-pattern": { match: /^Austin's work pattern/, source: { label: "Daily work log", href: "/#work-log" } }
 };
 

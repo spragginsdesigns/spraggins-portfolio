@@ -122,6 +122,13 @@ const entries: Omit<WorkEntry, "icon">[] = [
 		links: [site("https://gievs.com/"), study(projects.gievs.href)]
 	},
 	{
+		id: "uncaged", name: "Uncaged", kind: "Upstream contributions",
+		aliases: ["OpenRouter", "DeepSeek", "Windows Explorer", "profiles"],
+		summary: "I fixed three sidebar buttons that did nothing on Windows and two profile screens that showed the wrong model. Both fixes merged into Uncaged.",
+		technology: "Rust · Terminal", areas: ["tools", "source", "ai"],
+		links: [{ label: "Pull requests", href: "/work/independent#uncaged" }, { label: "Model display fix", href: "https://github.com/getuncaged/uncaged/pull/192/files" }]
+	},
+	{
 		id: "tty7", name: "tty7", kind: "Upstream contributions",
 		aliases: ["Kimi Code", "relative file links", "terminal input", "update checks"],
 		summary: "I love terminals and wanted to give back to an open source project I use on Windows and Mac. I added a shortcut to tty7 that jumps to the coding agent that's been waiting on me the longest.",
@@ -367,7 +374,7 @@ const index = workIndex.map(entry => {
 export function namedWork(question: string) {
 	const text = " " + words(question).join(" ") + " ";
 	return workIndex.find(entry => {
-		if (entry.image || ["c2", "tty7", "tab-sweep", "two-cities", "gievs"].includes(entry.id)) return false;
+		if (entry.image || ["c2", "uncaged", "tty7", "tab-sweep", "two-cities", "gievs"].includes(entry.id)) return false;
 		const names = [entry.name, entry.id];
 		if (entry.id === "filesteward") names.push("File Steward");
 		return names.some(name => text.includes(" " + words(name).join(" ") + " "));

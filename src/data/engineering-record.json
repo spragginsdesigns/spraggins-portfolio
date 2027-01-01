@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-19",
+	"asOf": "2026-12-31",
 	"note": "Dated facts from Austin's engineering record. Numbers are snapshots from the date given and are not live.",
 	"stories": [
 		{
@@ -1257,6 +1257,18 @@
 			"attribution": "fleet"
 		},
 		{
+			"id": "client-work-uncaged",
+			"title": "Uncaged showed the wrong model in both profile views",
+			"area": "client-work",
+			"themes": ["debugging", "developer-tools"],
+			"when": "December 31, 2026",
+			"situation": "The footer showed DeepSeek through OpenRouter, but Profiles and Edit Profile showed auto (cost-efficient).",
+			"action": "Check the outbound model ID at a local test endpoint, then change both views to use the engine’s model setting.",
+			"result": "Both views matched the request and updated when the model changed with the editor open. PR #192 merged.",
+			"lesson": "",
+			"attribution": "austin"
+		},
+		{
 			"id": "client-work-tty7",
 			"title": "A terminal sent Ctrl-U into the wrong prompt",
 			"area": "client-work",
@@ -2386,8 +2398,9 @@
 		{
 			"skill": "Rust open-source contribution",
 			"category": "tooling",
-			"evidence": "Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
+			"evidence": "Two merged Uncaged fixes cover Windows folder navigation and model display. Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
 			"where": [
+				"Uncaged",
 				"tty7"
 			]
 		},
@@ -2655,6 +2668,11 @@
 			"subject": "Cut Loose",
 			"fact": "Built from 2026-11-12 to 2026-11-15 and submitted solo to the 2026 Epic AI MegaJam; native test suite of 178 cases with 175 passing. No result announced yet.",
 			"as_of": "2026-11-17"
+		},
+		{
+			"subject": "Uncaged (open source)",
+			"fact": "Two Rust fixes merged into getuncaged/uncaged on December 31, 2026. PR #191 opens sidebar folders in the system file manager. PR #192 shows the active engine model in both profile views.",
+			"as_of": "2026-12-31"
 		},
 		{
 			"subject": "tty7 (open source)",

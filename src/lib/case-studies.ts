@@ -385,16 +385,17 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		name: "Client work & public tools",
 		title: "The tools I use and the sites I’ve shipped",
 		intro: "I got tired of deleting the tab groups my coding agents left behind, so I made a Chrome extension. I also built an Android file manager, a parts catalog for a fabrication shop and a way to get CPR students onto the right class roster.",
-		description: "Austin Spraggins’s Tab Sweep Chrome extension, FileSteward AI for Android, client sites, course registration automation and merged contributions to tty7.",
+		description: "Austin Spraggins’s Tab Sweep Chrome extension, FileSteward AI for Android, client sites, course registration automation and merged contributions to Uncaged and tty7.",
 		role: "Developer and open-source contributor",
 		result: "Chrome extension, Android early access, client sites and npm package",
 		period: "Late 2023 to December 2026",
 		published: "2026-11-18",
-		updated: "2026-12-27",
+		updated: "2026-12-31",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Chrome Extensions", "Kotlin", "Python", "AWS Lambda", "Next.js", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
 		timeline: [
+			{ date: "December 31, 2026", event: "Two fixes merged into Uncaged for opening folders on Windows and showing the active model in Profiles." },
 			{ date: "December 2026", event: "Released Tab Sweep 2.0 with automatic cleanup, shipped FileSteward 0.19.3 and had two more fixes merged into tty7." },
 			{ date: "July to October 2026", event: "Published react-steam-deck on npm, launched Two Cities Off Road and had my first three tty7 contributions merged." },
 			{ date: "2025", event: "Rebuilt SaveALife CPR’s course registration integration after the Canadian Red Cross changed its portal." },
@@ -452,6 +453,21 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 					{ label: "Constrong site", href: "https://constrong.vercel.app/" },
 					{ label: "Constrong source", href: "https://github.com/spragginsdesigns/constrong" },
 					{ label: "H.O.E INK site", href: "https://hoeink.vercel.app/" }
+				]
+			},
+			{
+				id: "uncaged", label: "Uncaged contributions", title: "Two fixes merged into Uncaged",
+				paragraphs: [
+					"I clicked Themes in the Uncaged terminal on Windows and nothing happened. Workflows and Launch configs did the same thing. All three ran open -R, a macOS command, and threw away the error. I switched them to the file manager action the workspace already used. Then I tried all three again on Windows 11 and checked that Explorer opened the right folder each time.",
+					"I’d picked DeepSeek through OpenRouter. The footer showed DeepSeek, but Profiles and Edit Profile both said “auto (cost-efficient).” I pointed the connection at a local test endpoint so I could see which model the app actually requested. It was DeepSeek. Both screens were reading a different setting. I changed them to use the engine’s model and verified they both updated when I switched models with the editor still open.",
+					"Both fixes merged on December 31, 2026. Three more pull requests were open that day."
+				],
+				proof: [
+					{ label: "Merged #191 · Open folders on Windows", href: "https://github.com/getuncaged/uncaged/pull/191" },
+					{ label: "Merged #192 · Show the active model in both profile views", href: "https://github.com/getuncaged/uncaged/pull/192" },
+					{ label: "Open #193 · Restore blank Agent tabs", href: "https://github.com/getuncaged/uncaged/pull/193" },
+					{ label: "Open #190 · Keep nested menus visible", href: "https://github.com/getuncaged/uncaged/pull/190" },
+					{ label: "Open #148 · Send slash-command skills to the model", href: "https://github.com/getuncaged/uncaged/pull/148" }
 				]
 			},
 			{

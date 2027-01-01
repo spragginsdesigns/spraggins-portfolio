@@ -38,6 +38,7 @@ const chapters: Record<string, ProjectId | LucideIcon> = {
 	"tab-sweep": "tab-sweep",
 	filesteward: "filesteward",
 	"client-delivery": BriefcaseBusiness,
+	uncaged: "uncaged",
 	tty7: "tty7",
 	"developer-tools": Code2,
 	dashboard: PanelsTopLeft,

@@ -42,6 +42,7 @@ const projectLinks: Record<string, string> = {
 	"/work/game-development": projectIcons["gunmetal-orbit"],
 	"/work/independent#tab-sweep": projectIcons["tab-sweep"],
 	"/work/independent#filesteward": projectIcons.filesteward,
+	"/work/independent#uncaged": projectIcons.uncaged,
 	"/work/independent#tty7": projectIcons.tty7,
 	"/games": hostIcons["games.linecrush.com"],
 	"/games#glovr": projectIcons.glovr

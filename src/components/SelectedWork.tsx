@@ -197,8 +197,9 @@ export default function SelectedWork() {
 					<div id="open-source">
 						<Code2 size={23} aria-hidden="true" />
 						<h3>Open source</h3>
-						<p>I’ve had five pull requests merged into tty7, including fixes for opening file links and checking for updates. I published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity.</p>
+						<p>I fixed Windows folder shortcuts and a model display bug in Uncaged. Both fixes merged. I’ve also had five pull requests merged into tty7. I published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity.</p>
 						<Link href="/work/independent#developer-tools" className={styles.textAction}><NavigationIcon href="/work/independent#developer-tools" />Explore public tools <ArrowRight size={16} aria-hidden="true" /></Link>
+						<Link href="/work/independent#uncaged" className={styles.textAction}><GitPullRequest size={17} aria-hidden="true" />See the Uncaged pull requests <ArrowRight size={16} aria-hidden="true" /></Link>
 						<Link href="/work/independent#tty7" className={styles.textAction}><GitPullRequest size={17} aria-hidden="true" />See the tty7 pull requests <ArrowRight size={16} aria-hidden="true" /></Link>
 						<a href="https://www.npmjs.com/package/react-steam-deck" className={styles.textAction}><WorkMark name="npm" type="action" /> Find react-steam-deck on npm <ArrowUpRight size={16} aria-hidden="true" /></a>
 					</div>
