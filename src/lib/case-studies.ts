@@ -388,13 +388,14 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		description: "Austin Spraggins’s Tab Sweep Chrome extension, FileSteward AI for Android, client sites, course registration automation and merged contributions to Uncaged and tty7.",
 		role: "Developer and open-source contributor",
 		result: "Chrome extension, Android early access, client sites and npm package",
-		period: "Late 2023 to December 2026",
+		period: "Late 2023 to January 2027",
 		published: "2026-11-18",
-		updated: "2026-12-31",
+		updated: "2027-01-01",
 		cover: "/images/work/independent-sunburst-26.webp",
 		stack: ["Chrome Extensions", "Kotlin", "Python", "AWS Lambda", "Next.js", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
 		timeline: [
+			{ date: "January 1, 2027", event: "Released Tab Sweep 2.2 with a redesigned dashboard and filters for open and closed groups." },
 			{ date: "December 31, 2026", event: "Five Uncaged pull requests merged, covering slash commands, menu rendering, Windows folders, model labels and tab restoration." },
 			{ date: "December 2026", event: "Released Tab Sweep 2.0 with automatic cleanup, shipped FileSteward 0.19.3 and had two more fixes merged into tty7." },
 			{ date: "July to October 2026", event: "Published react-steam-deck on npm, launched Two Cities Off Road and had my first three tty7 contributions merged." },
@@ -403,11 +404,12 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		],
 		sections: [
 			{
-				id: "tab-sweep", label: "Tab Sweep", title: "Tab Sweep for Chrome", featured: "Version 2.0 · Free and open source",
+				id: "tab-sweep", label: "Tab Sweep", title: "Tab Sweep for Chrome", featured: "Version 2.2.0 · Free and open source",
 				paragraphs: [
 					"Claude and Codex would open a bunch of tabs to test something. I’d close the windows and still have a bookmarks bar full of saved groups. I built Tab Sweep so I could rename the ones I wanted to keep and delete the rest in one click.",
-					"In 2.0 you can give it a rule like “delete groups with Codex in the name when they close.” Chrome only lets an extension delete an open group, so Tab Sweep uses Recently closed to bring the group back for a moment and remove it.",
+					"You can give it a rule like “delete groups with Codex in the name when they close.” Chrome only lets an extension delete an open group, so Tab Sweep uses Recently closed to bring the group back for a moment and remove it.",
 					"Once you enable closed group cleanup, Tab Sweep remembers groups on your device. It works in desktop Chrome on Windows, macOS, Linux and ChromeOS. For older groups missing from Recently closed, reopen them from the Tab groups menu or use the optional Mac or Windows helper.",
+					"Version 2.2.0 is a full redesign. Tab Sweep is now a dark dashboard that counts your groups and tabs, and you can filter the list to open or closed groups. Delete only touches the groups you can see. It can also list saved groups that synced from another computer once you let it read Chrome’s saved group files.",
 					"Tab Sweep is free and open source. There’s no account or tracking. If you sync tab groups in Chrome, deletions carry over to your other devices."
 				],
 				media: [
