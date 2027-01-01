@@ -64,8 +64,9 @@ const roles: { title: string; company: string; dates: string; intro?: string; po
 			"Moved slow bot analysis onto a Postgres queue with leases, idempotency keys and a saved-response state, so a failed Discord post retries without rerunning the model.",
 			"Built real-time delivery on Postgres LISTEN/NOTIFY to WebSockets, Telegram and Discord. A listener that is down misses the event, so web clients also refetch.",
 			"Led the Auth0 to Clerk migration across web, iOS and Android. Kept existing account IDs and failed closed on duplicate emails.",
-			"Started both native apps in SwiftUI and Kotlin with Jetpack Compose, and automated signed builds, launch tests and store releases.",
-			"Built C2, which replaced Linear in 12 days with about 19,000 issues moved, and the Claude Code and Codex platform behind it, with crash recovery, isolated work, tests and release checks."
+			"Started both native apps in SwiftUI and Kotlin with Jetpack Compose, and automated signed builds, launch tests and store releases. Unit tests in GitHub Actions verify that the release monitor waits for both stores to go live.",
+			"Built C2 to replace Linear and migrated about 19,000 issues in 12 days. Connected it to a fleet of Claude Code and Codex agents with isolated workspaces and crash recovery.",
+			"Several agents exited with code 143 at the same time. One agent’s cleanup command was matching text in the other agents’ prompts and killing them too. I moved the prompts out of the command arguments and passed them through standard input."
 		]
 	},
 	{
@@ -110,10 +111,9 @@ export default function ResumePage() {
 						TypeScript, Python, React, PostgreSQL · Co-Founder at LineCrush
 					</p>
 					<p className="mt-5 max-w-3xl leading-relaxed">
-						I build, run and debug production software in TypeScript, Python, React and PostgreSQL. I joined
-						LineCrush as Senior Software Engineer, became CTO and stayed hands-on across web, native mobile,
-						real-time data and billing. I also built the coding-agent platform we used to ship it, including
-						crash recovery and release checks.{" "}
+						I build web and mobile software with TypeScript, React, Python and PostgreSQL. My work at LineCrush
+						ranged from system design for real-time sports data to debugging duplicate Stripe customers across
+						six checkout paths.{" "}
 						<Link
 							href="/blog/2026-11-19-linecrush-doesnt-need-me-full-time-anymore"
 							className="text-primary underline underline-offset-4"
@@ -188,6 +188,20 @@ export default function ResumePage() {
 							</div>
 						</article>
 					))}
+				</section>
+
+				<section aria-labelledby="open-source" className="mt-12">
+					<h2 id="open-source" className="flex scroll-mt-24 items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
+						<Layers size={26} className="shrink-0 text-primary" aria-hidden="true" /> Open source
+					</h2>
+					<p className="mt-6 max-w-3xl leading-relaxed">
+						I’ve had five pull requests merged into{" "}
+						<Link className="text-primary underline underline-offset-4" href="/work/independent#uncaged">Uncaged</Link>{" "}
+						and five into{" "}
+						<Link className="text-primary underline underline-offset-4" href="/work/independent#tty7">tty7</Link>.
+						In Uncaged, I fixed a Rust slash command that dropped the selected skill, arguments and references.
+						In tty7, I added a shortcut to jump to the agent waiting longest for input.
+					</p>
 				</section>
 
 				<section aria-labelledby="education" className="mt-12">
