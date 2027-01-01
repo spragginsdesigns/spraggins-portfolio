@@ -395,7 +395,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 		stack: ["Chrome Extensions", "Kotlin", "Python", "AWS Lambda", "Next.js", "TypeScript", "Rust", "MCP"],
 		links: [twoCities, github, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }],
 		timeline: [
-			{ date: "December 31, 2026", event: "Two fixes merged into Uncaged for opening folders on Windows and showing the active model in Profiles." },
+			{ date: "December 31, 2026", event: "Five Uncaged pull requests merged, covering slash commands, menu rendering, Windows folders, model labels and tab restoration." },
 			{ date: "December 2026", event: "Released Tab Sweep 2.0 with automatic cleanup, shipped FileSteward 0.19.3 and had two more fixes merged into tty7." },
 			{ date: "July to October 2026", event: "Published react-steam-deck on npm, launched Two Cities Off Road and had my first three tty7 contributions merged." },
 			{ date: "2025", event: "Rebuilt SaveALife CPR’s course registration integration after the Canadian Red Cross changed its portal." },
@@ -456,18 +456,20 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				]
 			},
 			{
-				id: "uncaged", label: "Uncaged contributions", title: "Two fixes merged into Uncaged",
+				id: "uncaged", label: "Uncaged contributions", title: "Five changes merged into Uncaged",
 				paragraphs: [
 					"I clicked Themes in the Uncaged terminal on Windows and nothing happened. Workflows and Launch configs did the same thing. All three ran open -R, a macOS command, and threw away the error. I switched them to the file manager action the workspace already used. Then I tried all three again on Windows 11 and checked that Explorer opened the right folder each time.",
 					"I’d picked DeepSeek through OpenRouter. The footer showed DeepSeek, but Profiles and Edit Profile both said “auto (cost-efficient).” I pointed the connection at a local test endpoint so I could see which model the app actually requested. It was DeepSeek. Both screens were reading a different setting. I changed them to use the engine’s model and verified they both updated when I switched models with the editor still open.",
-					"Both fixes merged on December 31, 2026. Three more pull requests were open that day."
+					"I could pick a skill from the slash menu, but the model never got the instructions or my question. I changed what the engine sends so it includes the skill, its arguments and the attached references. The same turn now survives a restart.",
+					"Restarting also turned my blank Agent tabs into terminals. My first fix could make the opposite mistake when Agent was the default. I used the saved conversation ID to tell the two kinds of tabs apart. I also fixed a rendering bug that let a text field show through a menu.",
+					"All five pull requests merged on December 31, 2026, Pacific time."
 				],
 				proof: [
 					{ label: "Merged #191 · Open folders on Windows", href: "https://github.com/getuncaged/uncaged/pull/191" },
 					{ label: "Merged #192 · Show the active model in both profile views", href: "https://github.com/getuncaged/uncaged/pull/192" },
-					{ label: "Open #193 · Restore blank Agent tabs", href: "https://github.com/getuncaged/uncaged/pull/193" },
-					{ label: "Open #190 · Keep nested menus visible", href: "https://github.com/getuncaged/uncaged/pull/190" },
-					{ label: "Open #148 · Send slash-command skills to the model", href: "https://github.com/getuncaged/uncaged/pull/148" }
+					{ label: "Merged #193 · Restore blank Agent tabs", href: "https://github.com/getuncaged/uncaged/pull/193" },
+					{ label: "Merged #190 · Keep nested menus visible", href: "https://github.com/getuncaged/uncaged/pull/190" },
+					{ label: "Merged #148 · Send slash-command skills to the model", href: "https://github.com/getuncaged/uncaged/pull/148" }
 				]
 			},
 			{

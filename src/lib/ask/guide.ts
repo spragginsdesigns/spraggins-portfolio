@@ -34,7 +34,7 @@ const shortcuts = {
 	games: { label: "Gunmetal Orbit", href: "/work/game-development#gunmetal-orbit", note: "Austin built Gunmetal Orbit for Steam Deck first, then brought it to iPhone and iPad. See how he adapted flight and combat to touch." },
 	clients: { label: "Client projects", href: "/work/independent#client-delivery", note: "See how Austin adapted software to real client workflows, including a changing registration portal." },
 	tools: { label: "Tab Sweep", href: "/work/independent#tab-sweep", note: "Austin built a free Chrome extension that can automatically delete saved groups when their names match a rule." },
-	uncaged: { label: "Uncaged", href: "/work/independent#uncaged", note: "See how Austin verified two fixes in Uncaged with Windows Explorer and a local model endpoint." },
+	uncaged: { label: "Uncaged", href: "/work/independent#uncaged", note: "Explore five merged Uncaged changes, including how Austin verified the model selection and Windows folder fixes." },
 	opensource: { label: "Open source", href: "/work/independent#tty7", note: "Review Austin’s contributions to tty7, including a fix for keyboard input reaching a session that had exited." },
 	log: { label: "Daily work log", href: "/#work-log", note: "Explore the measured activity by day. These are recorded signals, not a timesheet." },
 	blog: { label: "Writing", href: "/blog", aliases: ["blog", "all posts", "articles", "blog posts", "blog index", "all articles"], note: "Read Austin’s own accounts of shipping products, directing agents and working through mistakes." },

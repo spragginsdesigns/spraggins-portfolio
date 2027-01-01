@@ -2398,7 +2398,7 @@
 		{
 			"skill": "Rust open-source contribution",
 			"category": "tooling",
-			"evidence": "Two merged Uncaged fixes cover Windows folder navigation and model display. Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
+			"evidence": "Five merged Uncaged fixes cover skill delivery, nested menus, Windows folders, model display and Agent tab restoration. Five merged contributions to the tty7 Rust terminal cover Kimi Code CLI support, input after session exit, jumping to the longest-waiting agent, relative file links and authenticated update checks.",
 			"where": [
 				"Uncaged",
 				"tty7"
@@ -2671,7 +2671,7 @@
 		},
 		{
 			"subject": "Uncaged (open source)",
-			"fact": "Two Rust fixes merged into getuncaged/uncaged on December 31, 2026. PR #191 opens sidebar folders in the system file manager. PR #192 shows the active engine model in both profile views.",
+			"fact": "Five pull requests merged into getuncaged/uncaged on December 31, 2026 (Pacific). PR #191 opens sidebar folders in the system file manager. PR #192 shows the active engine model in both profile views. PR #193 restores blank Agent tabs, #190 fixes menu layering and #148 sends slash-command skills to the model.",
 			"as_of": "2026-12-31"
 		},
 		{

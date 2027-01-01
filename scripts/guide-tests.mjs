@@ -641,6 +641,8 @@ test("independent work keeps published anchors and matches the guide's release e
 	const record = JSON.parse(readFileSync("src/data/engineering-record.json", "utf8"));
 	const uncaged = sections.find(section => section.id === "uncaged");
 	const fixes = record.facts.find(item => item.subject === "Uncaged (open source)").fact;
+	assert.deepEqual(uncaged.proof.filter(link => link.label.startsWith("Merged"))
+		.map(link => Number(link.href.split("/").pop())).sort(), [148, 190, 191, 192, 193]);
 	assert.deepEqual(uncaged.proof.filter(link => link.label.startsWith("Merged")).map(link => link.href),
 		fixes.match(/#\d+/g).map(pr => "https://github.com/getuncaged/uncaged/pull/" + pr.slice(1)));
 	assert.ok(filterWork("source", "Uncaged").some(item => item.id === "uncaged"));

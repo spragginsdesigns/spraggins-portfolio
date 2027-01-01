@@ -135,7 +135,7 @@ Public repositories and packages Austin wrote or contributed to.
 - [react-steam-deck](https://www.npmjs.com/package/react-steam-deck): Zero-dependency React component that frames a live app inside a Steam Deck illustration
 - [Neon Postgres MCP server](https://github.com/spragginsdesigns/neon-pg-mcp-server): Model Context Protocol server for Neon Postgres
 - [Perplexity MCP server](https://github.com/spragginsdesigns/perplexity-mcp-server): Model Context Protocol server for Perplexity search
-- [Uncaged contributions](https://www.spragginsdesigns.xyz/work/independent#uncaged): Merged [#191](https://github.com/getuncaged/uncaged/pull/191) for opening folders on Windows and [#192](https://github.com/getuncaged/uncaged/pull/192) for showing the active model in both profile views.
+- [Uncaged contributions](https://www.spragginsdesigns.xyz/work/independent#uncaged): Five merged pull requests cover [#148](https://github.com/getuncaged/uncaged/pull/148) for skill delivery, [#190](https://github.com/getuncaged/uncaged/pull/190) for menu rendering, [#193](https://github.com/getuncaged/uncaged/pull/193) for Agent tab restoration, [#191](https://github.com/getuncaged/uncaged/pull/191) for opening folders on Windows and [#192](https://github.com/getuncaged/uncaged/pull/192) for showing the active model in both profile views.
 - [tty7 pull requests](https://github.com/l0ng-ai/tty7/pulls?q=is%3Apr+author%3Aspragginsdesigns): Contributions to tty7, a Rust terminal built for coding agents, including merged #694, #877, #1164, #1361 and #1371
 
 ## Profiles

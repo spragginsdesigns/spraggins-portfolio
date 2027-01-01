@@ -136,13 +136,13 @@ const entries: readonly Entry[] = [
 	{
 		id: "uncaged", topic: "opensource",
 		patterns: [/\buncaged\b/],
-		answer: "Two of Austin’s Rust fixes merged into Uncaged on December 31, 2026. He replaced a macOS-only command so three sidebar folders open in Explorer on Windows (#191). He also checked the model sent to a local test endpoint and fixed both profile views to show the model the engine actually requested (#192).",
+		answer: "Five of Austin’s pull requests merged into Uncaged. He fixed skill delivery to the model (#148), nested menu rendering (#190) and blank Agent tabs reopening as terminals (#193). He replaced a macOS-only command so three sidebar folders open in Explorer on Windows (#191). He also checked the model sent to a local test endpoint and fixed both profile views to show the model the engine actually requested (#192).",
 		sources: [{ label: "Uncaged pull requests and verification", href: "/work/independent#uncaged" }]
 	},
 	{
 		id: "public-code", topic: "opensource",
 		patterns: [/\b(open[ -]?source|tty7|pull request|github|public code|code sample|react[ -]steam[ -]deck|npm|tab[ -]?sweep|chrome extension|tab groups?)\b/],
-		answer: "Austin has two merged fixes in Uncaged for Windows folder navigation and model selection display. As of December 19, 2026, he had five merged pull requests in tty7. He added Kimi Code support and a shortcut to the longest-waiting agent, and fixed session exit, relative file links and GitHub update checks. Four other pull requests are open for review and one is a draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
+		answer: "Austin has five merged Uncaged fixes covering skill delivery, menus, Windows folders, model labels and tab restoration. As of December 19, 2026, he had five merged pull requests in tty7. He added Kimi Code support and a shortcut to the longest-waiting agent, and fixed session exit, relative file links and GitHub update checks. Four other pull requests are open for review and one is a draft. Austin also published react-steam-deck on npm and open-sourced MCP servers for Neon Postgres and Perplexity search. In December 2026 he released Tab Sweep, a free, MIT-licensed Chrome extension on the Chrome Web Store that can automatically clear saved groups by name when they close. The optional Mac and Windows helpers clear older groups in bulk.",
 		sources: [{ label: "Uncaged contributions", href: "/work/independent#uncaged" }, { label: "tty7 pull requests and statuses", href: "/work/independent#tty7" }, { label: "Tab Sweep on the Chrome Web Store", href: projects.tabs.storeUrl }, { label: "react-steam-deck on npm", href: "https://www.npmjs.com/package/react-steam-deck" }, workSource]
 	},
 	{

@@ -124,7 +124,7 @@ const entries: Omit<WorkEntry, "icon">[] = [
 	{
 		id: "uncaged", name: "Uncaged", kind: "Upstream contributions",
 		aliases: ["OpenRouter", "DeepSeek", "Windows Explorer", "profiles"],
-		summary: "I fixed three sidebar buttons that did nothing on Windows and two profile screens that showed the wrong model. Both fixes merged into Uncaged.",
+		summary: "I fixed a slash command that dropped my question and a restart bug that turned blank Agent tabs into terminals. All five of my Uncaged pull requests merged.",
 		technology: "Rust · Terminal", areas: ["tools", "source", "ai"],
 		links: [{ label: "Pull requests", href: "/work/independent#uncaged" }, { label: "Model display fix", href: "https://github.com/getuncaged/uncaged/pull/192/files" }]
 	},
