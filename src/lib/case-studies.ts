@@ -441,7 +441,7 @@ export const caseStudies: Record<CaseStudySlug, CaseStudy> = {
 				id: "client-delivery", label: "Client work", title: "Two Cities Off Road and SaveALife CPR",
 				paragraphs: [
 					"I built the fabrication gallery, parts catalog and inquiry form for Two Cities Off Road. The owner can edit products and photos, save a draft and publish it later. The editor checks the version on the public site so he knows when customers can actually see the change.",
-					"At SaveALife CPR, a student books a class through Bookeo and the instructor needs that student on the right Canadian Red Cross roster. Two locations can run the same class on the same Saturday. My Python worker on AWS Lambda checks the course, date and location before registering anyone.",
+					"At SaveALife CPR, a student books a class through Bookeo and the instructor needs that student on the right Canadian Red Cross roster. Two locations can run the same class on the same Saturday. My Python worker on AWS Lambda checks the course, date and location before registering anyone through the Canadian Red Cross REST API. A misspelled name broke a lookup, so I switched to email, the registry’s only unique field.",
 					"I rebuilt that integration when the Red Cross changed its portal. I verified the production login and course lookup without changing a roster, and checked that invalid bookings were rejected.",
 					"I worked on Gelateria Del Centro's Fresno web application and built the Constrong contractor site with Jay. Constrong paired a responsive project gallery with a contact flow and local search metadata. For H.O.E INK, I built a studio landing page with service information and a booking inquiry that prepares an email."
 				],

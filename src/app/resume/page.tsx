@@ -38,12 +38,12 @@ const capabilities = [
 	{
 		title: "Product engineering",
 		icon: Layers,
-		items: ["Next.js", "React", "TypeScript", "Python", "PostgreSQL", "Redis", "APIs", "Production operations"]
+		items: ["Next.js", "React", "TypeScript", "Node.js", "Python", "PostgreSQL", "Redis", "REST APIs", "Production operations"]
 	},
 	{
 		title: "Applied AI",
 		icon: Bot,
-		copy: "Retrieval with server-supplied quotations, MCP servers, multi-provider features and vision/OCR. Also a Claude Code and Codex platform with crash recovery, isolated work, tests and release checks."
+		copy: "Launched LineCrush’s ChatGPT integration with 5 read-only tools on a Node.js MCP server. Built a Claude Code and Codex platform with crash recovery, isolated work, tests and release checks."
 	},
 	{
 		title: "Cross-platform delivery",

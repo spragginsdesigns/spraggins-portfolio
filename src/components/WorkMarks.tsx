@@ -58,6 +58,7 @@ const technologies: Record<string, Mark> = {
 	Automation: <Bot color="#ebba88" />,
 	"Cron Jobs": <Clock color="#f6c781" />,
 	APIs: <Braces color="#ebd57a" />,
+	"REST APIs": <Braces color="#ebd57a" />,
 	"Production operations": <Activity color="#69dccc" />,
 	SQL: <Database color="#87c5ff" />,
 	Vue: <SiVuedotjs color="#42d392" />,
